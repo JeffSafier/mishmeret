@@ -98,6 +98,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #282 (the verifier, a copy): the A12 plan revised (f3c5d43) READY TO BUILD after the guard keys (Board #44 A;
   V130, 75bc25d pinned). Its NOTE for this role's prune: read each worktree's config too, not only each project's
   main clone - the state's Pins line now says so. #282 done.
+- #283: READY TO LAND (V131, dc2a467, pinned). First land rc 2 "HEAD or main moved while the gate ran" (the
+  architect's finish a5560eb landed meanwhile, pinned); again: LANDED 4b76ab9, gates 359 and 359, pinned. In the
+  main clone (on main, shim present 755, guard.main main, hooksPath unset): `python3 .claude/hooks/ref_hook.py
+  --install` rc 0, .git/hooks/reference-transaction written (16:21). Live through it: the worktree removed rc 0,
+  operator-ref-hook deleted rc 0, and this commit. V131 LOW 1's recovery line and NOTE 1's reinstall now in this
+  brief (THE REF HOOK). The roles told #286-#288. #283 done.
 
 ## O10. The tenth session, 2026-12-09 from 19:33
 

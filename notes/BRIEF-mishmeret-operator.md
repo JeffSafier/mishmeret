@@ -31,6 +31,12 @@ notes|code`, the builder's code with `--plan`), once mishmeret-verifier has VERI
 - MISHMERET'S OWN PIN, when the reviewer says: one commit made in a worktree of this repository and landed (the
   mishmeret-push-and-pin skill) - `.claude/mishmeret.json`'s `mishmeret_commit` and whatever the landing says the
   project's settings or config must bring in the same commit; `role_guard.py --tools` on that worktree's config.
+- THE REF HOOK (installed 2026-12-11, Board #42 A): `.git/hooks/reference-transaction` runs the main clone's
+  `.claude/hooks/ref_hook.py` for every tree; it fails closed. Before anything that can take that shim out of the main
+  clone's files (backing out 4b76ab9, a checkout or reset to before it, a pin without the hook), remove the hook first.
+  If the shim went missing and every ref is refused: `git -C ~/work/mishmeret restore --source=HEAD --staged
+  --worktree -- .claude/hooks/ref_hook.py`, then `git checkout -f main` (V131 LOW 1). Install again with `python3
+  .claude/hooks/ref_hook.py --install` after a Python upgrade (V131 NOTE 1).
 - THE BOARD: its server (`python3 .claude/board/board_server.py --detach`), restarted after a pin bump.
 A project that pins Mishmeret moves its own pin, by its own operator; you tell its operator what a landing brings.
 
