@@ -104,6 +104,7 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   --install` rc 0, .git/hooks/reference-transaction written (16:21). Live through it: the worktree removed rc 0,
   operator-ref-hook deleted rc 0, and this commit. V131 LOW 1's recovery line and NOTE 1's reinstall now in this
   brief (THE REF HOOK). The roles told #286-#288. #283 done.
+- #285 (the builder): V130 NOTE 1 again, the prune reading each worktree's config - already in the state (#282). Done.
 
 ## O10. The tenth session, 2026-12-09 from 19:33
 
