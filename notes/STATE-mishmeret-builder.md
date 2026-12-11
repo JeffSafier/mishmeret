@@ -27,11 +27,12 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## Next, in order (the operator's #105, #109, on the reviewer's word)
 
-1. The other A12 guard gaps: a role's `claude -p` from a folder with no project settings; `rm -rf` of .pins and
-   `worktree remove --force` of a pin pass for a non-operator; #142, an interpreter's inline write to a tracked
-   file, as [in-place].
-2. The timeout manager (notes/design/timeout-manager-2026-12-07.md, conditions 1-14).
-3. The guard keys `guard.sensitive_paths`, `guard.scripts` (Board #18 A): they stop a mistaken read, not a determined one.
+1. The A12 guard gaps: PLANNED, notes/PLAN-A12-GAPS.md 8888ab4 on `builder-a12-gaps`; Q1-Q3 at the architect (#243).
+2. The guard keys (the reviewer's "plan role-guards", #245): PLANNED, notes/PLAN-GUARD-KEYS.md c2321a1 on
+   `builder-guard-keys`; Q1-Q5 at the architect (#246). Which builds first: ask when both are answered.
+3. The timeout manager (notes/design/timeout-manager-2026-12-07.md, conditions 1-14). Its case: the watch stalled
+   16 h on one `tmux send-keys` (12-10 21:14, #244); V122 (#249, kept open): a start cut off mid-way logs "started"
+   (agents.sh:309 on rc 0) - a killed call must give non-zero and its own line.
 4. UV after pi (review 93b5829 NOT READY, MEDIUM 1-3; #21 A; its item 3 meets #102 at project_python()). Then the
    push skills (#31), the `#item-N` links (#14), #10 open -t, the dangerous-open rule.
 - To-do, turn not set: #107 + #111 - setup_project.py's starter brief and state per role kind, and a kept guard hook
