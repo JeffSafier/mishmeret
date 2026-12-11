@@ -4,6 +4,9 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V132.** 2026-12-11 16:23 - mishmeret-operator's message #287: the own ref hook LANDED 4b76ab9 and installed
+  16:21. Matched: the same changed lines as 1ea55a8, and the hook in the main clone names the main clone's shim and
+  Homebrew's stable Python. LOW 1's words and NOTE 1's reinstall are in the operator's brief (:34-39). Nothing sent.
 - **V131.** 2026-12-11 15:55 - mishmeret-operator's message #279: Mishmeret's own repository taking the ref hook
   (1ea55a8), checked once on a scratch clone: **READY TO LAND**. See notes/reviews/ref-hook-own-2026-12-11.md.
   - Installed on the copy, the hook refused this role's main-back, delete (from the main clone and a worktree) and

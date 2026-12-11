@@ -74,3 +74,18 @@ a pi session's moves, and `--install` in the live main clone, which is the opera
 
 **Verdict: READY TO LAND.** LOW 1's words go to the operator's records with the install. Its code half is a
 follow-up for the builder.
+
+## THE LANDING AND THE INSTALL, matched (message #287)
+
+- 4b76ab9 is on main. Its diff's changed lines are 1ea55a8's, the same (`diff` rc 0).
+- On main: the shim is 100755, `guard.main` is main, and the pin is 167da297c.
+- In the main clone:
+  - `.git/hooks/reference-transaction` is 755, written 2026-12-11 16:21:49, 11 lines, with the hook's marker.
+  - It names `~/work/mishmeret/.claude/hooks/ref_hook.py` (present) and `/opt/homebrew/opt/python@3.15/bin/python3.15
+    -I`. It sets no MISHMERET_DIR, so the shim's default checkout is used.
+  - `core.hooksPath` is unset, and the main clone's tree is clean.
+- LOW 1's words and NOTE 1's reinstall are in notes/BRIEF-mishmeret-operator.md:34-39 ("THE REF HOOK"): the hook is
+  removed before anything that can take the shim out of the main clone's files, the restore line, and the reinstall
+  after a Python upgrade. The code half is the builder's, with no turn set (#287).
+- Not run here: a live ref move through the hook. The operator's log records its first two (a worktree removed, a
+  branch deleted), and this role's next landing is the next.

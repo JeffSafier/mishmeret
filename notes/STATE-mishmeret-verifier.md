@@ -4,7 +4,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V131 are on main. It lands them itself, with `land.py land mishmeret-verifier
+- This role's notes through V132 are on main. It lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The hold of 2026-12-03 is lifted: message #48, the reviewer's "Both review now" (the pi and uv plans), relayed by
   mishmeret-operator. The order, the reviewer's (#49): the check wrapper's round, the one live reader, pi, then uv.
@@ -35,7 +35,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    landed 27d4eaf and matched (V121-V122). REFERENCE's pi paragraph: landed 8b9e62c and
    matched (V123-V124). The guard keys' plan: READY TO BUILD at 46bf1a3 (V127,
    V129). The A12 plan: READY TO BUILD at f3c5d43 (V125-V130), built after the guard keys (#44 A).
-   The own ref hook (1ea55a8): READY TO LAND (V131); its landing and install to match.
+   The own ref hook: landed 4b76ab9, installed and matched (V131-V132).
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at `builder-no-tmux` 2aa21b8 (V14,
    notes/reviews/no-tmux-2026-12-02.md), the builder's revision c7d756d notes only, not re-checked. The reviewer did
    not approve the plan at 62d8d6d (Board #6: refine first). At 3b522c3 the builder has answered the reviewer's
