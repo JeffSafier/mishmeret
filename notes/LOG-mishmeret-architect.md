@@ -3,6 +3,23 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A17. **[2026-12-11, the A12 guard gaps (#243) and the guard keys (#246)]**
+    * **[13:41]** Started under pi (the hooks' "Now:" line). The plan's 7-day budget was at 94%, resetting Sun
+      15:00. Inbox: #242 (the operator's pin notice; it asks nothing, so marked done), #243 and #246
+      (mishmeret-builder). The worktree was fast-forwarded to main.
+    * MEASURED: fresh extracts with extract.py, Mishmeret 14,276 rows and the first project 214,621. The guard at
+      167da29 was probed through the shim as mishmeret-builder:
+      - shell writes into the pin's role_guard.py: `>` and `cp` rc 0;
+      - `worktree move` of a pin, `find -delete`, `ln -sfn` over `.pins`: rc 0;
+      - on a tracked file, `>`, `cat >`, `tee`, `cp`, `mv` and `dd` rc 0, the main clone's included.
+    * COUNTED (estimates): `claude -p` and `pi -p` rows, 35 and 39. Literal shell writes of tracked files, 69 and
+      2,799, of which `cat` heredocs were 40 and 1,409.
+    * READ: `~/.CLAUDE.JSON` is the same file as `~/.claude.json` (the volume ignores case). Mishmeret's own
+      `.git/hooks` holds samples alone: no ref hook and no pre-commit. pi 1.9.0 has MCP (docs/mcp.md).
+    * WRITTEN: notes/design/a12-gaps-2026-12-11.md (Q1-Q3, conditions 1-9) and
+      notes/design/guard-keys-2026-12-11.md (Q1-Q5, conditions 1-7). The notebook gains two standing views and two
+      section-2 entries.
+
 A16. **[2026-12-10, M4 and Girsa's 12-10 stall (#227)]**
     * **[17:52]** Started by the watch for mishmeret-operator's #227 (17:51:37): does M4 change for Girsa's #226, a
       `with` session finished while girsa-ui-steward waited on it 16 hours? The plan's 7-day budget was at 90%,

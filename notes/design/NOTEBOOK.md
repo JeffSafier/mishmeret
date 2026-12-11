@@ -71,6 +71,13 @@ At start read section 1 alone; the rest by section, on demand.
   stall began. A session kept up cannot send a line it has decided not to send. Holding it also takes away its
   finish, the one turn in which it reads its state again. A stall between two roles ends when the missing message
   is sent on the Board (idle-limit-m4-2026-12-10.md).
+- ONE READER, MANY TESTS. Where two rules judge the same part of a command (its write targets, an interpreter's
+  inline text), one function reads it, and each rule tests what it returns. A second reader has its own `cd`,
+  quoting and variables, and drifts. A rule on a path (a pin) takes every writer that reader knows, not one verb's
+  family (a12-gaps-2026-12-11.md).
+- A FILE IS WHAT IT IS, NOT HOW IT IS SPELLED. A rule on a named file compares identity (device and inode, a link
+  followed), not text. This Mac's volume ignores case, so `~/.CLAUDE.JSON` is `~/.claude.json`
+  (guard-keys-2026-12-11.md).
 
 ## 2. Questions and answers
 
@@ -198,6 +205,26 @@ At start read section 1 alone; the rest by section, on demand.
   - The start half is in the code already (`or _new_work`). Condition 13 adds a test that pins it.
   - Offered to Girsa: send a promised line when it falls due, whatever the receiver's state. Mutual waits in the
     corners: 21 of an hour or more on Girsa's record, 0 on Mishmeret's; not proposed.
+- notes/design/a12-gaps-2026-12-11.md - mishmeret-builder's #243 on notes/PLAN-A12-GAPS.md (8888ab4), Q1-Q3:
+  - Q1, `claude -p` with no project hook: a named cost, for both runners. `pi` without its `-e` runs unguarded
+    anywhere, and the interpreter opens the same door at no cost.
+  - Q2, the pins: every role but the operator, agreed, but guarded by path against every shell write. As the
+    builder, `cp` and `>` overwrite the pin's role_guard.py (rc 0), and `worktree move` passes.
+  - Q3, the interpreter's write: the plan's reading, agreed. (c) closes in-place editing by an interpreter. The
+    whole-file write (`cat > f <<'EOF'`: 40 and 1,409 rows, against the interpreter's 11 and 154) stays named.
+  - Conditions 1-9: one reader of write targets, shared with [in-place]; the interpreter-text finder shared with
+    the guard keys.
+  - Found: Mishmeret's own repository has no ref hook or pre-commit hook installed.
+- notes/design/guard-keys-2026-12-11.md - mishmeret-builder's #246 on notes/PLAN-GUARD-KEYS.md (c2321a1), Q1-Q5,
+  agreed with conditions 1-7:
+  - a path is matched by the file, not the spelling (`~/.CLAUDE.JSON` is the same file here);
+  - glob words and names after `cd` are read;
+  - prose is counted and masked if it costs;
+  - `find` without `-exec` passes, and recursive copies and archives are read;
+  - the expiry already has a reader that prints dates alone (expiring.py);
+  - the module form and links to the script are read.
+
+  The case's "pi has no MCP" is out of date (pi 1.9.0, docs/mcp.md).
 
 ## 3. The reviewer's decisions on its advice
 
