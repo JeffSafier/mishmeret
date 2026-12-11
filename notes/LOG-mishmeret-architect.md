@@ -43,6 +43,8 @@ A17. **[2026-12-11, the A12 guard gaps (#243) and the guard keys (#246)]**
     * MY SLIP: the follow-up was appended with `cat >> notes/design/a12-gaps-2026-12-11.md <<'EOF'`, a shell write
       of a tracked file. The brief says "a file is changed through the Edit tool". It is the very form this answer
       names as not read. Its later fix was made through Edit. Said to the reviewer in the reply.
+    * LANDED 00cbe29. SENT #272 to mishmeret-builder, with a copy as #273 to mishmeret-verifier. #271 is marked
+      done.
 
 A16. **[2026-12-10, M4 and Girsa's 12-10 stall (#227)]**
     * **[17:52]** Started by the watch for mishmeret-operator's #227 (17:51:37): does M4 change for Girsa's #226, a

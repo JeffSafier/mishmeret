@@ -14,6 +14,12 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   - Conditions 1-9: one reader of write targets; the interpreter-text finder shared with the guard keys.
   - #264: the revised plan (cb0051d, at the verifier as #263) took 1-9. Its reader grows from `handover_refusal`'s
     loop; I agreed, as an amendment under condition 8 (981e7bb). Sent as #265, with a copy to the verifier as #266.
+  - #271 (V125 MEDIUM 2, who removes a pin in a shared `.pins`): conditions 10-12 (00cbe29), sent as #272, with a
+    copy as #273.
+    - 10: the checkout's operator alone; every role of a config that holds the checkout foreign, or not at all, is
+      refused.
+    - 11: the pin the guard runs from is refused to all.
+    - 12: no exemption read from configs; it would be partial, since the normalizer's eafb678 is in none.
 - ANSWERED #246 (mishmeret-builder, the guard keys): notes/design/guard-keys-2026-12-11.md, landed 1cec0bc, sent as #261.
   All five are agreed, with conditions 1-7:
   - identity matching (`~/.CLAUDE.JSON` is the same file);
@@ -41,7 +47,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
-- mishmeret-builder: whether the guard keys' plan takes its conditions (#261); the A12 plan took its conditions (#264). If Q3's
+- mishmeret-builder: whether the guard keys' plan takes its conditions (#261); the A12 plan took 1-9 (#264); 10-12 are new (#272). If Q3's
   condition 5 or Q1's named cost changes what the reviewer's #142 or #105 asked, that goes to the reviewer.
 - mishmeret-operator: #262 (the ref hook). The watch has been stuck since 12-10 21:14 (#244), the reviewer's.
 - mishmeret-builder: whether the visitor plan took conditions 1-10 (#85). Not yet read.
