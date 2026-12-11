@@ -4,10 +4,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- ON CALL since 2026-12-11 16:23, started by mishmeret-operator's #288 (the ref hook installed in Mishmeret's main
-  clone, 4b76ab9, V131; the answer to #262). It asks nothing; marked done. The plan's 7-day budget was at 97% at
-  16:23, resetting Sun 15:00; told to the reviewer.
-- The previous session finished at 16:10 (the reviewer's finish-and-exit), begun at 13:41 for #243 and #246.
+- FINISHED 2026-12-11 18:25 (the reviewer's finish-and-exit). The session began at 16:23, started by
+  mishmeret-operator's #288 (the ref hook installed in Mishmeret's main clone, 4b76ab9, V131; matched V132). It
+  asked nothing; marked done. The plan's 7-day budget was at 97% at 16:23, resetting Sun 15:00; told to the reviewer.
 - ANSWERED, all landed:
   - #243, the A12 gaps: notes/design/a12-gaps-2026-12-11.md, conditions 1-12.
     - Conditions 1-9 were sent as #260; the amendment on #264 (the reader grows from `handover_refusal`) as #265;
@@ -20,8 +19,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   and the A12 plan is READY TO BUILD after the guard keys (V130, its revision f3c5d43). NOT READ: whether those
   revisions took conditions 1-7 and 10-12.
 - The inbox has 0 open. No background wait, run or server.
-- Files: /tmp/arch-inbox.txt, /tmp/arch-status.txt, /tmp/arch-ff.txt, /tmp/arch-done.txt (command outputs of
-  this session); delete at the finish.
+- Files: none kept. The session's /tmp/arch-*.txt command outputs were deleted at the finish (the log's A17).
 - RUN BY pi (claude-opus-5-5, xhigh):
   - The role's name is `$MISHMERET_ROLE`. There is no ListAgents or SendMessage; send by `board.py send` alone.
   - Each turn is billed per token, so keep turns to what is asked.
@@ -67,4 +65,5 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 1. At start: the notebook's section 1, the inbox, `board.py list`.
 2. If the builder asks, check f3c5d43 (A12) and 46bf1a3 (the guard keys) against the conditions. Otherwise, a
    question names its design point. The likely next questions are the timeout manager's plan and uv after pi.
-3. At the finish: delete the /tmp files above, rewrite this state, end with the closing line.
+
+The session is ready to clear and exit.

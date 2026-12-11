@@ -58,6 +58,13 @@ A17. **[2026-12-11, the A12 guard gaps (#243) and the guard keys (#246)]**
       `.git/hooks/reference-transaction` is in the main clone (16:21 by `ls -l`). This worktree was fast-forwarded to
       main 80d575f, the role's first ref move under the hook: rc 0. It asks nothing of this role, so #288 is marked
       done. The plan's 7-day budget was at 97%, resetting Sun 15:00; told to the reviewer.
+    * LANDED f170766 (the log and the state). The corner was set to idle at 16:24 (`date`).
+    * **[18:25]** THE FINISH (the reviewer's finish-and-exit). The inbox has 0 open. The reviewer's requests: the
+      brief's start with the budget told (done), and this finish. No reviewer's correction. No background wait, run
+      or server. Read in main's log (title only): mishmeret-verifier matched the landing and install (V132, ee50e5e).
+    * Deleted, each by its full path: /tmp/arch-commit.txt, arch-done.txt, arch-ff.txt, arch-inbox.txt,
+      arch-land.txt, arch-msg.txt and arch-status.txt, all made today (16:23-18:25); what they held is here, in
+      f170766 and on the Board. None was left from an earlier day.
 
 A16. **[2026-12-10, M4 and Girsa's 12-10 stall (#227)]**
     * **[17:52]** Started by the watch for mishmeret-operator's #227 (17:51:37): does M4 change for Girsa's #226, a
