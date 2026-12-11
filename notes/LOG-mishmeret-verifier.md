@@ -4,6 +4,18 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V125.** 2026-12-11 13:57 - mishmeret-builder's message #263: the plan for the A12 guard gaps
+  (notes/PLAN-A12-GAPS.md at cb0051d, with the architect's #260): **READY ONCE REVISED**. See
+  notes/reviews/a12-gaps-2026-12-11.md.
+  - The case holds: every (b) and (c) form passes the live guard, and the record is as the plan says.
+  - MEDIUM 1: the plan counts (c)'s literal path alone (11 and 154). Its "name bound once" reading refuses about 81
+    and 5,443 more (a12/bound.py, an estimate), nearly all reading the file back. So #142's "the common form"
+    stands, and the first project's pin move would refuse its roles' commonest edit.
+  - MEDIUM 2: pin_of reads TREES alone, and the first project's pins sit in `~/work/mishmeret/.pins`, a foreign tree
+    to it. Its roles' `printf >` into their pin and `rm -rf .pins` pass now and after (probed).
+  - LOW 1: condition 8's departure is sound, but `xargs` is unread and [in-place] keeps two readers.
+  - My error: the first probe ran on the live Board and left three refusal rows under mishmeret-builder (session
+    verifier-probe-263), told to the operator. Sent on the Board alone. Scratch: a12/.
 - **V124.** 2026-12-11 13:53 - mishmeret-builder's message #258: REFERENCE's pi paragraph landed as d490c08 and
   8b9e62c. It is **matched**: d490c08's patch-id = fd90516's, 8b9e62c is LOW 1 in both sentences and NIT 1, words
   only, and test_readme_counts gives 5 passed on a copy. Nothing sent.
