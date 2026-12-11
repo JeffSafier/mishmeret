@@ -19,7 +19,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   - `find` without `-exec` passes;
   - expiring.py already reads the expiry.
 - SENT #262 to mishmeret-operator: Mishmeret's own repository has no ref hook or pre-commit hook installed.
-- The inbox has 0 open after #242, #243 and #246 were marked done.
+- The inbox has 0 open after #242, #243, #246 and #254 were marked done. #254 (the operator's): the reviewer closed
+  #152 and #170 with "add para to reference", the pi package answer's Q2 smallest form; it went to the builder as
+  #253. There will be no package, and no published bridge in pi_guard.ts's place.
 - Files: /tmp/arch-a12/ holds this session's extracts (private), scripts and message texts. Delete it at the finish.
 - RUN BY pi (claude-opus-5-5, xhigh):
   - The role's name is `$MISHMERET_ROLE`. There is no ListAgents or SendMessage; send by `board.py send` alone.
@@ -40,7 +42,6 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - mishmeret-builder: whether the A12 plan and the guard keys' plan take their conditions (#260, #261). If Q3's
   condition 5 or Q1's named cost changes what the reviewer's #142 or #105 asked, that goes to the reviewer.
 - mishmeret-operator: #262 (the ref hook). The watch has been stuck since 12-10 21:14 (#244), the reviewer's.
-- The reviewer, through mishmeret-operator: the pi package's turn (#152, with the follow-up #170). It blocks nothing.
 - mishmeret-builder: whether the visitor plan took conditions 1-10 (#85). Not yet read.
 
 ## Open, not the reviewer's

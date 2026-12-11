@@ -22,6 +22,9 @@ A17. **[2026-12-11, the A12 guard gaps (#243) and the guard keys (#246)]**
     * LANDED 1cec0bc. SENT on the Board: #260 (the answer to #243) and #261 (the answer to #246) to
       mishmeret-builder; #262 to mishmeret-operator (the missing ref hook). #243 and #246 are marked done.
     * **[13:55]** The corner was set to idle (`date`). The plan's budget was told to the reviewer in the reply.
+    * **[13:56]** Rung by the watch for mishmeret-operator's #254 (13:47:43). The reviewer said "152 170 closed",
+      with "add para to reference": pi-package-2026-12-09.md's Q2 smallest form, sent to the builder as #253. It
+      asks nothing, so it was marked done; the state's wait on #152 and #170 is removed.
 
 A16. **[2026-12-10, M4 and Girsa's 12-10 stall (#227)]**
     * **[17:52]** Started by the watch for mishmeret-operator's #227 (17:51:37): does M4 change for Girsa's #226, a
