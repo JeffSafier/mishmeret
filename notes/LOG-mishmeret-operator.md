@@ -95,6 +95,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   from fc0a793): .claude/hooks/ref_hook.py (the shim, 755) and guard.main "main". config.load at 167da29 rc 0; the
   shim as git runs it, a new branch, rc 0; tests/test_ref_hook.py and test_config.py 56 passed. The guard refused
   a probe setting MISHMERET_ROLE (rightly); other roles' moves left to the verifier's copies. To the verifier #279.
+- #282 (the verifier, a copy): the A12 plan revised (f3c5d43) READY TO BUILD after the guard keys (Board #44 A;
+  V130, 75bc25d pinned). Its NOTE for this role's prune: read each worktree's config too, not only each project's
+  main clone - the state's Pins line now says so. #282 done.
 
 ## O10. The tenth session, 2026-12-09 from 19:33
 

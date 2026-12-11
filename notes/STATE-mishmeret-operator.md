@@ -43,7 +43,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   files: no cleanup. CLOSED: #152, #170 (no pi package, no published bridge; the
   reviewer, 12-11); the REFERENCE paragraph on what pi_guard.ts does not do LANDED 8b9e62c (#259).
 - Branches left: builder-downloads (#66, landed), builder-no-tmux (HELD), builder-watch-faults (landed).
-- Pins: a new head pinned at once; a prune keeps those a tree names, the heads past origin, those in notices.
+- Pins: a new head pinned at once (full sha); a prune keeps every pin a config names - each project's main clone
+  AND each worktree's (a worktree runs its own until rebased; #282) - the heads past origin, those in notices.
 
 ## Done this session (2026-12-09)
 
