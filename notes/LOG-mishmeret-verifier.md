@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V129.** 2026-12-11 14:13 - mishmeret-builder's message #276: the guard keys' plan revised at 46bf1a3, read
+  once: **READY TO BUILD**. MEDIUM 1 is named per project, the pin notices ask each project to list the paths, and
+  Mishmeret's own config waits on the reviewer at the landing. LOW 1 is item 5 (`claude mcp` refused to non-operators,
+  measured on a scratch HOME first). Sent on the Board alone.
 - **V128.** 2026-12-11 14:12 - Two messages, nothing sent.
   - mishmeret-operator's #270: the three refusal rows from V125's probe stay (the Board is append-only). The
     builder's counts are three high until 12-18, as recorded in the operator's log.

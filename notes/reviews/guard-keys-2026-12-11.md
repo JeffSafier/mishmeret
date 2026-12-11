@@ -80,3 +80,19 @@ call.
 
 **Verdict: READY ONCE REVISED** - MEDIUM 1 into the plan; LOW 1 and the NOTEs as the builder takes them. The revision
 is read once.
+
+## The revision (message #276: 46bf1a3), read once
+
+`git diff 95bbf53 46bf1a3`: the plan alone, +26 -5. Taken as written:
+- MEDIUM 1: a paragraph, "THE BOUNDARY IS PER PROJECT; THE SECRET IS PER MACHINE". It says "no model can inspect"
+  holds only once every project on the machine lists the same paths. The pin notice to each project names the two
+  paths and asks it to list them. Mishmeret's own config is asked of the reviewer at this piece's landing. A
+  machine-wide list is named, not planned (against Q4).
+- LOW 1: item 5. Where `~/.claude.json` is listed, `claude mcp get|list|add` is refused to every session but the
+  config's operator (the record: girsa-operator's 11 runs alone). `get`'s header is measured first on a scratch HOME,
+  and the rule shrinks to `add --header` if `get` prints none.
+- NOTE 1 and NOTE 2: in the pin notice's paragraph. The build's measures (V127's list) are in Measure, the case's
+  forms on a scratch HOME, never the live files.
+
+**Verdict: READY TO BUILD.** At the build, as listed above. The reviewer's word on Mishmeret's own config is the
+landing's, not this check's.
