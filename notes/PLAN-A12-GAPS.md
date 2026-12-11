@@ -55,8 +55,10 @@ four Claude Code folders and pi's; the first project 212,807):
   architect 604, verifier 506, demo-operator 67; 673 files, the most its PROJECT-STATUS-OPEN.md (1,107 in the main
   clone, 376 in a worktree) and its operator's STATE file (558). 7,926 of the 7,952 read the same name back first:
   the in-place edit itself, so condition 6's narrower rule would save almost nothing. #142's "the common form"
-  stands for the in-place edit: the interpreter is its common form. The reviewer is asked whether to build (c) at
-  this cost: the Board's #43 (http://127.0.0.1:8451/).
+  stands for the in-place edit: the interpreter is its common form. THE REVIEWER, asked on the Board's #43 whether to
+  build (c) at this cost (http://127.0.0.1:8451/): "A - Build as planned" (2026-12-11, no note) - literal and
+  bound-once names refused; the pin notice to each project names the cost (the counts above, by role and file), and
+  the roles edit tracked files with the Edit tool.
   THE WHOLE-FILE WRITE IS NOT READ (the architect's count, condition 5): rows writing a file git tracks in a project
   tree by a literal path - any shell write 69 and 2,799; the redirect 57 and 2,005; `cp` or `mv` 12 and 786; `tee` 0
   and 8; `cat > f <<'EOF'` alone 40 and 1,409. (c) closes one job, an edit in place whose match the command never
