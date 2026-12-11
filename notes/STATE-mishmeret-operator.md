@@ -35,8 +35,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
    its count of commands refused (#269 MEDIUM 1, about 5,443) and its pins in our .pins (MEDIUM 2).
 3. The timeout manager (notes/design/timeout-manager-2026-12-07.md).
 4. NOW (the reviewer's "plan role-guards", 12-11 13:39): the guard keys (guard.sensitive_paths, guard.scripts;
-   #109) - plan notes/PLAN-GUARD-KEYS.md (c2321a1, builder-guard-keys; #247), its questions with the architect
-   (#246); Girsa told it is coming (#6095); tell it at the landing.
+   #109) - plan notes/PLAN-GUARD-KEYS.md (95bbf53) READY ONCE REVISED (V127, #275: per-project lists leave
+   Girsa's token readable here - our config's entry would need the reviewer's word); Girsa told (#6095).
 5. UV after pi; the push rules (#31); the #item-N links (#14); #10 open -t; the dangerous-open rule. no-tmux: HELD.
 - Turn not set: #107, a new project's roles start with no brief; with it #111 (setup_project.py's "as it is" for a
   guard hook narrower than "*") and #123 (no Board from setup_project.py). The verifier's NOTE 1 on #68. Pi session

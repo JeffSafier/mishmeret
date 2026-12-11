@@ -82,6 +82,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   13:59:48-49, role mishmeret-builder, session verifier-probe-263: one [pin], two [in-place]); the builder refused
   nothing. KEPT - the record is append-only; mishmeret-builder's refusal counts are three high until they age out
   (12-18 for the 7-day count). The verifier told (#270). #269 done.
+- #275 (the verifier, a copy): the guard keys' plan (95bbf53) READY ONCE REVISED (V127, 4504791; dce78b7, 00cbe29,
+  c89cd82 pinned too). MEDIUM 1: sensitive_paths is per project, so Girsa's token stays readable to Mishmeret's and
+  the normalizer's roles unless each config lists it (ours: the reviewer's word, .claude/ being this role's) or a
+  machine-wide list. LOW 1: `claude mcp get/list` (girsa-operator, 11 on the record) reads ~/.claude.json in its
+  own process. The builder revises; a question for the reviewer only if the plan keeps per-project lists. #275 done.
 
 ## O10. The tenth session, 2026-12-09 from 19:33
 
