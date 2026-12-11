@@ -31,7 +31,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 1. DONE: Girsa's idle-exit rule (#199) landed, pushed, our pin moved (27d4eaf); Girsa's own move (#6094) is its.
 2. The rest of the A12 guard gaps: `claude -p` unhooked outside a project; a pin removable by the builder; an
-   interpreter heredoc writing a tracked file (#142).
+   interpreter heredoc writing a tracked file (#142). Plan cb0051d READY ONCE REVISED (V125); Girsa's notice names
+   its count of commands refused (#269 MEDIUM 1, about 5,443) and its pins in our .pins (MEDIUM 2).
 3. The timeout manager (notes/design/timeout-manager-2026-12-07.md).
 4. NOW (the reviewer's "plan role-guards", 12-11 13:39): the guard keys (guard.sensitive_paths, guard.scripts;
    #109) - plan notes/PLAN-GUARD-KEYS.md (c2321a1, builder-guard-keys; #247), its questions with the architect

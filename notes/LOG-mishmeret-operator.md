@@ -75,6 +75,13 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   ref hook; never done. The time check (time_precommit.py) needs guard.precommit, absent here. Put to the reviewer
   as Board #42 (A install: the shim and guard.main in one verified commit, then --install; recommended), not done
   unasked: it fails closed for every tree. `board.py wait 42` in the background. #262 done; 1cec0bc, 43dd929 pinned.
+- #269 (the verifier, a copy): the A12 gaps' plan (cb0051d) READY ONCE REVISED (V125, d3aba2d, pinned). For the
+  first project's notice at its landing: MEDIUM 1, the interpreter-write rule as planned refuses about 5,443 of
+  its commands (vs the plan's 154); MEDIUM 2, [pin] does not cover its pins in ~/work/mishmeret/.pins. Both the
+  builder's to revise. ALSO: the verifier's live probe wrote three refusal rows to this Board (2026-12-11
+  13:59:48-49, role mishmeret-builder, session verifier-probe-263: one [pin], two [in-place]); the builder refused
+  nothing. KEPT - the record is append-only; mishmeret-builder's refusal counts are three high until they age out
+  (12-18 for the 7-day count). The verifier told (#270). #269 done.
 
 ## O10. The tenth session, 2026-12-09 from 19:33
 
