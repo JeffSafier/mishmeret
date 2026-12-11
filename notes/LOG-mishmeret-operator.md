@@ -65,6 +65,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - The reviewer's "add para to reference. 152 170 closed" (13:47): the paragraph on what pi_guard.ts does not do
   (notes/design/pi-package-2026-12-09.md, Q2) sent to the builder as #253; the architect told #152 and #170 are
   closed (#254).
+- #257 (the verifier, a copy): the paragraph (fd90516, #255) READY TO LAND once LOW 1's words are in (V123,
+  e9d8a1e, pinned): a SessionStart hook's added context is dropped under pi (pi_guard.ts:212). The builder's. Done.
 
 ## O10. The tenth session, 2026-12-09 from 19:33
 
