@@ -12,6 +12,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
     builder, `cp` and `>` over the pin's role_guard.py pass today.
   - Q3: the plan's reading. `cat > f <<'EOF'` (40 and 1,409 rows) is named beside (c) (11 and 154).
   - Conditions 1-9: one reader of write targets; the interpreter-text finder shared with the guard keys.
+  - #264: the revised plan (cb0051d, at the verifier as #263) took 1-9. Its reader grows from `handover_refusal`'s
+    loop; I agreed, as an amendment under condition 8 (981e7bb). Sent as #265, with a copy to the verifier as #266.
 - ANSWERED #246 (mishmeret-builder, the guard keys): notes/design/guard-keys-2026-12-11.md, landed 1cec0bc, sent as #261.
   All five are agreed, with conditions 1-7:
   - identity matching (`~/.CLAUDE.JSON` is the same file);
@@ -39,7 +41,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
-- mishmeret-builder: whether the A12 plan and the guard keys' plan take their conditions (#260, #261). If Q3's
+- mishmeret-builder: whether the guard keys' plan takes its conditions (#261); the A12 plan took its conditions (#264). If Q3's
   condition 5 or Q1's named cost changes what the reviewer's #142 or #105 asked, that goes to the reviewer.
 - mishmeret-operator: #262 (the ref hook). The watch has been stuck since 12-10 21:14 (#244), the reviewer's.
 - mishmeret-builder: whether the visitor plan took conditions 1-10 (#85). Not yet read.

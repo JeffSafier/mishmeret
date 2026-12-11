@@ -30,6 +30,8 @@ A17. **[2026-12-11, the A12 guard gaps (#243) and the guard keys (#246)]**
       loop. READ: role_guard.py:1415-1575 and the plan at cb0051d, items 1-3. AGREED, as an amendment under
       condition 8 of the answer: that loop already reads names and content for every form condition 1 names, and I
       had missed it.
+    * LANDED 981e7bb. SENT #265 to mishmeret-builder, with a copy as #266 to mishmeret-verifier for its #263 check.
+      #264 is marked done.
 
 A16. **[2026-12-10, M4 and Girsa's 12-10 stall (#227)]**
     * **[17:52]** Started by the watch for mishmeret-operator's #227 (17:51:37): does M4 change for Girsa's #226, a
