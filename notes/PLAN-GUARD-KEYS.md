@@ -72,8 +72,22 @@ conditions 1-7, built in below.
 4. pi (both runners, condition 11): pi_guard.ts sends `read` through the guard as Read with its path, no longer
    passing it by name. pi_start.py passes no `--tools`, so pi runs read, bash, edit and write, and the extension
    refuses any other: nothing else of pi's needs reading.
-5. Words: docs/REFERENCE.md's guard section, its config table and "Not read" (condition 6's costs), README's Limits
+5. `claude mcp` (V127 LOW 1): it reads ~/.claude.json in its own process - `get <name>` may print a server's
+   Authorization header past [sensitive], and `add --header` puts a token in a command's text. Where a listed path
+   is ~/.claude.json, `claude mcp get|list|add` is refused to every session but the config's operator (the record:
+   girsa-operator's 11 runs alone - list 4, get 2, add 3 with `--help` 1, remove 2). Whether `get` prints the header
+   is measured at the build with a dummy server and header in a scratch HOME, never the live file; if it does not,
+   the rule shrinks to `add --header` and the plan says so.
+6. Words: docs/REFERENCE.md's guard section, its config table and "Not read" (condition 6's costs), README's Limits
    (the two keys stop a mistaken read, not a determined one).
+
+THE BOUNDARY IS PER PROJECT; THE SECRET IS PER MACHINE (V127 MEDIUM 1). Each project's guard reads its own config, so
+a path the first project lists is closed to its six roles alone: Mishmeret's four and the citation normalizer's read
+it as before (Mishmeret's record holds 8 such rows, its builder's and verifier's, 4 through python3). The first
+project's plan says "no model can inspect" the token; that holds only once every project on the machine lists the
+same paths. So: the pin notice to each project names the two paths and asks it to list them at its pin move; for
+Mishmeret's own config, the reviewer's word is asked at this piece's landing (the operator's lane). A machine-wide
+list beside the project's would close it in one place, against Q4 as answered: not planned, named here.
 
 THE COST, ~/.claude.json closed (Q4): the first project's operators' reads of it are of two kinds, each with a way
 after its CLI plan: the token's expiry, which expiring.py's `jwt` reader prints as dates alone (expiring.py:68-85)
@@ -90,10 +104,17 @@ once the project's `expiring` entry points at the new file; and the MCP settings
 
 ## Measure (guard-measure)
 
-The hole first, each form on main's guard; each form a refused and a let-through test in tests/test_guard.py and
-tests/test_pi_role.py (pi's `read`); each rule red with it taken out (notes/guard-keys/mutations.json); rule 45 with
-the first project's config given the case's two keys, as a builder, the operator and `each` - every newly refused
-command read, the ~/.claude.json reads named.
+The hole first, each form on main's guard, on a scratch HOME with dummy files (the case's forms run there, never on
+the live files); each form a refused and a let-through test in tests/test_guard.py, tests/test_config.py (R50: the
+two keys) and tests/test_pi_role.py (pi's `read`); each rule red with it taken out (notes/guard-keys/mutations.json) -
+the inode match, the relative name after cd, the glob word, prose masking, find without -exec, `-m`, a link to the
+script, `claude mcp` among them (V127); the file tools counted from the transcripts by path field and by a folder
+holding a listed path; rule 45 with the first project's config given the case's two keys, as a builder, the operator
+and `each` - every newly refused command read, the ~/.claude.json reads named.
+
+THE PIN NOTICE says: the two paths to list in each project's config; pi's `read` through the guard reaches a running
+pi session only at its next start (V127 NOTE 1). THE ORDER of this piece and A12 is the reviewer's; the second to land
+calls the first's interpreter-text finder (V127 NOTE 2).
 
 ## Files
 
