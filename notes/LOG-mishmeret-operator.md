@@ -62,6 +62,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   a cut-off start reads as done, agents.sh:309). To the builder: #251 (no time limit on the watch's tmux calls; the
   stamp), #252 (#248 answered). #244, #247 (the guard keys' plan, notes/PLAN-GUARD-KEYS.md c2321a1 on
   builder-guard-keys; design questions #246 to the architect), #248, #250 (V122, 1675cd8 pinned) done.
+- The reviewer's "add para to reference. 152 170 closed" (13:47): the paragraph on what pi_guard.ts does not do
+  (notes/design/pi-package-2026-12-09.md, Q2) sent to the builder as #253; the architect told #152 and #170 are
+  closed (#254).
 
 ## O10. The tenth session, 2026-12-09 from 19:33
 

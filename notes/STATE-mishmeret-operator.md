@@ -39,7 +39,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 5. UV after pi; the push rules (#31); the #item-N links (#14); #10 open -t; the dangerous-open rule. no-tmux: HELD.
 - Turn not set: #107, a new project's roles start with no brief; with it #111 (setup_project.py's "as it is" for a
   guard hook narrower than "*") and #123 (no Board from setup_project.py). The verifier's NOTE 1 on #68. Pi session
-  files: no cleanup. DROPPED: a pi package (#152, #170 - neither build one nor use pi-code; "Yes, drop it").
+  files: no cleanup. CLOSED: #152, #170 (no pi package, no published bridge; the
+  reviewer, 12-11); left of them the REFERENCE paragraph on what pi_guard.ts does not do, the builder's (#253).
 - Branches left: builder-downloads (#66, landed), builder-no-tmux (HELD), builder-watch-faults (landed).
 - Pins: a new head pinned at once; a prune keeps those a tree names, the heads past origin, those in notices.
 
