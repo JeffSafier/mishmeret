@@ -45,6 +45,14 @@ A17. **[2026-12-11, the A12 guard gaps (#243) and the guard keys (#246)]**
       names as not read. Its later fix was made through Edit. Said to the reviewer in the reply.
     * LANDED 00cbe29. SENT #272 to mishmeret-builder, with a copy as #273 to mishmeret-verifier. #271 is marked
       done.
+    * **[16:10]** THE FINISH (the reviewer's finish-and-exit). The inbox has 0 open. Read in main's log (titles
+      only): the guard keys' plan READY TO BUILD (V129), the A12 plan READY TO BUILD after them (V130), and
+      Mishmeret's own ref hook shim checked (1ea55a8, V131). Not read: whether the revisions took the conditions.
+    * The reviewer's requests this session: the brief's start, with the budget told (done), and this finish. No
+      reviewer's correction. No background wait, run or server.
+    * Deleted, each by its full path: /tmp/arch-a12/ (the extracts of both projects' records, the probe scripts,
+      the command outputs and the message texts) and /tmp/arch-done.txt, /tmp/arch-ff.txt, /tmp/arch-inbox.txt and
+      /tmp/arch-status.txt, all made today. What they held is in the two answers and on the Board (#260-#273).
 
 A16. **[2026-12-10, M4 and Girsa's 12-10 stall (#227)]**
     * **[17:52]** Started by the watch for mishmeret-operator's #227 (17:51:37): does M4 change for Girsa's #226, a
