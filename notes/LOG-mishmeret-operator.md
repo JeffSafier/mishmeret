@@ -87,6 +87,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   the normalizer's roles unless each config lists it (ours: the reviewer's word, .claude/ being this role's) or a
   machine-wide list. LOW 1: `claude mcp get/list` (girsa-operator, 11 on the record) reads ~/.claude.json in its
   own process. The builder revises; a question for the reviewer only if the plan keeps per-project lists. #275 done.
+- #278 (the verifier, a copy): the guard keys' plan revised (46bf1a3) READY TO BUILD (V129; c0a2ee5, acf06ec
+  pinned). It keeps per-project lists: at the landing this role asks the reviewer whether our own config lists
+  Girsa's two secret paths (~/.config/girsa/spaceship.json, ~/.claude.json), in the own pin move's commit (the
+  older reader refuses the key). Not asked now: nothing can use the answer before the landing. #278 done.
 
 ## O10. The tenth session, 2026-12-09 from 19:33
 
