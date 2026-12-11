@@ -474,6 +474,16 @@ choice: `/new` sent from the extension reaches the model as text, and a new sess
 the watch's ring, once, in words that name the watch, never the reviewer, whatever runs either end (Messages between
 roles, above). `claude update` runs only when some role is run by Claude Code.
 
+WHAT THE EXTENSION IS NOT: a full bridge from Claude Code to pi (mishmeret-architect's #152 and #170;
+notes/design/pi-package-2026-12-09.md). It calls one guard by name, the project's `.claude/hooks/role_guard.py`, and
+never runs settings.json's PreToolUse hooks. Any exit but 0 blocks the call, where Claude Code runs a call whose hook
+exits 1. It runs four tools - read as it is, bash, edit and write judged - and blocks every other, an MCP tool among
+them. Of a hook's answer it reads additionalContext and a PostToolUse hook's exit-2 stderr, nothing more: no JSON
+decision. Started outside a Mishmeret project, where no `.claude/hooks/role_guard.py` exists, it blocks every bash,
+edit and write, by design. The published bridges were read and not taken: each gets the guard wrong where the record
+says it matters (a call run on a hook's exit 1, the first edit of a multi-edit call judged alone, a hook matched by `*`
+never run), and none knows the role, the presence file or the scripts' verbs.
+
 A RUNNING SESSION'S RUNNER IS ITS OWN (the reviewer's #29; notes/PLAN-LIVE-RUNNER.md): a role the config switched to
 pi while its Claude Code session still runs is reached as Claude Code - `--next`, the watch's finish and ring, the
 night run and `board.py send` follow that session (`role_sessions.py --runner ROLE`: claude, pi, absent; a Claude
