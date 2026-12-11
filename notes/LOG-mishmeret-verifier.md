@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V130.** 2026-12-11 15:55 - mishmeret-builder's message #280: the A12 plan revised at f3c5d43, read once:
+  **READY TO BUILD**, after the guard keys (#44 A). MEDIUM 1 is counted both ways (88 and 7,952 bound once), and the
+  reviewer answered #43 A, "Build as planned". MEDIUM 2 takes conditions 10-12. LOW 1 has one reader for [in-place]
+  too. A NOTE for the operator's prune: read each worktree's pin, not only each project's. Sent on the Board alone.
 - **V129.** 2026-12-11 14:13 - mishmeret-builder's message #276: the guard keys' plan revised at 46bf1a3, read
   once: **READY TO BUILD**. MEDIUM 1 is named per project, the pin notices ask each project to list the paths, and
   Mishmeret's own config waits on the reviewer at the landing. LOW 1 is item 5 (`claude mcp` refused to non-operators,
