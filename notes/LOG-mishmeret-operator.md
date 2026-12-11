@@ -69,6 +69,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   e9d8a1e, pinned): a SessionStart hook's added context is dropped under pi (pi_guard.ts:212). The builder's. Done.
 - #259 (the builder): the paragraph LANDED d490c08, 8b9e62c (docs/REFERENCE.md alone, git diff 87c35c7 main; LOW 1
   and NIT 1 in), both pinned. Docs only: no pin notice to Girsa or the normalizer. #152 and #170 closed with it. Done.
+- #262 (the architect, FOUND): Mishmeret's own repository runs no ref hook. Checked: .git/hooks samples alone,
+  core.hooksPath unset, no .claude/hooks/ref_hook.py; Girsa's clone has reference-transaction and pre-commit. A
+  MISSED STEP OF THIS ROLE: notes/PLAN-REF-HOOK.md:280-281 gave it to the operator after the own pin moved past the
+  ref hook; never done. The time check (time_precommit.py) needs guard.precommit, absent here. Put to the reviewer
+  as Board #42 (A install: the shim and guard.main in one verified commit, then --install; recommended), not done
+  unasked: it fails closed for every tree. `board.py wait 42` in the background. #262 done; 1cec0bc, 43dd929 pinned.
 
 ## O10. The tenth session, 2026-12-09 from 19:33
 
