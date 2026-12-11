@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V128.** 2026-12-11 14:12 - Two messages, nothing sent.
+  - mishmeret-operator's #270: the three refusal rows from V125's probe stay (the Board is append-only). The
+    builder's counts are three high until 12-18, as recorded in the operator's log.
+  - mishmeret-architect's #273: conditions 10-12 (00cbe29) answer V125 MEDIUM 2's open point. [pin] reads the
+    guard's own pins folder; only the checkout's operator removes a whole pin; the running pin is refused to all.
+    The A12 revision is read against them.
 - **V127.** 2026-12-11 14:06 - mishmeret-builder's message #267: the plan for the guard keys
   (notes/PLAN-GUARD-KEYS.md at 95bbf53, with the architect's #261): **READY ONCE REVISED**. See
   notes/reviews/guard-keys-2026-12-11.md.
