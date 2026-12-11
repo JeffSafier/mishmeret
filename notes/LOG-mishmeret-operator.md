@@ -91,6 +91,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   pinned). It keeps per-project lists: at the landing this role asks the reviewer whether our own config lists
   Girsa's two secret paths (~/.config/girsa/spaceship.json, ~/.claude.json), in the own pin move's commit (the
   older reader refuses the key). Not asked now: nothing can use the answer before the landing. #278 done.
+- Board #42 answered A (Install it) on the Board. 1ea55a8 in ~/work/mishmeret-ref-hook (branch operator-ref-hook,
+  from fc0a793): .claude/hooks/ref_hook.py (the shim, 755) and guard.main "main". config.load at 167da29 rc 0; the
+  shim as git runs it, a new branch, rc 0; tests/test_ref_hook.py and test_config.py 56 passed. The guard refused
+  a probe setting MISHMERET_ROLE (rightly); other roles' moves left to the verifier's copies. To the verifier #279.
 
 ## O10. The tenth session, 2026-12-09 from 19:33
 

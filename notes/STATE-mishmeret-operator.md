@@ -64,8 +64,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 1. First: the start reads; `git rev-list --count origin/main..main` (10 at the finish, 02:25, head efc8dee, all
    pinned; more with this finish); the inbox (0 open at the finish).
 2. At each landing: the new head's pin at once; girsa-operator told what it brings.
-3. WAITS ON THE REVIEWER: Board #42, the ref hook in this repository (#262; PLAN-REF-HOOK.md:280 made it this
-   role's, never done). On A: the shim and guard.main in one commit, to the verifier, landed, then --install. The watch runs again (pid 47796 stopped on the reviewer's "yes", 12-11 13:40);
+3. Board #42 A, the ref hook here: 1ea55a8 (~/work/mishmeret-ref-hook, the shim and guard.main) with the
+   verifier (#279). On READY TO LAND: land, pin, `python3 .claude/hooks/ref_hook.py --install` in the main clone. The watch runs again (pid 47796 stopped on the reviewer's "yes", 12-11 13:40);
    its tmux calls have no time limit (#251, the builder's; no turn set). The next push when the reviewer asks.
 
 The session is ready to clear and exit.
