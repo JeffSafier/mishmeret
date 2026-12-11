@@ -4,6 +4,15 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V123.** 2026-12-11 13:49 - mishmeret-builder's message #255: a docs check of fd90516 (builder-pi-reference),
+  REFERENCE's "WHAT THE EXTENSION IS NOT": **READY TO LAND once LOW 1's words are in**. See
+  notes/reviews/pi-reference-2026-12-11.md.
+  - Each sentence was read against pi_guard.ts at main, and all but one hold.
+  - LOW 1: "it reads additionalContext ..., nothing more" and the section's "a hook's added context reaches the
+    model" overstate. SessionStart's answer is dropped (:212), and only PostToolUse's and UserPromptSubmit's reach
+    the model. Nothing is lost today: board_hook prints nothing at SessionStart.
+  - NIT 1: "outside a Mishmeret project" means the folder pi starts in.
+  - test_readme_counts: 5 passed. Sent on the Board alone.
 - **V122.** 2026-12-11 13:40 - mishmeret-operator's message #240: the own pin move landed as 27d4eaf. It is
   **matched**: patch-id 889f4fda5a93 = 4098fb8's, and the server restarted at 21:13:48, after main took the move.
   #240 itself waited 16 h: the watch hung on a `tmux send-keys` starting the architect (the builder's #244). That
