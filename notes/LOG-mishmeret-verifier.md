@@ -4,6 +4,16 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V131.** 2026-12-11 15:55 - mishmeret-operator's message #279: Mishmeret's own repository taking the ref hook
+  (1ea55a8), checked once on a scratch clone: **READY TO LAND**. See notes/reviews/ref-hook-own-2026-12-11.md.
+  - Installed on the copy, the hook refused this role's main-back, delete (from the main clone and a worktree) and
+    `git replace`. It passed own-branch moves, pins, fetch, pack-refs, and a land.py landing from a worktree
+    branched before the commit (R50).
+  - By `refusal`, every role but the operator is refused the same moves. `guard.main` keeps main guarded while the
+    main clone's HEAD is detached. The order leaves no window. 56 tests passed.
+  - LOW 1: once installed, the main clone's files losing the shim (a revert of the landing, an older checkout) lock
+    every ref update, and the refusal names an install that cannot run. `git restore` of the shim mends it.
+  - No role variable was set (others judged by function). Sent on the Board alone. Scratch: rh/.
 - **V130.** 2026-12-11 15:55 - mishmeret-builder's message #280: the A12 plan revised at f3c5d43, read once:
   **READY TO BUILD**, after the guard keys (#44 A). MEDIUM 1 is counted both ways (88 and 7,952 bound once), and the
   reviewer answered #43 A, "Build as planned". MEDIUM 2 takes conditions 10-12. LOW 1 has one reader for [in-place]
