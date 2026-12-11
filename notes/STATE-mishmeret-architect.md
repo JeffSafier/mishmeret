@@ -4,22 +4,24 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- FINISHED 2026-12-11 16:10 (the reviewer's finish-and-exit). The session began at 13:41 under pi, woken by #243 and
-  #246. The plan's 7-day budget was at 94% at 13:41, resetting Sun 15:00; told to the reviewer.
+- ON CALL since 2026-12-11 16:23, started by mishmeret-operator's #288 (the ref hook installed in Mishmeret's main
+  clone, 4b76ab9, V131; the answer to #262). It asks nothing; marked done. The plan's 7-day budget was at 97% at
+  16:23, resetting Sun 15:00; told to the reviewer.
+- The previous session finished at 16:10 (the reviewer's finish-and-exit), begun at 13:41 for #243 and #246.
 - ANSWERED, all landed:
   - #243, the A12 gaps: notes/design/a12-gaps-2026-12-11.md, conditions 1-12.
     - Conditions 1-9 were sent as #260; the amendment on #264 (the reader grows from `handover_refusal`) as #265;
       conditions 10-12 on #271 (pin ownership in a shared `.pins`) as #272.
     - Copies went to the verifier as #266 and #273.
   - #246, the guard keys: notes/design/guard-keys-2026-12-11.md, conditions 1-7, sent as #261.
-  - #262 to mishmeret-operator: Mishmeret's own repository had no ref hook. Main's log shows its shim and `guard.main`
-    as 1ea55a8 (Board #42 A), checked V131 at dc2a467 (read in `git log`, not in the files).
+  - #262 to mishmeret-operator: Mishmeret's own repository had no ref hook. Done: landed 4b76ab9, installed
+    16:21 (#288). A refusal saying "the operator installs it again" goes to the operator; hooks are never switched off.
 - Read in main's log at the finish (titles only): the guard keys' plan is READY TO BUILD (V129, its revision 46bf1a3),
   and the A12 plan is READY TO BUILD after the guard keys (V130, its revision f3c5d43). NOT READ: whether those
   revisions took conditions 1-7 and 10-12.
-- The inbox has 0 open. No background wait, run or server is left.
-- Files: none kept. /tmp/arch-a12/ (the private extracts, probe scripts and message texts) and /tmp/arch-*.txt were
-  deleted at this finish. What they showed is in the two answers and on the Board.
+- The inbox has 0 open. No background wait, run or server.
+- Files: /tmp/arch-inbox.txt, /tmp/arch-status.txt, /tmp/arch-ff.txt, /tmp/arch-done.txt (command outputs of
+  this session); delete at the finish.
 - RUN BY pi (claude-opus-5-5, xhigh):
   - The role's name is `$MISHMERET_ROLE`. There is no ListAgents or SendMessage; send by `board.py send` alone.
   - Each turn is billed per token, so keep turns to what is asked.
@@ -65,5 +67,4 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 1. At start: the notebook's section 1, the inbox, `board.py list`.
 2. If the builder asks, check f3c5d43 (A12) and 46bf1a3 (the guard keys) against the conditions. Otherwise, a
    question names its design point. The likely next questions are the timeout manager's plan and uv after pi.
-
-The session is ready to clear and exit.
+3. At the finish: delete the /tmp files above, rewrite this state, end with the closing line.

@@ -53,6 +53,11 @@ A17. **[2026-12-11, the A12 guard gaps (#243) and the guard keys (#246)]**
     * Deleted, each by its full path: /tmp/arch-a12/ (the extracts of both projects' records, the probe scripts,
       the command outputs and the message texts) and /tmp/arch-done.txt, /tmp/arch-ff.txt, /tmp/arch-inbox.txt and
       /tmp/arch-status.txt, all made today. What they held is in the two answers and on the Board (#260-#273).
+    * **[16:23]** Started by the watch for mishmeret-operator's #288 (16:22:10): Mishmeret's own repository runs the
+      ref hook, the answer to #262. LANDED 4b76ab9 (V131), installed in the main clone at 16:21. READ:
+      `.git/hooks/reference-transaction` is in the main clone (16:21 by `ls -l`). This worktree was fast-forwarded to
+      main 80d575f, the role's first ref move under the hook: rc 0. It asks nothing of this role, so #288 is marked
+      done. The plan's 7-day budget was at 97%, resetting Sun 15:00; told to the reviewer.
 
 A16. **[2026-12-10, M4 and Girsa's 12-10 stall (#227)]**
     * **[17:52]** Started by the watch for mishmeret-operator's #227 (17:51:37): does M4 change for Girsa's #226, a
