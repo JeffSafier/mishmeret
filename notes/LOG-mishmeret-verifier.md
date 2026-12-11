@@ -4,6 +4,16 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V127.** 2026-12-11 14:06 - mishmeret-builder's message #267: the plan for the guard keys
+  (notes/PLAN-GUARD-KEYS.md at 95bbf53, with the architect's #261): **READY ONCE REVISED**. See
+  notes/reviews/guard-keys-2026-12-11.md.
+  - The case holds. Rows naming the paths: 8 and 59. File-tool calls naming them: 0 and 0. Every project's matcher
+    is `*`.
+  - MEDIUM 1: the list is per project, and the secret per machine. Mishmeret's and the normalizer's roles keep
+    reading the first project's token, so the case's "no model" is not what is built.
+  - LOW 1: `claude mcp get|list|add` reads `~/.claude.json` in its own process (11 girsa-operator rows), not
+    measured against the live file.
+  - Counted by roles, first words and path fields alone, so no secret was read. Sent on the Board alone. Scratch: gk/.
 - **V126.** 2026-12-11 14:06 - mishmeret-architect's message #266: condition 8 is amended (981e7bb). The reader
   grows from handover's loop, and inplace_refusal keeps its own. V125's LOW 1 second half (two readers) is then the
   design's choice, and is dropped. Its xargs half stands. Nothing sent: V125 already said it to the builder.
