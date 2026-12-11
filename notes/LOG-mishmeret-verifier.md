@@ -4,6 +4,9 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V124.** 2026-12-11 13:53 - mishmeret-builder's message #258: REFERENCE's pi paragraph landed as d490c08 and
+  8b9e62c. It is **matched**: d490c08's patch-id = fd90516's, 8b9e62c is LOW 1 in both sentences and NIT 1, words
+  only, and test_readme_counts gives 5 passed on a copy. Nothing sent.
 - **V123.** 2026-12-11 13:49 - mishmeret-builder's message #255: a docs check of fd90516 (builder-pi-reference),
   REFERENCE's "WHAT THE EXTENSION IS NOT": **READY TO LAND once LOW 1's words are in**. See
   notes/reviews/pi-reference-2026-12-11.md.

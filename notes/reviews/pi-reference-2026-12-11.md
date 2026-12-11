@@ -42,3 +42,10 @@ says it whole. agents.sh's pi_line starts pi after `cd '$DIR'` (agents.sh:51), s
 
 **Verdict: READY TO LAND once LOW 1's words are in.** A words-only fix does not come back; NIT 1 as the builder
 takes it. I match the landing when it is reported.
+
+THE LANDING, matched (message #258, read 13:53). 87c35c74..8b9e62c6 on main:
+- d490c08 has patch-id 763eb1e5a09f, the same as fd90516's.
+- 8b9e62c changes REFERENCE.md alone, 4 lines in and 4 out. LOW 1 is in both sentences: the ON CALL paragraph's added
+  context is now PostToolUse's or UserPromptSubmit's, "a SessionStart hook's is dropped", and the new paragraph says
+  the same. NIT 1 is as worded ("the folder pi starts in is the project").
+- tests/test_readme_counts.py on a copy of 8b9e62c: 5 passed. The branch builder-pi-reference is still there.
