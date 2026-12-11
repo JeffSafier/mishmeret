@@ -4,6 +4,22 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V133.** 2026-12-11 18:24 - The finish (`/finish-and-exit`) of the session begun 2026-12-06 20:11.
+  - The reviewer's own requests, read from the transcript:
+    - The brief, followed through V01-V132: each check is in its V entry, verified as that entry says.
+    - The question and status report asked 2026-12-07 06:18: put on the Board as #27, answered "27 yes" at 09:48
+      (V48).
+    - This finish.
+  - The Board's inbox: 0 open. This role has no background wait or process running (`ps`: none of its scratchpad).
+  - The whole scratchpad was deleted, one command a path after a look, about 10 GB. None of it was a worktree of a
+    live repository, and the STATE names it.
+  - Open:
+    - Board #45 (the reviewer's), unanswered; it holds the guard keys' build handoff.
+    - The guard keys' and A12's builds, to check.
+    - V131 LOW 1's code half, the builder's.
+    - The STATE's Next 0-3 as written.
+    - V98 NOTE 8's history-link clicks in the reviewer's browser, still not run.
+  - Nothing new for memory or the brief.
 - **V132.** 2026-12-11 16:23 - mishmeret-operator's message #287: the own ref hook LANDED 4b76ab9 and installed
   16:21. Matched: the same changed lines as 1ea55a8, and the hook in the main clone names the main clone's shim and
   Homebrew's stable Python. LOW 1's words and NOTE 1's reinstall are in the operator's brief (:34-39). Nothing sent.

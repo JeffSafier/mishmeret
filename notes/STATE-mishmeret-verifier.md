@@ -4,7 +4,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V132 are on main. It lands them itself, with `land.py land mishmeret-verifier
+- This role's notes through V133 are on main. It lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The hold of 2026-12-03 is lifted: message #48, the reviewer's "Both review now" (the pi and uv plans), relayed by
   mishmeret-operator. The order, the reviewer's (#49): the check wrapper's round, the one live reader, pi, then uv.
@@ -35,7 +35,10 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    landed 27d4eaf and matched (V121-V122). REFERENCE's pi paragraph: landed 8b9e62c and
    matched (V123-V124). The guard keys' plan: READY TO BUILD at 46bf1a3 (V127,
    V129). The A12 plan: READY TO BUILD at f3c5d43 (V125-V130), built after the guard keys (#44 A).
-   The own ref hook: landed 4b76ab9, installed and matched (V131-V132).
+   The own ref hook: landed 4b76ab9, installed and matched (V131-V132). Next to come: the guard keys' build
+   (mishmeret-builder), then A12's. **Waiting on the reviewer:** Board #45 (may the builder commit the guard keys'
+   two rules into guard-measure's rules.py, the operator's lane?), unanswered at this finish; it holds that build's
+   handoff. V131 LOW 1's code half (the hook's missing-shim sentence) is the builder's, no turn set.
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at `builder-no-tmux` 2aa21b8 (V14,
    notes/reviews/no-tmux-2026-12-02.md), the builder's revision c7d756d notes only, not re-checked. The reviewer did
    not approve the plan at 62d8d6d (Board #6: refine first). At 3b522c3 the builder has answered the reviewer's
@@ -51,18 +54,18 @@ piece 1 (V40-V43, 9fe9ef9).
 
 ## Scratch
 
-- Deleted, one path at a time after a look (V15-V16, V24, V33): the scratch of V01-V32.
-- `p1/` and `p2/` (V42-V43's copies, mutations, the real-pi probe) go with the rest: pi piece 1's case is over.
-- Held now (V34-V43), to be deleted at the session's end after a look: `pi/` and `pi2/` (the pi plans' trees and
-  probes), `hw/` (00dac1c's copies, mutations and rule 45), `cw2/`
-  (the round's copies and rule 45's extracts and decisions), `olr/` and `olrb/` (the one live reader's copies and
-  probes),
-  `uvlock/` and `uvprobe/` (the uv plan's lock checks and guard probe), `pin8/` (V44-V45's copies, scratch clone and
-  rule 45), `arch/` (V45's copies, probe and pi screen), `case1/` (V46's tree, presence probe, live reads and watcher), `rnd/` (V47's tree, suite and mutants), `pin9/` (V49's copies, scratch Board, refusal), `pp2/` (V50's plan copy and counting scripts), `b2/` (V51's tree, suite, mutants, case), `lr/` and `lb/` (V52, V54's plan, tree, suite, mutants, V45's case), `gw/` (#69's trees, extracts, probes, rule 45), `pin10/` (V58's copies), `tc/` and `tcb/` (V60-V63's plan, tree, suite, mutants, probes), `pin11/`-`pin14/` (V65's, V76's, V88's and V97's copies, scratch Boards), `cr/`, `wr/`, `wb/`, `hp/`, `hb/`, `bf/`, `vis/`, `vb/`, `dl/`, `tf/`, `dlb/`, `wf/`, `rc/`, `wfb/`, `wfr/`, `pin15/`, `ut/`, `pin16/`, `gp/`, `gb2/`, `pin17/`, `pp/`, `il/`, `pin18/`, `ib/`, `pin19/`, `a12/`, `gk/` and `rh/` (V68-V131's copies, clones, suites, mutants, probes, extracts, rule 45; gb2/girsa is an APFS copy of the first project), plan-*.md, uv-notes.md, message and land logs.
+- Deleted at the finish of 2026-12-11 (V133), one command a path after a look: the whole scratchpad of the session
+  begun 2026-12-06 (V34-V132's copies, clones, suites, mutants, probes, extracts and logs, about 10 GB with
+  gb2/girsa). None was a worktree of a live repository. The reviews on main describe each probe and its results.
+- Kept: `fin/`, this finish's commit message and Board summary, disposable. A new session has a new scratchpad.
 
 ## How to resume
 
 - The start reads, then the inbox. Since the own pin is at bbb99fa (f1d863e), every message goes on the Board alone
   and the watch rings it; SendMessage carries only "URGENT: message #N" after a Board text beginning "URGENT:".
 - The watch starts this role while mishmeret-builder runs, and finishes it once the builder is down.
-- First: the inbox. Then a plan, a build or a round when one comes (Next 0a, 1, 2).
+- First: the inbox. Then a plan, a build or a round when one comes (Next 0a, 1, 2): the guard keys' build is
+  likely first.
+- The session begun 2026-12-06 finished 2026-12-11 (V133); nothing of its own runs.
+
+The session is ready to clear and exit.
