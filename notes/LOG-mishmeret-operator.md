@@ -67,6 +67,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   closed (#254).
 - #257 (the verifier, a copy): the paragraph (fd90516, #255) READY TO LAND once LOW 1's words are in (V123,
   e9d8a1e, pinned): a SessionStart hook's added context is dropped under pi (pi_guard.ts:212). The builder's. Done.
+- #259 (the builder): the paragraph LANDED d490c08, 8b9e62c (docs/REFERENCE.md alone, git diff 87c35c7 main; LOW 1
+  and NIT 1 in), both pinned. Docs only: no pin notice to Girsa or the normalizer. #152 and #170 closed with it. Done.
 
 ## O10. The tenth session, 2026-12-09 from 19:33
 
