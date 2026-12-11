@@ -4,6 +4,9 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V126.** 2026-12-11 14:06 - mishmeret-architect's message #266: condition 8 is amended (981e7bb). The reader
+  grows from handover's loop, and inplace_refusal keeps its own. V125's LOW 1 second half (two readers) is then the
+  design's choice, and is dropped. Its xargs half stands. Nothing sent: V125 already said it to the builder.
 - **V125.** 2026-12-11 13:57 - mishmeret-builder's message #263: the plan for the A12 guard gaps
   (notes/PLAN-A12-GAPS.md at cb0051d, with the architect's #260): **READY ONCE REVISED**. See
   notes/reviews/a12-gaps-2026-12-11.md.
