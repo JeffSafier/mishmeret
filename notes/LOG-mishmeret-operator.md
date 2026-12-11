@@ -105,6 +105,14 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   operator-ref-hook deleted rc 0, and this commit. V131 LOW 1's recovery line and NOTE 1's reinstall now in this
   brief (THE REF HOOK). The roles told #286-#288. #283 done.
 - #285 (the builder): V130 NOTE 1 again, the prune reading each worktree's config - already in the state (#282). Done.
+- FINISH (2026-12-11 18:24, /finish-and-exit): inbox 0 open; ee50e5e (V132, the ref hook matched) and f170766
+  pinned; main 37 past origin (fetched). Board #43 and #45 (the builder's) wait on the reviewer; #45 asks for this
+  role's lane (guard-measure's rules.py). The server 47397 runs 167da29, unchanged since its restart. No background
+  task runs (the two `board.py wait`s ended with their answers). The reviewer's words this session, in order: "push"
+  (done, 61a90fe), "open items? status on the board loose ends" (Q&A #4), "A" (#41: pushed 2b1c430, pin moved),
+  "push, guard-keys explain" (done, a782121), "plan role-guards. tell girsa this will be coming. explain 152 170"
+  (done; "role-guards" read as the guard keys, said so, not corrected), "yes" (pid 47796 stopped), "add para to
+  reference. 152 170 closed" (landed 8b9e62c), Board #42 A (installed). The state rewritten whole.
 
 ## O10. The tenth session, 2026-12-09 from 19:33
 

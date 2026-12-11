@@ -2,70 +2,62 @@
 
 Rewritten in place when it changes and at the end of a session; the log is `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (2026-12-10, O11)
-
-- Girsa's #226 (M4 addendum) answered: the architect's #229 (0835d5f; M4 unchanged, condition 13 a test), sent to
-  Girsa (#6060). Pins are named by the full sha (the shim's lookup; O11 fixed four short ones).
-- #199 LANDED 3977cd0..167da29 (V119, #235), pinned; Girsa told (#6094, the three items). Board #41 A:
-  pushed 2b1c430.
+## Now (2026-12-11, after O11)
 
 - MISHMERET'S OWN PIN is 167da29, past #199 (LANDED 27d4eaf, V121, with the architect's "percentile": 95; Board
-  #41 A). The Board's server runs it (pid 47397); the roles told (#240-#242). The one-doorbell rule is live: messages go by
-  `board.py send` alone; SendMessage only for an URGENT: pointer or another project's role (Girsa's
-  watch is off). Each role's worktree runs its own pin until rebased past a landing (V66).
-- #170 (pi_guard.ts shows a PostToolUse hook's exit-2 stderr) LANDED a647ac5 (V113), pinned with main eec7826;
-  Girsa told (#6005; nothing for it, no pi role).
-- origin main a782121 (the reviewer's "push", 12-11; scan PASS, 6 paths, the messages from a file; read back). A push is by the scanned sha. The scan's command is
-  in the brief (THE PUSH).
-- Girsa pins 93798aa; its move waits for its rc22 cut (#378 B); told 11727a2 or later (#5837), #66 (#5912), and
-  the watch faults (#5985), corrected to c244ca0 or later (#5998), now 5586679 or later (#6001, with its shim
-  test failing under MISHMERET_TREE, V111).
-  Girsa's Board #389 asks the reviewer to turn on on_call and its watch. To Girsa: `board.py send --to Girsa/<role>`;
-  Girsa's own Board command is `.mishmeret/board.py` (not tools/).
-- The citation normalizer (~/work/sefaria-citation-normalizer) pins eafb678; norm-operator and norm-builder (pi) run;
-  its Board (~/work/norm-board, port 8452) is board.py only - no page (#123) and no watch (no sessions part).
-- MISHMERET-ARCHITECT RUNS UNDER PI, on call: Board messages only. `bash agents.sh ROLE` from this pane is refused.
-- The state and the log change through the Edit tool alone (a heredoc's write passes the guard, not the brief; #142).
+  #41 A). The Board's server runs it (pid 47397, started after the move; nothing it loads changed since). Each
+  role's worktree runs its own pin until rebased past a landing (V66).
+- THE REF HOOK runs in this repository (Board #42 A; LANDED 4b76ab9, V131, matched V132; installed 12-11 16:21).
+  Its risks and the recovery line are in the brief (THE REF HOOK). guard.main is "main".
+- Pins are named by the full sha (the shim's lookup). 184 in .pins; every head of main pinned through f170766.
+- origin main a782121 (the reviewer's "push", 12-11 13:34; scan PASS, 6 paths; read back). Main is 37 past it
+  (fetched at the finish): the ref hook's landing, the A12 and guard-keys plans and reviews, notes. A push is by the
+  scanned sha (the brief's THE PUSH), on the reviewer's word.
+- Messages go by `board.py send` alone; SendMessage only for an URGENT: pointer, or to another project's role (a
+  send there says to copy it to the session; Girsa's pin does not ring ours).
+- Girsa pins 93798aa (all seven trees); its move waits for its rc22 cut (Girsa #378). Told: the idle-exit rule's
+  pin notice (#6094: 167da29 or later, and the three items its pin commit must carry); the guard keys are coming
+  (#6095); M4's answer (#6060). Girsa's own Board command is `.mishmeret/board.py`.
+- The citation normalizer (~/work/sefaria-citation-normalizer) pins eafb678; its Board (~/work/norm-board, 8452)
+  is board.py only.
+- MISHMERET-ARCHITECT RUNS UNDER PI, on call: Board messages only.
+- The state and the log change through the Edit tool alone (the guard refuses sed -i on them).
 
 ## The builder's queue (the reviewer's turns)
 
-1. DONE: Girsa's idle-exit rule (#199) landed, pushed, our pin moved (27d4eaf); Girsa's own move (#6094) is its.
-2. The rest of the A12 guard gaps: `claude -p` unhooked outside a project; a pin removable by the builder; an
-   interpreter heredoc writing a tracked file (#142). Plan cb0051d READY ONCE REVISED (V125); Girsa's notice names
-   its count of commands refused (#269 MEDIUM 1, about 5,443) and its pins in our .pins (MEDIUM 2).
-3. The timeout manager (notes/design/timeout-manager-2026-12-07.md).
-4. NOW (the reviewer's "plan role-guards", 12-11 13:39): the guard keys (guard.sensitive_paths, guard.scripts;
-   #109) - plan notes/PLAN-GUARD-KEYS.md (46bf1a3) READY TO BUILD (V129, #278). AT ITS LANDING: ask the
-   reviewer whether our config lists Girsa's two secret paths (per project; in the own pin move). Girsa told (#6095).
-5. UV after pi; the push rules (#31); the #item-N links (#14); #10 open -t; the dangerous-open rule. no-tmux: HELD.
-- Turn not set: #107, a new project's roles start with no brief; with it #111 (setup_project.py's "as it is" for a
-  guard hook narrower than "*") and #123 (no Board from setup_project.py). The verifier's NOTE 1 on #68. Pi session
-  files: no cleanup. CLOSED: #152, #170 (no pi package, no published bridge; the
-  reviewer, 12-11); the REFERENCE paragraph on what pi_guard.ts does not do LANDED 8b9e62c (#259).
-- Branches left: builder-downloads (#66, landed), builder-no-tmux (HELD), builder-watch-faults (landed).
-- Pins: a new head pinned at once (full sha); a prune keeps every pin a config names - each project's main clone
-  AND each worktree's (a worktree runs its own until rebased; #282) - the heads past origin, those in notices.
+1. NOW: the guard keys (guard.sensitive_paths, guard.scripts; "plan role-guards", Board #44 A first). Plan
+   notes/PLAN-GUARD-KEYS.md 46bf1a3 READY TO BUILD (V129); the build on builder-guard-keys. WAITS ON THE REVIEWER:
+   Board #45 (the builder's: may it commit the two rules into guard-measure's rules.py, this role's lane). AT THE
+   LANDING: ask the reviewer whether our config lists Girsa's two secret paths (~/.config/girsa/spaceship.json,
+   ~/.claude.json), in the own pin move (lists are per project; V127 MEDIUM 1); then Girsa's notice.
+2. The A12 guard gaps (builder-a12-gaps): plan f3c5d43 READY TO BUILD after the guard keys (V130). Board #43 (the
+   builder's: the in-place rule refuses ~5,000-8,000 of Girsa's commands - build it?) is the reviewer's. Girsa's
+   notice names that count and its pins in our .pins (V125).
+3. The timeout manager (notes/design/timeout-manager-2026-12-07.md); with it the watch's tmux calls' missing time
+   limit (#251: one send-keys hung 16 h 26 min, 12-10 21:14 to 12-11 13:40) and a cut-off start read as done (#250).
+4. UV after pi; the push rules (#31); the #item-N links (#14); #10 open -t; the dangerous-open rule. no-tmux: HELD.
+- Turn not set: #107 with #111 and #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup;
+  V131 LOW 1's code half (the ref hook's refusal naming the restore line). CLOSED: #152, #170 (the REFERENCE
+  paragraph landed 8b9e62c).
+- Branches merged, not deleted (the builder's): builder-downloads, -gate-python, -idle-limit, -pi-posttool,
+  -pi-reference, -urgent-text, -watch-faults. Not merged: builder-guard-keys, builder-a12-gaps, builder-no-tmux (HELD).
+- Pins: a new head pinned at once; a prune keeps every pin a config names - each project's main clone AND each
+  worktree's (#282) - the heads past origin, those in notices.
 
-## Done this session (2026-12-09)
+## Done this session (O11, 2026-12-10 17:50 to 2026-12-11 18:24)
 
-- The README split (a511b0f: README.md, docs/REFERENCE.md, docs/board.png), its count test (74fcc99, V102), and the
-  reviewer's feedback round (46b61f0); pushed.
-- The reviewer's friend (Windows, a clone of 12-07, a hand-made pin gone): a fresh clone for visitor mode.
-- The watch faults landed (82434436) and the own pin moved to it (f1d863e); the README and reference read whole after
-  (dc3d3b2, the /new sentence). The refusal's fix (c244ca0) landed overnight; pushed at 1ab848e; the own pin moved
-  to it (417b285, V108). #102 landed 5586679 and pushed with it (O09); the own pin
-  moved to it (e10fdad, V112). O10: Girsa told #37 A and #38 A (#6006); pushed 8250901 (#39);
-  the own pin moved to cb2ab28 (122789f, V117, matched V118); the brief's scan line fixed (ec5e5f7).
-- Outside Mishmeret: a pi Contribution Proposal (`@path` for --system-prompt) drafted with the reviewer, kept in
-  ~/work/pi-contribution/ (not this repository); posting it is the reviewer's.
-- Disposable: this session's scratchpad (drafts on the Board or in commits). Nothing of an earlier day to delete.
+- Girsa's #226 routed and answered (#227, #229, #6055, #6060). Three pushes: 61a90fe, 2b1c430 (#41 A), a782121.
+- #199 landed; Girsa's pin notice (#6094); the own pin moved to 167da29 (27d4eaf); the server restarted.
+- The status report (Board Q&A #4). Four short-named pins renamed to the full sha; the brief says so.
+- The watch freed on the reviewer's "yes" (pid 47796, a hung tmux send-keys); its faults to the builder (#251).
+- The guard keys and #152/#170 explained; the builder's turns sent (#245, #253); Girsa told (#6095).
+- The ref hook installed here (#262, Board #42 A, 4b76ab9).
+- Disposable: this session's scratchpad (every draft is on the Board or in a commit). Nothing of an earlier day.
 
 ## Next
 
-1. First: the start reads; `git rev-list --count origin/main..main` (10 at the finish, 02:25, head efc8dee, all
-   pinned; more with this finish); the inbox (0 open at the finish).
-2. At each landing: the new head's pin at once; girsa-operator told what it brings.
-3. The ref hook runs here (Board #42 A; LANDED 4b76ab9, V131; installed 12-11 16:21; the brief's THE REF HOOK). The watch runs again (pid 47796 stopped on the reviewer's "yes", 12-11 13:40);
-   its tmux calls have no time limit (#251, the builder's; no turn set). The next push when the reviewer asks.
+1. First: the start reads; `git rev-list --count origin/main..main` (37 at the finish, fetched); the inbox (0 open).
+2. Board #43 and #45 wait on the reviewer (the builder's items); nothing of this role's is open on the Board.
+3. At each landing: the new head's pin at once; girsa-operator told what it brings.
 
 The session is ready to clear and exit.
