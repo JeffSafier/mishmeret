@@ -25,6 +25,11 @@ A17. **[2026-12-11, the A12 guard gaps (#243) and the guard keys (#246)]**
     * **[13:56]** Rung by the watch for mishmeret-operator's #254 (13:47:43). The reviewer said "152 170 closed",
       with "add para to reference": pi-package-2026-12-09.md's Q2 smallest form, sent to the builder as #253. It
       asks nothing, so it was marked done; the state's wait on #152 and #170 is removed.
+    * **[13:57]** Rung for mishmeret-builder's #264 (13:57:04). The A12 plan was revised to conditions 1-9 (cb0051d)
+      and is at the verifier (#263). It departs once: condition 8's reader grows from `handover_refusal`'s target
+      loop. READ: role_guard.py:1415-1575 and the plan at cb0051d, items 1-3. AGREED, as an amendment under
+      condition 8 of the answer: that loop already reads names and content for every form condition 1 names, and I
+      had missed it.
 
 A16. **[2026-12-10, M4 and Girsa's 12-10 stall (#227)]**
     * **[17:52]** Started by the watch for mishmeret-operator's #227 (17:51:37): does M4 change for Girsa's #226, a
