@@ -45,6 +45,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   the live config names 167da29. The Board's server restarted (56018 -> 47397; Girsa's 26846 left alone; / and
   /api/board 200). The roles told #240-#242; worktree and branch removed. Girsa not told: Mishmeret's config alone
   (its notice was #6094). #238 done.
+- 2026-12-11, the reviewer's "push, guard-keys explain" in this pane (13:34): fetched, origin/main 2b1c430, 4
+  commits (the pin move's landing 27d4eaf, V121, notes); scan PASS (6 paths, the messages from a file); pushed
+  a782121, read back. The guard keys explained in the pane from Board #18, notes/PLAN-PI-FIRST-CLASS.md at 1419fc6,
+  notes/design/pi-first-class-2026-12-06.md conditions 11 and 13, and Girsa's spaceship-cli-plan.md (read-only).
 
 ## O10. The tenth session, 2026-12-09 from 19:33
 

@@ -15,7 +15,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   watch is off). Each role's worktree runs its own pin until rebased past a landing (V66).
 - #170 (pi_guard.ts shows a PostToolUse hook's exit-2 stderr) LANDED a647ac5 (V113), pinned with main eec7826;
   Girsa told (#6005; nothing for it, no pi role).
-- origin main 2b1c430 (Board #41 A, O11; scan PASS, 33 paths, the messages from a file; read back by fetch). A push is by the scanned sha. The scan's command is
+- origin main a782121 (the reviewer's "push", 12-11; scan PASS, 6 paths, the messages from a file; read back). A push is by the scanned sha. The scan's command is
   in the brief (THE PUSH).
 - Girsa pins 93798aa; its move waits for its rc22 cut (#378 B); told 11727a2 or later (#5837), #66 (#5912), and
   the watch faults (#5985), corrected to c244ca0 or later (#5998), now 5586679 or later (#6001, with its shim
