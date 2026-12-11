@@ -56,6 +56,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - The reviewer's "plan role-guards. tell girsa this will be coming. explain 152 170" (13:39): read as the guard
   keys (said so). The builder's turn sent #245 (and by SendMessage: no watch rings); Girsa told #6095 (and by
   SendMessage). #152 and #170 explained in the pane from the Board's record.
+- The reviewer's "yes" (13:40): pid 47796 stopped; the run 47692 ended; %5 got a bare Enter on an empty prompt. The
+  watch runs again: next.log rang the verifier (#240, 13:40:14) and the builder (#241, #249). One architect session
+  started 13:41:16 (01a264e8, woken #242); the 13:40:13 "started" is the killed run's stamp (the verifier's #250:
+  a cut-off start reads as done, agents.sh:309). To the builder: #251 (no time limit on the watch's tmux calls; the
+  stamp), #252 (#248 answered). #244, #247 (the guard keys' plan, notes/PLAN-GUARD-KEYS.md c2321a1 on
+  builder-guard-keys; design questions #246 to the architect), #248, #250 (V122, 1675cd8 pinned) done.
 
 ## O10. The tenth session, 2026-12-09 from 19:33
 
