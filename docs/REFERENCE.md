@@ -461,7 +461,8 @@ runner, or while the running sessions cannot be read.
 ON CALL LIKE A CLAUDE CODE ROLE (notes/PLAN-PI-FIRST-CLASS.md, piece 1). The extension runs the project's own hooks
 from its `.claude/settings.json` on pi's matching events - SessionStart, UserPromptSubmit, PostToolUse (by its
 matcher), Stop and SessionEnd, with Claude Code's fields and the last assistant message - so the Board records the
-session, the draft check runs, and a hook's added context reaches the model - and, as Claude Code shows it, a
+session, the draft check runs, and a PostToolUse or UserPromptSubmit hook's added context reaches the model (a
+SessionStart hook's is dropped) - and, as Claude Code shows it, a
 PostToolUse hook's exit-2 stderr (a failing draft; #170), never an exit 1's. It writes `<state_dir>/pi-sessions/
 <role>.json` (making the folder) while the session runs (its pid, session, busy or idle, its last line, its context) and removes it at
 the end; `role_sessions.running()` reads it beside `claude agents`, taking only a live pi process started before the
@@ -478,9 +479,10 @@ WHAT THE EXTENSION IS NOT: a full bridge from Claude Code to pi (mishmeret-archi
 notes/design/pi-package-2026-12-09.md). It calls one guard by name, the project's `.claude/hooks/role_guard.py`, and
 never runs settings.json's PreToolUse hooks. Any exit but 0 blocks the call, where Claude Code runs a call whose hook
 exits 1. It runs four tools - read as it is, bash, edit and write judged - and blocks every other, an MCP tool among
-them. Of a hook's answer it reads additionalContext and a PostToolUse hook's exit-2 stderr, nothing more: no JSON
-decision. Started outside a Mishmeret project, where no `.claude/hooks/role_guard.py` exists, it blocks every bash,
-edit and write, by design. The published bridges were read and not taken: each gets the guard wrong where the record
+them. Of a hook's answer it reads additionalContext from PostToolUse and UserPromptSubmit hooks (a SessionStart
+hook's is dropped) and a PostToolUse hook's exit-2 stderr, nothing more: no JSON decision. Started in a folder with
+no `.claude/hooks/role_guard.py` (the folder pi starts in is the project), it blocks every bash, edit and write, by
+design. The published bridges were read and not taken: each gets the guard wrong where the record
 says it matters (a call run on a hook's exit 1, the first edit of a multi-edit call judged alone, a hook matched by `*`
 never run), and none knows the role, the presence file or the scripts' verbs.
 
