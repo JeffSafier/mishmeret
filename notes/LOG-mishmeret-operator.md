@@ -49,6 +49,13 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   commits (the pin move's landing 27d4eaf, V121, notes); scan PASS (6 paths, the messages from a file); pushed
   a782121, read back. The guard keys explained in the pane from Board #18, notes/PLAN-PI-FIRST-CLASS.md at 1419fc6,
   notes/design/pi-first-class-2026-12-06.md conditions 11 and 13, and Girsa's spaceship-cli-plan.md (read-only).
+- #244 (mishmeret-builder, by hand): THE WATCH STUCK since 12-10 21:14:35 - its run pid 47692 waits on pid 47796,
+  `tmux send-keys -t %5 -l <the architect's start for #242>`; pane %5 at a clean zsh prompt, nothing typed. Since
+  then nothing rung or started (#240-#242 not rung). Killing 47796 put to the reviewer in this pane (term.sh:77 then
+  sends Enter to an empty prompt); no answer yet. Open: why send-keys hung; the watch has no time limit on tmux calls.
+- The reviewer's "plan role-guards. tell girsa this will be coming. explain 152 170" (13:39): read as the guard
+  keys (said so). The builder's turn sent #245 (and by SendMessage: no watch rings); Girsa told #6095 (and by
+  SendMessage). #152 and #170 explained in the pane from the Board's record.
 
 ## O10. The tenth session, 2026-12-09 from 19:33
 

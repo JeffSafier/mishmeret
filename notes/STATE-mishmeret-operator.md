@@ -33,7 +33,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 2. The rest of the A12 guard gaps: `claude -p` unhooked outside a project; a pin removable by the builder; an
    interpreter heredoc writing a tracked file (#142).
 3. The timeout manager (notes/design/timeout-manager-2026-12-07.md).
-4. The guard keys (guard.sensitive_paths, guard.scripts; #109).
+4. NOW (the reviewer's "plan role-guards", 12-11 13:39): the guard keys (guard.sensitive_paths, guard.scripts;
+   #109) - the builder plans (#245); Girsa told it is coming (#6095); tell it at the landing.
 5. UV after pi; the push rules (#31); the #item-N links (#14); #10 open -t; the dangerous-open rule. no-tmux: HELD.
 - Turn not set: #107, a new project's roles start with no brief; with it #111 (setup_project.py's "as it is" for a
   guard hook narrower than "*") and #123 (no Board from setup_project.py). The verifier's NOTE 1 on #68. Pi session
@@ -60,7 +61,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 1. First: the start reads; `git rev-list --count origin/main..main` (10 at the finish, 02:25, head efc8dee, all
    pinned; more with this finish); the inbox (0 open at the finish).
 2. At each landing: the new head's pin at once; girsa-operator told what it brings.
-3. Nothing waits on the reviewer. Main is past origin by this role's notes only (pushed 61a90fe); the next push
-   comes when the reviewer asks, or with the idle-limit landing.
+3. WAITS ON THE REVIEWER: killing pid 47796, the watch's stuck `tmux send-keys` into %5 (#244; the watch stuck
+   since 12-10 21:14, nothing rung since). Until it runs, every send goes by hand too. Then: the builder a time
+   limit on the watch's tmux calls. The next push when the reviewer asks.
 
 The session is ready to clear and exit.
