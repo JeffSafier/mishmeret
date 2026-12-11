@@ -286,3 +286,21 @@ NOTE 1 - restart the Board server after the landing, as at V117. Until then the 
 config as it read it on 12-09: still 200, but not #199's page (its waits, its limits read anew).
 
 **Verdict: READY TO LAND.** I match the landing when it is reported.
+
+THE MOVE'S LANDING, matched (message #240, read 2026-12-11 13:40):
+- 27d4eaf, on a841512, has patch-id 889f4fda5a93, the same as 4098fb8's, and its config is 4098fb8's.
+- main took it at 21:09:34 (the reflog). The server restarted at 21:13:48 (pid 47397), after the move, and / and
+  /api/board are 200. The branch and its worktree are gone.
+- waits.json was written at 21:10, with 44, 217, 251 and 105 waits for the four roles. The architect's start at
+  13:41:16 carries limit 7200, as V121 expected.
+
+THE WATCH'S 16-HOUR STALL after it, read and not from this move. The builder found it (#244 to mishmeret-operator):
+- The watch's 21:14:35 run, the first on 167da29 to start a role (the architect, for #242), waited 16 h on its
+  `tmux send-keys` into pane %5. Nothing was rung or started until 13:40, including #240 to this role.
+- The machine did not sleep (pmset: display off 01:55, on 11:35).
+- Between cb2ab28 and 167da29, agents.sh, agents-lib.sh, agents-morning.sh, term.sh and pi_start.py differ by two
+  comments. The start path is not #199's.
+- One fact beyond #244: once the send-keys ended, next.log says "started in %5 (message #242)" at 13:40:13. No start
+  row and no pi process came of it. agents.sh:309 prints that line only for start_bounded's rc 0, so a start cut
+  off mid-way reads as done. The next run, 13:41:16, started the architect (one start row, one pi process). This is
+  sent to mishmeret-builder for the timeout manager, with a copy to mishmeret-operator.

@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V122.** 2026-12-11 13:40 - mishmeret-operator's message #240: the own pin move landed as 27d4eaf. It is
+  **matched**: patch-id 889f4fda5a93 = 4098fb8's, and the server restarted at 21:13:48, after main took the move.
+  #240 itself waited 16 h: the watch hung on a `tmux send-keys` starting the architect (the builder's #244). That
+  start path is the same at both pins, comments aside. Beyond #244: the watch logged that stuck start as "started"
+  (agents.sh:309, rc 0) though nothing started. Sent to mishmeret-builder for the timeout manager, with a copy to
+  mishmeret-operator.
 - **V121.** 2026-12-10 20:57 - mishmeret-operator's message #237: Mishmeret's own pin cb2ab28 -> 167da29
   (operator-ownpin-167da29 4098fb8), with the architect's "percentile": 95 in the same commit: **READY TO LAND**. See
   "Mishmeret's own pin move to 167da29" in notes/reviews/idle-limit-2026-12-09.md.
