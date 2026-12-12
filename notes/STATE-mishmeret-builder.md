@@ -25,8 +25,8 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## Next, in order (the operator's #105, #109, on the reviewer's word)
 
-1. The guard keys (the reviewer's "plan role-guards", #245; Board #44 A: first): BUILDING on `builder-guard-keys`,
-   V129 READY TO BUILD; rules.py (operator's lane) on the reviewer's Board #45 A; rule 45 in scratch gk/.
+1. The guard keys (the reviewer's "plan role-guards", #245; Board #44 A: first): BUILT on `builder-guard-keys`;
+   V134 NOT YET (#290), its round at the verifier; rules.py on the reviewer's Board #45 A; rule 45 in scratch gk/.
 2. The A12 guard gaps: V130 READY TO BUILD (f3c5d43 on `builder-a12-gaps`; #43 A, (c) at its cost); after 1, calling
    its interpreter-text finder.
 3. The timeout manager (notes/design/timeout-manager-2026-12-07.md, conditions 1-14). Its case: the watch stalled
