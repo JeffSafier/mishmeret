@@ -24,8 +24,12 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## Next, in order (the operator's #105, #109, on the reviewer's word)
 
-1. The A12 guard gaps: V130 READY TO BUILD (`builder-a12-gaps` at a563575, rebased on ecf5df0; #43 A, (c) at its
-   cost; #142 with it). Not started. It writes the interpreter-text finder (the guard keys wrote none).
+The reviewer (2026-12-12 22:15): nothing started until the budget resets (Sun 15:00); then 0 before A12.
+
+0. The fresh-clone lockout (a cloud report): notes/PLAN-FRESH-CLONE-LOCKOUT.md, a DRAFT on
+   `builder-fresh-clone-lockout` - the case and Q1-Q4; next its step 1 (reproduce), then the architect and verifier.
+1. The A12 guard gaps: V130 READY TO BUILD (`builder-a12-gaps` at 26d3cb0, rebased on cdb6b51; #43 A, (c) at its
+   cost; #142 with it). Not started; held. It writes the interpreter-text finder.
 2. The timeout manager (notes/design/timeout-manager-2026-12-07.md, conditions 1-14). Its case: the watch stalled
    16 h on one `tmux send-keys` (12-10 21:14, #244); V122 (#249, #251 kept open): a start cut off mid-way logs "started"
    (agents.sh:309 on rc 0) - a killed call must give non-zero and its own line.
@@ -39,15 +43,13 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## Waiting on the reviewer's own word
 
-- Board #46 (the operator's): Mishmeret's own pin move to 03df5cf with the two sensitive paths listed - the change
-  is the operator's on its answer.
 - Each project's `projects` entry; the first project's config moving ~/work/mishmeret and the normalizer to
   `guard.foreign` (198 refused). The normalizer's skill steps (#22's (3)).
 
 ## The scratch
 
 - The 12-11 session's (`/private/tmp/claude-501/s/923687512282/scratchpad/`): KEPT wf/a12/bound.py (A12's (c)
-  count, re-run at its build) and wf/ri/cmds-*.jsonl (the 12-09 extracts); DISPOSABLE wf/gk/ (the landed piece's).
+  count, re-run at its build) and wf/ri/cmds-*.jsonl (the 12-09 extracts).
 - The 12-01 session's (`.../69619e2c-.../scratchpad/`): KEPT se/, gaps/, probe/, mut7/run.py, r45s5/, bg/.
 - .pins was pruned to 9 (#109): an old pin is made in a copy, never in .pins.
 
