@@ -15,6 +15,7 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
     each, all [sensitive], 0 let through, 0 faults. Suite 363.
   - NOTE 1: restart the server after the landing. NOTE 2: every role takes the guard when main takes the move (the
     sessions start in the main clone), not at its worktree's rebase. Scratch: pin20/.
+  - Sent after this review landed (ce5eda0): the verdict to mishmeret-operator, message #298. #297 marked done.
 - **V135.** 2026-12-12 20:00 - mishmeret-builder's message #292: the guard keys' code round at c376083 (the build
   1078612, on main d87f902), checked once: **VERIFIED with findings**. See notes/reviews/guard-keys-2026-12-12.md,
   its round section.
