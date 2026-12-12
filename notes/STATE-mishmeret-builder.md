@@ -2,7 +2,7 @@
 
 Rewritten in place when a piece lands and at the end of a session; the log is `notes/LOG.md`, by item.
 
-## Built, on main (main 167da29)
+## Built, on main (main 03df5cf)
 
 - To 2026-12-07: the log's M01-M50 (pi pieces 1-2, the push hole, the time and corners, #79, #81, #86, #83). Open
   from them: pi piece 1's V47 NIT 1, NOTE 2, NOTE 3; Board #25's NOTE 1; V55 NOTE 3's wrappers; time-corners' NOTE 1
@@ -18,6 +18,8 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 - #170 pi_guard.ts shows a PostToolUse hook's exit-2 stderr: LANDED 1508fda7..a647ac5e (V113; M56).
 - #199 Girsa's idle-exit rule (the waits' percentile, keep-alives removed, `with` once): LANDED b19a786a..167da297
   (V115, V116, V119; M57). Pin notice #235: the architect's "percentile": 95 in our pin's commit; Girsa's three.
+- #245 the guard keys `guard.sensitive_paths`, `guard.scripts`: LANDED d506d0e8..03df5cf7 (V129, V134 and its round;
+  Board #45 A for rules.py; M58). Pin notice to the operator. Due: the verifier's R50 at the commit listing the keys.
 
 ## In flight
 
@@ -25,16 +27,14 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## Next, in order (the operator's #105, #109, on the reviewer's word)
 
-1. The guard keys (the reviewer's "plan role-guards", #245; Board #44 A: first): BUILT on `builder-guard-keys`;
-   V134 NOT YET (#290), its round at the verifier; rules.py on the reviewer's Board #45 A; rule 45 in scratch gk/.
-2. The A12 guard gaps: V130 READY TO BUILD (f3c5d43 on `builder-a12-gaps`; #43 A, (c) at its cost); after 1, calling
-   its interpreter-text finder.
-3. The timeout manager (notes/design/timeout-manager-2026-12-07.md, conditions 1-14). Its case: the watch stalled
+1. The A12 guard gaps: V130 READY TO BUILD (f3c5d43 on `builder-a12-gaps`; #43 A, (c) at its cost); rebase on main
+   first. It writes the interpreter-text finder (the guard keys wrote none: 9 prose rows, a handful).
+2. The timeout manager (notes/design/timeout-manager-2026-12-07.md, conditions 1-14). Its case: the watch stalled
    16 h on one `tmux send-keys` (12-10 21:14, #244); V122 (#249, kept open): a start cut off mid-way logs "started"
    (agents.sh:309 on rc 0) - a killed call must give non-zero and its own line.
    - Later, turn not set: V131 LOW 1 (#284, held here) - ref_hook.py's HOOK shell refuses every transaction when the
      main clone's shim is missing, before the refs/ filter: a revert or checkout to before the shim locks every ref.
-4. UV after pi (review 93b5829 NOT READY, MEDIUM 1-3; #21 A; its item 3 meets #102 at project_python()). Then the
+3. UV after pi (review 93b5829 NOT READY, MEDIUM 1-3; #21 A; its item 3 meets #102 at project_python()). Then the
    push skills (#31), the `#item-N` links (#14), #10 open -t, the dangerous-open rule.
 - To-do, turn not set: #107 + #111 - setup_project.py's starter brief and state per role kind, and a kept guard hook
   narrower than `*` said, never "as it is"; #123 joined (the reviewer's "y"): setup_project.py offers the board
