@@ -11,15 +11,12 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 - #66 ~/Downloads (`guard.handover`): LANDED a276aa18..ed3b0206 (V94, V95; M52); its key in each pin-move commit.
 - The watch faults and one doorbell (#105, #117, #123-#126): LANDED 4919cc80..82434436 (V103, round V104; M53).
   Pinned at bbb99fa (f1d863e). Open: the two history-link clicks; girsa-ui-steward's shots.
-- #160 / V105 LOW 1, the refusal's taught command (the stand-in by its place, by layout): LANDED 6a6c34b6..c244ca0e
-  (V106, round V107; M54). Pinned at 1ab848e (417b285).
-- #102 the gate on the project's `python`, a hand hold kept: LANDED 7fd9dc4b..5586679d (V109, V111; M55). Girsa
-  takes it at its pin move; its config already names venv/bin/python. Pinned at 5586679 (9cc78cd).
-- #170 pi_guard.ts shows a PostToolUse hook's exit-2 stderr: LANDED 1508fda7..a647ac5e (V113; M56).
+- #160 the refusal's taught command (M54), #102 the gate on the project's `python` (M55), #170 pi's exit-2 stderr
+  (M56): LANDED and pinned; the log holds their ranges.
 - #199 Girsa's idle-exit rule (the waits' percentile, keep-alives removed, `with` once): LANDED b19a786a..167da297
   (V115, V116, V119; M57). Pin notice #235: the architect's "percentile": 95 in our pin's commit; Girsa's three.
 - #245 the guard keys `guard.sensitive_paths`, `guard.scripts`: LANDED d506d0e8..03df5cf7 (V129, V134 and its round;
-  Board #45 A for rules.py; M58). Pin notice to the operator. Due: the verifier's R50 at the commit listing the keys.
+  Board #45 A for rules.py; M58). Pinned at 03df5cf (#295, #296); Girsa's notice #6101. Due: R50 at the listing.
 
 ## In flight
 
@@ -27,10 +24,10 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## Next, in order (the operator's #105, #109, on the reviewer's word)
 
-1. The A12 guard gaps: V130 READY TO BUILD (f3c5d43 on `builder-a12-gaps`; #43 A, (c) at its cost); rebase on main
-   first. It writes the interpreter-text finder (the guard keys wrote none: 9 prose rows, a handful).
+1. The A12 guard gaps: V130 READY TO BUILD (`builder-a12-gaps` at a563575, rebased on ecf5df0; #43 A, (c) at its
+   cost; #142 with it). Not started. It writes the interpreter-text finder (the guard keys wrote none).
 2. The timeout manager (notes/design/timeout-manager-2026-12-07.md, conditions 1-14). Its case: the watch stalled
-   16 h on one `tmux send-keys` (12-10 21:14, #244); V122 (#249, kept open): a start cut off mid-way logs "started"
+   16 h on one `tmux send-keys` (12-10 21:14, #244); V122 (#249, #251 kept open): a start cut off mid-way logs "started"
    (agents.sh:309 on rc 0) - a killed call must give non-zero and its own line.
    - Later, turn not set: V131 LOW 1 (#284, held here) - ref_hook.py's HOOK shell refuses every transaction when the
      main clone's shim is missing, before the refs/ filter: a revert or checkout to before the shim locks every ref.
@@ -42,13 +39,15 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## Waiting on the reviewer's own word
 
+- Board #46 (the operator's): Mishmeret's own pin move to 03df5cf with the two sensitive paths listed - the change
+  is the operator's on its answer.
 - Each project's `projects` entry; the first project's config moving ~/work/mishmeret and the normalizer to
   `guard.foreign` (198 refused). The normalizer's skill steps (#22's (3)).
 
 ## The scratch
 
-- This session's (`/private/tmp/claude-501/s/923687512282/scratchpad/`): wf/gk/ the guard keys' measures; wf/a12/
-  bound.py (A12's (c) count).
+- The 12-11 session's (`/private/tmp/claude-501/s/923687512282/scratchpad/`): KEPT wf/a12/bound.py (A12's (c)
+  count, re-run at its build) and wf/ri/cmds-*.jsonl (the 12-09 extracts); DISPOSABLE wf/gk/ (the landed piece's).
 - The 12-01 session's (`.../69619e2c-.../scratchpad/`): KEPT se/, gaps/, probe/, mut7/run.py, r45s5/, bg/.
 - .pins was pruned to 9 (#109): an old pin is made in a copy, never in .pins.
 

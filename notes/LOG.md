@@ -20,6 +20,12 @@ M58. **[2026-12-11, #245, the guard keys (notes/PLAN-GUARD-KEYS.md; #246, #261, 
       then: a constant named like one already in role_guard.py (`REDIRECT`) replaced it for three other rules; the
       mutation run, selecting this piece's tests, could not see it - the whole suite did. A module-level name is
       grepped for before it is defined.
+    * LANDED d506d0e8..03df5cf7 (gate 363 before and after); pinned 03df5cf (#296); Girsa's notice #6101 via the
+      operator. NOT VERIFIED by the verifier: the round's two fixes after #293 (by rule, they do not go back) - the
+      builder's tests, 43 mutations RED and rule 45 (both sides together, 0 let through, 0 faults) checked them.
+      Open: the lane check reads no surname alone (the operator's lane, V134 MEDIUM 2); the suite's 5 shipped-skill
+      re-read warnings not read. The finish (2026-12-12, on the reviewer's "finish work in progress and exit", the
+      budget nearly spent): A12 not started, its branch rebased.
 
 M57. **[2026-12-09, #199, Girsa's idle-exit rule (notes/PLAN-IDLE-LIMIT.md; #207, #210, #211, #215)]**
     * The reviewer's Board #37 A (the waits, at 95) and #38 A (keep-alives removed). Plan 234d325; the architect's
