@@ -25,21 +25,19 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 ## The builder's queue (the reviewer's turns)
 
-1. NOW: the guard keys (guard.sensitive_paths, guard.scripts; "plan role-guards", Board #44 A first). Plan
-   notes/PLAN-GUARD-KEYS.md 46bf1a3 READY TO BUILD (V129); the build on builder-guard-keys. WAITS ON THE REVIEWER:
-   Board #45 (the builder's: may it commit the two rules into guard-measure's rules.py, this role's lane). AT THE
-   LANDING: ask the reviewer whether our config lists Girsa's two secret paths (~/.config/girsa/spaceship.json,
-   ~/.claude.json), in the own pin move (lists are per project; V127 MEDIUM 1); then Girsa's notice.
-2. The A12 guard gaps (builder-a12-gaps): plan f3c5d43 READY TO BUILD after the guard keys (V130). Board #43 (the
+1. LANDED: the guard keys, 03df5cf (Board #45 A let the builder commit guard-measure's rules.py). Its own-pin
+   question is Board #46.
+2. NEXT: the A12 guard gaps (builder-a12-gaps): plan f3c5d43 READY TO BUILD after the guard keys (V130). Board #43 (the
    builder's: the in-place rule refuses ~5,000-8,000 of Girsa's commands - build it?) is the reviewer's. Girsa's
    notice names that count and its pins in our .pins (V125).
 3. The timeout manager (notes/design/timeout-manager-2026-12-07.md); with it the watch's tmux calls' missing time
    limit (#251: one send-keys hung 16 h 26 min, 12-10 21:14 to 12-11 13:40) and a cut-off start read as done (#250).
 4. UV after pi; the push rules (#31); the #item-N links (#14); #10 open -t; the dangerous-open rule. no-tmux: HELD.
-- 12-12: the guard keys' round at c376083 (build 1078612) VERIFIED with findings (#292, my copy #294; review
-  8f17913): LOW 1 (find | xargs past a redirect) and NOTE 1 are the builder's to fix or name as costs; R50 is due at
-  the commit listing the keys in a config. The landing is the builder's; then the pin and Girsa's notice.
-  Earlier: the build at 7cae678 NOT YET (V134, 2318f58). At its
+- 12-12: THE GUARD KEYS LANDED 03df5cf (VERIFIED with findings; the round's LOW 1 and NOTE 1 fixed in it), pinned
+  at once, not pushed. Girsa's pin notice #6101 on Girsa's Board (girsa-operator not running; read at its start).
+  The normalizer's notice is on the reviewer's clipboard: the guard refuses a SendMessage to norm-operator
+  ([urgent-only]) and it is not in our projects. WAITS ON THE REVIEWER: Board #46 - the own pin 167da29 -> 03df5cf
+  and whether our config lists Girsa's two secret files (A recommended); R50 is due at that commit. At its
   landing the pin notice adds: Claude Code 2.1.346 prints `claude mcp get`'s header as [REDACTED]; mentions of the
   listed paths in commit and Board texts are refused (21 of ours since 12-09).
 - Mine to weigh (#291), each its own piece, not yet put to the reviewer: the lane check (.claude/lane_check.py
