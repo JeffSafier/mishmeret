@@ -3,6 +3,35 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O12. The twelfth session, 2026-12-12 from 18:47 (the hooks' "Now:")
+
+- #291 (the verifier's copy of V134, guard keys NOT YET): two items handed to this role to weigh - the lane check
+  matches no surname alone (.claude/lane_check.py forbidden(); one passed at the builder's commit), and main's
+  handover and in-place rules let a write inside ( ... ) or $( ... ) through. Put to the reviewer in the pane, not
+  answered; in the state. #294 (round VERIFIED with findings) recorded.
+- THE REVIEWER'S "push" in this pane (20:37): fetched; scan PASS (19 paths, messages from a file); the range also
+  grepped by hand for a surname or first name (0 in added lines, 0 in messages), for #291's gap; pushed a5059ea, 46
+  commits, read back by fetch.
+- THE GUARD KEYS LANDED 03df5cf (the builder's); pinned at once. Girsa's pin notice #6101 on Girsa's Board
+  (girsa-operator then not running). The normalizer's notice: the guard refused a SendMessage to norm-operator
+  ([urgent-only]; the normalizer is not in our projects), so it went to the reviewer's clipboard - not confirmed
+  relayed. Board #46 asked (the own pin and listing the two files, A recommended); the builder's #47 asked the same
+  and withdrew it on #296.
+- #46 A: THE OWN PIN MOVE 6f1f06e (worktree ~/work/mishmeret-ownpin-03df5cf): mishmeret_commit -> 03df5cf and
+  guard.sensitive_paths. load at 03df5cf rc 0, at 167da29 rc 1; --tools rc 0; test_config 49 passed. #297 to the
+  verifier; #298 READY TO LAND (V136: R50 run, rule 45 38 newly refused on our record, 0 let through). The first
+  land.py land refused: main moved during the gate (the verifier's finish); the second LANDED cdb6b51, gates 363 and
+  363; pinned. The server restarted 47397 -> 27801 (/ and /api/board 200); worktree and branch removed. Roles told
+  #299-#301.
+- THE REVIEWER, 21:30, in this pane: "don't send messages that will start the roles", and "when open work is
+  complete finish". #299-#301 had gone already: the watch started mishmeret-verifier and mishmeret-builder on them
+  (both listed "started 11s ago"). Not stopped (not this role's sessions). Whether the rule stands beyond tonight is
+  asked in the report; until answered, no message to a finished role.
+- MISSES: d8385b3 committed the state at 6,013 bytes (over the brief's 6,000; the size read in the same command as
+  the commit); trimmed in 8a38f62. A `sed -i` on /dev/null typed by mistake failed and changed nothing.
+- MESSAGES SENT: #296 builder, #297 verifier, #299-#301 verifier, builder, architect (Board); #6101 girsa-operator
+  (Girsa's Board).
+
 ## O11. The eleventh session, 2026-12-10 from 17:50
 
 - Started with #226 open: girsa-operator's addendum to #196 M4 ("a `with` role must also be started by a message or
