@@ -13,7 +13,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
   - MEDIUM 1: [script] and the folder readers miss `( ... )` and `$( ... )`. MEDIUM 2: a test carries the reviewer's
     surname, which the lane check does not match alone. LOW 1-4, NOTE 1-2, NIT 1-3.
   - R50 not run at this commit (no config key listed, no pin moved): due at the commit that lists the keys.
-  - Sent after this review landed: the verdict to mishmeret-builder, a copy to mishmeret-operator.
+  - Sent after this review landed (2318f58): the verdict to mishmeret-builder, message #290; a copy to
+    mishmeret-operator, message #291 (with the lane check's surname gap and main's ( ... ) gap for it to weigh).
+    #289 marked done.
 - **V133.** 2026-12-11 18:24 - The finish (`/finish-and-exit`) of the session begun 2026-12-06 20:11.
   - The reviewer's own requests, read from the transcript:
     - The brief, followed through V01-V132: each check is in its V entry, verified as that entry says.
