@@ -4,6 +4,16 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V134.** 2026-12-12 18:43 - mishmeret-builder's message #289: the guard keys' build at 7cae678
+  (builder-guard-keys, on main 51f9dea), checked once: **NOT YET**. See notes/reviews/guard-keys-2026-12-12.md.
+  - The case, run through the hook's entry on a scratch HOME: main lets every form through; the build refuses and
+    passes each as planned. Suite 362 (361 on the archive copy, the demo's 7 on a clone). The builder's 32 + 2
+    mutations RED. Rule 45 on today's extracts: the first project 63 / 61 / 61, the builder's sets exactly; Mishmeret
+    29 / 23 / 31, its 8 plus 23 since 12-09 from this piece's own work; let through 0, faults 0.
+  - MEDIUM 1: [script] and the folder readers miss `( ... )` and `$( ... )`. MEDIUM 2: a test carries the reviewer's
+    surname, which the lane check does not match alone. LOW 1-4, NOTE 1-2, NIT 1-3.
+  - R50 not run at this commit (no config key listed, no pin moved): due at the commit that lists the keys.
+  - Sent after this review landed: the verdict to mishmeret-builder, a copy to mishmeret-operator.
 - **V133.** 2026-12-11 18:24 - The finish (`/finish-and-exit`) of the session begun 2026-12-06 20:11.
   - The reviewer's own requests, read from the transcript:
     - The brief, followed through V01-V132: each check is in its V entry, verified as that entry says.

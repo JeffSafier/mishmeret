@@ -4,7 +4,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V133 are on main. It lands them itself, with `land.py land mishmeret-verifier
+- This role's notes through V134 are on main. It lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The hold of 2026-12-03 is lifted: message #48, the reviewer's "Both review now" (the pi and uv plans), relayed by
   mishmeret-operator. The order, the reviewer's (#49): the check wrapper's round, the one live reader, pi, then uv.
@@ -35,10 +35,11 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    landed 27d4eaf and matched (V121-V122). REFERENCE's pi paragraph: landed 8b9e62c and
    matched (V123-V124). The guard keys' plan: READY TO BUILD at 46bf1a3 (V127,
    V129). The A12 plan: READY TO BUILD at f3c5d43 (V125-V130), built after the guard keys (#44 A).
-   The own ref hook: landed 4b76ab9, installed and matched (V131-V132). Next to come: the guard keys' build
-   (mishmeret-builder), then A12's. **Waiting on the reviewer:** Board #45 (may the builder commit the guard keys'
-   two rules into guard-measure's rules.py, the operator's lane?), unanswered at this finish; it holds that build's
-   handoff. V131 LOW 1's code half (the hook's missing-shim sentence) is the builder's, no turn set.
+   The own ref hook: landed 4b76ab9, installed and matched (V131-V132). The guard keys' build at 7cae678: NOT YET
+   (V134, notes/reviews/guard-keys-2026-12-12.md: MEDIUM 1-2, LOW 1-4). Its code round comes back here once: re-run
+   the suite, the mutations, rule 45 and the case probes on the round's final commit. Board #45 answered A
+   (2026-12-12 17:57). Then A12's build. V131 LOW 1's code half (the hook's missing-shim sentence) is the builder's,
+   no turn set.
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at `builder-no-tmux` 2aa21b8 (V14,
    notes/reviews/no-tmux-2026-12-02.md), the builder's revision c7d756d notes only, not re-checked. The reviewer did
    not approve the plan at 62d8d6d (Board #6: refine first). At 3b522c3 the builder has answered the reviewer's
@@ -54,18 +55,16 @@ piece 1 (V40-V43, 9fe9ef9).
 
 ## Scratch
 
-- Deleted at the finish of 2026-12-11 (V133), one command a path after a look: the whole scratchpad of the session
-  begun 2026-12-06 (V34-V132's copies, clones, suites, mutants, probes, extracts and logs, about 10 GB with
-  gb2/girsa). None was a worktree of a live repository. The reviews on main describe each probe and its results.
-- Kept: `fin/`, this finish's commit message and Board summary, disposable. A new session has a new scratchpad.
+- The session begun 2026-12-12 (V134): its scratchpad holds the guard keys' check - archive copies c1, c2, c4,
+  old, pnew, pv1, sv1; the clone cl; the probe project pp/ (a scratch HOME with dummy files, probe.py, cases*.json);
+  today's extracts ri/; rule 45's r45/ and cfg/; count.py, rows.py, the mutation outputs; mcphome/ (the `claude mcp`
+  measure). The round's re-check reuses pp/, ri/ and cfg/. Deleted at this session's finish, a path a command.
 
 ## How to resume
 
 - The start reads, then the inbox. Since the own pin is at bbb99fa (f1d863e), every message goes on the Board alone
   and the watch rings it; SendMessage carries only "URGENT: message #N" after a Board text beginning "URGENT:".
 - The watch starts this role while mishmeret-builder runs, and finishes it once the builder is down.
-- First: the inbox. Then a plan, a build or a round when one comes (Next 0a, 1, 2): the guard keys' build is
+- First: the inbox. Then a plan, a build or a round when one comes (Next 0a, 1, 2): the guard keys' code round is
   likely first.
-- The session begun 2026-12-06 finished 2026-12-11 (V133); nothing of its own runs.
-
-The session is ready to clear and exit.
+- The session begun 2026-12-12 is open, waiting on mishmeret-builder's round (V134).
