@@ -303,3 +303,62 @@ V134; LOW 4 is closed in part. The suite is at 363, all 40 mutations and pi's 2 
 builder's counts for the first project with no new let-through and no fault. The round's LOW 1 and NOTE 1 are the
 builder's to fix or to name as costs in REFERENCE and the plan; this round has come back once, so neither comes back
 here. Still due: R50 at the commit that lists the keys in a project's config.
+
+## Mishmeret's own pin move to 03df5cf (message #297: 6f1f06e), checked once
+
+mishmeret-operator's operator-ownpin-03df5cf at 6f1f06e, from main ecf5df0, on the reviewer's Board #46 A ("Move and
+list both"). Main has moved to 8a38f62 since, by the operator's state alone, and the move picks onto it cleanly.
+Copies: pin20/ (setup.sh: a scratch clone, main 8a38f62 with the move picked on, both pins from `git archive`, a
+scratch Board, the repository's ref hook installed as the live one is but pointed at the clone).
+
+The guard keys landed as 03df5cf with a fix of the round's LOW 1 and NOTE 1 (`git diff 1078612 03df5cf`: a redirect
+read as one of a command's words, then dropped, `_no_redirects`; XARGS_AFTER allows stages before xargs). The round
+had come back once, so the fix was not checked here as a round; the pin carries it, and the probes below run its forms.
+
+- The change is .claude/mishmeret.json alone, +3 -2: the pin 167da29 -> 03df5cf72b6a..., and `guard.sensitive_paths`
+  ["~/.claude.json", "~/.config/girsa/spaceship.json"] in the same commit. The second file does not exist yet (the
+  first project's swap); it is matched by its name, case-folded.
+- The pin folder ~/work/mishmeret/.pins/03df5cf... equals `git archive 03df5cf` (diff -r without .git and caches: 0
+  lines), and its worktree is clean.
+- config.load of the moved config (land.sh): rc 0 at 03df5cf, with both paths read back; rc 1 at 167da29, "guard:
+  unknown sensitive_paths". So the key must come with the pin, and it does. `role_guard.py --tools`: rc 0.
+- R50 (land.sh, MISHMERET_DIR and MISHMERET_BOARD_DIR the scratch's): a worktree at ecf5df0 (pin 167da29, no key)
+  committed a note under notes/reviews/ through its own land.py, rc 0, and landed it onto main carrying the move, rc
+  0; it came out on 03df5cf with the key. A second note landed through 03df5cf's land.py, rc 0. Each move of main
+  passed the scratch ref hook. (A first run put its notes outside the verifier's lane and was refused by the lane
+  check, rightly; the worktree was reset and run again.)
+- The case and the stand-ins through the moved config's hooks (hooks.py, the scratch clone, the real home folder: the
+  guard stats the files, nothing runs; the watch made to ring by a fresh rings.txt): refused [sensitive] 13 of 13 -
+  `cat ~/.claude.json` as a builder, the operator, and no role; the verifier's `python3 -c` opening it; the token's
+  file by `cat` and by Read; the first project's operator's key search in its own shape (`find ~ ... -print
+  2>/dev/null | xargs grep -l ... | head`); `grep -r Bearer 2>/dev/null ~/.config`; Read, Grep and Edit; `board.py send
+  --text` naming the file; `claude mcp get` as a builder. Passed: the operator's `claude mcp get`, `claude mcp list`,
+  `ls ~/.config/girsa`, a bare find, `board.py send --text-file`, `git status`, the inbox, a Read in the tree. And
+  `git push` [push], a routine SendMessage [urgent-only], the URGENT pointer to a scratch Board message passes, a
+  KEEPALIVE [keepalive], board_hook at a prompt and a tool call rc 0, the corner rc 0. The live board.jsonl: 1,850 rows
+  before and after.
+- The first project's pin 93798aa reads Mishmeret's config raw (config.other_project, never load()): other.py, on its
+  config pointed at the moved one, rc 0 (the Board folder, the five roles it accepts, Mishmeret's 4 roles).
+- THE BOARD'S SERVER, pid 47397 (port 8451, started 12-10 21:13:48), runs 167da29, whose load() keeps each file's text
+  from its first read (`_LOADED`): it neither fails nor sees the move until it restarts. The restart's code, pin
+  03df5cf on the moved config, run on a scratch Board and port (server.py): / and /api/board 200.
+- Rule 45 for the move (r45.sh: old = pin 167da29 with main 8a38f62's config, new = pin 03df5cf with 6f1f06e's;
+  Mishmeret's record extracted now, 15,570): newly refused 36 as a builder, 28 as the operator, 33 as the verifier,
+  38 as each; 0 newly let through, 0 faults. All 38 of each's are [sensitive]: builder 26, verifier 10, no role 2.
+  They are V135's 35 and 3 since: two of the builder's heredocs writing a message file that names ~/.claude.json, and
+  this role's own `ls` of the two files. Board #46 named 8 on the 12-09 record; the rest are this piece's own work,
+  the cost #46 named.
+- The suite on the scratch main carrying the move: 363 passed.
+
+NOTE 1 - restart the Board's server after the landing, as the operator plans; until then it shows the config as it
+read it on 12-10.
+
+NOTE 2 - every role takes the new guard when main takes the move, not when its worktree is rebased (#297 says the
+latter). A session's hooks read the config of the tree it started in: Claude Code's by `$CLAUDE_PROJECT_DIR`
+(.claude/settings.json), pi's by its `process.cwd()` (pi_guard.ts). Every Mishmeret session since 12-02 started in the
+main clone: the transcripts' folders (the main clone's last written 12-12 21:10; mishmeret-builder's and
+mishmeret-verifier's own last 12-02) and pi's one sessions folder, the main clone's. The worktrees (builder a563575,
+architect a710441, verifier c6216a0) name 167da29 until rebased; that governs their own land.py runs, which R50 shows
+work across the move.
+
+**Verdict: READY TO LAND.** I match the landing when it is reported.

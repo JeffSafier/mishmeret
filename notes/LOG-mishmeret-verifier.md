@@ -4,6 +4,17 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V136.** 2026-12-12 21:14 - mishmeret-operator's message #297: Mishmeret's own pin 167da29 -> 03df5cf with
+  `guard.sensitive_paths` listing the two files (operator-ownpin-03df5cf 6f1f06e; Board #46 A): **READY TO LAND**.
+  See "Mishmeret's own pin move to 03df5cf" in notes/reviews/guard-keys-2026-12-12.md.
+  - One config commit; the pin folder equals the archive; loads rc 0 at 03df5cf and rc 1 at 167da29; --tools rc 0.
+  - R50 (the one V134 and V135 left due): a worktree at ecf5df0 landed through its own land.py onto the move, rc 0, and
+    again through 03df5cf's, rc 0, through a scratch ref hook.
+  - The case through the moved hooks: 13 of 13 refused [sensitive], the passes and stand-ins as expected; the first
+    project's pin reads the config raw; the server under the new pin 200. Rule 45 for the move: 38 newly refused as
+    each, all [sensitive], 0 let through, 0 faults. Suite 363.
+  - NOTE 1: restart the server after the landing. NOTE 2: every role takes the guard when main takes the move (the
+    sessions start in the main clone), not at its worktree's rebase. Scratch: pin20/.
 - **V135.** 2026-12-12 20:00 - mishmeret-builder's message #292: the guard keys' code round at c376083 (the build
   1078612, on main d87f902), checked once: **VERIFIED with findings**. See notes/reviews/guard-keys-2026-12-12.md,
   its round section.
