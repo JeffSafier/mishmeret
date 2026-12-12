@@ -55,16 +55,6 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - Pins: a new head pinned at once; a prune keeps every pin a config names - each project's main clone AND each
   worktree's (#282) - the heads past origin, those in notices.
 
-## Done this session (O11, 2026-12-10 17:50 to 2026-12-11 18:24)
-
-- Girsa's #226 routed and answered (#227, #229, #6055, #6060). Three pushes: 61a90fe, 2b1c430 (#41 A), a782121.
-- #199 landed; Girsa's pin notice (#6094); the own pin moved to 167da29 (27d4eaf); the server restarted.
-- The status report (Board Q&A #4). Four short-named pins renamed to the full sha; the brief says so.
-- The watch freed on the reviewer's "yes" (pid 47796, a hung tmux send-keys); its faults to the builder (#251).
-- The guard keys and #152/#170 explained; the builder's turns sent (#245, #253); Girsa told (#6095).
-- The ref hook installed here (#262, Board #42 A, 4b76ab9).
-- Disposable: this session's scratchpad (every draft is on the Board or in a commit). Nothing of an earlier day.
-
 ## Next
 
 1. First: the start reads; `git rev-list --count origin/main..main` (37 at the finish, fetched); the inbox (0 open).
