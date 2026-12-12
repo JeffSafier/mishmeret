@@ -1363,11 +1363,15 @@ def test_a_sensitive_path_is_closed_to_every_session_by_the_file_whatever_its_sp
                 "cat \"$HOME\"/.claude.json", "cat \"${HOME}\"/.config/girsa/spaceship.json",  # MEDIUM 1; LOW 1, one
                 "cat ~/\".claude.json\"", "find ~/.config -type f | xargs cat",                # word; LOW 4, xargs
                 "find ~ -maxdepth 3 -name '*.json' | xargs -0 grep -l Bearer"]
+    refused += ["find ~/.config -type f 2>/dev/null | xargs cat", "find ~/.config -type f -print | sort | xargs cat",
+                "grep -r Bearer 2>/dev/null ~/.config", "grep -r Bearer > /tmp/o ~/.config",   # the V134 round's
+                "tar czf /tmp/x.tgz 2>/dev/null ~/.config", "grep -r '>' ~/.config"]          # LOW 1, NOTE 1
     fine = ["cd ~ && python3 - <<'EOF'\nimport re\nprint(re.findall(r'.*', 'x'), '.[!.]*')\nEOF",   # rule 45: an
             "cd ~ && python3 -c \"import re; re.match('.**', 'x')\"", "cd ~ && echo '.*'",      # interpreter's text,
             "cd ~ && cat <<'EOF' > /tmp/n.md\nany dotfile: .[!.]* or .*\nEOF",          # a heredoc's words,
             "grep -rIl -e \"$HOME\" -e placeholder " + w,               # and an option's argument, no path (rule 45)
             "find " + w + " -type f | xargs cat", "(grep -r x " + w + ")", "x=$(cat \"$HOME\"/notes.md)",
+            "find ~/.config -name x.json || xargs cat", "grep -r x 2>/dev/null " + w,
             "cd ~ && for D in \"$X\"/r/*/; do for f in \"$D\".[!.]*; do echo \"$f\"; done; done",   # one word, unread
             "ls ~/.config/girsa", "ls -la ~", "find ~/.config -name '*.json'", "cat ~/.config/other/x.json",
             "grep Bearer notes.md", "cat claude.json", "cat $UNSET_NAME/.claude.json", "grep -r x " + w,
@@ -1465,7 +1469,8 @@ def test_a_listed_script_is_run_by_its_roles_alone_by_any_name_for_it(tmp_path, 
                f"python3 {root}/s", "timeout 9 python3 tools/x.py", "bash -c 'python3 tools/x.py'", "python3 TOOLS/X.py",
                "env A=1 python3.12 tools/x.py", "(python3 tools/x.py)", "(cd tools; python3 x.py)",   # V134 MEDIUM 1
                "x=$(python3 tools/x.py)", "echo \"$(python3 tools/x.py)\"", "echo `python3 tools/x.py`",
-               "python3 -Wignore::DeprecationWarning tools/x.py", "python3 -Xpycache_prefix=/tmp tools/x.py"]  # NOTE 2
+               "python3 -Wignore::DeprecationWarning tools/x.py", "python3 -Xpycache_prefix=/tmp tools/x.py",  # NOTE 2
+               "python3 2>/dev/null tools/x.py", "python3 tools/x.py 2>&1 | tail -3"]     # a redirect, the round's
     fine = ["cat tools/x.py", "python3 tools/y.py", "python3 -c 'import tools.x'", "python3 -m pytest", "git add tools/x.py",
             "ls tools"]
     for cmd in refused:

@@ -1610,13 +1610,15 @@ QUOTED_WORD = re.compile(r"""(?<![^\s;&|()<>=])(?=[^\s;&|()<>]*["'])""" + WORD) 
 # a command's words are shell words, so a subshell's `)` ends them (`(python3 tools/x.py)`); each pattern is a lookahead,
 # so a `$( )` inside another command's words is read too (`x=$(python3 tools/x.py)`, `echo $(grep -r t ~/.config)`) -
 # mishmeret-verifier's V134 MEDIUM 1
-ARGS = r"((?:[ \t]+" + WORD + r")*)"
+# a redirect is one of them too, read and then dropped (`_no_redirects`): `grep -r t 2>/dev/null ~/.config` (V134 round)
+ARGS = r"((?:[ \t]+(?:" + REDIRECT.pattern + r"[ \t]*)?" + WORD + r")*)"
 READS_UNDER = re.compile("(?=" + BOUNDARY + "(" + PREFIX + r")(?:\S*/)?(e?grep|fgrep|rg|cp|rsync|tar|zip|ditto|find)"
                          r"(?![^\s;&|()<>])" + ARGS + ")", re.M)
 CLAUDE_MCP = re.compile("(?=" + BOUNDARY + "(" + PREFIX + r")(?:\S*/)?claude\s+mcp\s+(get|add-json|add)(?![^\s;&|()<>])"
                         + ARGS + ")", re.M)
 RUNS = re.compile("(?=" + BOUNDARY + "(" + PREFIX + r")(" + WORD + ")" + ARGS + ")", re.M)
-XARGS_AFTER = re.compile(r"[ \t]*\|[ \t]*(?:\S*/)?xargs(?![^\s;&|()<>])")      # `find D | xargs cat` reads under D
+# `find D | xargs cat` reads under D, and with stages between: `find D -print | sort | xargs cat` (V134 round, LOW 1)
+XARGS_AFTER = re.compile(r"(?:[ \t]*\|(?!\|)[^|;&\n]*)*?[ \t]*\|(?!\|)[ \t]*(?:\S*/)?xargs(?![^\s;&|()<>])")
 GREP_ARGS = {"-e", "-f", "-m", "-A", "-B", "-C", "-g", "-t", "-T", "--regexp", "--file", "--max-count", "--glob",
              "--type", "--type-not", "--include", "--exclude", "--exclude-dir", "--context", "--after-context",
              "--before-context"}
@@ -1729,7 +1731,7 @@ def sensitive_refusal(command, cwd, role=None, listed=None):
                         "`board.py send --text-file FILE`)")
     for m in READS_UNDER.finditer(masked):
         prog = m.group(2)
-        words = [_expand(w, command[:m.start(3)]) for w in _split(command[m.start(3):m.end(3)])]
+        words = [_expand(w, command[:m.start(3)]) for w in _no_redirects(command, masked, m.start(3), m.end(3))]
         letters = set("".join(w[1:] for w in words if w.startswith("-") and not w.startswith("--")))
         longs = {w.split("=")[0] for w in words if w.startswith("--")}
         deep = (prog in ("rg", "tar", "ditto")
@@ -1766,6 +1768,15 @@ def sensitive_refusal(command, cwd, role=None, listed=None):
     return None
 
 
+def _no_redirects(command, masked, start, end):
+    """`command[start:end]`'s words as the shell gives them, its redirects taken out (`2>/dev/null`, `> /tmp/o`) - found
+    in the masked text, so a `>` inside quotes is a word's."""
+    s = list(command[start:end])
+    for r in re.finditer(r"(?<!\S)" + REDIRECT.pattern + r"[ \t]*" + WORD, masked[start:end]):
+        s[r.start():r.end()] = " " * (r.end() - r.start())
+    return _split("".join(s))
+
+
 def _py_script(words):
     """What python (or a shell) runs from its words: ("path", word), ("module", name), or None (-c, or nothing)."""
     i = 0
@@ -1787,7 +1798,7 @@ def _runs(command, cwd):
     """Each file a command runs as a program or a script, a module as its file in the folder it runs in."""
     masked, out = mask(command), []
     for m in RUNS.finditer(masked):
-        prog, words = _word(command[m.start(2):m.end(2)]), _split(command[m.start(3):m.end(3)])
+        prog, words = _word(command[m.start(2):m.end(2)]), _no_redirects(command, masked, m.start(3), m.end(3))
         base = os.path.basename(prog)
         if base == "uv":
             if words[:1] != ["run"]:

@@ -60,6 +60,17 @@ through - wezterm-live and tmux-live refusals of commands running scripts in a s
 side ran (12-11). Main's guard run again on 12-12 lets the same rows through (drift 15 / 15 / 4, read in
 r45/drift-*.txt); against it, the round newly refuses 8 / 8 / 8 and lets through 0, faults 0.
 
+THE ROUND'S VERDICT (V134's round, #293): VERIFIED with findings, neither coming back. LOW 1, `find D 2>/dev/null |
+xargs cat` and `find D -print | sort | xargs cat` passed (the record: 24 of the first project's 41 find-into-xargs
+commands not read); NOTE 1, a folder after a redirect (`grep -r t 2>/dev/null ~/.config`) passed. One cause: a
+command's words stopped at a redirect. Fixed: a redirect is read as one of its words and dropped (`_no_redirects`, the
+guard's own REDIRECT), and stages may stand between find and xargs (w1-w3; 43 rows RED). FOUND at this fix: a second
+`REDIRECT` defined here had replaced the guard's own for the hand-over, in-place and foreign rules - three of their
+tests failed in the whole suite, none in the mutation runs, which select this piece's tests alone; the guard's own is
+reused. Rule 45 run with both sides together (V134's advice: no drift), 12-12: Mishmeret 8 / 8 / 8 newly refused, the first
+project 64 / 62 / 62 - the one row more than above the operator's search for API keys, `find ~ -maxdepth 3 ... |
+xargs grep -l <key prefixes>`, which reads both listed files (V134 LOW 4's record row) - 0 let through, 0 faults.
+
 THE LIMIT, said in the plan as in README's "Limits": the guard reads a command's words. A role's own script that
 opens the file passes; so does the script run by a name the rule does not read (copied, imported, `runpy`). Every
 session runs as one user, so this stops a mistaken read, not a determined one.

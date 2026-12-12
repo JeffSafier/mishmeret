@@ -10,12 +10,16 @@ M58. **[2026-12-11, #245, the guard keys (notes/PLAN-GUARD-KEYS.md; #246, #261, 
       rule. The file tools refused 0 on the record; no Grep or Glob of either path.
     * FOUND by rule 45: a glob word was expanded inside quotes and heredocs (`.*` in Python matched the home folder's
       dotfiles), grep's `-e "$HOME"` was read as a path, and `"$D".[!.]*` as a glob of its own - 36 false refusals on
-      the first project, fixed (s14-s16). 8 prose rows left, named as a cost: no finder written; A12 writes it.
+      the first project, fixed (s14-s16). 9 prose rows left (V134 NIT 3), named as a cost: no finder written; A12 writes it.
     * rules.py, the operator's lane: the reviewer's Board #45 A, "Yes" (2026-12-12), carried as `--because`.
     * V134 NOT YET (#290): `( )` and `$( )` hid a script and a folder reader (MEDIUM 1); a test case held a person's
       name copied from the record (MEDIUM 2) - the lane check reads no surname alone, so a case copied from a record
       is read for names before it is committed; the build commit was made again without it, never landed. LOWs 1-4,
       NOTEs 1-2, NITs 1-3 fixed or answered in the plan's THE CODE ROUND. 40 rows RED, pi's 2.
+    * The round VERIFIED with findings (#293): a redirect, or stages before xargs, hid a folder reader - fixed. FOUND
+      then: a constant named like one already in role_guard.py (`REDIRECT`) replaced it for three other rules; the
+      mutation run, selecting this piece's tests, could not see it - the whole suite did. A module-level name is
+      grepped for before it is defined.
 
 M57. **[2026-12-09, #199, Girsa's idle-exit rule (notes/PLAN-IDLE-LIMIT.md; #207, #210, #211, #215)]**
     * The reviewer's Board #37 A (the waits, at 95) and #38 A (keep-alives removed). Plan 234d325; the architect's

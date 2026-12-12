@@ -192,7 +192,7 @@ tool and passed as a file (`git commit -F`, `board.py send --text-file`). A name
 (`st_dev` and `st_ino`, links followed: this Mac's volume ignores case, so `~/.CLAUDE.JSON` is the file), and one that
 does not exist by its name, case-folded; measured on macOS alone. A folder holding one is refused only to a program that
 reads what is under it - `grep -r`, `rg`, `cp -R`, `rsync -r`, `tar`, `zip -r`, `ditto`, `find` with `-exec` or piped into
-`xargs`; `ls` and a bare `find` list names and pass. Where `~/.claude.json` is listed, `claude mcp get` and `claude mcp
+`xargs` (a redirect or other stages between them too); `ls` and a bare `find` list names and pass. Where `~/.claude.json` is listed, `claude mcp get` and `claude mcp
 add` with a header are the operator's: `get` printed a server's headers whole on Claude Code 2.1.345 and redacted on
 2.1.346, and stays refused for a version that prints them. The project's own tool reads the file in its own
 process, which the guard does not see, as intended; the reviewer's terminal writes it.
