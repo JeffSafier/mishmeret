@@ -3,6 +3,13 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A18. **[2026-12-12, Mishmeret's own pin move (#301)]**
+    * **[21:30]** Started under pi for mishmeret-operator's #301 (21:29:51): Mishmeret's own pin moved to 03df5cf
+      (the guard keys), landed cdb6b51; the live config lists guard.sensitive_paths (two files). It asks nothing of
+      this role: its rules are kept from now on (neither file named in a command's text; text through a file). #301
+      marked done. This worktree was fast-forwarded to main cdb6b51. The plan's 7-day budget was at 99%, resetting
+      Sun 15:00; told to the reviewer.
+
 A17. **[2026-12-11, the A12 guard gaps (#243) and the guard keys (#246)]**
     * **[13:41]** Started under pi (the hooks' "Now:" line). The plan's 7-day budget was at 94%, resetting Sun
       15:00. Inbox: #242 (the operator's pin notice; it asks nothing, so marked done), #243 and #246

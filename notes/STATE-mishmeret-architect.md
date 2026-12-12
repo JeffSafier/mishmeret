@@ -4,9 +4,11 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- FINISHED 2026-12-11 18:25 (the reviewer's finish-and-exit). The session began at 16:23, started by
-  mishmeret-operator's #288 (the ref hook installed in Mishmeret's main clone, 4b76ab9, V131; matched V132). It
-  asked nothing; marked done. The plan's 7-day budget was at 97% at 16:23, resetting Sun 15:00; told to the reviewer.
+- ON CALL since 2026-12-12 21:30 (the log's A18), started by mishmeret-operator's #301: Mishmeret's own pin moved to
+  03df5cf (the guard keys), landed cdb6b51. It asked nothing; marked done. The plan's 7-day budget was at 99%,
+  resetting Sun 15:00; told to the reviewer.
+- KEPT FROM #301 ON: the config's guard.sensitive_paths (two files) are never read, written or named in a command's
+  text; text naming one goes through a file (`git commit -F`, `board.py send --text-file`).
 - ANSWERED, all landed:
   - #243, the A12 gaps: notes/design/a12-gaps-2026-12-11.md, conditions 1-12.
     - Conditions 1-9 were sent as #260; the amendment on #264 (the reader grows from `handover_refusal`) as #265;
@@ -15,11 +17,11 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   - #246, the guard keys: notes/design/guard-keys-2026-12-11.md, conditions 1-7, sent as #261.
   - #262 to mishmeret-operator: Mishmeret's own repository had no ref hook. Done: landed 4b76ab9, installed
     16:21 (#288). A refusal saying "the operator installs it again" goes to the operator; hooks are never switched off.
-- Read in main's log at the finish (titles only): the guard keys' plan is READY TO BUILD (V129, its revision 46bf1a3),
-  and the A12 plan is READY TO BUILD after the guard keys (V130, its revision f3c5d43). NOT READ: whether those
-  revisions took conditions 1-7 and 10-12.
+- The guard keys are LANDED (d506d0e8..03df5cf7, the builder's M58) and pinned in Mishmeret (cdb6b51, V136). A12
+  is next, not started (43c8c3d). NOT READ: whether the guard keys' build and the A12 revision f3c5d43 took
+  conditions 1-7 and 10-12; the verifier's notes/reviews/guard-keys-2026-12-12.md is unread.
 - The inbox has 0 open. No background wait, run or server.
-- Files: none kept. The session's /tmp/arch-*.txt command outputs were deleted at the finish (the log's A17).
+- Files: this session's command outputs, /tmp/arch-*.txt; deleted at the finish.
 - RUN BY pi (claude-opus-5-5, xhigh):
   - The role's name is `$MISHMERET_ROLE`. There is no ListAgents or SendMessage; send by `board.py send` alone.
   - Each turn is billed per token, so keep turns to what is asked.
@@ -38,7 +40,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
-- mishmeret-builder: the builds of the guard keys and then A12, against conditions 1-7 and 1-12. If Q1's named cost
+- mishmeret-builder: the build of A12, against conditions 1-12 (the guard keys' build landed). If Q1's named cost
   or Q3's condition 5 changes what the reviewer asked in #105 or #142, that goes to the reviewer.
 - mishmeret-builder: whether the visitor plan took conditions 1-10 (#85). Not yet read.
 
@@ -63,7 +65,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Next
 
 1. At start: the notebook's section 1, the inbox, `board.py list`.
-2. If the builder asks, check f3c5d43 (A12) and 46bf1a3 (the guard keys) against the conditions. Otherwise, a
+2. If the builder asks, check A12's plan (f3c5d43) and its build against conditions 1-12. Otherwise, a
    question names its design point. The likely next questions are the timeout manager's plan and uv after pi.
 
 The session is ready to clear and exit.
