@@ -3,6 +3,20 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
+M58. **[2026-12-11, #245, the guard keys (notes/PLAN-GUARD-KEYS.md; #246, #261, Board #44 A)]**
+    * The reviewer's "plan role-guards" (#245); the architect's Q1-Q5 agreed with conditions 1-7 (#261); V129 READY TO
+      BUILD; Board #44 A put this piece before A12.
+    * MEASURED: `claude mcp get` prints a server's header whole, `list` none, `add` redacted - `list` left out of the
+      rule. The file tools refused 0 on the record; no Grep or Glob of either path.
+    * FOUND by rule 45: a glob word was expanded inside quotes and heredocs (`.*` in Python matched the home folder's
+      dotfiles), grep's `-e "$HOME"` was read as a path, and `"$D".[!.]*` as a glob of its own - 36 false refusals on
+      the first project, fixed (s14-s16). 8 prose rows left, named as a cost: no finder written; A12 writes it.
+    * rules.py, the operator's lane: the reviewer's Board #45 A, "Yes" (2026-12-12), carried as `--because`.
+    * V134 NOT YET (#290): `( )` and `$( )` hid a script and a folder reader (MEDIUM 1); a test case held a person's
+      name copied from the record (MEDIUM 2) - the lane check reads no surname alone, so a case copied from a record
+      is read for names before it is committed; the build commit was made again without it, never landed. LOWs 1-4,
+      NOTEs 1-2, NITs 1-3 fixed or answered in the plan's THE CODE ROUND. 40 rows RED, pi's 2.
+
 M57. **[2026-12-09, #199, Girsa's idle-exit rule (notes/PLAN-IDLE-LIMIT.md; #207, #210, #211, #215)]**
     * The reviewer's Board #37 A (the waits, at 95) and #38 A (keep-alives removed). Plan 234d325; the architect's
       #210 asked the architect's percentile in this commit - the pinned config.py refuses the key, so 7200 here and

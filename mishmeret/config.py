@@ -57,7 +57,9 @@ FIELDS = {
                                 # role changes in any tree (`foreign`), the remotes never pushed to, the checks whose
                                 # status decides a commit, the pre-commit hook's own path, the refs only their owner
                                 # moves (`refs`, OPTIONAL: {ref glob: role}), the hand-over folders whose files and
-                                # folders no role changes (`handover`, OPTIONAL: ["~/Downloads"])
+                                # folders no role changes (`handover`, OPTIONAL: ["~/Downloads"]), the paths no session
+                                # reads (`sensitive_paths`, OPTIONAL: ["~/.config/x/token.json"]), the scripts only
+                                # their roles run (`scripts`, OPTIONAL: {"tools/x.py": [role, ...]})
     "land": dict,               # land: the role whose code landing names a plan, the verifier a round goes back to, the
                                 # lane check it runs, the live ledger, what a review server loads, the gate's lists
     "budget": dict,             # board, statusline: the plan window's percent at which each session is told once
@@ -68,7 +70,8 @@ FIELDS = {
                                 # Mishmeret's own mem when absent (notes/PLAN-FAVICON.md)
 }
 GUARD = {"homes": str, "fallback_roots": list, "trees": list, "foreign": list, "retired_remotes": list, "checks": list,
-         "precommit": str, "refs": dict, "main": str, "tools": dict, "handover": list}
+         "precommit": str, "refs": dict, "main": str, "tools": dict, "handover": list, "sensitive_paths": list,
+         "scripts": dict}
 LAND = {"planned": str, "verifier": str, "lane_check": str, "ledger": str, "server": dict, "gate_sets": dict,
         "gate_env": dict, "hand_run": dict}
 SERVER = {"entry": str, "folders": list, "page": str}
@@ -91,7 +94,7 @@ DRAWN = ("short", "colour", "page_light", "page_dark", "corner", "tmux")
 OPTIONAL = {"python", "drafts", "guard.homes", "guard.precommit", "guard.foreign", "land.ledger", "land.server",
             "night.finish_command", "night.finish_exit_command", "night.finish_pause", "expiring", "roles.runner", "guard.refs",
             "roles.worktrees", "roles.on_call", "guard.main", "guard.tools", "claude_projects", "guard.fallback_roots",
-            "guard.trees", "projects", "favicon", "guard.handover",
+            "guard.trees", "projects", "favicon", "guard.handover", "guard.sensitive_paths", "guard.scripts",
             "guard.retired_remotes", "guard.checks", "terminal", *(f for fields in PARTS.values() for f in fields),
             *("roles." + k for k in DRAWN)}
 # WHAT EXPIRES (notes/PLAN-EXPIRING.md): each item's keys, and each source's kind with the kinds of its value -
@@ -321,6 +324,15 @@ def load(p=None):
         if not (isinstance(owners, list) and owners
                 and (owners == ["*"] or set(owners) <= {r["name"] for r in cfg["roles"]})):
             raise ConfigError(f"{p}: guard.tools gives {pattern!r} to {owners!r}: a list of the roles, or [\"*\"]")
+    # THE GUARD KEYS (notes/PLAN-GUARD-KEYS.md): a secret is a path, a script a path from the repository's root with no
+    # `..` (mishmeret-architect's condition 7), run by roles of this config
+    if not all(isinstance(s, str) and s for s in cfg["guard"].get("sensitive_paths", [])):
+        raise ConfigError(f"{p}: guard.sensitive_paths must be a list of paths")
+    for script, owners in cfg["guard"].get("scripts", {}).items():
+        if (not script or os.path.isabs(script) or script.startswith("~") or ".." in script.replace("\\", "/").split("/")
+                or not (isinstance(owners, list) and owners and set(owners) <= {r["name"] for r in cfg["roles"]})):
+            raise ConfigError(f"{p}: guard.scripts gives {script!r} to {owners!r}: a path from the repository's root, "
+                              "with no `..`, and a list of the roles")
     for i, r in enumerate(cfg["roles"]):
         if not all(isinstance(w, str) and w for w in r.get("worktrees", [])):
             raise ConfigError(f"{p}: roles[{i}].worktrees must be a list of paths")

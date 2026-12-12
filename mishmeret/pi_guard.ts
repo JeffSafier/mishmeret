@@ -13,8 +13,10 @@
 //   new text (its LOW 1 - the time rule reads them). Exit 0 runs the call; anything else - a refusal, a fault, a
 //   timeout, no hook - blocks it with the guard's words. This call is fixed: no option, no setting turns it off
 //   (mishmeret-architect's condition 5).
-// - `read` passes by name, as Claude Code's hook lets Read through; any other tool is blocked, its name in the reason
-//   (girsa-architect's Q3: a later pi's tool, or another extension's that writes) - pi's own MCP tools among them.
+// - `read` goes to the guard as Read with its path, as Claude Code's hook sees Read (the guard keys' sensitive paths:
+//   notes/PLAN-GUARD-KEYS.md, mishmeret-architect's condition 11), `~` read as the home folder in every path; any other
+//   tool is blocked, its name in the reason (girsa-architect's Q3: a later pi's tool, or another extension's that
+//   writes) - pi's own MCP tools among them.
 // - bash is pi's own, with CLAUDE_CODE_AGENT (the role) put in each call's environment after the inherited one
 //   (Q2), every argument of execute passed through - pi's ctx among them (girsa-verifier's NOTE 1: with four,
 //   the call lost PI_SESSION_ID and the session's cwd).
@@ -37,12 +39,12 @@
 //   ctx.shutdown()), else "busy" or "words", or "stale" for another session's. Never held: the scripts decide when.
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, realpathSync, renameSync, unlinkSync, writeFileSync } from "node:fs";
+import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { createBashTool } from "@earendil-works/pi-coding-agent";
 
 const PROJECT = process.cwd();
 const HOOK = join(PROJECT, ".claude", "hooks", "role_guard.py");
-const PASS = new Set(["read"]);
 const EVENTS = ["PostToolUse", "UserPromptSubmit", "SessionStart", "SessionEnd", "Stop"];
 const NAMES: Record<string, string> = { bash: "Bash", write: "Write", edit: "Edit", read: "Read" };
 const TICK = 500;
@@ -57,7 +59,9 @@ function judged(event: object): string | null {
 
 function events(name: string, input: any, cwd: string): object[] | null {
   if (name === "bash") return [{ tool_name: "Bash", tool_input: { command: input.command } }];
-  const file_path = resolve(cwd, input.path ?? "");
+  const given = String(input.path ?? "");
+  const file_path = resolve(cwd, given === "~" || given.startsWith("~/") ? homedir() + given.slice(1) : given);
+  if (name === "read") return [{ tool_name: "Read", tool_input: { file_path } }];
   if (name === "write") return [{ tool_name: "Write", tool_input: { file_path, content: input.content ?? "" } }];
   if (name === "edit") {
     const edits = Array.isArray(input.edits) ? input.edits : [{ oldText: input.oldText, newText: input.newText }];
@@ -128,7 +132,6 @@ export default function (pi: any) {
   pi.registerTool({ ...bash, execute: (...args: any[]) => (bash.execute as any)(...args) });
   pi.on("tool_call", async (event: any, ctx: any) => {
     try {
-      if (PASS.has(event.toolName)) return;
       const each = events(event.toolName, event.input || {}, ctx.cwd);
       if (each === null) {
         return { block: true, reason: `refused by the role guard's pi extension: \`${event.toolName}\` is a tool it ` +

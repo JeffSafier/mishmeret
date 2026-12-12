@@ -8,9 +8,7 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
   from them: pi piece 1's V47 NIT 1, NOTE 2, NOTE 3; Board #25's NOTE 1; V55 NOTE 3's wrappers; time-corners' NOTE 1
   and item 7's week-after measure (about 2026-12-14); #79 wezterm unmeasured live.
 - #96 the time check reads every Board message file: LANDED f3169e8e..6c6ac803 (V89, V92 matched; M51).
-- #66 ~/Downloads (`guard.handover`; Board #34 A): LANDED a276aa18..ed3b0206 (V94, round V95; M52). Its key goes
-  into each project's config IN the pin-move commit (an older config.py refuses it): told mishmeret-operator (#120),
-  with Girsa's notice; V94 NOTE 2 checked at that move.
+- #66 ~/Downloads (`guard.handover`): LANDED a276aa18..ed3b0206 (V94, V95; M52); its key in each pin-move commit.
 - The watch faults and one doorbell (#105, #117, #123-#126): LANDED 4919cc80..82434436 (V103, round V104; M53).
   Pinned at bbb99fa (f1d863e). Open: the two history-link clicks; girsa-ui-steward's shots.
 - #160 / V105 LOW 1, the refusal's taught command (the stand-in by its place, by layout): LANDED 6a6c34b6..c244ca0e
@@ -27,17 +25,20 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## Next, in order (the operator's #105, #109, on the reviewer's word)
 
-1. The A12 guard gaps: PLANNED, notes/PLAN-A12-GAPS.md 8888ab4 on `builder-a12-gaps`; Q1-Q3 at the architect (#243).
-2. The guard keys (the reviewer's "plan role-guards", #245): PLANNED, notes/PLAN-GUARD-KEYS.md c2321a1 on
-   `builder-guard-keys`; Q1-Q5 at the architect (#246). Which builds first: ask when both are answered.
+1. The guard keys (the reviewer's "plan role-guards", #245; Board #44 A: first): BUILDING on `builder-guard-keys`,
+   V129 READY TO BUILD; rules.py (operator's lane) on the reviewer's Board #45 A; rule 45 in scratch gk/.
+2. The A12 guard gaps: V130 READY TO BUILD (f3c5d43 on `builder-a12-gaps`; #43 A, (c) at its cost); after 1, calling
+   its interpreter-text finder.
 3. The timeout manager (notes/design/timeout-manager-2026-12-07.md, conditions 1-14). Its case: the watch stalled
    16 h on one `tmux send-keys` (12-10 21:14, #244); V122 (#249, kept open): a start cut off mid-way logs "started"
    (agents.sh:309 on rc 0) - a killed call must give non-zero and its own line.
+   - Later, turn not set: V131 LOW 1 (#284, held here) - ref_hook.py's HOOK shell refuses every transaction when the
+     main clone's shim is missing, before the refs/ filter: a revert or checkout to before the shim locks every ref.
 4. UV after pi (review 93b5829 NOT READY, MEDIUM 1-3; #21 A; its item 3 meets #102 at project_python()). Then the
    push skills (#31), the `#item-N` links (#14), #10 open -t, the dangerous-open rule.
 - To-do, turn not set: #107 + #111 - setup_project.py's starter brief and state per role kind, and a kept guard hook
   narrower than `*` said, never "as it is"; #123 joined (the reviewer's "y"): setup_project.py offers the board
-  part and copies the board.py, board_server.py stand-ins (its fault landed with the watch faults). girsa-architect's audit findings 2, 4, 5 (M31).
+  part and copies the board stand-ins. girsa-architect's audit findings 2, 4, 5 (M31).
 
 ## Waiting on the reviewer's own word
 
@@ -46,8 +47,8 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## The scratch
 
-- This session's (`/private/tmp/claude-501/s/923687512282/scratchpad/`): DISPOSABLE, but f86/ui-answer-5888.txt
-  (girsa-ui-steward's answers for #117) goes into the plan.
+- This session's (`/private/tmp/claude-501/s/923687512282/scratchpad/`): wf/gk/ the guard keys' measures; wf/a12/
+  bound.py (A12's (c) count).
 - The 12-01 session's (`.../69619e2c-.../scratchpad/`): KEPT se/, gaps/, probe/, mut7/run.py, r45s5/, bg/.
 - .pins was pruned to 9 (#109): an old pin is made in a copy, never in .pins.
 

@@ -4,9 +4,10 @@ reads check()'s own calls and fails when a rule is in neither RULES nor LEFT_OUT
 import inspect
 
 RULES = ("refusal", "tmux_refusal", "copy_refusal", "inplace_refusal", "handover_refusal", "check_status_refusal",
-         "piped_check_refusal")
+         "piped_check_refusal", "sensitive_refusal", "script_refusal")
 # what check() also calls, and why a measure leaves it out
 LEFT_OUT = {"time_refusal": "judged against the clock - the same code on both sides of rule 45",
+            "sensitive_tool_refusal": "the file tools', Grep's and Glob's, not a command's - counted from the transcripts",
             "pin_refusal": "the file tools', not a command's", "edit_refusal": "the file tools', not a command's",
             "content_refusal": "the file tools', not a command's (a command's is handover_refusal's)",
             "tool_refusal": "the tool's name and the role, not a command's - its own measure, every call by tool",
@@ -26,6 +27,8 @@ def judge(rg, role, command, cwd, read, fakes=None):
         more = {k: v for k, v in fakes.items() if k in takes}
         if "read" in takes:
             more["read"] = read
+        if "role" in takes and name != "refusal":       # the guard keys' rules: the role after the command
+            more["role"] = role
         why = rule(role, command, cwd, **more) if name == "refusal" else rule(command, cwd, **more)
         if why:
             return why

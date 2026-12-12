@@ -42,7 +42,8 @@ def sample():
                   "main": "main", "retired_remotes": [], "handover": ["~/Downloads"],
                   "checks": ["pytest"], "precommit": ".claude/hooks/time_check.py",
                   "refs": {"refs/tags/known-good": "ex-operator"},
-                  "tools": {"mcp__ex-host__*": ["ex-operator"], "mcp__ex-browser__*": ["*"]}},
+                  "tools": {"mcp__ex-host__*": ["ex-operator"], "mcp__ex-browser__*": ["*"]},
+                  "sensitive_paths": ["~/.config/ex/token.json"], "scripts": {"tools/ex_cli.py": ["ex-operator"]}},
         "land": {"planned": "ex-builder", "verifier": "ex-operator", "lane_check": "tools/lanes.py",
                  "ledger": "rulings.jsonl", "server": {"entry": "app/server.py", "folders": ["app"], "page": "page/"},
                  "gate_sets": {"landing": ["tests/test_a.py"]}, "gate_env": {}, "hand_run": {}},
@@ -305,6 +306,8 @@ def test_the_refs_owners_and_the_roles_worktrees_are_checked(write):
     loaded = config.load()
     assert loaded["guard"]["refs"] == {"refs/tags/known-good": "ex-operator"}
     assert [r.get("worktrees") for r in loaded["roles"]] == [None, ["~/book-builder"], None]
+    assert loaded["guard"]["sensitive_paths"] == ["~/.config/ex/token.json"]       # the guard keys, OPTIONAL
+    assert loaded["guard"]["scripts"] == {"tools/ex_cli.py": ["ex-operator"]}     # (notes/PLAN-GUARD-KEYS.md)
     probe = "import role_guard as rg, os; print(rg.REFS, rg.WORKTREES == {os.path.realpath(os.path.expanduser('~/book-builder')): 'ex-builder'}, rg.MAIN_REF)"
     out = subprocess.run([sys.executable, "-c", probe], capture_output=True, text=True, env=os.environ, cwd=PKG)
     assert out.stdout.split("\n")[0] == "{'refs/tags/known-good': 'ex-operator'} True refs/heads/main", (out.stdout,
@@ -327,7 +330,16 @@ def test_the_refs_owners_and_the_roles_worktrees_are_checked(write):
                          (lambda c: c["guard"]["tools"].update({"X": []}), "guard.tools gives 'X' to []"),
                          (lambda c: c["guard"]["tools"].update({"X": "ex-operator"}), "guard.tools gives 'X' to"),
                          (lambda c: c["guard"]["tools"].update({"X": ["*", "ex-operator"]}), "guard.tools gives 'X'"),
-                         (lambda c: c["guard"].update(tools=["X"]), "guard.tools must be dict")):
+                         (lambda c: c["guard"].update(tools=["X"]), "guard.tools must be dict"),
+                         # the guard keys (notes/PLAN-GUARD-KEYS.md; mishmeret-architect's condition 7)
+                         (lambda c: c["guard"].update(sensitive_paths="~/.x"), "guard.sensitive_paths must be list"),
+                         (lambda c: c["guard"].update(sensitive_paths=[""]), "guard.sensitive_paths must be a list of"),
+                         (lambda c: c["guard"].update(scripts={"../x.py": ["ex-operator"]}), "guard.scripts gives '../x.py'"),
+                         (lambda c: c["guard"].update(scripts={"/abs/x.py": ["ex-operator"]}), "guard.scripts gives '/abs"),
+                         (lambda c: c["guard"].update(scripts={"~/x.py": ["ex-operator"]}), "guard.scripts gives '~/x.py'"),
+                         (lambda c: c["guard"].update(scripts={"tools/x.py": ["nobody"]}), "with no `..`, and a list of"),
+                         (lambda c: c["guard"].update(scripts={"tools/x.py": []}), "guard.scripts gives 'tools/x.py'"),
+                         (lambda c: c["guard"].update(scripts=["tools/x.py"]), "guard.scripts must be dict")):
         cfg = sample()
         change(cfg)
         write(cfg)

@@ -1588,6 +1588,259 @@ def handover_refusal(command, cwd, folders=None):
             return why
     return None
 
+
+# THE PROJECT'S SECRETS AND ITS GATED SCRIPTS (the reviewer's "plan role-guards"; notes/PLAN-GUARD-KEYS.md - the first
+# project's spaceship CLI; mishmeret-architect's answer, conditions 1-7). `guard.sensitive_paths`: files no session
+# reads or writes - a role, a subagent, a session with no role - by the file tools (pi's `read` among them), Grep (its
+# folder holding one) and Glob (its pattern naming one), or a command naming one anywhere in its text, an interpreter's
+# and a mention's too: `~`, $HOME, ${HOME} or the absolute spelling, a glob word, or a name read against the folder the
+# command runs in. Matched by the file - st_dev and st_ino, links followed (this Mac's volume ignores case:
+# `~/.CLAUDE.JSON` is the file) - and a name that does not exist case-folded. A folder holding one, only for a program
+# that reads what is under it: grep -r, rg, cp -R, rsync -r, tar, zip -r, ditto, find with -exec or into xargs; ls, a bare find list
+# names. Where ~/.claude.json is listed, `claude mcp get` (Claude Code 2.1.345 prints a server's headers whole, 2.1.346
+# redacted - kept refused, for a version that prints them) and `add` with a header are the operator's. `guard.scripts`: a repository script its listed roles alone run - by python, bash, uv run, a
+# path, or `-m` and its dotted name - compared by the file, a link read as the script. NOT READ: a name the guard cannot
+# read whole, a path built in code (`Path.home() / ...`), a relative link by another name, a copy of the script, an
+# import, runpy, a script that runs it. It stops a mistaken read, not a determined one: every session runs as one user.
+SENSITIVE = tuple(os.path.expanduser(p) for p in GUARD.get("sensitive_paths", ()))      # absent: none
+SCRIPTS = GUARD.get("scripts", {})                                                       # absent: none
+GLOBBY = re.compile(r"[*?\[]")
+PATHISH = re.compile(r"[^\s'\"`;|&<>(),=]+")
+QUOTED_WORD = re.compile(r"""(?<![^\s;&|()<>=])(?=[^\s;&|()<>]*["'])""" + WORD)    # `"$HOME"/.claude.json`, one word
+# a command's words are shell words, so a subshell's `)` ends them (`(python3 tools/x.py)`); each pattern is a lookahead,
+# so a `$( )` inside another command's words is read too (`x=$(python3 tools/x.py)`, `echo $(grep -r t ~/.config)`) -
+# mishmeret-verifier's V134 MEDIUM 1
+ARGS = r"((?:[ \t]+" + WORD + r")*)"
+READS_UNDER = re.compile("(?=" + BOUNDARY + "(" + PREFIX + r")(?:\S*/)?(e?grep|fgrep|rg|cp|rsync|tar|zip|ditto|find)"
+                         r"(?![^\s;&|()<>])" + ARGS + ")", re.M)
+CLAUDE_MCP = re.compile("(?=" + BOUNDARY + "(" + PREFIX + r")(?:\S*/)?claude\s+mcp\s+(get|add-json|add)(?![^\s;&|()<>])"
+                        + ARGS + ")", re.M)
+RUNS = re.compile("(?=" + BOUNDARY + "(" + PREFIX + r")(" + WORD + ")" + ARGS + ")", re.M)
+XARGS_AFTER = re.compile(r"[ \t]*\|[ \t]*(?:\S*/)?xargs(?![^\s;&|()<>])")      # `find D | xargs cat` reads under D
+GREP_ARGS = {"-e", "-f", "-m", "-A", "-B", "-C", "-g", "-t", "-T", "--regexp", "--file", "--max-count", "--glob",
+             "--type", "--type-not", "--include", "--exclude", "--exclude-dir", "--context", "--after-context",
+             "--before-context"}
+PYTHON = re.compile(r"python[\d.]*")
+UV_ARG = {"--with", "--with-requirements", "--with-editable", "--project", "--directory", "--python", "-p", "--env-file",
+          "--extra", "--group", "--package", "--index", "--index-url", "--default-index"}
+
+
+def _sensitive_targets(listed=None):
+    """The listed paths as files, (path, its identity or None): a glob entry by what it matches now."""
+    listed = SENSITIVE if listed is None else listed
+    return [(q, _identity(q)) for p in listed for q in (glob.glob(p) if GLOBBY.search(p) else [p])]
+
+
+def _identity(path):
+    try:
+        st = os.stat(path)
+        return st.st_dev, st.st_ino
+    except (OSError, ValueError):
+        return None
+
+
+def sensitive_of(path, targets):
+    """The target `path` is - by the file, links followed, when it exists; else by its name, case-folded - or None."""
+    ident = _identity(path)
+    name = os.path.normpath(path).casefold()
+    return next((t for t, tid in targets if (ident is not None and ident == tid)
+                 or (ident is None and name == os.path.normpath(t).casefold())), None)
+
+
+def _holds(folder, targets):
+    """The target in `folder` (links followed, case-folded), or None."""
+    real = os.path.realpath(folder).casefold().rstrip(os.sep) + os.sep
+    return next((t for t, _ in targets if os.path.realpath(t).casefold().startswith(real)), None)
+
+
+def _sensitive_says(path, how):
+    return (f"refused by the role guard [sensitive]: {how} {_home_as_tilde(path)}, which the project closes to every "
+            "session (the config's `guard.sensitive_paths`) - no model reads or writes it: its own tool reads it in its "
+            "own process, and the reviewer's terminal writes it")
+
+
+def sensitive_tool_refusal(tool, tool_input, cwd, listed=None):
+    """None, or the reason to refuse a file tool, Grep or Glob reaching a sensitive path."""
+    targets = _sensitive_targets(listed)
+    if not targets:
+        return None
+    at = lambda key: os.path.join(cwd, os.path.expanduser(tool_input.get(key) or "."))
+    if tool in ("Read", "Write", "Edit", "NotebookEdit"):
+        key = "notebook_path" if tool == "NotebookEdit" else "file_path"
+        hit = tool_input.get(key) and sensitive_of(at(key), targets)
+        return _sensitive_says(hit, f"{tool} names") if hit else None
+    if tool == "Grep":                          # it reads content: a folder holding one too
+        hit = sensitive_of(at("path"), targets) or _holds(at("path"), targets)
+        return _sensitive_says(hit, "Grep would read") if hit else None
+    if tool == "Glob":                          # it lists names: only a pattern naming one
+        root = at("path")
+        pats = {os.path.join(r, os.path.expanduser(tool_input.get("pattern") or "")) for r in (root, os.path.realpath(root))}
+        hit = sensitive_of(root, targets) or next((t for t, _ in targets for n in {os.path.normpath(t), os.path.realpath(t)}
+                                                   for pat in pats if _glob_names(n, os.path.normpath(pat))), None)
+        return _sensitive_says(hit, "Glob names") if hit else None
+    return None
+
+
+def _glob_names(path, pattern):
+    """True when Glob's `pattern` matches `path`, case-folded: `*` within one folder, `**` across any number."""
+    p, q = path.casefold().split(os.sep), pattern.casefold().split(os.sep)
+
+    def at(i, j):
+        if j == len(q):
+            return i == len(p)
+        if q[j] == "**":
+            return any(at(k, j + 1) for k in range(i, len(p) + 1))
+        return i < len(p) and fnmatch.fnmatchcase(p[i], q[j]) and at(i + 1, j + 1)
+    return at(0, 0)
+
+
+def sensitive_refusal(command, cwd, role=None, listed=None):
+    """None, or the reason to refuse a command that names a sensitive path, reads a folder holding one, or asks
+    `claude mcp` for a server's headers."""
+    targets = _sensitive_targets(listed)
+    if not targets:
+        return None
+    masked = mask(command)
+    names = {os.path.basename(t).casefold() for t, _ in targets}
+    # each path-like piece, and each word holding a quote as the shell reads it whole (V134 LOW 1: `"$HOME"/.claude.json`)
+    found = [(m.start(), m.end(), m.group(), False) for m in PATHISH.finditer(command)]
+    found += [(m.start(), m.end(), w, True) for m in QUOTED_WORD.finditer(command)
+              for w in [_word(m.group())] if w and not any(c.isspace() for c in w)]
+    for start, end, tok, quoted in found:
+        relative = not tok.startswith(("/", "~", "$"))
+        if relative and not (GLOBBY.search(tok) or os.path.basename(tok).casefold() in names):
+            continue                            # a bare word runs from PATH, a relative path needs its name
+        word = _expand(tok, command[:start])
+        if UNREAD.search(word):
+            continue
+        # the shell expands a glob in its own words alone: inside quotes or a heredoc, `.*` is an interpreter's text
+        # and a word whole: `"$D".[!.]*` is one word, its start a name the guard cannot read
+        shell_glob = (not quoted and GLOBBY.search(word) and masked[start:end] == tok
+                      and (start == 0 or command[start - 1] in " \t\n;&|(<>"))
+        if relative and not (shell_glob or os.path.basename(tok).casefold() in names):
+            continue
+        if not os.path.isabs(word):
+            word = os.path.join(_dir_before(command, masked, start, cwd), word)
+        for p in (glob.glob(word) if shell_glob else [word]):
+            hit = sensitive_of(p, targets)
+            if hit:                             # V134 NOTE 1: a mention has a way round
+                return (_sensitive_says(hit, "this command names") + ". If the path is only text in a message or a "
+                        "note, write the text with the Write tool and pass its file (`git commit -F FILE`, "
+                        "`board.py send --text-file FILE`)")
+    for m in READS_UNDER.finditer(masked):
+        prog = m.group(2)
+        words = [_expand(w, command[:m.start(3)]) for w in _split(command[m.start(3):m.end(3)])]
+        letters = set("".join(w[1:] for w in words if w.startswith("-") and not w.startswith("--")))
+        longs = {w.split("=")[0] for w in words if w.startswith("--")}
+        deep = (prog in ("rg", "tar", "ditto")
+                or (prog.endswith("grep") and (letters & {"r", "R"} or longs & {"--recursive", "--dereference-recursive"}))
+                or (prog in ("cp", "rsync") and (letters & {"r", "R", "a"} or longs & {"--recursive", "--archive"}))
+                or (prog == "zip" and ("r" in letters or "--recurse-paths" in longs))
+                or (prog == "find" and (any(w in ("-exec", "-execdir", "-ok", "-okdir") for w in words)
+                                        or XARGS_AFTER.match(masked, m.end(3)))))       # V134 LOW 4
+        if not deep:
+            continue
+        # an option's argument is no path: `grep -r -e "$HOME" docs/` searches docs/ for the home folder's name
+        paths = [w for k, w in enumerate(words) if not w.startswith("-") and not (
+            k and (prog == "rg" or prog.endswith("grep")) and words[k - 1] in GREP_ARGS)]
+        if (prog == "rg" or prog.endswith("grep")) and not (letters & {"e", "f"} or longs & {"--regexp", "--file"}):
+            paths = paths[1:] or ["."]          # the first word is the pattern; with none after it, the folder it runs in
+        here = _dir_before(command, masked, m.start(), cwd)
+        for w in (w for w in paths if not UNREAD.search(w)):
+            p = os.path.join(here, w)
+            hit = os.path.isdir(p) and _holds(p, targets)
+            if hit:
+                return _sensitive_says(hit, f"`{prog}` would read")
+    if role != OPERATOR and sensitive_of(os.path.expanduser("~/.claude.json"), targets):
+        for m in CLAUDE_MCP.finditer(masked):
+            verb, rest = m.group(2), command[m.start(3):m.end(3)]
+            if verb == "get" or re.search(r"(?<!\S)(?:-H|--header)(?![^\s=])", rest) or (
+                    verb == "add-json" and "header" in rest.casefold()):
+                return (f"refused by the role guard [sensitive]: `claude mcp {verb}` shows or writes a server's headers in "
+                        "~/.claude.json, which the project closes to every session (the config's `guard.sensitive_paths`) "
+                        f"- the operator's alone; {ask(OPERATOR)}")
+    for m in shell_c(command, masked):
+        why = sensitive_refusal(shell_arg(m), _dir_before(command, masked, m.start(), cwd), role, listed)
+        if why:
+            return why
+    return None
+
+
+def _py_script(words):
+    """What python (or a shell) runs from its words: ("path", word), ("module", name), or None (-c, or nothing)."""
+    i = 0
+    while i < len(words):
+        w = words[i]
+        if w in ("-m", "--module"):
+            return ("module", words[i + 1]) if i + 1 < len(words) else None
+        if w.startswith("-m") and len(w) > 2:
+            return ("module", w[2:])
+        if w == "-c" or (w.startswith("-") and not w.startswith("--") and w[1:2] not in ("W", "X") and "c" in w[1:]):
+            return None                         # the code itself: shell_c and the text's own reading
+        i += 2 if w in ("-W", "-X") else 1
+        if not w.startswith("-"):
+            return ("path", w)
+    return None
+
+
+def _runs(command, cwd):
+    """Each file a command runs as a program or a script, a module as its file in the folder it runs in."""
+    masked, out = mask(command), []
+    for m in RUNS.finditer(masked):
+        prog, words = _word(command[m.start(2):m.end(2)]), _split(command[m.start(3):m.end(3)])
+        base = os.path.basename(prog)
+        if base == "uv":
+            if words[:1] != ["run"]:
+                continue
+            words = words[1:]
+            while words and words[0].startswith("-") and words[0] not in ("-m", "--module"):
+                words = words[2:] if words[0] in UV_ARG else words[1:]
+            if words and PYTHON.fullmatch(os.path.basename(words[0])):
+                words = words[1:]
+            run = _py_script(words)
+        elif PYTHON.fullmatch(base) or base in ("bash", "sh", "zsh"):
+            run = _py_script(words)
+        else:
+            run = ("path", prog) if "/" in prog else None      # a bare name runs from PATH
+        if not run or UNREAD.search(run[1]):
+            continue
+        here = _dir_before(command, masked, m.start(), cwd)
+        name = run[1].replace(".", os.sep) + ".py" if run[0] == "module" else _expand(run[1], command[:m.start(3)])
+        out.append(os.path.join(here, name))
+    for m in shell_c(command, masked):
+        out += _runs(shell_arg(m), _dir_before(command, masked, m.start(), cwd))
+    return out
+
+
+def listed_script(path, scripts=None):
+    """The `guard.scripts` key `path` is - the file, links followed, at that path from the root of one of this project's
+    trees (its main clone or a worktree) - or None."""
+    scripts = SCRIPTS if scripts is None else scripts
+    real = os.path.realpath(path)
+    if not scripts or not os.path.isfile(real):
+        return None
+    for key in scripts:
+        rel = os.path.normpath(key)
+        if real.casefold().endswith((os.sep + rel).casefold()):
+            top = real[:len(real) - len(rel) - 1]
+            dirs, ours = _git_dirs(top), _git_dirs(HOOK_REPO)
+            if dirs and ours and dirs[1] == ours[1] and os.path.exists(os.path.join(top, ".git")):
+                return key
+    return None
+
+
+def script_refusal(command, cwd, role=None, scripts=None):
+    """None, or the reason to refuse `role` a script `guard.scripts` gives to other roles."""
+    scripts = SCRIPTS if scripts is None else scripts
+    if not scripts:
+        return None
+    for path in _runs(command, cwd):
+        key = listed_script(path, scripts)
+        if key and role not in scripts[key]:
+            return (f"refused by the role guard [script]: {key} is run by {' and '.join(scripts[key])} alone (the config's "
+                    f"`guard.scripts`), and this session is {role or 'no role'} - {ask(scripts[key][0])}")
+    return None
+
 # THE LIVE TMUX SERVER IS NO ROLE'S TO STOP (the reviewer, 2026-10-11, the Board #14: "A - Add the guard"). Every role
 # runs in a pane of the "girsa" tmux server, so $TMUX is set in its shell, and tmux follows $TMUX ahead of TMUX_TMPDIR:
 # on 2026-10-11 at 17:51 the operator's test of agents.sh ran `TMUX_TMPDIR=<its folder> tmux kill-server`, meant for a
@@ -2399,6 +2652,9 @@ def refuse(why, event, role):
 
 def check(event, argv):
     tool, role = event.get("tool_name") or "", role_of(event, argv)
+    why = sensitive_tool_refusal(tool, event.get("tool_input") or {}, event.get("cwd") or os.getcwd())
+    if why:                                     # every session, whatever its role (notes/PLAN-GUARD-KEYS.md, Q1)
+        return refuse(why, event, role)
     why = tool_refusal(tool, role)
     if why:
         return refuse(why, event, role)
@@ -2421,7 +2677,8 @@ def check(event, argv):
     cwd = event.get("cwd") or os.getcwd()
     why = (refusal(role, command, cwd) or tmux_refusal(command, cwd) or copy_refusal(command, cwd)
            or inplace_refusal(command, cwd) or handover_refusal(command, cwd) or check_status_refusal(command, cwd)
-           or piped_check_refusal(command, cwd))
+           or piped_check_refusal(command, cwd) or sensitive_refusal(command, cwd, role)
+           or script_refusal(command, cwd, role))
     return refuse(why, event, role) if why else 0
 
 

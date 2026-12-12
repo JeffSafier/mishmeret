@@ -30,6 +30,36 @@ project's Claude Code transcripts for the file tools):
   path in their text, not as their file. The build counts the file tools by their path fields.
 - tools/spaceship_cli.py does not exist yet: 1 row names it (a verifier's read of the plan).
 
+THE BUILD'S RUN OF RULE 45 (main 58779b7 against the build, each project's config copy listing ~/.claude.json and
+~/.config/girsa/spaceship.json, the first project's also giving tools/spaceship_cli.py to its two operators; the
+scripts and decisions in the builder's scratch, gk/): newly let through 0, faults 0 in every run. Newly refused:
+- Mishmeret, 13,838 judged: 8 as a builder, as the operator, and as the role that ran each (`each`). All 8 read
+  ~/.claude.json: 6 through Python (builder 4, verifier 2), 2 a builder's test of expiring.py's jwt reader (THE COST).
+- The first project, 212,807 judged: as a builder 63, as the operator 61, `each` 61. Of `each`'s 61, 52 read a
+  listed path - Python opening ~/.claude.json 33 (demo operator 20, operator 9, verifier 3, architect 1), a shell
+  reader (`grep`, `stat`, `for f in`) 5 plus 12 found by hand among the mentions (operator 10, architect 1, demo
+  operator 1), and `grep -rl` over ~/.config 2 (ui-steward) - and 9 are PROSE, text a role wrote that names
+  ~/.claude.json (operator 6, demo operator 2 in Board messages, architect 1 in a report's heredoc), a cost (PROSE
+  below). The verifier's V134 NIT 3 found the ninth: a Board message the sort had read as a Python reader.
+- [script]: 0, as planned: the copy's root is a scratch folder and tools/spaceship_cli.py exists nowhere yet.
+- The build's first two runs refused 97, then 63, on the first project's `each`, all false: 34 were a `.*` or
+  `.[!.]*` in an interpreter's text or a heredoc, globbed in the home folder onto ~/.claude.json, and `grep -e "$HOME"`
+  taken as a path; 2 were `"$D".[!.]*`, one word whose start the guard cannot read. Fixed in the build, each with its
+  case in tests/test_guard.py and its mutation (s14-s16).
+
+THE CODE ROUND (mishmeret-verifier's V134, notes/reviews/guard-keys-2026-12-12.md, NOT YET): MEDIUM 1, a listed
+script or a folder reader inside `( )` or `$( )` passed - the three patterns now read their words as shell words, so a
+`)` ends them, and each is a lookahead, so a `$( )` inside another command's words is reached; MEDIUM 2, a test case
+carried a person's name copied from the record - now a placeholder, and the build commit made again without it;
+LOW 1, `"$HOME"/.claude.json` read whole as one word; LOW 2, a test through the hook's own entry on a config listing
+both keys; LOW 3, item 5; LOW 4, `find D | xargs ...` read as `-exec`; NOTE 1, the mention's way round; NOTE 2,
+`-Wignore::...` and `-X...` no longer read as `-c`; `tar -C ~ ...` refused as a reader of the home folder, a cost; the
+builder's own scratch-HOME `claude mcp add -H` refused, as intended. Rule 45 run again on the round's code: the first
+project 63 / 61 / 61 newly refused, the same as above, 0 let through, 0 faults. Mishmeret showed 15 / 15 / 4 newly let
+through - wezterm-live and tmux-live refusals of commands running scripts in a scratch folder deleted since the old
+side ran (12-11). Main's guard run again on 12-12 lets the same rows through (drift 15 / 15 / 4, read in
+r45/drift-*.txt); against it, the round newly refuses 8 / 8 / 8 and lets through 0, faults 0.
+
 THE LIMIT, said in the plan as in README's "Limits": the guard reads a command's words. A role's own script that
 opens the file passes; so does the script run by a name the rule does not read (copied, imported, `runpy`). Every
 session runs as one user, so this stops a mistaken read, not a determined one.
@@ -62,7 +92,14 @@ conditions 1-7, built in below.
    - PROSE (condition 3): a mention in a heredoc fed to `cat`, in `git commit -m`, `board.py send --text`, a `grep`
      pattern would be refused too. Rule 45 counts these rows; if more than a handful, prose is masked as the guard
      masks it elsewhere (`mask`), and an interpreter's inline text is read as code - its finder shared with the A12
-     piece's (c) (notes/PLAN-A12-GAPS.md; whichever lands first writes it).
+     piece's (c) (notes/PLAN-A12-GAPS.md; whichever lands first writes it). BUILT: rule 45 found 9 prose rows of
+     226,645 (above; all the first project's, 6 its operator's), a handful (V134 agreed): prose is read with the rest
+     and named as a cost, so this piece writes no finder - A12 writes it. But prose comes where roles work on the paths
+     (V134: Mishmeret's roles wrote 21 such rows in the three days of this piece), so the pin notice says the first
+     project's swap will meet it, and the refusal names the way round: the text written with the Write tool and passed
+     as a file (`git commit -F`, `board.py send --text-file`). A glob word is expanded only in the shell's own words, whole: inside quotes or a heredoc, or joined to
+     a name before it (`"$D".[!.]*`), `.*` is an interpreter's text or an unread name; and an option's argument to
+     grep or rg (`-e "$HOME"`) is no path (rule 45's first runs refused both, fixed: below).
 3. SCRIPTS, refused as [script] for a session not listed (a subagent and no role included): a Bash or Monitor command
    that runs a listed script - `python3`, `./`, `uv run` or `bash` with its path from any of the project's trees, an
    absolute path in the main clone or a worktree, and `python3 -m` or `uv run -m` with the dotted name read as the
@@ -77,7 +114,12 @@ conditions 1-7, built in below.
    is ~/.claude.json, `claude mcp get|list|add` is refused to every session but the config's operator (the record:
    girsa-operator's 11 runs alone - list 4, get 2, add 3 with `--help` 1, remove 2). Whether `get` prints the header
    is measured at the build with a dummy server and header in a scratch HOME, never the live file; if it does not,
-   the rule shrinks to `add --header` and the plan says so.
+   the rule shrinks to `add --header` and the plan says so. MEASURED (Claude Code 2.1.345, a scratch HOME, a dummy server and
+   `Authorization: Bearer <dummy>`): `get` prints the header whole; `list` prints none (the URL and the health check);
+   `add` prints it redacted, its token in the command's text. So `get`, and `add` or `add-json` with a header, are
+   refused; `list` passes. The verifier on Claude Code 2.1.346 (V134 LOW 3): `get` prints `Authorization: [REDACTED]`.
+   `get` stays refused: a version that prints the header whole is one update away either way, and the record has 2
+   `get` runs, both the operator's.
 6. Words: docs/REFERENCE.md's guard section, its config table and "Not read" (condition 6's costs), README's Limits
    (the two keys stop a mistaken read, not a determined one).
 

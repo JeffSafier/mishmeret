@@ -1325,6 +1325,166 @@ def test_a_file_or_folder_in_a_hand_over_folder_is_the_reviewers_and_a_link_ther
     assert "content_refusal(tool, os.path.expanduser(path))" in src_text, "check() asks it of every file tool"
 
 
+def _guard_module():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("role_guard_keys", os.path.join(PKG, "role_guard.py"))
+    rg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rg)
+    return rg
+
+
+def test_a_sensitive_path_is_closed_to_every_session_by_the_file_whatever_its_spelling(tmp_path, monkeypatch):
+    """The reviewer's "plan role-guards" (notes/PLAN-GUARD-KEYS.md; mishmeret-architect's conditions 1-4, V127's LOW 1):
+    a path `guard.sensitive_paths` lists is refused to a command naming it - `~`, $HOME, ${HOME}, absolute, another
+    case (the volume ignores it), a link, a glob word, a name after cd, an interpreter's text - and to a program reading a
+    folder that holds it; ls and a bare find list names and pass. A temporary HOME holds dummy files."""
+    rg = _guard_module()
+    root = os.path.realpath(tmp_path)
+    home, w = os.path.join(root, "home"), os.path.join(root, "w")
+    for d in (f"{home}/.config/girsa", f"{home}/.config/other", w):
+        os.makedirs(d)
+    for f in (f"{home}/.claude.json", f"{home}/.config/girsa/spaceship.json", f"{home}/.config/other/x.json"):
+        open(f, "w").close()
+    os.symlink(f"{home}/.claude.json", f"{w}/link")
+    monkeypatch.setenv("HOME", home)
+    listed = (f"{home}/.claude.json", f"{home}/.config/girsa/spaceship.json", f"{home}/.absent.json")
+    refused = ["cat ~/.ABSENT.json", "bash -c 'grep -r Bearer ~/.config'",   # an absent file by its name, case-folded
+               "cat ~/.claude.json", "cat ~/.CLAUDE.JSON","cat $HOME/.claude.json", "cat ${HOME}/.claude.json",
+               f"cat {home}/.claude.json", f"cat {w}/link", "cat ~/.config/girsa/*.json", "echo x > ~/.claude.json",
+               "cd ~/.config/girsa && cat spaceship.json", "bash -c 'cat ~/.claude.json'",
+               "python3 -c \"import json,os; d=json.load(open(os.path.expanduser('~/.claude.json')))\"",
+               "python3 - <<'EOF'\nimport json\nd = json.load(open('" + home + "/.claude.json'))\nEOF",
+               "grep -r Bearer ~/.config", "grep -rn Bearer ~/.config/girsa", "rg Bearer ~/.config", "cd ~ && rg Bearer",
+               "tar czf /tmp/x.tgz ~/.config", "cp -R ~/.config /tmp/x", "zip -r x.zip ~/.config", "ditto ~/.config /tmp/y",
+               "rsync -a ~/.config/ /tmp/z", "find ~/.config -name '*.json' -exec cat {} +",
+               "git commit -m 'reads ~/.claude.json'"]          # a mention too (condition 3: counted at rule 45)
+    refused += ["cd ~ && cat .[!.]*", "cd ~ && head .c*"]     # the shell's own glob, in the home folder
+    refused += ["(grep -r Bearer ~/.config)", "x=$(grep -r Bearer ~/.config)", "echo $(rg Bearer ~/.config)",  # V134
+                "cat \"$HOME\"/.claude.json", "cat \"${HOME}\"/.config/girsa/spaceship.json",  # MEDIUM 1; LOW 1, one
+                "cat ~/\".claude.json\"", "find ~/.config -type f | xargs cat",                # word; LOW 4, xargs
+                "find ~ -maxdepth 3 -name '*.json' | xargs -0 grep -l Bearer"]
+    fine = ["cd ~ && python3 - <<'EOF'\nimport re\nprint(re.findall(r'.*', 'x'), '.[!.]*')\nEOF",   # rule 45: an
+            "cd ~ && python3 -c \"import re; re.match('.**', 'x')\"", "cd ~ && echo '.*'",      # interpreter's text,
+            "cd ~ && cat <<'EOF' > /tmp/n.md\nany dotfile: .[!.]* or .*\nEOF",          # a heredoc's words,
+            "grep -rIl -e \"$HOME\" -e placeholder " + w,               # and an option's argument, no path (rule 45)
+            "find " + w + " -type f | xargs cat", "(grep -r x " + w + ")", "x=$(cat \"$HOME\"/notes.md)",
+            "cd ~ && for D in \"$X\"/r/*/; do for f in \"$D\".[!.]*; do echo \"$f\"; done; done",   # one word, unread
+            "ls ~/.config/girsa", "ls -la ~", "find ~/.config -name '*.json'", "cat ~/.config/other/x.json",
+            "grep Bearer notes.md", "cat claude.json", "cat $UNSET_NAME/.claude.json", "grep -r x " + w,
+            "cp ~/.config/other/x.json /tmp/", "python3 -c 'print(1)'", "rg Bearer " + w]
+    for cmd in refused:
+        why = rg.sensitive_refusal(cmd, w, "ex-builder", listed)
+        assert why and "[sensitive]" in why, cmd
+        assert rg.sensitive_refusal(cmd, w, "ex-operator", listed), cmd          # the operator too, and no role
+        assert rg.sensitive_refusal(cmd, w, None, listed), cmd
+        assert rg.sensitive_refusal(cmd, w, "ex-builder", ()) is None, cmd     # nothing listed: no rule
+    assert "--text-file" in rg.sensitive_refusal("git commit -m 'reads ~/.claude.json'", w, "ex-builder", listed)
+    for cmd in fine:
+        assert rg.sensitive_refusal(cmd, w, "ex-builder", listed) is None, cmd
+    # the file tools, Grep and Glob (Q3): Grep by a folder holding one, Glob by a pattern naming one
+    t = rg.sensitive_tool_refusal
+    for tool, args in (("Read", {"file_path": f"{home}/.claude.json"}), ("Read", {"file_path": "~/.CLAUDE.JSON"}),
+                       ("Read", {"file_path": f"{w}/link"}), ("Write", {"file_path": "~/.config/girsa/spaceship.json"}),
+                       ("Edit", {"file_path": "~/.claude.json"}), ("NotebookEdit", {"notebook_path": "~/.claude.json"}),
+                       ("Grep", {"pattern": "Bearer", "path": "~/.config"}), ("Grep", {"pattern": "x", "path": home}),
+                       ("Glob", {"pattern": ".config/girsa/*.json", "path": home}), ("Glob", {"pattern": "**/*.json", "path": home}),
+                       ("Glob", {"pattern": "*", "path": f"{home}/.config/girsa"})):
+        assert t(tool, args, w, listed), (tool, args)
+        assert t(tool, args, w, ()) is None, (tool, args)
+    for tool, args in (("Read", {"file_path": f"{home}/.config/other/x.json"}), ("Grep", {"pattern": "x", "path": w}),
+                       ("Glob", {"pattern": "*", "path": f"{home}/.config"}), ("Glob", {"pattern": "*.md", "path": home}),
+                       ("Read", {}), ("Bash", {"command": "cat ~/.claude.json"})):     # Bash is the command's rule
+        assert t(tool, args, w, listed) is None, (tool, args)
+    # claude mcp (V127 LOW 1; measured: `get` prints a server's headers): the operator's, where ~/.claude.json is listed
+    for cmd in ("claude mcp get spaceship", "claude mcp add --transport http x https://example.org -H 'Authorization: x'",
+                "claude mcp add --transport http x https://example.org --header 'Authorization: x'",
+                "claude mcp add-json x '{\"headers\": {}}'"):
+        assert rg.sensitive_refusal(cmd, w, "ex-builder", listed), cmd
+        assert rg.sensitive_refusal(cmd, w, "ex-operator", listed) is None, cmd
+        assert rg.sensitive_refusal(cmd, w, "ex-builder", listed[1:]) is None, cmd     # ~/.claude.json not listed
+    for cmd in ("claude mcp list", "claude mcp remove x", "claude mcp add --transport http x https://example.org"):
+        assert rg.sensitive_refusal(cmd, w, "ex-builder", listed) is None, cmd
+    src_text = open(os.path.join(PKG, "role_guard.py"), encoding="utf-8").read()
+    assert "or sensitive_refusal(command, cwd, role)" in src_text, "check() asks it of every command"
+    assert "why = sensitive_tool_refusal(tool, event.get(\"tool_input\") or {}" in src_text, "and of every tool, first"
+
+
+def test_the_guard_keys_reach_the_hook_from_the_projects_config(tmp_path):
+    """mishmeret-verifier's V134 LOW 2: `SCRIPTS = {}` passed every test, which handed the rules their keys. Here the
+    hook runs as Claude Code runs it, on a placeholder project whose config lists a script and a dummy secret."""
+    import subprocess as sp
+    from conftest import minimal_config
+    book = tmp_path / "book"
+    sp.run(["git", "init", "-q", str(book)], check=True)
+    (book / "tools").mkdir()
+    (book / "tools" / "x.py").write_text("print(1)\n")
+    (book / "secret.json").write_text("{}")
+    (book / ".mishmeret").mkdir()
+    (book / ".mishmeret" / "config.json").write_text(json.dumps(minimal_config(guard={
+        "scripts": {"tools/x.py": ["ex-operator"]}, "sensitive_paths": [str(book / "secret.json")]})), encoding="utf-8")
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("MISHMERET_", "CLAUDE_"))}
+    env["CLAUDE_PROJECT_DIR"] = str(book)
+
+    def hook(role, tool, tool_input):
+        event = {"tool_name": tool, "tool_input": tool_input, "cwd": str(book), **({"agent_type": role} if role else {})}
+        out = sp.run([sys.executable, os.path.join(PKG, "role_guard.py")], input=json.dumps(event), capture_output=True,
+                     text=True, env=env)
+        assert out.returncode in (0, 2), out.stderr
+        return out.stderr if out.returncode else None
+    assert "[script]" in (hook("ex-builder", "Bash", {"command": "python3 tools/x.py"}) or "")
+    assert hook("ex-operator", "Bash", {"command": "python3 tools/x.py"}) is None
+    for role in ("ex-operator", None):
+        assert "[sensitive]" in (hook(role, "Bash", {"command": f"cat {book}/secret.json"}) or "")
+        assert "[sensitive]" in (hook(role, "Read", {"file_path": str(book / "secret.json")}) or "")
+
+
+def test_a_listed_script_is_run_by_its_roles_alone_by_any_name_for_it(tmp_path, monkeypatch):
+    """`guard.scripts` (notes/PLAN-GUARD-KEYS.md; mishmeret-architect's Q5, conditions 5-7): a repository script its
+    listed roles alone run - by python, bash, uv run, ./ or a path, from the main clone or a worktree, `-m` and its
+    dotted name, a link to it; reading it, another script, or an inline import (a named cost) pass. A temporary
+    repository stands for the project's."""
+    import subprocess
+    rg = _guard_module()
+    root = os.path.realpath(tmp_path)
+    repo, wt = os.path.join(root, "repo"), os.path.join(root, "wt")
+    os.makedirs(f"{repo}/tools")
+    for f in ("x.py", "y.py"):
+        with open(f"{repo}/tools/{f}", "w") as fh:
+            fh.write("print(1)\n")
+    git = lambda *a: subprocess.run(["git", "-C", repo, *a], check=True, capture_output=True)
+    git("init", "-q")
+    git("add", "tools")
+    git("-c", "user.name=x", "-c", "user.email=placeholder@example.org", "commit", "-qm", "x")
+    git("worktree", "add", "-q", wt)
+    os.symlink(f"{repo}/tools/x.py", f"{root}/s")
+    monkeypatch.setattr(rg, "HOOK_REPO", repo)
+    scripts = {"tools/x.py": ["ex-operator", "ex-demo-operator"]}
+    refused = ["python3 tools/x.py read-traffic", "python3 -u tools/x.py", "./tools/x.py", f"{wt}/tools/x.py",
+               f"python3 {wt}/tools/x.py", "uv run tools/x.py", "uv run --with requests python tools/x.py",
+               "python3 -m tools.x", "uv run -m tools.x", "bash tools/x.py", "cd tools && python3 x.py",
+               f"python3 {root}/s", "timeout 9 python3 tools/x.py", "bash -c 'python3 tools/x.py'", "python3 TOOLS/X.py",
+               "env A=1 python3.12 tools/x.py", "(python3 tools/x.py)", "(cd tools; python3 x.py)",   # V134 MEDIUM 1
+               "x=$(python3 tools/x.py)", "echo \"$(python3 tools/x.py)\"", "echo `python3 tools/x.py`",
+               "python3 -Wignore::DeprecationWarning tools/x.py", "python3 -Xpycache_prefix=/tmp tools/x.py"]  # NOTE 2
+    fine = ["cat tools/x.py", "python3 tools/y.py", "python3 -c 'import tools.x'", "python3 -m pytest", "git add tools/x.py",
+            "ls tools"]
+    for cmd in refused:
+        why = rg.script_refusal(cmd, repo, "ex-builder", scripts)
+        assert why and "[script]" in why and "ex-operator and ex-demo-operator" in why, cmd
+        assert rg.script_refusal(cmd, repo, None, scripts), cmd                  # a subagent, a session with no role
+        assert rg.script_refusal(cmd, repo, "ex-operator", scripts) is None, cmd
+        assert rg.script_refusal(cmd, repo, "ex-builder", {}) is None, cmd
+    for cmd in fine:
+        assert rg.script_refusal(cmd, repo, "ex-builder", scripts) is None, cmd
+    other = os.path.join(root, "other")                     # another repository's tools/x.py is not this project's
+    os.makedirs(f"{other}/tools")
+    open(f"{other}/tools/x.py", "w").close()
+    subprocess.run(["git", "-C", other, "init", "-q"], check=True)
+    assert rg.script_refusal(f"python3 {other}/tools/x.py", repo, "ex-builder", scripts) is None
+    src_text = open(os.path.join(PKG, "role_guard.py"), encoding="utf-8").read()
+    assert "or script_refusal(command, cwd, role))" in src_text, "check() asks it of every command"
+
+
 def test_the_commit_check_refuses_a_time_typed_ahead_in_any_commit(tmp_path):
     """The reviewer, 2026-10-13, Board #33: "A". git's pre-commit hook (.claude/hooks/time_precommit.py --install)
     refuses a commit whose added lines in a .md or .txt file carry today's date with a time later than the clock -

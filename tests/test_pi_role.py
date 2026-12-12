@@ -12,7 +12,7 @@ import time
 
 import pytest
 
-from conftest import PKG, write_project
+from conftest import PKG, project_config, write_project
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PI = shutil.which("pi")
@@ -111,6 +111,28 @@ def test_the_guard_extension_judges_each_pi_tool_call_by_the_projects_own_hook(t
     assert [j["event"]["tool_input"]["new_string"] for j in judged[5:7]] == ["finer", " at 10:3x\n"], judged[5:7]
     assert all(j["project"] == proj and j["event"]["agent_type"] == "ex-builder" for j in judged), judged
     assert os.path.realpath(judged[-1]["event"]["cwd"]) == real, judged[-1]
+
+
+def test_pi_read_goes_to_the_guard_and_a_sensitive_path_is_not_read(tmp_path):
+    """The guard keys (notes/PLAN-GUARD-KEYS.md; mishmeret-architect's condition 11): pi's `read` reaches the project's
+    hook as Read with its path, `~` the home folder, so a path `guard.sensitive_paths` lists is blocked under pi too; any
+    other file is read. The `~` path names a file that does not exist (matched by its name), so no real file is read."""
+    proj = project(tmp_path / "proj")
+    secret, plain = tmp_path / "secret.json", tmp_path / "plain.txt"
+    secret.write_text('{"token": "dummy"}')
+    plain.write_text("plain-text-here")
+    absent = f".mishmeret-test-absent-{os.getpid()}.json"
+    cfg = project_config(proj)
+    write_project(proj, guard=dict(cfg["guard"], sensitive_paths=[str(secret), "~/" + absent]))
+    results = pi_run(tmp_path, proj, [["read", {"path": str(secret)}], ["read", {"path": "~/" + absent}],
+                                      ["read", {"path": str(plain)}]])
+    blocked, tilde, ok = results
+    assert "[sensitive]" in blocked and "dummy" not in blocked, blocked
+    assert "[sensitive]" in tilde, tilde
+    assert "plain-text-here" in ok, ok
+    judged = [json.loads(line)["event"] for line in (tmp_path / "hook.log").read_text().splitlines()]
+    assert [(j["tool_name"], j["tool_input"]["file_path"]) for j in judged] == [
+        ("Read", str(secret)), ("Read", os.path.join(os.path.expanduser("~"), absent)), ("Read", str(plain))], judged
 
 
 def test_no_role_is_judged_as_no_role_and_no_hook_runs_nothing(tmp_path):

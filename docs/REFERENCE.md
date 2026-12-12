@@ -83,6 +83,8 @@ has the Board or the sessions part.
 | `main` | Main's branch, by name |
 | `tools` | `{"<tool name glob>": ["<role>", ...]}`: a tool's owners (Every tool through the guard, below) |
 | `handover` | Hand-over folders, `["~/Downloads"]` (setup_project.py's default). Every role may read there, make a new name, and re-point or remove a link (the roles hand the reviewer a file as a link to its draft), but may not overwrite, move or remove a file or folder already there, edit one in place, or write through a link onto one (notes/PLAN-DOWNLOADS.md) |
+| `sensitive_paths` | `["~/.config/<project>/token.json", ...]`: files no session reads or writes, a glob allowed (The project's secrets and its gated scripts, below) |
+| `scripts` | `{"<path from the repository's root>": ["<role>", ...]}`: a script its roles alone run, no `..` in its path |
 | `retired_remotes` | Remotes never pushed to |
 | `checks` | The checks whose own exit status must decide a commit |
 | `homes`, `fallback_roots` | The project's corpus roots, with a fallback |
@@ -120,7 +122,7 @@ either. The Bash guard's own role is the hook input's alone (Claude Code's from 
 
 A project may take the guard and nothing else (notes/PLAN-GUARD-ONLY.md). Its config holds six fields - `repository`,
 `mishmeret_commit`, `project`, `roles` (each a name, and a role's `worktrees`), `operator`, `guard` (`foreign`,
-`refs`, `main`, `tools`, `handover` as it needs) - and no part. It needs the shim and its `.claude/hooks/role_guard.py`, the `PreToolUse`
+`refs`, `main`, `tools`, `handover`, `sensitive_paths`, `scripts` as it needs) - and no part. It needs the shim and its `.claude/hooks/role_guard.py`, the `PreToolUse`
 hook in `.claude/settings.json`, and an agent file for each role, so that a session starts as its role (or pi's
 `--role` with `pi_guard.ts`); for its protected refs, the ref hook's install. With no landing part, `git commit` and a
 landing `git merge` run as git makes them - there is no `land.py`; every other rule stands: the main clone the
@@ -174,6 +176,37 @@ pin - under the old matcher the guard sees Bash and the file tools alone, as bef
 every MCP call is refused (the first project's 617 of 30,656 calls on the record). Every other call pays the hook's
 start, about 33 ms for a Read (47 ms for Monitor's command), measured on the prototype. A tool Claude Code adds is
 refused until a Mishmeret commit places it, or the project's `guard.tools` names it.
+
+## The project's secrets and its gated scripts
+
+Two OPTIONAL guard keys (notes/PLAN-GUARD-KEYS.md) let a project swap an MCP server for a small script of its own,
+which runs alike under Claude Code and pi, without handing its token to a model.
+
+`guard.sensitive_paths` lists files no session reads or writes - a role, a subagent, a session with no role, the
+operator too - refused as [sensitive]. The file tools, and pi's `read`, are refused one; Grep a folder holding one (it
+reads content); Glob a pattern naming one (it lists names). A command is refused when its text names one anywhere - an
+interpreter's inline code, and a mention in a commit message too - as `~`, `$HOME`, `${HOME}` or the absolute path,
+quoted or not (`"$HOME"/.claude.json` is one word), a glob word that matches one, or a name read against the folder the
+command runs in; inside `( )` and `$( )` alike. A mention's refusal says its way round: the text written with the Write
+tool and passed as a file (`git commit -F`, `board.py send --text-file`). A name is matched by the file
+(`st_dev` and `st_ino`, links followed: this Mac's volume ignores case, so `~/.CLAUDE.JSON` is the file), and one that
+does not exist by its name, case-folded; measured on macOS alone. A folder holding one is refused only to a program that
+reads what is under it - `grep -r`, `rg`, `cp -R`, `rsync -r`, `tar`, `zip -r`, `ditto`, `find` with `-exec` or piped into
+`xargs`; `ls` and a bare `find` list names and pass. Where `~/.claude.json` is listed, `claude mcp get` and `claude mcp
+add` with a header are the operator's: `get` printed a server's headers whole on Claude Code 2.1.345 and redacted on
+2.1.346, and stays refused for a version that prints them. The project's own tool reads the file in its own
+process, which the guard does not see, as intended; the reviewer's terminal writes it.
+
+`guard.scripts` gives a script, by its path from the repository's root, to the roles that may run it; any other
+session, a subagent and one with no role among them, is refused as [script]. Read: python, bash or `uv run` with its
+path, `./` or an absolute path, from the main clone or a worktree, and `python -m` or `uv run -m` with its dotted name,
+inside `( )`, `$( )` or backquotes too; a link to it is the script. Reading the script passes.
+
+THE BOUNDARY IS A PROJECT'S; THE FILE IS THE MACHINE'S. Each project's guard reads its own config, so a path one project
+lists is closed to its sessions alone: every project on the machine lists the same paths, or another's roles read it as
+before. Not read: a name the guard cannot read whole (a variable set elsewhere), a path built in code (`Path.home() /
+...`), a relative link by another name, a copy of the script, an import of it, `runpy`, a script that runs it. It stops
+a mistaken read, not a determined one: every session runs as one user (Limits, in the README).
 
 ## A check's own status, and each refusal counted
 
@@ -447,9 +480,9 @@ the old skill. Windows is unmeasured (a symlink may need developer mode).
 A role whose config entry names `"runner": "pi"` runs under pi (the coding agent `@earendil-works/pi-coding-agent`) instead of Claude Code. pi has
 no `--agent` and runs no Claude Code hook, so `agents.sh` starts it as `pi --no-extensions --name ROLE --role ROLE -e
 <the pinned tree>/mishmeret/pi_guard.ts`, with the agent file's effort as `--thinking`, the agent file appended to the
-system prompt, and its `initialPrompt` as the first message. The extension puts every bash, edit and write call to the
-project's own `.claude/hooks/role_guard.py`, as Claude Code does, and blocks it unless the guard lets it run; `read`
-runs, and any other tool is blocked. It sets `MISHMERET_ROLE` and `CLAUDE_CODE_AGENT` to the role in each bash call,
+system prompt, and its `initialPrompt` as the first message. The extension puts every read, bash, edit and write call
+to the project's own `.claude/hooks/role_guard.py`, as Claude Code does (a read as Read, `~` the home folder), and
+blocks it unless the guard lets it run; any other tool is blocked. It sets `MISHMERET_ROLE` and `CLAUDE_CODE_AGENT` to the role in each bash call,
 for `land.py` and `board.py`. `agents.sh` starts nothing for a pi role whose extension file is missing.
 
 The start line is `pi_start.py`'s alone (`setup_project.py` prints the same): the agent file's `model` as `--model`
@@ -478,7 +511,7 @@ roles, above). `claude update` runs only when some role is run by Claude Code.
 WHAT THE EXTENSION IS NOT: a full bridge from Claude Code to pi (mishmeret-architect's #152 and #170;
 notes/design/pi-package-2026-12-09.md). It calls one guard by name, the project's `.claude/hooks/role_guard.py`, and
 never runs settings.json's PreToolUse hooks. Any exit but 0 blocks the call, where Claude Code runs a call whose hook
-exits 1. It runs four tools - read as it is, bash, edit and write judged - and blocks every other, an MCP tool among
+exits 1. It runs four tools - read, bash, edit and write, each judged - and blocks every other, an MCP tool among
 them. Of a hook's answer it reads additionalContext from PostToolUse and UserPromptSubmit hooks (a SessionStart
 hook's is dropped) and a PostToolUse hook's exit-2 stderr, nothing more: no JSON decision. Started in a folder with
 no `.claude/hooks/role_guard.py` (the folder pi starts in is the project), it blocks every bash, edit and write, by
@@ -504,8 +537,8 @@ record); the status line (Claude Code's alone); SendMessage, ListAgents,
 Monitor, the Skill tool and the other tools outside bash, edit, write and read; and any MCP tool, which the extension
 refuses as a tool it does not know. A pin older than the commit that brought `runner` refuses a config naming it.
 Measured on pi 1.8.0 on macOS only; Linux and Windows are not. The guard keys `guard.sensitive_paths` and
-`guard.scripts` have a plan of their own; uv's environment reaches pi's shell through the uv plan (the README's In
-progress).
+`guard.scripts` reach pi through its `read` and bash, judged as Claude Code's (The project's secrets and its gated
+scripts, above); uv's environment reaches pi's shell through the uv plan (the README's In progress).
 
 ## Tests
 

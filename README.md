@@ -115,7 +115,8 @@ Code role, and is counted in the token report and the means; `--resume` starts i
   reviewer's), a time later than the clock written into a document, and, while the watch rings, a role's direct
   message to another session but an `URGENT:` message's pointer. It reads the shell scripts a command runs,
   with the files they source. A tool it does not know, an MCP tool included, is refused until the project names its
-  owners.
+  owners. A project's secrets (`guard.sensitive_paths`) no session reads, under either runner; its gated scripts
+  (`guard.scripts`) only their listed roles run.
 - **The ref hook** (`ref_hook.py`): git's own `reference-transaction` hook, judging every ref update by the guard's
   rule whatever made it, a script or a form the guard cannot read. It fails closed: with its shim or pin missing,
   it refuses.
@@ -178,7 +179,9 @@ Code role, and is counted in the token report and the means; `--resume` starts i
 
 The guard reads a command's words. It is a guard on the ordinary forms, not a sandbox: git hidden in a variable,
 another interpreter or a deeper script is not read, which is why the ref hook judges what git actually writes. Every
-session runs as the same user, so the channel between projects stops a mistaken sender, not a lying one. The session
+session runs as the same user, so the channel between projects stops a mistaken sender, not a lying one, and a path a
+project's `guard.sensitive_paths` closes stops a mistaken read, not a determined one - a role's own script that opens
+it passes, and only the projects that list it close it. The session
 scripts are macOS-only (launchd, osascript); the Board, the hooks, the status line and the reports are portable;
 Linux and Windows are not measured. The Python is standard library only.
 
@@ -193,7 +196,7 @@ Not yet on main. The plans are in `notes/`:
   dependencies is refused while `uv.lock` is out of date. Mishmeret itself stays standard library only.
 - **Next, in order**: `land.py`'s gate run by the project's own Python, not the one that started it; three guard gaps
   (an unhooked `claude -p` outside a project, a pin a role could remove, an interpreter's heredoc that writes a
-  tracked file); a timeout manager; the guard keys `guard.sensitive_paths` and `guard.scripts`; then uv.
+  tracked file); a timeout manager; then uv.
 
 ## Where it came from
 
