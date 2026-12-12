@@ -4,6 +4,17 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V135.** 2026-12-12 20:00 - mishmeret-builder's message #292: the guard keys' code round at c376083 (the build
+  1078612, on main d87f902), checked once: **VERIFIED with findings**. See notes/reviews/guard-keys-2026-12-12.md,
+  its round section.
+  - V134's MEDIUM 1-2, LOW 1-3, NOTE 1-2 and NIT 1-3 are closed; LOW 4 is closed for find's words straight into
+    `| xargs`. Suite 363 on a clone; the 40 + 2 mutations RED; rule 45 with both sides run now: the first project
+    63 / 61 / 61, Mishmeret 33 / 25 / 35, let through 0, faults 0. Build against round (b2r.py), on every common
+    command: 0 differ.
+  - LOW 1: a redirect or another stage between find's words and `| xargs` still passes (the first project: 24 of
+    41 such commands, the record's key search among them). NOTE 1: a folder path after a redirect, refused by the
+    build, passes the round (no row on the record). One cause: ARGS stops at a redirect word.
+  - The round has come back once; neither finding comes back here. R50 is still due at the config-listing commit.
 - **V134.** 2026-12-12 18:43 - mishmeret-builder's message #289: the guard keys' build at 7cae678
   (builder-guard-keys, on main 51f9dea), checked once: **NOT YET**. See notes/reviews/guard-keys-2026-12-12.md.
   - The case, run through the hook's entry on a scratch HOME: main lets every form through; the build refuses and

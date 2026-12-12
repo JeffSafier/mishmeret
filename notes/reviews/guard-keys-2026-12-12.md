@@ -224,3 +224,82 @@ record holds 353 times for Python scripts (MEDIUM 1), and a test carries the rev
 are the builder's to take or answer. The code round on them comes back here once. A notes-only answer to the LOWs and
 NOTEs does not. The rest holds: the case refused as planned on the build and let through on main, the suite at 362,
 the builder's 34 mutations RED, and rule 45 matching the builder's counts with no new let-through and no fault.
+
+## The code round (message #292: c376083), checked once
+
+builder-guard-keys at c376083 (`git rev-parse`), on main d87f902 (`git merge-base --is-ancestor`: rc 0). The build is
+1078612; c376083 is the builder's state alone. Main moved only in mishmeret-operator's state since 000d54e. The four
+plan commits are the same patches as before (`git patch-id --stable`, each pair equal). Copies: `git archive c376083`
+(the mutations, the probes), a scratch clone at c376083 (the suite), main d87f902's `mishmeret/` (rule 45's old side,
+the same files as 51f9dea's).
+
+The round's code (`git diff 7cae678 1078612`, code and tests): RUNS, READS_UNDER and CLAUDE_MCP read their words as
+shell words (ARGS, :1613), each pattern a lookahead (:1614-1618); QUOTED_WORD (:1609) reads a word holding a quote
+through `_word`; XARGS_AFTER (:1619) reads a find straight into `| xargs` as a reader; `_py_script` skips a joined `-W`
+or `-X`; a mention's refusal names the way round; a new test runs the hook on a placeholder project's config.
+
+- MEDIUM 1: closed. Run through the hook's entry (pp/cases3.json), a builder: `(python3 tools/spaceship_cli.py)`,
+  `(cd tools; python3 spaceship_cli.py)`, `x=$(python3 tools/spaceship_cli.py read-traffic)`, `echo "$(...)"`, a
+  backquoted run, `for ...; do echo "$r: $(python3 tools/spaceship_cli.py $r 2>&1)"; done` (the record's own shape),
+  and `python3 tools/spaceship_cli.py<<<x` are refused [script]; `(grep -r Bearer ~/.config)`, `x=$(grep -r ...)`,
+  `echo "$(rg ...)"`, `(tar czf ... ~/.config)` are refused [sensitive]. The operator's `x=$(python3 ...)` passes.
+- MEDIUM 2: closed. `git log -p main..c376083` outside its author lines, and every commit message: no name (`grep -c`:
+  0). The case now reads `-e placeholder`.
+- LOW 1: closed. `cat "$HOME"/.claude.json`, `cat "${HOME}"/...`, `cat ~/".claude.json"`, `cat ~/'.config/...'` are
+  refused; `echo "see the notes" > /tmp/n.txt` and `python3 -c "print('$HOME')"` pass.
+- LOW 2: closed. test_the_guard_keys_reach_the_hook_from_the_projects_config runs role_guard.py's entry on a config
+  listing both keys; v6 `SCRIPTS = {}` and v7 `SENSITIVE = ()` go RED in it, as do k1 and k6.
+- LOW 3: closed in the words (role_guard.py's comment, REFERENCE, the plan's item 5 name both versions); `get` stays
+  refused, the builder's reason in the plan.
+- LOW 4: closed for find's words straight into `| xargs` (`find ~/.config -type f | xargs cat`, `... -print0 |
+  xargs -0 grep Bearer`, `|xargs`), OPEN for the record's own row: LOW 1 below.
+- NOTE 1, NOTE 2, NIT 1-3: closed (the refusal's added sentence; `-Wignore::...` and `-Xpycache_prefix=...` refused;
+  config.py's column; README names the keys under the role guard and not under In progress; the plan's 52 and 9).
+
+The checks, on the round:
+- THE SUITE on the scratch clone at c376083: 363 passed, the builder's count.
+- THE MUTATIONS, re-run by mutate.py on an archive copy (tests/test_guard.py and tests/test_config.py `-q -x`): the
+  baseline passed, all 40 RED, each in its rule's case (v1 `(grep -r Bearer ~/.config)`, v2 `x=$(python3
+  tools/x.py)`, v3 `cat "$HOME"/.claude.json`, v4 `find ~/.config -type f | xargs cat` ...); pi's 2 RED.
+- RULE 45, both sides run now (r45b.sh; the extracts written 19:25, Mishmeret 15,332 and the first project 214,911;
+  the same config copies; compare.py): the first project 63 / 61 / 61 newly refused as a builder, the operator and
+  each, the builder's counts; Mishmeret 33 / 25 / 35; both 0 newly let through and 0 faults. Both sides ran together,
+  so no drift; the builder's 15 / 15 / 4 drift (a main run of 12-11 against one of 12-12) does not arise here.
+- THE BUILD AGAINST THE ROUND, decision by decision on the commands both extracts hold (b2r.py): Mishmeret's 15,142
+  and the first project's 214,911, as a builder, the operator and each: refused by the build and let through by the
+  round 0, the reverse 0. So Mishmeret's 33 / 25 / 35 are V134's 29 / 23 / 31 plus the 190 newer commands' 4 / 2 / 4:
+  the builder's prose naming ~/.claude.json, and this role's own probes and `claude mcp add`/`get` under a scratch
+  HOME, refused as intended.
+
+### Findings on the round
+
+**LOW 1 - LOW 4's own row still passes: a redirect, or another stage, between find's words and `| xargs`.**
+- Through the hook's entry: `find ~/.config -type f 2>/dev/null | xargs cat` and `find ~/.config -type f -print |
+  sort | xargs cat` pass. So does the record's row in its own shape, `find ~ -maxdepth 3 \( ... \) -prune -o -type f
+  ... \( -name ".*" -o -name "*.json" \) -print 2>/dev/null | xargs grep -l "<a key's prefix>" 2>/dev/null | head`
+  (pp/cases3.json x4).
+- Cause: XARGS_AFTER is matched right where ARGS ends (:1740), and ARGS ends at the first word that is not a shell
+  word, here `2>/dev/null`'s `>`.
+- The test's case for it, `find ~ -maxdepth 3 -name '*.json' | xargs -0 grep -l Bearer`, is the row shortened
+  without its redirect, so it passes with the gap open. REFERENCE now says `find` "piped into `xargs`" is a reader,
+  with no limit named.
+- On the record (xargs_count.py, the round's own READS_UNDER and XARGS_AFTER on each distinct command that pipes a
+  find into xargs at some stage): the first project's 41, read as find into xargs 17, not 24 - 15 with a redirect
+  before the pipe, 9 with another stage between (`sort`, `head`, `grep -v`); Mishmeret's 8, read 1, not 7 (1 and 6).
+  The redirect form is the common one; most of these list the project's own files, not a listed folder.
+- Seen if never fixed: the record's own search for keys, run without `-l`, prints the token past [sensitive].
+- The fix: skip a redirect word between find's words and the pipe, and a stage that passes names on (`sort`, `head`,
+  `grep`), or say in REFERENCE what is read and name the rest as not read.
+
+**NOTE 1 - the round newly lets through a folder path written after a redirect.** `grep -r Bearer 2>/dev/null
+~/.config`, `grep -r Bearer >/tmp/o ~/.config` and `tar czf /tmp/x.tgz 2>/dev/null ~/.config` were refused by the
+build and pass the round (pp/cases4.json): ARGS stops at the redirect, so the path after it is not read. A path before
+the redirect is read (`rg Bearer ~/.config 2>/dev/null`, `cp -R ~/.config /tmp/x 2>&1`, refused). On the record:
+no row (b2r.py: no command the build refused passes the round). The same stop is LOW 1's cause; one fix, reading a
+redirect word as part of a command's words, closes both.
+
+**Verdict: VERIFIED with findings.** MEDIUM 1 and MEDIUM 2 are closed, and so are LOW 1-3, NOTE 1-2 and NIT 1-3 of
+V134; LOW 4 is closed in part. The suite is at 363, all 40 mutations and pi's 2 are RED, and rule 45 matches the
+builder's counts for the first project with no new let-through and no fault. The round's LOW 1 and NOTE 1 are the
+builder's to fix or to name as costs in REFERENCE and the plan; this round has come back once, so neither comes back
+here. Still due: R50 at the commit that lists the keys in a project's config.
