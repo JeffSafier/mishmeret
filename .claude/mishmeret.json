@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/esafern/mishmeret.git",
-  "mishmeret_commit": "167da297cd491128e322665218d1009e23a75de6",
+  "mishmeret_commit": "03df5cf72b6a23d24b5c9f6a3e18ee2667c0c7e5",
   "project": "Mishmeret",
   "roles": [
     {"name": "mishmeret-builder", "short": "builder", "colour": "#0891b2", "page_light": "#3d8590", "page_dark": "#73aab2", "corner": true, "tmux": true,
@@ -44,7 +44,8 @@
   },
   "guard": {"fallback_roots": [], "trees": ["~/work/mishmeret"],
     "foreign": ["~/work/sefer-digitization-pipeline", "~/work/hashorashim"],
-    "retired_remotes": [], "checks": ["lane_check.py", "pytest"], "handover": ["~/Downloads"], "main": "main"},
+    "retired_remotes": [], "checks": ["lane_check.py", "pytest"], "handover": ["~/Downloads"], "main": "main",
+    "sensitive_paths": ["~/.claude.json", "~/.config/girsa/spaceship.json"]},
   "land": {"planned": "mishmeret-builder", "verifier": "mishmeret-verifier", "lane_check": ".claude/lane_check.py",
     "gate_sets": {"landing": ["tests/"]}, "gate_env": {}, "hand_run": {}},
   "budget": {"warn_percent": 80}
