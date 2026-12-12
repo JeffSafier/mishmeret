@@ -36,7 +36,10 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 3. The timeout manager (notes/design/timeout-manager-2026-12-07.md); with it the watch's tmux calls' missing time
    limit (#251: one send-keys hung 16 h 26 min, 12-10 21:14 to 12-11 13:40) and a cut-off start read as done (#250).
 4. UV after pi; the push rules (#31); the #item-N links (#14); #10 open -t; the dangerous-open rule. no-tmux: HELD.
-- 12-12: the guard keys' build at 7cae678 NOT YET (V134, 2318f58; #290 the builder's round, #291 my copy). At its
+- 12-12: the guard keys' round at c376083 (build 1078612) VERIFIED with findings (#292, my copy #294; review
+  8f17913): LOW 1 (find | xargs past a redirect) and NOTE 1 are the builder's to fix or name as costs; R50 is due at
+  the commit listing the keys in a config. The landing is the builder's; then the pin and Girsa's notice.
+  Earlier: the build at 7cae678 NOT YET (V134, 2318f58). At its
   landing the pin notice adds: Claude Code 2.1.346 prints `claude mcp get`'s header as [REDACTED]; mentions of the
   listed paths in commit and Board texts are refused (21 of ours since 12-09).
 - Mine to weigh (#291), each its own piece, not yet put to the reviewer: the lane check (.claude/lane_check.py
