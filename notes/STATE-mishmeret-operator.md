@@ -10,9 +10,9 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - THE REF HOOK runs in this repository (Board #42 A; LANDED 4b76ab9, V131, matched V132; installed 12-11 16:21).
   Its risks and the recovery line are in the brief (THE REF HOOK). guard.main is "main".
 - Pins are named by the full sha (the shim's lookup). 184 in .pins; every head of main pinned through f170766.
-- origin main a782121 (the reviewer's "push", 12-11 13:34; scan PASS, 6 paths; read back). Main is 37 past it
-  (fetched at the finish): the ref hook's landing, the A12 and guard-keys plans and reviews, notes. A push is by the
-  scanned sha (the brief's THE PUSH), on the reviewer's word.
+- origin main a5059ea (the reviewer's "push" in this pane, 12-12 20:37; 46 commits, scan PASS, 19 paths; no
+  surname or first name in the added lines or messages, grepped by hand for #291's gap; read back after a fetch). A
+  push is by the scanned sha (the brief's THE PUSH), on the reviewer's word.
 - Messages go by `board.py send` alone; SendMessage only for an URGENT: pointer, or to another project's role (a
   send there says to copy it to the session; Girsa's pin does not ring ours).
 - Girsa pins 93798aa (all seven trees); its move waits for its rc22 cut (Girsa #378). Told: the idle-exit rule's
