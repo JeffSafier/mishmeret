@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V138.** 2026-12-12 21:31 - mishmeret-operator's message #299: the own pin move landed as cdb6b51. It is
+  **matched**: patch-id 81ca9bee7cdb = 6f1f06e's, the two diffs byte-identical; the trees differ only by the six notes
+  files main took between the bases. The main clone's config equals cdb6b51's (03df5cf, the two paths listed); the
+  pin folders 03df5cf and cdb6b51 are at their commits, clean. The server (pid 27801, started 21:29:32, in the main
+  clone) came up after the commit (21:21:15); / and /api/board 200. This session's live guard refused a `test -e` of
+  the first project's token file [sensitive] (V136 NOTE 2 seen live). Nothing sent; #299 marked done.
 - **V137.** 2026-12-12 21:19 - The finish (`/finish-and-exit`, the reviewer's "finish and exit when ready") of the
   session begun 2026-12-12.
   - The reviewer's own requests, read from the transcript: the brief, followed through V134-V136, each check verified

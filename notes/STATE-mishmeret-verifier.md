@@ -4,7 +4,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V136 are on main. It lands them itself, with `land.py land mishmeret-verifier
+- This role's notes through V138 are on main. It lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The hold of 2026-12-03 is lifted: message #48, the reviewer's "Both review now" (the pi and uv plans), relayed by
   mishmeret-operator. The order, the reviewer's (#49): the check wrapper's round, the one live reader, pi, then uv.
@@ -38,9 +38,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    The own ref hook: landed 4b76ab9, installed and matched (V131-V132). The guard keys: NOT YET at 7cae678 (V134);
    its code round at c376083 (build 1078612) VERIFIED with findings (V135, notes/reviews/guard-keys-2026-12-12.md:
    LOW 1, NOTE 1, the builder's; the round has come back once); landed as 03df5cf with a fix of both. The own pin
-   move to 03df5cf with the two paths listed (6f1f06e): READY TO LAND (V136, R50 run); match its landing when the
-   operator reports it (patch-id, the server restarted after it). Then A12's build. V131 LOW 1's code half (the hook's missing-shim sentence) is the builder's,
-   no turn set.
+   move to 03df5cf with the two paths listed: READY TO LAND at 6f1f06e (V136), landed cdb6b51 and matched (V138).
+   Next: A12's build. V131 LOW 1's code half (the hook's missing-shim sentence) is the builder's, no turn set.
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at `builder-no-tmux` 2aa21b8 (V14,
    notes/reviews/no-tmux-2026-12-02.md), the builder's revision c7d756d notes only, not re-checked. The reviewer did
    not approve the plan at 62d8d6d (Board #6: refine first). At 3b522c3 the builder has answered the reviewer's
@@ -56,19 +55,13 @@ piece 1 (V40-V43, 9fe9ef9).
 
 ## Scratch
 
-- None kept. The session begun 2026-12-12 deleted its whole scratchpad at its finish (V137, 695M: the copies,
-  clones, extracts and probes of V134-V136, pin20/ among them); every result is in the reviews. The finish's own
-  commit-message and summary files, written after, are disposable.
+- None kept. V138's scratch (the inbox and status outputs, the diff of the two diffs) is disposable.
 
 ## How to resume
 
 - The start reads, then the inbox. Since the own pin is at bbb99fa (f1d863e), every message goes on the Board alone
   and the watch rings it; SendMessage carries only "URGENT: message #N" after a Board text beginning "URGENT:".
 - The watch starts this role while mishmeret-builder runs, and finishes it once the builder is down.
-- First: the inbox. Then a plan, a build or a round when one comes (Next 0a, 1, 2): the own pin move's landing
-  report (match it: patch-id against 6f1f06e, the server restarted after it) or A12's build is likely next.
-- Once the move lands, the guard refuses this role's own commands naming ~/.claude.json or the first project's token
-  file too: a message naming them goes as a file (`--text-file`).
-- The session begun 2026-12-12 finished at V137.
-
-The session is ready to clear and exit.
+- First: the inbox. Then a plan, a build or a round when one comes (Next 0a, 1, 2): A12's build is likely next.
+- The guard refuses every command whose text names either file in `guard.sensitive_paths` (live since cdb6b51,
+  V138): a message or note naming them goes as a file (`--text-file`, `-F`).
