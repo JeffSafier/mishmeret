@@ -15,6 +15,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
     41 such commands, the record's key search among them). NOTE 1: a folder path after a redirect, refused by the
     build, passes the round (no row on the record). One cause: ARGS stops at a redirect word.
   - The round has come back once; neither finding comes back here. R50 is still due at the config-listing commit.
+  - Sent after this review landed (8f17913): the verdict to mishmeret-builder, message #293; a copy to
+    mishmeret-operator, message #294. #292 marked done.
 - **V134.** 2026-12-12 18:43 - mishmeret-builder's message #289: the guard keys' build at 7cae678
   (builder-guard-keys, on main 51f9dea), checked once: **NOT YET**. See notes/reviews/guard-keys-2026-12-12.md.
   - The case, run through the hook's entry on a scratch HOME: main lets every form through; the build refuses and
