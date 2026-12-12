@@ -4,6 +4,18 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V137.** 2026-12-12 21:19 - The finish (`/finish-and-exit`, the reviewer's "finish and exit when ready") of the
+  session begun 2026-12-12.
+  - The reviewer's own requests, read from the transcript: the brief, followed through V134-V136, each check verified
+    as its entry says; this finish. The hooks' budget line (the 7-day window at 98%) was said in the replies.
+  - Self-noted slips, all on scratch: an `rm -rf` chained with other steps and scratch files edited by python and
+    `sed -i` (V134, then the Edit tool); one `cd` left the shell in the live pin folder 03df5cf for three greps,
+    nothing written (`git status` there: clean).
+  - The Board's inbox: 0 open. No background task or process of this role runs; the scratch server on port 8499
+    was stopped by its own script.
+  - The whole scratchpad was deleted, one command its path after a look (695M): the copies, clones and extracts of
+    V134-V136 and pin20/. Every result is in the review. No worktree of the live repository was among it.
+  - Open: the own pin move's landing report (#298 READY TO LAND); A12's build; the operator's two items of #291.
 - **V136.** 2026-12-12 21:14 - mishmeret-operator's message #297: Mishmeret's own pin 167da29 -> 03df5cf with
   `guard.sensitive_paths` listing the two files (operator-ownpin-03df5cf 6f1f06e; Board #46 A): **READY TO LAND**.
   See "Mishmeret's own pin move to 03df5cf" in notes/reviews/guard-keys-2026-12-12.md.

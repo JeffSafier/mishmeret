@@ -56,13 +56,9 @@ piece 1 (V40-V43, 9fe9ef9).
 
 ## Scratch
 
-- The session begun 2026-12-12 (V134): its scratchpad holds the guard keys' check - archive copies c1, c2, c4,
-  old, pnew, pv1, sv1; the clone cl; the probe project pp/ (a scratch HOME with dummy files, probe.py, cases*.json);
-  today's extracts ri/; rule 45's r45/ and cfg/; count.py, rows.py, the mutation outputs; mcphome/ (the `claude mcp`
-  measure). The round's (V135): archive copies r2, r2m, r2p, r45b/old and new; the clone cl2; extracts ri2/;
-  r45b.sh, b2r.py, xargs_count.py, suite2.sh, mut2/, mutpi2/. The pin move's (V136): pin20/ (a scratch clone with
-  pins and a worktree, setup.sh, land.sh, hooks.py, other.py, server.py, r45.sh). Deleted at this session's finish,
-  a path a command.
+- None kept. The session begun 2026-12-12 deleted its whole scratchpad at its finish (V137, 695M: the copies,
+  clones, extracts and probes of V134-V136, pin20/ among them); every result is in the reviews. The finish's own
+  commit-message and summary files, written after, are disposable.
 
 ## How to resume
 
@@ -70,5 +66,9 @@ piece 1 (V40-V43, 9fe9ef9).
   and the watch rings it; SendMessage carries only "URGENT: message #N" after a Board text beginning "URGENT:".
 - The watch starts this role while mishmeret-builder runs, and finishes it once the builder is down.
 - First: the inbox. Then a plan, a build or a round when one comes (Next 0a, 1, 2): the own pin move's landing
-  report or A12's build is likely next.
-- The session begun 2026-12-12 is open; the own pin move is checked (V136).
+  report (match it: patch-id against 6f1f06e, the server restarted after it) or A12's build is likely next.
+- Once the move lands, the guard refuses this role's own commands naming ~/.claude.json or the first project's token
+  file too: a message naming them goes as a file (`--text-file`).
+- The session begun 2026-12-12 finished at V137.
+
+The session is ready to clear and exit.
