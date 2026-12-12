@@ -36,8 +36,12 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - 12-12: THE GUARD KEYS LANDED 03df5cf (VERIFIED with findings; the round's LOW 1 and NOTE 1 fixed in it), pinned
   at once, not pushed. Girsa's pin notice #6101 on Girsa's Board (girsa-operator not running; read at its start).
   The normalizer's notice is on the reviewer's clipboard: the guard refuses a SendMessage to norm-operator
-  ([urgent-only]) and it is not in our projects. WAITS ON THE REVIEWER: Board #46 - the own pin 167da29 -> 03df5cf
-  and whether our config lists Girsa's two secret files (A recommended); R50 is due at that commit. At its
+  ([urgent-only]) and it is not in our projects. Board #46 answered A (the builder's #47, the same, withdrawn):
+  THE OWN PIN MOVE 6f1f06e in ~/work/mishmeret-ownpin-03df5cf (branch operator-ownpin-03df5cf, from ecf5df0):
+  mishmeret_commit -> 03df5cf, guard.sensitive_paths the two files. load at 03df5cf rc 0, at 167da29 rc 1; --tools
+  rc 0; test_config 49 passed. AT THE VERIFIER (#297, R50). On VERIFIED: `land.py land mishmeret-operator code`
+  from that worktree, pin the head, restart the Board's server, tell the roles, remove worktree and branch. After
+  it, a mention of either path in a command's text is refused: text through files. At its
   landing the pin notice adds: Claude Code 2.1.346 prints `claude mcp get`'s header as [REDACTED]; mentions of the
   listed paths in commit and Board texts are refused (21 of ours since 12-09).
 - Mine to weigh (#291), each its own piece, not yet put to the reviewer: the lane check (.claude/lane_check.py
