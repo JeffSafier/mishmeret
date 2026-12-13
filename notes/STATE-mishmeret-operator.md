@@ -18,8 +18,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   MISHMERET_CONFIG, _BY_SHIM and MISHMERET_AS. Removed for the mishmeret session's new panes (`tmux set-environment
   -t mishmeret -r`, the reviewer's yes 12-13 18:22); panes started before keep them. The note to girsa-operator went
   to the reviewer's clipboard.
-- origin main 37c6d05 (Board #49 A, 12-13; 20 commits, scan PASS, 22 paths; each roster name word alone 0 hits, by
-  hand for #291's gap; read back after a fetch). A push is by the scanned sha (the brief's THE PUSH), on the
+- origin main b999d13 ("yes push", this pane, 12-13 22:55; 35 commits, scan PASS, 30 paths; read back after a
+  fetch). A push is by the scanned sha (the brief's THE PUSH), on the
   reviewer's word. Before writing that a push makes something public, grep origin for it (#48's false line, O13).
 - Messages go by `board.py send` alone; SendMessage only for an URGENT: pointer, or to another project's role (a
   send there says to copy it to the session; Girsa's pin does not ring ours).
@@ -43,8 +43,10 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - The normalizer's guard keys notice went to the reviewer's clipboard (12-12): the guard refuses a SendMessage to
   norm-operator ([urgent-only]) and the normalizer is not in our projects. Not confirmed relayed.
 - SECRETS (the reviewer, 12-13 22:16): a project's secrets are listed in its own repo; a note names a secret by its
-  folder, never its file name. Girsa asked to guard ~/.config/girsa/ whole (reviewer's clipboard); #329 to the
-  architect: Girsa's entry out of our config, a machine-local list every guard reads.
+  folder, never its file name. The guard has no folder entry, only globs. Girsa lists ~/.config/girsa/* and /.*
+  with its pin move past 51bd82b (after rc22; tried earlier, refused every session). Ours: the same two globs,
+  2c1738f on operator-girsa-globs ("replace", 12-13 22:55), at the verifier (#332), then land and pin. #329, #331
+  to the architect: Girsa's entry out of our config, a machine-local list every guard reads.
 - #291 ("go 291", 12-13): the lane check's surname rule LANDED 72ce0ec (V139, V140), pinned; nothing for a
   pinning project (no shipped file). Board #51 B: the ( ... ) / $( ... ) guard gap, the pi start line cut at 1,024
   bytes (MAX_CANON) and term.sh's tmux environment go into the A12 plan - sent to the builder, #308.
@@ -61,9 +63,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 ## Next
 
 1. First: the start reads; `git rev-list --count origin/main..main`; the inbox (0 open at the O12 finish).
-2. PUSH HELD: "push main" (12-13 22:12); 5703c0d scanned PASS (33 commits, 30 paths), not pushed - da8120f names a
-   file in Girsa's config folder no origin file names; held until Girsa guards the folder (the reviewer's "yes").
-   WAITING ON THE REVIEWER: Girsa's word on the folder; whether the normalizer's notice was relayed.
+2. Tonight (12-13 22:55): no stop for the budget; at 5-hour exhaustion, wait for 01:00 and go on at full speed.
+   WAITING ON THE REVIEWER: whether the normalizer's notice was relayed.
 3. At each landing: the new head's pin at once; girsa-operator told what it brings.
 
 The session is ready to clear and exit.
