@@ -91,3 +91,32 @@ twin in .claude/ or mishmeret/.
 
 **Verdict: READY TO LAND**, after #332's landing. LOW 1 is the operator's to take, here or with #333 item 3. NOTE 1 is
 words.
+
+## The landings, matched, and LOW 1's round (message #339: bc48820), checked once
+
+LANDED AS CHECKED: `git patch-id --stable`:
+- 2c1738f and 22d16d5: 268142b88c75 both (#332).
+- 135c3e8 and b96e896: 2130f6018bbf both (#336).
+Each is on main (`git merge-base --is-ancestor` rc 0).
+
+THE ROUND: one commit on b96e896.
+- lane_check.py +6 -1: NARROWS gains the addition. Its pattern equals the one run on b336/fix/ (compared in Python:
+  True).
+- tests/test_own_project.py +10 -1:
+  - the five forms as refused cases: `os._exit(0)` in a conftest, `sys.exit()`, `raise unittest.SkipTest`,
+    `from pytest import mark` with `@mark.skip`, and `from pytest import skip`;
+  - 41857d1's exit-1 stub string as a passing control.
+Checked on `git clone -s` copies at bc48820 in `<scratchpad>/b339/`.
+- The gate: the suite, run as the builder's brief runs it: 368 passed, rc 0, none skipped.
+- Mutations (b339/mut.sh), each made with the Edit tool on its own clone, tests/test_own_project.py alone: RED 5 of 5,
+  each at its own case:
+  - the exit alternative out, at case 6 (`os._exit(0)`);
+  - SkipTest out, at 8;
+  - the bare mark out, at 9;
+  - the skip imported from pytest out, at 10;
+  - the exit widened to a bare `sys.exit(`, at the exit-1 control.
+- The cost (b339/cost.sh): the 155 commits read for V152, the same 10 stopped (`diff` rc 0). The hole lines
+  (b336/holes/narrows.py): 7 of 10 caught, the three left the counting gate's (#333 item 3).
+- The round's own range (b96e896..bc48820) passes its rule. A12's range shows no THE SUITE line.
+
+**Verdict: READY TO LAND** - LOW 1 closed.
