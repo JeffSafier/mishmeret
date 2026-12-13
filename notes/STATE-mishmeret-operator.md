@@ -42,8 +42,9 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 4. UV after pi; the push rules (#31); the #item-N links (#14); #10 open -t; the dangerous-open rule. no-tmux: HELD.
 - The normalizer's guard keys notice went to the reviewer's clipboard (12-12): the guard refuses a SendMessage to
   norm-operator ([urgent-only]) and the normalizer is not in our projects. Not confirmed relayed.
-- Found on #49 (O13), Girsa's side, not sent: the listed key file does not exist yet (Girsa's spaceship-cli-plan.md);
-  ~/.config/girsa/credentials.json is listed by no config. To girsa-operator only on the reviewer's word.
+- SECRETS (the reviewer, 12-13 22:16): a project's secrets are listed in its own repo; a note names a secret by its
+  folder, never its file name. Girsa asked to guard ~/.config/girsa/ whole (reviewer's clipboard); #329 to the
+  architect: Girsa's entry out of our config, a machine-local list every guard reads.
 - #291 ("go 291", 12-13): the lane check's surname rule LANDED 72ce0ec (V139, V140), pinned; nothing for a
   pinning project (no shipped file). Board #51 B: the ( ... ) / $( ... ) guard gap, the pi start line cut at 1,024
   bytes (MAX_CANON) and term.sh's tmux environment go into the A12 plan - sent to the builder, #308.
@@ -62,8 +63,9 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 1. First: the start reads; `git rev-list --count origin/main..main`; the inbox (0 open at the O12 finish).
 2. THE REVIEWER'S WORD 12-12 21:30 ("don't send messages that will start the roles") is lifted: "budget reset no
    restrict" in this pane, 12-13 17:35. Messages that start roles go as usual.
-3. Pushed 37c6d05 (#49 A); main 7 past it since (72ce0ec and notes), no push asked. WAITING ON THE REVIEWER:
-   whether the normalizer's notice was relayed; whether Girsa is told of credentials.json.
+3. PUSH HELD: "push main" (12-13 22:12); 5703c0d scanned PASS (33 commits, 30 paths), not pushed - da8120f names a
+   file in Girsa's config folder no origin file names; held until Girsa guards the folder (the reviewer's "yes").
+   WAITING ON THE REVIEWER: Girsa's word on the folder; whether the normalizer's notice was relayed.
 4. At each landing: the new head's pin at once; girsa-operator told what it brings.
 
 The session is ready to clear and exit.
