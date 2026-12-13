@@ -5,8 +5,13 @@ measure."""
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
+import time
+
+import pytest
 
 from conftest import PKG, write_project
 
@@ -34,6 +39,7 @@ elif verb == "get-text":
 """
 TMUX = """#!/bin/sh
 { printf 'tmux'; for a in "$@"; do printf '\\037%s' "$a"; done; printf '\\n'; } >> "$STUB_DIR/calls"
+[ "$1" = new-session ] && env | grep -E '^(MISHMERET_|CLAUDE_CODE_AGENT=)' | cut -d= -f1 | sort > "$STUB_DIR/new-env"
 case "$1" in new-session|split-window) echo %7 ;; has-session) exit 1 ;; esac
 exit 0
 """
@@ -126,9 +132,17 @@ def test_each_terminal_step_makes_its_terminals_own_call(tmp_path):
         (tmp_path / "calls").unlink(missing_ok=True)
         assert term(tmp_path, terminal, f"term_conf {conf}")[1] == want, terminal
     # the new session: tmux's detached session; WezTerm's a window in the server the command runs in, never outside one
-    out, made = term(tmp_path, "tmux", "term_new ex /d")
-    assert out.stdout.strip() == "%7" and made[-1][:6] == C("tmux new-session -d -s ex -x") and \
-        made[-1][-5:] == C("-c /d -P -F #{pane_id}"), made
+    # - started without a project's config or a role (notes/PLAN-SESSION-FAULTS.md), each removed from the session, and
+    # its first pane, made before the removal, made again (V144 LOW 1)
+    drop = ["MISHMERET_CONFIG", "MISHMERET_CONFIG_BY_SHIM", "MISHMERET_AS", "CLAUDE_CODE_AGENT", "MISHMERET_ROLE",
+            "MISHMERET_WOKEN"]
+    out, made = term(tmp_path, "tmux", "term_new ex /d", **{n: "other" for n in drop})
+    assert out.stdout.strip() == "%7" and made[-8][:6] == C("tmux new-session -d -s ex -x") and \
+        made[-8][-5:] == C("-c /d -P -F #{pane_id}"), made
+    assert made[-7:] == [C(f"tmux set-environment -t ex -r {n}") for n in drop] + [
+        C("tmux respawn-pane -k -c /d -t %7")], made
+    held = (tmp_path / "new-env").read_text().split()           # the names new-session's own environment held
+    assert not set(held) & set(drop), held
     (tmp_path / "calls").unlink()
     out, made = term(tmp_path, "wezterm", "term_new ex /d", panes=[], WEZTERM_UNIX_SOCKET=str(tmp_path / "sock"))
     assert out.returncode == 0 and made == [C(W + "spawn --new-window --workspace ex --cwd /d")], (made, out.stderr)
@@ -174,7 +188,8 @@ def test_a_new_tmux_session_is_its_terminals_size_or_a_fixed_one_with_no_termina
     env = dict(stubs(tmp_path), MM_TERMINAL="tmux")
     env.pop("TERM")
     run(env, subprocess.DEVNULL)
-    assert [c[5:9] for c in calls(tmp_path)] == [["-x", "150", "-y", "40"], ["-x", "200", "-y", "50"]], calls(tmp_path)
+    assert [c[5:9] for c in calls(tmp_path) if c[1] == "new-session"] == [["-x", "150", "-y", "40"],
+                                                                          ["-x", "200", "-y", "50"]], calls(tmp_path)
 
 
 def test_wezterms_tags_are_its_sessions_file_begun_afresh_and_its_capture_joins_a_wrapped_line(tmp_path):
@@ -244,3 +259,46 @@ def test_no_session_script_names_a_terminal_outside_term_sh():
         found = [m.group(0) for m in re.finditer(r"(?<![\w.-])(tmux|wezterm)(?![\w-])", role_guard.mask(text))]
         assert found == [], (name, found)
     assert 'term_kill() {' in open(os.path.join(PKG, "term.sh"), encoding="utf-8").read()
+
+
+def test_the_first_pane_holds_no_project_config_on_a_server_another_started(tmp_path):
+    """V144 LOW 1 (notes/PLAN-SESSION-FAULTS.md): a stub cannot see it. tmux's new-session makes the first pane from the
+    server's global environment before any `set-environment -r` - so on a PRIVATE server (TMUX_TMPDIR its own folder,
+    TMUX unset, killed at the end; never the live one) started holding the six names, term_new's first pane, made
+    again, writes its own environment, and it holds none of them. A pane split after it holds none either."""
+    real = shutil.which("tmux", path=os.pathsep.join(
+        p for p in os.environ["PATH"].split(os.pathsep) if "stub" not in p))
+    if not real:
+        pytest.skip("no tmux on this machine")
+    drop = ["MISHMERET_CONFIG", "MISHMERET_CONFIG_BY_SHIM", "MISHMERET_AS", "CLAUDE_CODE_AGENT", "MISHMERET_ROLE",
+            "MISHMERET_WOKEN"]
+    bin_dir, home = tmp_path / "bin", tmp_path / "home"
+    tmpdir = tempfile.mkdtemp(prefix="mmt-")        # short: a socket's path holds at most 104 bytes on macOS
+    for d in (bin_dir, home):
+        d.mkdir()
+    os.symlink(real, bin_dir / "tmux")
+    env = {k: v for k, v in os.environ.items() if k != "TMUX"}
+    env.update(PATH=f"{bin_dir}{os.pathsep}/usr/bin:/bin", TMUX_TMPDIR=str(tmpdir), HOME=str(home), SHELL="/bin/sh",
+               TERM="dumb", ENV="", **{n: "other" for n in drop})
+    tmux = lambda *a: subprocess.run(["tmux", *a], env=env, capture_output=True, text=True, timeout=20,
+                                     stdin=subprocess.DEVNULL)
+    try:
+        assert tmux("new-session", "-d", "-s", "other-project").returncode == 0     # the server another project started
+        out = subprocess.run(["bash", "-c", f'. "{PKG}/term.sh"; term_new ex "{tmp_path}"'], env=env,
+                             capture_output=True, text=True, timeout=30, stdin=subprocess.DEVNULL)
+        first = out.stdout.strip()
+        assert out.returncode == 0 and first.startswith("%"), (out.returncode, out.stderr)
+        second = tmux("split-window", "-t", first, "-P", "-F", "#{pane_id}").stdout.strip()
+        for pane in (first, second):
+            written = tmp_path / f"env{pane[1:]}"
+            tmux("send-keys", "-t", pane, "-l", f"env > {written}.tmp && mv {written}.tmp {written}")
+            tmux("send-keys", "-t", pane, "Enter")
+            for _ in range(40):
+                if written.exists():
+                    break
+                time.sleep(0.25)
+            names = {line.split("=", 1)[0] for line in written.read_text().splitlines()}
+            assert not names & set(drop), (pane, sorted(names & set(drop)))
+    finally:
+        tmux("kill-server")
+        shutil.rmtree(tmpdir, ignore_errors=True)

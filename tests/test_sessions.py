@@ -2,6 +2,7 @@
 (tests/conftest.py): its roles are Girsa's shapes under the prefix "ex-"."""
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -364,6 +365,14 @@ def test_a_role_starts_with_no_project_config_inherited(tmp_path):
     assert out.returncode == 0 and len(starts) == 5, (out.returncode, out.stderr, starts)
     assert all("&& env -u MISHMERET_CONFIG -u MISHMERET_CONFIG_BY_SHIM claude --agent ex-" in s for s in starts), starts
     assert "$CLEAN claude --resume $sid" in open(os.path.join(PKG, "agents.sh"), encoding="utf-8").read(), "the resume too"
+    # THE RESUME LINE, the longest a Claude Code role is typed into a shell, under MAX_CANON's 1,024 bytes
+    # (notes/PLAN-SESSION-FAULTS.md): its text from agents.sh, a 36-character session id, a long placeholder folder
+    src = open(os.path.join(PKG, "agents.sh"), encoding="utf-8").read()
+    resume = re.search(r'term_send "\$1" "(cd .\$DIR. && \$CLEAN claude --resume .*?)"\n', src).group(1)
+    line = (resume.replace('$(effort_of "$2")', "--effort xhigh").replace("$DIR", "/home/placeholder/work/" + "p" * 40)
+            .replace("$CLEAN", "env -u MISHMERET_CONFIG -u MISHMERET_CONFIG_BY_SHIM").replace("$sid", "0" * 36)
+            .replace("$2", "placeholder-project-operator"))
+    assert "$" not in line and len(line.encode()) < 1024, (len(line.encode()), line)
     # AN AGENT FILE THAT NAMES NO EFFORT GIVES NO --effort (notes/PLAN-KNOWN-GAPS.md, item 10): a bare one took the next
     # word as its value - at --resume, the prompt. ex-builder's names one; the others have no agent file at all.
     from conftest import write_project
@@ -415,10 +424,24 @@ def test_a_role_run_by_pi_starts_with_the_guard_extension_and_no_other(tmp_path)
     # (notes/PLAN-SKILLS-REACH.md; a guard-only config's are in test_setup_project.py)
     shipped = " ".join(f"--skill {PKG}/skills/mishmeret-{n}" for n in ("landing", "sessions", "status-report",
                                                                        "push-and-pin", "review"))
+    state = root / "scratch" / "state"
+
+    def typed_lines():
+        """Each line typed, a pi start's `. '<file>'` given as the file's line (notes/PLAN-SESSION-FAULTS.md) - and
+        every line typed under MAX_CANON, 1,024 bytes (V144 NOTE 2: 1,023 arrives, 1,024 does not)."""
+        lines = typed.read_text().splitlines()
+        for line in lines:
+            assert len(line.removeprefix("send-keys -t %1 ").removesuffix(" Enter").encode()) < 1024, line
+        sourced = [re.fullmatch(r"(send-keys -t \S+ )\. '([^']+)'( Enter)", line) for line in lines]
+        assert all(m.group(2) == str(state / "start-ex-builder.sh") for m in sourced if m), lines
+        return [m.group(1) + open(m.group(2), encoding="utf-8").read().rstrip("\n") + m.group(3) if m else line
+                for m, line in zip(sourced, lines)]
     for mode in ((), ("--resume",)):
         typed.write_text("")
         out = run(os.path.join(PKG, "agents.sh"), *mode)
-        lines = typed.read_text().splitlines()
+        lines = typed_lines()
+        assert any(re.fullmatch(r"send-keys -t \S+ \. '[^']+' Enter", t) for t in typed.read_text().splitlines()), \
+            "the pi start is typed as the file's short line"
         pi_line = [line for line in lines if " pi --" in line]
         assert out.returncode == 0 and len(pi_line) == 1, (mode, out.stderr, lines)
         # the line is pi_start.py's (notes/PLAN-PI-FIRST-CLASS.md, item 1): the agent file's model and effort, the
@@ -436,7 +459,7 @@ def test_a_role_run_by_pi_starts_with_the_guard_extension_and_no_other(tmp_path)
     (root / ".claude" / "skills" / "own-skill" / "SKILL.md").write_text("---\nname: own-skill\n---\n", encoding="utf-8")
     typed.write_text("")
     run(os.path.join(PKG, "agents.sh"))
-    pi_line = [line for line in typed.read_text().splitlines() if " pi --" in line]
+    pi_line = [line for line in typed_lines() if " pi --" in line]
     assert f"{shipped} --skill {root}/.claude/skills/own-skill --presence" in pi_line[0], pi_line
     assert pi_line[0].count("--skill") == shipped.count("--skill") + 1, pi_line
     # NEVER TWO SESSIONS UNDER ONE NAME (mishmeret-architect's condition 18): a Claude Code session named ex-builder
@@ -448,7 +471,7 @@ def test_a_role_run_by_pi_starts_with_the_guard_extension_and_no_other(tmp_path)
     (stub / "claude").chmod(0o755)
     typed.write_text("")
     out = run(os.path.join(PKG, "agents.sh"))
-    lines = typed.read_text().splitlines()
+    lines = typed_lines()
     assert not [line for line in lines if " pi --" in line], lines
     assert [line for line in lines if "ex-builder: not started - a session named ex-builder is running (idle, pid 4242)"
             in line], lines
@@ -458,7 +481,7 @@ def test_a_role_run_by_pi_starts_with_the_guard_extension_and_no_other(tmp_path)
     shutil.copytree(PKG, copy, ignore=shutil.ignore_patterns("pi_guard.ts", "__pycache__"))
     typed.write_text("")
     out = run(str(copy / "agents.sh"))
-    lines = typed.read_text().splitlines()
+    lines = typed_lines()
     assert out.returncode == 0 and not [line for line in lines if " pi --" in line], lines
     assert [line for line in lines if "ex-builder: not started - its runner is pi, and the guard extension" in line], lines
 

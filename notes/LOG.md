@@ -3,6 +3,18 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
+M60. **[2026-12-13, the session faults (notes/PLAN-SESSION-FAULTS.md; #308 items 2-3, Board #53 B, #313, #316)]**
+    * REPRODUCED on a private tmux server: a line typed before a pane's program reads it is cut at MAX_CANON - 1,000
+      bytes arrive, 1,394 (the architect's line, 7 skills) give no line at all. V144 READY ONCE REVISED: LOW 1, the
+      first pane is made from the server's environment before any `-r` (fixed by respawn-pane); NOTE 1, the role's
+      three names added.
+    * FOUND at the build: the pi test's negative checks ("no pi line typed") would have stayed green with the fix
+      (the typed line is `. '<file>'`), so every read of the typed lines goes through the file; a socket path under
+      pytest's tmp folder is past macOS's 104 bytes, so the private-server test uses a short mkdtemp. 5 rows RED
+      (notes/session-faults/mutations.json); s3-s5 also RED on the private-server test alone, s2 GREEN there (the
+      server already running: the stub test sees it). Not tested: the start file's write failing. The private-server
+      test was appended with a shell heredoc, against the brief's "a file is changed through the Edit tool".
+
 M59. **[2026-12-13, the fresh-clone lockout (notes/PLAN-FRESH-CLONE-LOCKOUT.md; #302, #307, #309, #310, Board #52 A)]**
     * The reviewer's pasted cloud report (2026-12-12), its turn before A12 ("go", 2026-12-13); A12 held until the budget
       reset, its plan given #308's three items on Board #51 B (394cd9c); their turn asked as Board #53.

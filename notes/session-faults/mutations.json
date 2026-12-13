@@ -1,0 +1,12 @@
+[
+  ["s1 the pi start line typed from a file", "    term_send \"$1\" \". '$file'\"", "    term_send \"$1\" \"$line\"",
+   "mishmeret/agents.sh"],
+  ["s2 the tmux server started without the six names",
+   "    pane=$(env $(printf -- '-u %s ' $TERM_DROP) tmux new-session", "    pane=$(tmux new-session"],
+  ["s3 each name removed from the roles' session",
+   "    for x in $TERM_DROP; do tmux set-environment -t \"$1\" -r \"$x\"; done", "    :"],
+  ["s4 the first pane made again after the removal (V144 LOW 1)",
+   "    tmux respawn-pane -k -c \"$2\" -t \"$pane\"", "    :"],
+  ["s5 the role's names among them (V144 NOTE 1)",
+   "MISHMERET_AS CLAUDE_CODE_AGENT MISHMERET_ROLE MISHMERET_WOKEN\"", "MISHMERET_AS\""]
+]

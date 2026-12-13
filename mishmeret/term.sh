@@ -53,10 +53,19 @@ term_new() {   # session dir -> its first pane, made in dir; its id
     wezterm cli --no-auto-start spawn --new-window --workspace "$1" --cwd "$2"
   else   # launchd's watch has no TERM, so tput sizes nothing and tmux refuses -x "": a fixed size then (the log's M32).
          # tput's stderr kept: inside $(...) it is how tput reads the terminal (sent to /dev/null, 80x24 - LOW 1)
-    tmux new-session -d -s "$1" -x "$(tput cols || echo 200)" -y "$(tput lines || echo 50)" \
-      -c "$2" -P -F '#{pane_id}'
+    # NO PROJECT'S CONFIG OR ROLE IN THE PANES (notes/PLAN-SESSION-FAULTS.md; the operator's #308): a tmux server takes
+    # its starter's environment as its global one, and one project's agents.sh gave every pane its config. Started
+    # without them; removed from this session for a server another started; the first pane, made before the removal
+    # (V144 LOW 1), made again
+    local pane x
+    pane=$(env $(printf -- '-u %s ' $TERM_DROP) tmux new-session -d -s "$1" -x "$(tput cols || echo 200)" \
+      -y "$(tput lines || echo 50)" -c "$2" -P -F '#{pane_id}') || return 1
+    for x in $TERM_DROP; do tmux set-environment -t "$1" -r "$x"; done
+    tmux respawn-pane -k -c "$2" -t "$pane"
+    echo "$pane"
   fi
 }
+TERM_DROP="MISHMERET_CONFIG MISHMERET_CONFIG_BY_SHIM MISHMERET_AS CLAUDE_CODE_AGENT MISHMERET_ROLE MISHMERET_WOKEN"
 
 term_split() {   # pane across|down dir -> a new pane beside it (across) or below it, made in dir; its id
   if [ "${MM_TERMINAL:-}" = wezterm ]; then

@@ -459,6 +459,15 @@ naming wezterm is refused outright (a private server is stopped by its pid). It 
 it sources, a library's function where what runs names it - so a test run of `agents.sh`, whose `term.sh` holds both
 kills, names a private server for each: `env -u TMUX TMUX_TMPDIR=<folder> WEZTERM_UNIX_SOCKET=<socket> bash agents.sh`.
 
+Two things a pane does not inherit (notes/PLAN-SESSION-FAULTS.md). A tmux server takes the environment of the shell
+that starts it, and every pane after it, another project's included: so `term_new` starts tmux without a project's
+config or a role (MISHMERET_CONFIG, MISHMERET_CONFIG_BY_SHIM, MISHMERET_AS, CLAUDE_CODE_AGENT, MISHMERET_ROLE,
+MISHMERET_WOKEN), removes each from the roles' session for a server another started, and makes its first pane again
+after the removal. And a line typed before a new pane's shell has its line editor up is cut at the terminal's
+MAX_CANON (1,024 bytes on macOS): a pi role's start line, longer with each skill, is written to
+`<state_dir>/start-<role>.sh` and the pane types `. '<that file>'`. A Claude Code role's lines stay typed whole, each
+held under 1,024 bytes by a test. Not measured: WezTerm's server environment; Linux (MAX_CANON 4,096 there).
+
 Measured on macOS (WezTerm 20240203, a private headless server; tmux on its own): the same 22 checks on each. Not
 measured: WezTerm's window (attaching, a start from inside one), Claude Code's own screen typed into by WezTerm, Linux,
 and Windows - the case WezTerm is here for, where the scripts would run under Git Bash and a pane is a ConPTY (a pane's

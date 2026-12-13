@@ -2,7 +2,7 @@
 
 Rewritten in place when a piece lands and at the end of a session; the log is `notes/LOG.md`, by item.
 
-## Built, on main (main 03df5cf)
+## Built, on main (main f2d1e02)
 
 - To 2026-12-07: the log's M01-M50 (pi pieces 1-2, the push hole, the time and corners, #79, #81, #86, #83). Open
   from them: pi piece 1's V47 NIT 1, NOTE 2, NOTE 3; Board #25's NOTE 1; V55 NOTE 3's wrappers; time-corners' NOTE 1
@@ -11,12 +11,13 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 - #66 ~/Downloads (`guard.handover`): LANDED a276aa18..ed3b0206 (V94, V95; M52); its key in each pin-move commit.
 - The watch faults and one doorbell (#105, #117, #123-#126): LANDED 4919cc80..82434436 (V103, round V104; M53).
   Pinned at bbb99fa (f1d863e). Open: the two history-link clicks; girsa-ui-steward's shots.
-- #160 the refusal's taught command (M54), #102 the gate on the project's `python` (M55), #170 pi's exit-2 stderr
-  (M56): LANDED and pinned; the log holds their ranges.
+- #160 (M54), #102 (M55), #170 (M56): LANDED and pinned; the log holds their ranges.
 - #199 Girsa's idle-exit rule (the waits' percentile, keep-alives removed, `with` once): LANDED b19a786a..167da297
   (V115, V116, V119; M57). Pin notice #235: the architect's "percentile": 95 in our pin's commit; Girsa's three.
 - #245 the guard keys `guard.sensitive_paths`, `guard.scripts`: LANDED d506d0e8..03df5cf7 (V129, V134 and its round;
   Board #45 A for rules.py; M58). Pinned at 03df5cf (#295, #296); Girsa's notice #6101. Due: R50 at the listing.
+- The fresh-clone lockout (the shim, Board #52 A): LANDED 9678bd77..4b1de9f6 (V142, V143; M59); pinned 4b1de9f
+  (f2d1e02); #318. project_shim.py unchanged (named).
 
 ## In flight
 
@@ -24,9 +25,8 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## Next, in order (the operator's #105, #109, on the reviewer's word)
 
-0. The fresh-clone lockout: BUILT at 95bf5fa (`builder-fresh-clone-lockout`; Board #52 A for the shim), with the
-   verifier (#312); then land it and tell the operator.
-0b. The session faults (Board #53 B, before A12): the A12 plan's items 8-9 (394cd9c), moved to a plan of their own.
+0. The session faults (Board #53 B, before A12; notes/PLAN-SESSION-FAULTS.md, V144): BUILT on
+   `builder-session-faults`, with the verifier; then land, tell the operator, and drop A12's items 8-9.
 1. The A12 guard gaps: V130 READY TO BUILD (`builder-a12-gaps` at 394cd9c; #43 A, (c) at its cost; #142 with it;
    #308 item 1 with it, back to the verifier first). Not started. It writes the interpreter-text finder.
 2. The timeout manager (notes/design/timeout-manager-2026-12-07.md, conditions 1-14). Its case: the watch stalled
@@ -60,7 +60,7 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
   The piped-check rule misses `echo $(pytest | tail)`; the check-status rule passes `bash -c "<check>"; git commit`.
   The time check reads no `git commit --file=` nor an attached `-F<f>` (V89 NOTE 3; none on the record). The
   hand-over rule reads no find -delete, unzip -o, tar -x, xargs, an interpreter's writes, ditto, dd.
-  guard-measure's mutate.py copies no `.claude/`. The demo with no `claude` CLI unmeasured. `--tools` reads no
+  guard-measure's mutate.py copies no `.claude/` (M59). The demo with no `claude` CLI unmeasured. `--tools` reads no
   user-scope agent file; a GIT_INDEX_FILE from a variable is taken as temporary; a branch checked out nowhere is no
   one's; a check's taught line keeps a retry loop's `while`/`until`/`{` (9 of 5,205).
 - One live reader's search test misses `"$CLAUDE" agents`, an f-string, a variable.

@@ -114,8 +114,15 @@ start_role() {   # pane-id role colour; fails when the role is left alone (its l
       term_send "$1" "echo '$2: not started - a session named $2 is running (${info%% *}, pid ${info##* }), or the running sessions could not be read'"
       return 1
     fi
-    local line rc; line=$(pi_line "$2"); rc=$?
-    term_send "$1" "$line"
+    # THE LINE FROM A FILE (notes/PLAN-SESSION-FAULTS.md; the operator's #308): typed before the pane's shell has its
+    # line editor up, a line is cut at the terminal's MAX_CANON (1,024 bytes on macOS) - the architect's was 1,394, and
+    # pi started without its skills. The shell reads the file instead; its `cd` stays the pane's, as typed
+    local line rc file="$MM_STATE_DIR/start-$2.sh"; line=$(pi_line "$2"); rc=$?
+    if ! printf '%s\n' "$line" > "$file"; then
+      term_send "$1" "echo '$2: not started - its start line could not be written to $file'"
+      return 1
+    fi
+    term_send "$1" ". '$file'"
     return $rc
   fi
   if [ "$MODE" = "--resume" ]; then
