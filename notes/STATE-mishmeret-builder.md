@@ -24,12 +24,11 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## Next, in order (the operator's #105, #109, on the reviewer's word)
 
-The reviewer (2026-12-12 22:15): nothing started until the budget resets (Sun 15:00); then 0 before A12.
-
-0. The fresh-clone lockout (a cloud report): notes/PLAN-FRESH-CLONE-LOCKOUT.md, a DRAFT on
-   `builder-fresh-clone-lockout` - the case and Q1-Q4; next its step 1 (reproduce), then the architect and verifier.
-1. The A12 guard gaps: V130 READY TO BUILD (`builder-a12-gaps` at 26d3cb0, rebased on cdb6b51; #43 A, (c) at its
-   cost; #142 with it). Not started; held. It writes the interpreter-text finder.
+0. The fresh-clone lockout: BUILT at 95bf5fa (`builder-fresh-clone-lockout`; Board #52 A for the shim), with the
+   verifier (#312); then land it and tell the operator.
+0b. The session faults (Board #53 B, before A12): the A12 plan's items 8-9 (394cd9c), moved to a plan of their own.
+1. The A12 guard gaps: V130 READY TO BUILD (`builder-a12-gaps` at 394cd9c; #43 A, (c) at its cost; #142 with it;
+   #308 item 1 with it, back to the verifier first). Not started. It writes the interpreter-text finder.
 2. The timeout manager (notes/design/timeout-manager-2026-12-07.md, conditions 1-14). Its case: the watch stalled
    16 h on one `tmux send-keys` (12-10 21:14, #244); V122 (#249, #251 kept open): a start cut off mid-way logs "started"
    (agents.sh:309 on rc 0) - a killed call must give non-zero and its own line.
