@@ -111,3 +111,83 @@ revision is notes only, so it does not come back here; the build is checked once
 - the suite in a worktree and on a `git clone` copy;
 - each rule's mutation;
 - the live check of the role signal (the architect's note).
+
+## The build's check, at 95bf5fa (message #312)
+
+`builder-fresh-clone-lockout` at 95bf5fa holds main e330edd. Its code is `.claude/mishmeret_shim.py` +109 -21 and
+tests/test_visitor.py +120 -13, with REFERENCE.md, TUTORIAL.md and README.md. The plan's revision on V142 (198a7a2)
+takes LOW 1, NOTE 1 and NOTE 2 in. Checked once, on `git clone -s` copies at 95bf5fa (`<scratchpad>/b312/`).
+
+THE GATE: the suite, run the builder's brief's way with MISHMERET_DIR unset as well and `-p no:cacheprovider`, on the
+`git clone -s` copy (NOTE 2(a)'s form, where the checkout is the copy): 366 passed, the same 5 "re-read the shipped
+skill" warnings, rc 0.
+
+THE CASE, run (case.sh). On a clone at 95bf5fa, HOME a scratch folder, the role variables unset, each row the hook
+stub run on a real PreToolUse event:
+- probe.sh's rows from V142:
+  - THE CLOUD (a `.pins/` at `<HOME>/work/mishmeret`, the clone elsewhere): rc 0, where V142 gave rc 2 at 8250901 and
+    at main.
+  - No folder there, an empty folder, or the clone itself at the checkout: rc 0, a visitor.
+  - A role variable and a Read inside: rc 0.
+  - `agent_type` with no `agent_id` and a relative Read with no cwd: rc 2.
+- A `.pins/` in the clone, the pin missing (the outside user's set-up):
+  - Read inside, Glob `**/*.py`, Grep with no path and the clone as cwd, a relative Read against cwd, ToolSearch, and
+    a subagent's Read: rc 0.
+  - Bash, Edit, Write, WebFetch, an MCP tool, Read outside (/etc/hosts), a link inside the clone pointing outside,
+    Glob `../*`, Glob `/etc/*`, Read `../x`, and Grep with no cwd: rc 2.
+- With the config edited in the copy to list a scratch file:
+  - a hard link to it inside the clone, read: rc 2;
+  - a plain file: rc 0;
+  - Grep over the folder holding the hard link: rc 0, NOTE 2(b) as named;
+  - a listed path inside the clone: rc 2 for every Read.
+- The message (row 10) names the operator, the two commands with this clone's paths, "The guard is kept because of
+  MISHMERET_ROLE=mishmeret-builder, the folder <clone>/.pins", and what still passes. It says neither "remove" nor
+  "in your own terminal".
+- The copy was clean after (`git status --short` empty).
+
+THE LIVE CHECK, which the builder had not run (live.sh): claude 2.1.346 in a scratch clone at 95bf5fa, HOME real (so
+`~/work/mishmeret/.pins` exists, another clone's), `-p`, `--allowedTools "Read" "Bash(echo probe)"`, stream-json kept.
+- No role: SessionStart's text is the visitor's ("This is a fresh clone of Mishmeret ..."). The Read returns
+  "# Mishmeret", and Bash returns "probe".
+- `--agent mishmeret-builder`: the Read passes, and Bash is refused: "The guard is kept because of
+  CLAUDE_CODE_AGENT=mishmeret-builder, agent_type mishmeret-builder with no agent_id; Read, Grep and Glob inside <clone>,
+  and ToolSearch, still pass". So 2.1.346 sets CLAUDE_CODE_AGENT in a hook's environment, and the architect's open
+  note is answered. The SessionStart and SessionEnd board_hook lines fail, as the plan says the other hooks do.
+
+THE REF HOOK, which runs this shim inside git with GIT_DIR passed through (ref_hook.py's HOOK; the main clone's
+installed text, read). refh/run.sh: a clone, a worktree of it, and a reference-transaction hook shaped as HOOK
+(`env -i ... GIT_DIR="${GIT_DIR-}" python3 -I`) that loads the shim and prints checkout().
+- update-ref in the main clone (GIT_DIR ''), and update-ref, commit and branch in the worktree (GIT_DIR the worktree's
+  gitdir), all give checkout() = the main clone. So the ref hook finds the same pin as before.
+
+THE MUTATIONS: the builder's 13 (notes/fresh-clone/mutations.json), re-run through a copy of its wrapper, which copies
+`.claude/` whole, on my clone, with `tests/test_visitor.py -q -k "not demo"`: BASELINE passed, 13 RED. Each mutation was
+re-run alone for its failing tests (mutnames.py), and each fails in the test aimed at its rule:
+- m1: the cloud's test :106 and checkout()'s test :131.
+- m2 and m8: the role loop :73 and the cloud's test :109. m6: :73 and the one-way table :169.
+- m3, m5 and m7: the one-way table, :175 and :169. m12: :176.
+- m4: the set-up block :80. m9: :80 and :109. m10, m11 and m13: the role loop :73.
+
+READ:
+- `.claude/mishmeret_shim.py` at 95bf5fa, whole (241 lines). From tests/test_visitor.py, lines 40-200, the changed and
+  new tests. The docs' diffs.
+- settings.json: role_guard.py runs on PreToolUse alone, and the other hooks are `reports` (exit 1), so no prompt is
+  blocked.
+- R5: checkout() repeats config.main_clone's command, held to it by test :131 on a main clone, a worktree and a folder
+  with no git (GIT_CEILING_DIRECTORIES set). `_inside` and `_reads_pass` stand beside role_guard's check, which the
+  shim cannot import with the pin missing, and are held to it one way by the table.
+- The net code: the shim +109 -21 (net +88, comments and docstrings included).
+
+**NIT 1 - two comments still say the old default.**
+- `.claude/mishmeret_shim.py:3-4`, the module's docstring: "The checkout is `~/work/mishmeret`, or MISHMERET_DIR".
+  checkout()'s own docstring (:34-37) is right.
+- `mishmeret/ref_hook.py:116`: "the shim's own default (~/work/mishmeret) when unset". That is true for a pinning
+  project's shim, not for Mishmeret's own.
+- Seen if never fixed: a reader of the shim's first paragraph is told the rule this piece removed.
+
+**NIT 2 - README.md:214-215 run to 124 and 143 columns**; the file's prose wraps at 120. Five lines on main already
+run longer.
+
+**Verdict: VERIFIED, LANDED-READY.** NIT 1 and NIT 2 are the builder's, notes and comments only. Fixed or not, they
+do not come back here. Not run here: project_shim.py, unchanged (plan item 6); a pinning project's hooks; Linux and
+Windows. The cloud and the outside user's machine are not this Mac; the case was run in their layout.

@@ -4,6 +4,16 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V143.** 2026-12-13 19:19 - mishmeret-builder's message #312: the fresh-clone lockout's build at 95bf5fa (on main
+  e330edd). **VERIFIED, LANDED-READY**, NIT 1-2 (notes/reviews/fresh-clone-lockout-2026-12-13.md, its build section).
+  - The suite on a `git clone -s` copy, MISHMERET_DIR unset: 366 passed.
+  - The case at 95bf5fa (case.sh): the cloud's layout gives rc 0, was rc 2. With the pin missing, reads inside pass
+    and the rest is refused.
+  - The live check (claude 2.1.346, live.sh), not run by the builder: --agent sets CLAUDE_CODE_AGENT in the hook's
+    environment, Read passes and Bash is refused.
+  - The ref hook's environment probe: checkout() is the main clone from the main clone and from a worktree.
+  - The builder's 13 mutations re-run: 13 RED, each in its own test.
+  - The verdict went to mishmeret-builder on the Board, a copy to mishmeret-operator. Scratch: `<scratchpad>/b312/`.
 - **V142.** 2026-12-13 18:55 - mishmeret-builder's message #309: the plan's review of
   notes/PLAN-FRESH-CLONE-LOCKOUT.md at `builder-fresh-clone-lockout` e33bdc7, with the architect's answer (7a4549e)
   and Board #52 A built in. **READY ONCE REVISED** (notes/reviews/fresh-clone-lockout-2026-12-13.md).
