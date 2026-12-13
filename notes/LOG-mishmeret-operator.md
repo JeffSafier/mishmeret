@@ -57,7 +57,13 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #318 (the builder's LANDED, gate 366): project_shim.py unchanged, no pinning project affected (agrees with mine).
   Its cost: a session or shimmed command from a second clone (not a worktree) finds no pin without MISHMERET_DIR.
   Open, mine, turn not set: guard-measure's mutate.py copies no .claude/ (a shim mutation needs a wrapper).
-- MESSAGES SENT: #303 and #305 to mishmeret-verifier; #308 to mishmeret-builder.
+- #321 (a copy): V146 the session faults VERIFIED; V145 matched 39cf04a. THE SESSION FAULTS LANDED (the
+  builder's) 4e7f251: pinned at once (190). Shipped files since 03df5cf: agents.sh, term.sh, one comment line in
+  ref_hook.py. Girsa's pin notice #6164 on Girsa's Board (no new config key; #6094, #6101 still stand), and its
+  pointer by SendMessage to girsa-operator. The architect's pi, started again through agents.sh, now gets its line
+  whole; its pane still runs the cut one.
+- MESSAGES SENT: #303 and #305 to mishmeret-verifier; #308 to mishmeret-builder; Girsa #6164 to girsa-operator
+  (and its SendMessage pointer).
 
 ## O12. The twelfth session, 2026-12-12 from 18:47 (the hooks' "Now:")
 

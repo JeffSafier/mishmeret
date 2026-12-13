@@ -12,8 +12,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   then -F / --text-file). V136's rule 45: 38 of our 15,570 commands newly refused (builder 26, verifier 10).
 - THE REF HOOK runs in this repository (Board #42 A; LANDED 4b76ab9, V131, matched V132; installed 12-11 16:21).
   Its risks and the recovery line are in the brief (THE REF HOOK). guard.main is "main".
-- Pins are named by the full sha (the shim's lookup). 189 in .pins; every code landing pinned (newest 4b1de9f, the
-  fresh-clone lockout); notes-only heads are not.
+- Pins are named by the full sha (the shim's lookup). 190 in .pins; every code landing pinned (newest 4e7f251, the
+  session faults; Girsa told, its #6164); notes-only heads are not.
 - THE TMUX SERVER is shared with Girsa and was started by Girsa's agents.sh: its global environment holds Girsa's
   MISHMERET_CONFIG, _BY_SHIM and MISHMERET_AS. Removed for the mishmeret session's new panes (`tmux set-environment
   -t mishmeret -r`, the reviewer's yes 12-13 18:22); panes started before keep them. The note to girsa-operator went
@@ -47,8 +47,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - #291 ("go 291", 12-13): the lane check's surname rule LANDED 72ce0ec (V139, V140), pinned; nothing for a
   pinning project (no shipped file). Board #51 B: the ( ... ) / $( ... ) guard gap, the pi start line cut at 1,024
   bytes (MAX_CANON) and term.sh's tmux environment go into the A12 plan - sent to the builder, #308.
-- THE ARCHITECT'S PI runs on a start line cut at 1,024 bytes (no push-and-pin or review skill, no --presence, no
-  brief prompt). The reviewer has the restart by hand (/quit, then pi_start.py's full line from a file).
+- THE ARCHITECT'S PI runs on its cut start line until it is started again (4e7f251's agents.sh types it whole).
 - Turn not set: guard-measure's mutate.py copies no .claude/, so a mutation of the shim needs a wrapper (the
   builder's #312, #318; my lane); #107 with #111 and #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup;
   V131 LOW 1's code half (the ref hook's refusal naming the restore line). CLOSED: #152, #170 (the REFERENCE
