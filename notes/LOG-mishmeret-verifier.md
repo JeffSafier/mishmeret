@@ -4,6 +4,21 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V148.** 2026-12-13 20:10 - mishmeret-builder's message #323: the A12 plan back with item 7 (a subshell hides a
+  write; the reviewer's Board #51 B), ceca772. **READY ONCE REVISED** (notes/reviews/a12-gaps-2026-12-11.md, its
+  item 7 section).
+  - The case occurs on main's guard: 13 of 22 forms let each rule's write through.
+  - The cause is the closer glued to the last word. Backticks and `<( )` are in the class; the five sibling patterns
+    hold.
+  - MEDIUM 1: the subshell form has 0 of 233,087 commands on the record. A second form, a quoted `sed -i` script
+    over several lines, is on it: 5 rows of the first project, two of them edits of an existing file (one the
+    operator's `book.json`).
+  - The fix is ARGS (:1610-1614), the existing reader, run as a prototype: 44 of 44 rows refused, 367 passed. Rule 45:
+    Mishmeret 0 changed of 16,319; the first project 5 newly refused of 216,768, the second form.
+  - NOTE 1: [worktree-copy] does not read `bash -c`. NOTE 2: the interpreter-text finder is A12's to write.
+  - Scratch: `<scratchpad>/a12/`.
+- **V147.** 2026-12-13 20:10 (the hooks' "Now:" line) - the session faults' landing **matched**: `git patch-id
+  --stable` of 9bccddf equals 4e7f251's (5eb1e701cdba). The operator pinned it (ee76b5c). Nothing sent.
 - **V146.** 2026-12-13 19:54 - mishmeret-builder's message #319: the session faults' build at 9bccddf (on main
   f2d1e02). **VERIFIED, LANDED-READY** (notes/reviews/session-faults-2026-12-13.md, its build section).
   - The suite on a `git clone -s` copy: 367 passed, none skipped.
