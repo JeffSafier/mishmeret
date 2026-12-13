@@ -29,13 +29,16 @@
  ["a28 item 2: the running pin removable", "            if running and (running == real or running.startswith(real.rstrip(os.sep) + os.sep)):", "            if False:"],
  ["a29 item 2: the operator refused a whole pin", "            if role != OPERATOR or not folders[folder]:", "            if True:"],
  ["a30 item 2: a foreign pin the operator's", "            if role != OPERATOR or not folders[folder]:", "            if role != OPERATOR:"],
- ["a31 item 2: an unread name let through", "            if role != OPERATOR and _pin_place(start, folders)[1] in (\"pins\", \"pin\", \"inside\"):", "            if False:"],
- ["a32 item 2: an unread name refused to the operator", "            if role != OPERATOR and _pin_place(start, folders)[1] in (\"pins\", \"pin\", \"inside\"):", "            if _pin_place(start, folders)[1] in (\"pins\", \"pin\", \"inside\"):"],
+ ["a31 item 2: an unread name let through", "            if place in (\"pins\", \"pin\", \"inside\") and not own:", "            if False:"],
+ ["a32 item 2: an unread name refused to the operator", "            own = role == OPERATOR and kind in (NAMES, DELETES) and place == \"pins\" and folders[folder]", "            own = False"],
  ["a33 item 2: a link's own name followed", "            name = kind in (NAMES, DELETES) and not p.endswith(os.sep)    # a link's own name, not where it points", "            name = False"],
  ["a34 item 2: a folder holding a pin not read", "        if f.startswith(path.rstrip(os.sep) + os.sep):\n            return f, \"holds\"", "        if False:\n            return f, \"holds\""],
  ["a35 item 2: a name inside a pin the operator's", "            if kind not in (NAMES, DELETES) or place == \"inside\":", "            if kind not in (NAMES, DELETES):"],
  ["a37 rule 45: ${S:?} not expanded", "            path = re.sub(r\"\\$\\{%s:?[-?=][^}]*\\}\" % re.escape(name), lambda _: _unquote(value), path)", "            pass"],
  ["a38 rule 45: the environment's ${X:-default} not read", "    path = re.sub(r\"\\$\\{(\\w+):?([-?=])([^}]*)\\}\",", "    path = re.sub(r\"(?!)\","],
  ["a39 rule 45: an interpreter's assignment prefix unread", "        out += [(prog, code, m.start(2)) for code in codes if code]", "        out += [(prog, code, m.start()) for code in codes if code]"],
+ ["a40 V150: an unread name the operator's anywhere", "            own = role == OPERATOR and kind in (NAMES, DELETES) and place == \"pins\" and folders[folder]", "            own = role == OPERATOR"],
+ ["a41 V150: an unread name in a foreign .pins the operator's", "            own = role == OPERATOR and kind in (NAMES, DELETES) and place == \"pins\" and folders[folder]", "            own = role == OPERATOR and kind in (NAMES, DELETES) and place == \"pins\""],
+ ["a42 V150: an unread name inside a pin the operator's", "            own = role == OPERATOR and kind in (NAMES, DELETES) and place == \"pins\" and folders[folder]", "            own = role == OPERATOR and kind in (NAMES, DELETES) and folders[folder]"],
  ["a36 item 2: pin_of reads TREES alone", "    for folder in pins_folders():\n        pins = folder + os.sep", "    for folder in [os.path.join(os.path.realpath(os.path.expanduser(t)), \".pins\") for t in TREES]:\n        pins = folder + os.sep"]
 ]

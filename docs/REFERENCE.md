@@ -196,8 +196,9 @@ refused to every role, the operator too. A command that removes or moves a pin, 
 rmdir, unlink, mv, find -delete, `git worktree remove|move`) is the operator's alone, where `guard.trees` holds the
 checkout - its prune of old pins; under a config that holds it foreign or not at all, no role's; and the pin the guard
 runs from is no role's, since with it gone every hook fails closed and its undo is refused too. A name the guard cannot
-read whole there (xargs, a variable) is refused to every role but the operator. Not read: a pin removed from inside an
-interpreter (`shutil.rmtree`) or by a script.
+read whole there (xargs, a variable) is refused to every role, but for the operator's own prune: a name removed in a
+`.pins/` its `guard.trees` hold (`rm -rf .pins/$p`, `ls | xargs rm -rf` in it) - which may be the pin the guard runs
+from, unread. Not read: a pin removed from inside an interpreter (`shutil.rmtree`) or by a script.
 
 Its costs: a project moves its matcher to `*` in its own settings, and brings `guard.tools` in the commit that moves its
 pin - under the old matcher the guard sees Bash and the file tools alone, as before; under `*` with no `guard.tools`,

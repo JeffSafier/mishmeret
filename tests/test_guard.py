@@ -3432,6 +3432,12 @@ def test_a_pin_is_kept_from_every_command_that_writes_into_it_or_removes_it(tmp_
                 f"git -C {checkout} worktree move {pins}/$h {pins}"):
         assert "cannot read" in (no(cmd) or ""), cmd
         assert no(cmd, "ex-operator") is None, cmd
+    # V150 MEDIUM 1: an unread name is the operator's only as its own prune - content into a pin or a name inside one is
+    # refused to it too
+    for cmd in (f"printf x > {pin}/mishmeret/$f", f"echo x > {guard}$s", f"cp /dev/null {pin}/mishmeret/$f",
+                f"echo x | tee {pin}/mishmeret/$f", f"rm {pin}/mishmeret/$f", f"rm -rf {pin}/$d"):
+        for role in ("ex-builder", "ex-operator"):
+            assert "cannot read" in (no(cmd, role) or ""), (cmd, role)
     fine = [f"ls {pin}", f"cat {guard}", f"cp {guard} {scratch}/copy.py", f"git -C {pin} log", f"echo rm -rf {pin}",
             f"rm {scratch}/plink", f"sed -n p {guard}", f"python3 -c \"print(open('{guard}').read())\"",
             f"git -C {checkout} worktree prune", f"rm -rf {scratch}", f"ln -s {pin} {scratch}/new",
@@ -3449,6 +3455,9 @@ def test_a_pin_is_kept_from_every_command_that_writes_into_it_or_removes_it(tmp_
     why = no(f"rm -rf {fpins}/{'d' * 40}", "ex-operator")
     assert why and "holds foreign or not at all" in why
     assert "inside a pinned" in (no(f"printf x > {fpin}/mishmeret/role_guard.py", "ex-operator") or "")
+    for cmd in (f"rm -rf {fpins}/$p", f"cd {fpins} && ls | xargs rm -rf", f"rm -rf {fpin}/$d",
+                f"printf x > {fpin}/mishmeret/$f"):     # V150 MEDIUM 1: a `.pins` held foreign, unread: no role's
+        assert "cannot read" in (no(cmd, "ex-operator") or ""), cmd
     # the guard run from one of its own pins: that pin no role's, a sibling the operator's
     rg.__file__ = guard
     assert "the pin this guard runs from" in (no(f"rm -rf {pin}", "ex-operator") or "")

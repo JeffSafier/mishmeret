@@ -16,6 +16,11 @@ M61. **[2026-12-13, the A12 guard gaps (notes/PLAN-A12-GAPS.md; #105, #142, #308
       first run's a6 and a17 GREEN until their cases were added.
     * OPEN, named not fixed: an assignment's `$(...)` value cut at its first space (ASSIGN; a message's words, every
       rule); [worktree-copy] reads no `bash -c` (V148 NOTE 1).
+    * V150 (#334) NOT YET: MEDIUM 1, [pin] let the operator through on any unread name - content into a pin, a name
+      inside one, a `.pins` held foreign, the running pin's. Its fix taken as run: the exemption is the operator's own
+      prune alone (a name removed in a `.pins` its trees hold); a test per form; a40-a42, a31-a32 moved to the new
+      line. Left as the fix leaves it: that prune by an unread name may reach the running pin (REFERENCE.md says so).
+      NOTE 2 (a sensitive file renamed between two stats) into the state's Open; NOTE 3 no change asked.
 
 M60. **[2026-12-13, the session faults (notes/PLAN-SESSION-FAULTS.md; #308 items 2-3, Board #53 B, #313, #316)]**
     * REPRODUCED on a private tmux server: a line typed before a pane's program reads it is cut at MAX_CANON - 1,000

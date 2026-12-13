@@ -1872,10 +1872,15 @@ def pin_command_refusal(command, cwd, role=None):
     for prog, kind, path in write_targets(command, cwd):
         if (u := UNREAD.search(path)):
             start = os.path.realpath(os.path.dirname(path[:u.start()]) or os.sep)
-            if role != OPERATOR and _pin_place(start, folders)[1] in ("pins", "pin", "inside"):
+            folder, place = _pin_place(start, folders)
+            # the operator's own prune alone (V150 MEDIUM 1): a name removed in a `.pins` its config's trees hold - not
+            # content into a pin, a name inside one, nor a `.pins` held foreign or not at all
+            own = role == OPERATOR and kind in (NAMES, DELETES) and place == "pins" and folders[folder]
+            if place in ("pins", "pin", "inside") and not own:
                 return (f"refused by the role guard [pin]: {_said(prog)} names a path in {_home_as_tilde(start)}, a "
-                        "pinned Mishmeret folder, that the guard cannot read - a pin is the operator's to remove, and "
-                        f"no role writes into one; {ask(OPERATOR)}")
+                        "pinned Mishmeret folder, that the guard cannot read - write the name plainly: no role writes "
+                        "into a pin, and only the operator of the config whose trees hold it removes one; "
+                        f"{ask(OPERATOR)}")
             continue
         for p in ([path] if prog == A_REDIRECT else glob.glob(path) or [path]):
             name = kind in (NAMES, DELETES) and not p.endswith(os.sep)    # a link's own name, not where it points

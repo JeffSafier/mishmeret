@@ -26,8 +26,8 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## Next, in order (the operator's #105, #109, on the reviewer's word)
 
-1. The A12 guard gaps (`builder-a12-gaps`; #43 A, #54 A for rules.py): BUILT (M61), at the verifier for its build
-   check; item 7's revision (#326) read with it. Rule 45 and the 39 mutations in the plan's head; scratch a12/.
+1. The A12 guard gaps (`builder-a12-gaps`; #43 A, #54 A for rules.py): BUILT (M61); V150 NOT YET, MEDIUM 1 (an
+   unread name in [pin] the operator's anywhere) fixed in a code round, back to the verifier once. Scratch a12/.
 2. The timeout manager (notes/design/timeout-manager-2026-12-07.md, conditions 1-14). Its case: the watch stalled
    16 h on one `tmux send-keys` (12-10 21:14, #244); V122 (#249, #251 kept open): a start cut off mid-way logs "started"
    (agents.sh:309 on rc 0) - a killed call must give non-zero and its own line.
@@ -46,9 +46,8 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## The scratch
 
-- The 12-11 session's (`/private/tmp/claude-501/s/923687512282/scratchpad/`): KEPT wf/a12/bound.py (A12's (c)
-  count, re-run at its build) and wf/ri/cmds-*.jsonl (the 12-09 extracts).
-- The 12-01 session's (`.../69619e2c-.../scratchpad/`): KEPT se/, gaps/, probe/, mut7/run.py, r45s5/, bg/.
+- The 12-13 session's (`.../453337444349/scratchpad/`): KEPT a12/ (A12's extracts, rule 45, gm/).
+- The 12-01 session's (`.../69619e2c-.../scratchpad/`): KEPT se/, gaps/, probe/, mut7/, r45s5/, bg/.
 - .pins was pruned to 9 (#109): an old pin is made in a copy, never in .pins.
 
 ## Open
@@ -58,7 +57,8 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
   subshell's cd. `export GIT_DIR=` and eval not read; the file tools' edits into another role's worktree not refused.
   The piped-check rule misses `echo $(pytest | tail)`; the check-status rule passes `bash -c "<check>"; git commit`.
   The time check reads no `git commit --file=` nor an attached `-F<f>` (V89 NOTE 3; none on the record). The
-  hand-over rule reads no unzip -o, tar -x, ditto. ASSIGN cuts a `$(...)` value at its first space (M61).
+  hand-over rule reads no unzip -o, tar -x, ditto. ASSIGN cuts a `$(...)` value at its first space (M61). A listed
+  sensitive file rewritten by rename between two stats matches neither (V150 NOTE 2; fails open, rare).
   guard-measure's mutate.py copies no `.claude/` (M59). The demo with no `claude` CLI unmeasured. `--tools` reads no
   user-scope agent file; a GIT_INDEX_FILE from a variable is taken as temporary; a branch checked out nowhere is no
   one's; a check's taught line keeps a retry loop's `while`/`until`/`{` (9 of 5,205). [worktree-copy] reads no
