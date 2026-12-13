@@ -1,8 +1,7 @@
 # Plan: a fresh clone outside ~/work/mishmeret is locked out, reads included
 
-DRAFT, 2026-12-12: the case and the questions only. Its turn, the reviewer's (2026-12-12, the builder's pane): after
-the budget resets, BEFORE the A12 guard gaps. The prototype, the counts and the review come then: not yet sent to
-mishmeret-architect or mishmeret-verifier.
+Its turn, the reviewer's (2026-12-12, the builder's pane): BEFORE the A12 guard gaps; "go" (2026-12-13). The case
+reproduced on a scratch clone; Q1-Q4 to mishmeret-architect, then the plan to mishmeret-verifier.
 
 ## The case
 
@@ -17,9 +16,17 @@ What the code does (`.claude/mishmeret_shim.py` on main, cdb6b51):
 - tree() looks for the checkout at MISHMERET_DIR, else `~/work/mishmeret` (line 38) - never at the clone the session
   is in. A pin missing there raises Missing; the hook exits 2 for every tool.
 - Visitor mode (notes/PLAN-VISITOR.md, bdb61b9) steps aside only when the checkout has no `.pins/` folder AND there is
-  no role signal. The message names the pin, not a missing checkout: so something stood at `/root/work/mishmeret`, and
-  visitor mode did not step aside. WHY IS NOT KNOWN: a `.pins/` folder there, a role variable in the container's
-  environment, or stdin. The cloud session's record is not on this machine. Step 1 below finds it.
+  no role signal. The config the cloud clone ran names 5586679: main between e10fdad and 122789f (2026-12-09), whose
+  shim and hook launcher are main's today line for line (`git diff e10fdad cdb6b51` on both: empty). GitHub's main
+  is a5059ea (pin 167da29), so the clone was of an older commit or another ref - not traced.
+- REPRODUCED (2026-12-13; a clone at e10fdad in a scratch folder, HOME a scratch folder, the role variables unset,
+  the PreToolUse hook run on a placeholder Read): no folder at `$HOME/work/mishmeret` rc 0; an empty folder there
+  rc 0; the clone itself there with no `.pins/` rc 0 - visitor mode steps aside in each. An empty `.pins/` there, in
+  a folder or in the clone itself: rc 2, the cloud's message word for word but the paths. An input with `agent_type`
+  and no `agent_id`: rc 2. The guard refuses a command that sets a role variable, so that case was not run; the
+  code reads it (the shim's line 92: any role variable keeps the guard). So the cloud's pin message needs SOMETHING
+  AT `/root/work/mishmeret`: a `.pins/` folder there, or a role signal with any folder there. Which one is not known:
+  the container's `ls -la /root/work/mishmeret` and its role variables were not recorded. Items 2-3 cover both.
 - The message's "in your own terminal" assumes a person at a shell on that machine; a cloud session has none.
 - `mishmeret/project_shim.py`, the shim setup_project.py writes into a project that pins Mishmeret, has no visitor
   mode at all: a pinning project opened somewhere new is locked out the same way.
@@ -30,9 +37,8 @@ its own guard); a role session with its pin missing fails closed for writes. "Pi
 
 ## What changes (proposed; each open to the architect's answer)
 
-1. REPRODUCE FIRST: a clone in a scratch folder, HOME a scratch folder, and each candidate cause (a `.pins/` at the
-   default checkout, a role variable, a clone at the default place) run through the hook with a placeholder Read.
-   The cause found decides how much of 2-5 is needed (ASK WHY BEFORE DESIGNING FOR A GAP).
+1. REPRODUCED (the case above). The cloud's own cause stays unknown until the container's state is read; the build's
+   tests hold each candidate as a case.
 2. NO MISHMERET SET UP FOR THIS CLONE, NO ROLE: step aside. The test becomes "this clone is not a tree of the
    configured checkout, and the configured checkout holds no pin of it", with no role signal - not "no `.pins/`
    anywhere". In both shims (Mishmeret's own and project_shim.py).
