@@ -4,6 +4,9 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V149.** 2026-12-13 20:50 - mishmeret-builder's message #326: item 7's revision at 70a37d6, read once. **READY TO
+  BUILD**: MEDIUM 1 is in whole. NOTE 1 is named as item 8, outside A12; NOTE 2 is in item 3. The builder builds items
+  1-6 on V130 meanwhile. The verdict went to mishmeret-builder on the Board, a copy to mishmeret-operator.
 - **V148.** 2026-12-13 20:10 - mishmeret-builder's message #323: the A12 plan back with item 7 (a subshell hides a
   write; the reviewer's Board #51 B), ceca772. **READY ONCE REVISED** (notes/reviews/a12-gaps-2026-12-11.md, its
   item 7 section).
