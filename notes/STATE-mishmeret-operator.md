@@ -48,8 +48,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   pinning project (no shipped file). Board #51, the reviewer's: when the builder takes the ( ... ) / $( ... ) guard
   gap, the pi start line cut at 1,024 bytes (MAX_CANON), and term.sh's tmux environment (B recommended, with A12).
 - THE ARCHITECT'S PI runs on a start line cut at 1,024 bytes (no push-and-pin or review skill, no --presence, no
-  brief prompt). My /quit into its pane was refused by the permission check; the reviewer has the restart by hand
-  (/quit, then the full line from a file - pi_start.py with MISHMERET_CONFIG set to ours).
+  brief prompt). The reviewer has the restart by hand (/quit, then pi_start.py's full line from a file).
 - Turn not set: #107 with #111 and #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup;
   V131 LOW 1's code half (the ref hook's refusal naming the restore line). CLOSED: #152, #170 (the REFERENCE
   paragraph landed 8b9e62c).
@@ -66,6 +65,5 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 3. Pushed 37c6d05 (#49 A); main 7 past it since (72ce0ec and notes), no push asked. WAITING ON THE REVIEWER: #51;
    whether the normalizer's notice was relayed; whether Girsa is told of credentials.json.
 4. At each landing: the new head's pin at once; girsa-operator told what it brings.
-- Disposable: O12's scratchpad (every draft is on the Board or in a commit). Nothing of an earlier day to delete.
 
 The session is ready to clear and exit.
