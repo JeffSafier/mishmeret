@@ -2,7 +2,9 @@
 
 Its turn, the reviewer's (2026-12-12, the builder's pane): BEFORE the A12 guard gaps; "go" (2026-12-13).
 mishmeret-architect's answer to Q1-Q4 (#307; notes/design/fresh-clone-lockout-2026-12-13.md, conditions 1-11) is built
-in below. Condition 10, the departure from the reviewer's report, is put to the reviewer on the Board before the build.
+in below. Condition 10, the departure from the reviewer's report: the reviewer's Board #52, "A - Build as planned"
+(2026-12-13, no note) - sessions with no role stay guarded, no repair, and the builder commits `.claude/mishmeret_shim.py`
+(the operator's lane), carried as `--because`.
 
 ## The case
 
