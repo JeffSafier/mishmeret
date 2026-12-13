@@ -2,7 +2,7 @@
 
 Rewritten in place when a piece lands and at the end of a session; the log is `notes/LOG.md`, by item.
 
-## Built, on main (main f2d1e02)
+## Built, on main (main 4e7f251)
 
 - To 2026-12-07: the log's M01-M50 (pi pieces 1-2, the push hole, the time and corners, #79, #81, #86, #83). Open
   from them: pi piece 1's V47 NIT 1, NOTE 2, NOTE 3; Board #25's NOTE 1; V55 NOTE 3's wrappers; time-corners' NOTE 1
@@ -18,6 +18,7 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
   Board #45 A for rules.py; M58). Pinned at 03df5cf (#295, #296); Girsa's notice #6101. Due: R50 at the listing.
 - The fresh-clone lockout (the shim, Board #52 A): LANDED 9678bd77..4b1de9f6 (V142, V143; M59); pinned 4b1de9f
   (f2d1e02); #318. project_shim.py unchanged (named).
+- The session faults (Board #53 B): LANDED 54515d5b..4e7f251f (V144, V146; M60); #322 to the operator.
 
 ## In flight
 
@@ -25,10 +26,8 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## Next, in order (the operator's #105, #109, on the reviewer's word)
 
-0. The session faults (Board #53 B, before A12; notes/PLAN-SESSION-FAULTS.md, V144): BUILT on
-   `builder-session-faults`, with the verifier; then land, tell the operator, and drop A12's items 8-9.
-1. The A12 guard gaps: V130 READY TO BUILD (`builder-a12-gaps` at 394cd9c; #43 A, (c) at its cost; #142 with it;
-   #308 item 1 with it, back to the verifier first). Not started. It writes the interpreter-text finder.
+1. The A12 guard gaps: V130 READY TO BUILD (`builder-a12-gaps`; #43 A, (c) at its cost; #142 with it; #308 item 1
+   added, back to the verifier first). Not started. It writes the interpreter-text finder.
 2. The timeout manager (notes/design/timeout-manager-2026-12-07.md, conditions 1-14). Its case: the watch stalled
    16 h on one `tmux send-keys` (12-10 21:14, #244); V122 (#249, #251 kept open): a start cut off mid-way logs "started"
    (agents.sh:309 on rc 0) - a killed call must give non-zero and its own line.
