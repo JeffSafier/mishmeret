@@ -43,6 +43,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   72ce0ec at once (188). Only .claude/lane_check.py and its test: nothing for girsa-operator or the normalizer.
 - #51 B "With A12": the guard gap, the 1,024-byte cut and term.sh's environment sent to mishmeret-builder (#308),
   to go into the A12 plan and back to the verifier; the builder asks the reviewer if it reads a fault as outside A12.
+- #311 (a copy, asks nothing): V141 matched my landing c635acb, 72ce0ec to d305bde, 3880b3b. V142: the builder's
+  fresh-clone lockout plan (e33bdc7) READY ONCE REVISED; it has the builder commit .claude/mishmeret_shim.py (my
+  lane) on the reviewer's Board #52 A. Its NOTE 2: a role session or command in a second clone will need
+  MISHMERET_DIR - to weigh for the pins and the own-pin worktrees when it lands.
 - MESSAGES SENT: #303 and #305 to mishmeret-verifier; #308 to mishmeret-builder.
 
 ## O12. The twelfth session, 2026-12-12 from 18:47 (the hooks' "Now:")
