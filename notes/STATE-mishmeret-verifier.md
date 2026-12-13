@@ -33,9 +33,9 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    paragraph (8b9e62c), the own ref hook (4b76ab9), the guard keys (03df5cf). The A12 plan: READY TO BUILD at f3c5d43
    (V125-V130). 2026-12-13, each landed and matched: the lane check's names (c635acb, 72ce0ec; V139-V141), the
    fresh-clone lockout (39cf04a; V142-V145), the session faults (4e7f251; V144-V147).
-   - A12's item 7 (#323, ceca772): READY ONCE REVISED (V148), MEDIUM 1 (a multi-line `sed -i` script, 5 rows on
-     record; the fix ARGS). Items 1-6 stand: role_guard.py is unchanged since 26d3cb0.
-   Next: read item 7's revision once, then A12's build. At the build, re-run `<scratchpad>/a12/probe7*.py`, kept.
+   - A12's item 7: READY ONCE REVISED at ceca772 (V148, MEDIUM 1: a multi-line `sed -i` script, 5 rows on record;
+     the fix ARGS); its revision 70a37d6 READY TO BUILD (V149). Items 1-6 stand on V130; the builder is building.
+   Next: A12's build at its final commit. Re-run `<scratchpad>/a12/probe7*.py` on it (kept).
    V131 LOW 1's code half (the hook's missing-shim sentence) is the builder's; no turn is set.
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at `builder-no-tmux` 2aa21b8 (V14,
    notes/reviews/no-tmux-2026-12-02.md), the builder's revision c7d756d notes only, not re-checked. The reviewer did
@@ -61,8 +61,7 @@ piece 1 (V40-V43, 9fe9ef9).
 - The start reads, then the inbox. Since the own pin is at bbb99fa (f1d863e), every message goes on the Board alone
   and the watch rings it; SendMessage carries only "URGENT: message #N" after a Board text beginning "URGENT:".
 - The watch starts this role while mishmeret-builder runs, and finishes it once the builder is down.
-- First: the inbox. Then a plan, a build or a round when one comes (Next 0a, 1, 2). Item 7's revision and then
-  A12's build are likely next.
+- First: the inbox. Then a plan, a build or a round when one comes (Next 0a, 1, 2). A12's build is likely next.
 - Since 39cf04a, Mishmeret's own shim finds its checkout from the clone's own main clone, not `~/work/mishmeret`. A
   `git clone` copy is then its own checkout, with no pin: run shimmed commands from a worktree, or set MISHMERET_DIR.
 - The guard refuses every command whose text names either file in `guard.sensitive_paths` (live since cdb6b51,
