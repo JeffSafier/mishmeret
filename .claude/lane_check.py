@@ -12,7 +12,8 @@ is not `## The case` (the builder's brief). Each role lands its own work (notes/
 Fails (exit 1) on a path outside ROLE's lane in `.claude/lanes.txt` - reported, not failed, under `--because`,
 the reviewer's words the commit message then carries; on a path not a `.md` under `--doc-only`; and, on every commit,
 whatever its paths (this repository is PUBLIC), on an added line holding a personal address, a name or address from
-the local roster, or this machine's home folder - counted by file, the text never shown - and on a line of the commit's
+the local roster (the display name joined, or any of its words of three letters or more alone), or this machine's
+home folder - counted by file, the text never shown - and on a line of the commit's
 message so holding one, the file land.py names in MISHMERET_COMMIT_MESSAGE (notes/PLAN-AUDIT-FIXES.md, item 2; unset,
 no message is read). The roster is
 `.claude/roster.local.json` in the MAIN clone, untracked ({"reviewers": {id: {"display", "email"}}}, a Girsa roster's
@@ -53,6 +54,10 @@ def forbidden():
         people, why = (), "no readable .claude/roster.local.json in the main clone: no name was checked"
     for p in people:
         pats += [r"[ ._]?".join(map(re.escape, (p.get("display") or "").split()))] if p.get("display") else []
+        # each name alone, a whole word: a surname alone passed at a builder's commit (V134, Board #291); 0 hits as a
+        # whole word in this repository's history when added. shortcut: a part of 1-2 letters is not matched alone (an
+        # initial would hit every line); if a roster name is that short, list its other forms in the roster
+        pats += [r"\b" + re.escape(w) + r"\b" for w in (p.get("display") or "").split() if len(w) > 2]
         pats += [re.escape(p["email"])] if p.get("email") else []
     return re.compile("(?i)" + "|".join(pats)), why
 

@@ -251,6 +251,16 @@ def test_every_commit_is_scanned_for_an_address_a_roster_name_and_the_home_folde
     stage("notes/named.md", "as placeholder.person said\n")
     rc, out = check("mishmeret-builder")
     assert rc == 1 and "notes/named.md: 1 added line" in out and "no name was checked" not in out, out
+    subprocess.run(["git", "-C", str(root), "rm", "-q", "--cached", "notes/named.md"], check=True)
+    # EACH NAME ALONE, a whole word (V134, Board #291: a surname alone passed); inside a longer word it is not a name
+    for i, line in enumerate(("as Person said\n", "ask placeholder\n")):
+        stage(f"notes/alone{i}.md", line)
+        rc, out = check("mishmeret-builder")
+        assert rc == 1 and f"notes/alone{i}.md: 1 added line carries" in out, out
+        subprocess.run(["git", "-C", str(root), "rm", "-q", "--cached", f"notes/alone{i}.md"], check=True)
+    stage("notes/word.md", "a personal note, placeholders\n")
+    rc, out = check("mishmeret-builder")
+    assert rc == 0, out
 
 
 def test_the_commit_message_is_scanned_as_the_added_lines_are(staged, monkeypatch, tmp_path_factory):
