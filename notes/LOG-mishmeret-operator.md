@@ -54,6 +54,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   verifier's to match). Pinned 4b1de9f at once (189); the pin's worktree add wrote its HEAD through the ref hook
   under the new shim, accepted. It changes Mishmeret's own .claude/mishmeret_shim.py (Board #52 A), ref_hook.py's
   comment, docs and tests: each project keeps its own shim, so nothing for girsa-operator or the normalizer.
+- #318 (the builder's LANDED, gate 366): project_shim.py unchanged, no pinning project affected (agrees with mine).
+  Its cost: a session or shimmed command from a second clone (not a worktree) finds no pin without MISHMERET_DIR.
+  Open, mine, turn not set: guard-measure's mutate.py copies no .claude/ (a shim mutation needs a wrapper).
 - MESSAGES SENT: #303 and #305 to mishmeret-verifier; #308 to mishmeret-builder.
 
 ## O12. The twelfth session, 2026-12-12 from 18:47 (the hooks' "Now:")

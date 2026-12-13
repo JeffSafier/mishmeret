@@ -49,7 +49,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   bytes (MAX_CANON) and term.sh's tmux environment go into the A12 plan - sent to the builder, #308.
 - THE ARCHITECT'S PI runs on a start line cut at 1,024 bytes (no push-and-pin or review skill, no --presence, no
   brief prompt). The reviewer has the restart by hand (/quit, then pi_start.py's full line from a file).
-- Turn not set: #107 with #111 and #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup;
+- Turn not set: guard-measure's mutate.py copies no .claude/, so a mutation of the shim needs a wrapper (the
+  builder's #312, #318; my lane); #107 with #111 and #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup;
   V131 LOW 1's code half (the ref hook's refusal naming the restore line). CLOSED: #152, #170 (the REFERENCE
   paragraph landed 8b9e62c).
 - Branches merged, not deleted (the builder's): builder-downloads, -gate-python, -idle-limit, -pi-posttool,
