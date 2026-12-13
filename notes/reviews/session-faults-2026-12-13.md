@@ -70,3 +70,53 @@ revision is notes only, so it does not come back here; the build is checked once
 - proto.sh's rows run on the built agents.sh form;
 - envproto.sh run on the built term.sh, the first pane's environment read;
 - the suite, and each rule's mutation.
+
+## The build's check, at 9bccddf (message #319)
+
+`builder-session-faults` at 9bccddf sits on main f2d1e02. Since then main has taken only the operator's notes.
+- The code: mishmeret/agents.sh +9 -2 and mishmeret/term.sh +11 -2.
+- The tests: test_sessions.py +27 -4 and test_term.py +62 -4, the second with a test that runs the real tmux on a
+  private server.
+- REFERENCE.md gains one paragraph.
+- The plan's revision on V144 is in the same commit.
+- Checked once, on `git clone -s` copies at 9bccddf (`<scratchpad>/b319/`).
+
+THE GATE: the suite, run the builder's brief's way with `-p no:cacheprovider`, on the clone: 367 passed, the same 5
+warnings, rc 0, none skipped. The private-server test, run alone with `-rA`, PASSED (it skips only with no tmux).
+
+THE CASE, run on the built term.sh with real tmux on a private server (b319/case.sh). TMUX_TMPDIR is a folder of the
+scratchpad, TMUX is unset, and the panes run `/bin/sh` with no profile. It calls term.sh's own term_new, term_send and
+term_split in agents.sh's order:
+- A, a server another project started holding the six names: the first pane holds 0 of them, and the split pane 0.
+  The other project's global environment keeps its 6, untouched.
+- B, no server, with term_new run from a shell holding the six: the first pane 0, the split pane 0, and the server's
+  global environment 0.
+- In both, a `. '<file>'` start line whose file holds a 1,394-byte line was typed at once into the first pane, as
+  start_role types it. The file's line was read whole: 1394.
+- No server was left (`tmux -S <socket> ls`: no server running).
+
+THE MUTATIONS: the builder's 5 (notes/session-faults/mutations.json), re-run with guard-measure's mutate.py:
+- With `tests/test_sessions.py tests/test_term.py -k "role_run_by_pi or first_pane or each_terminal_step or
+  no_project_config_inherited"`: BASELINE passed, 5 RED.
+  - s1 and s2 fail on their own assertions: the typed line, and the new-session's environment listing the six.
+  - s3-s5 fail by IndexError in the stub test (its `made[-8]`), not on its assertion of the calls (THE MUTATION RED
+    FOR ANOTHER REASON).
+- So they were run again with `tests/test_term.py -k first_pane`, the private-server test alone. There s3, s4 and s5
+  are RED on the first pane's (%1) environment, the right reason. s1 and s2 are GREEN, as they should be: s1 is
+  agents.sh's, and s2 cannot reach a server that already runs (the stub test sees s2). Each rule has a red for its
+  own reason. These are the builder's results, reproduced.
+
+READ:
+- The diffs of agents.sh, term.sh, both tests and REFERENCE.md.
+- MM_STATE_DIR is absolute (config.py:398-401, `expand`), so the typed `. '<file>'` does not depend on the pane's
+  folder.
+- agents.sh:142 makes the folder before any start, so the start file's write fails only on a disk or permission
+  fault. That branch has no test; the builder named it.
+- term_new is the one place a tmux session is made (`git grep` of new-session, new-window and respawn-pane in
+  mishmeret/).
+- The resume line test builds its text from agents.sh's own source.
+- R5: term.sh's own functions are used throughout; no second path was added.
+- The builder appended the private-server test with a heredoc, against its brief (its M60). The appended block reads
+  whole in the diff, and the suite collects it.
+
+**Verdict: VERIFIED, LANDED-READY.** No new finding. Not run here: WezTerm, Linux, a role started by the live watch.

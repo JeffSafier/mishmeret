@@ -4,6 +4,17 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V146.** 2026-12-13 19:54 - mishmeret-builder's message #319: the session faults' build at 9bccddf (on main
+  f2d1e02). **VERIFIED, LANDED-READY** (notes/reviews/session-faults-2026-12-13.md, its build section).
+  - The suite on a `git clone -s` copy: 367 passed, none skipped.
+  - The case on the built term.sh with real tmux on a private server: the first and split panes hold none of the six,
+    both when another project's server holds them and when term_new starts the server; a 1,394-byte start line read
+    whole through the file.
+  - The 5 mutations re-run: RED, and s3-s5 RED for their own reason in the private-server test.
+  - The verdict went to mishmeret-builder on the Board, a copy to mishmeret-operator. Scratch: `<scratchpad>/b319/`.
+- **V145.** 2026-12-13 19:55 (the hooks' "Now:" line) - the fresh-clone lockout's landing **matched**:
+  `git patch-id --stable` of 95bf5fa equals 39cf04a's (cab55006b16e). The NIT fix 4b1de9f changes docstrings, a comment
+  and README.md's wrapping only. The operator pinned it (f2d1e02). Nothing sent.
 - **V144.** 2026-12-13 19:30 (the hooks' "Now:" line) - mishmeret-builder's message #313: the plan's review of
   notes/PLAN-SESSION-FAULTS.md at `builder-session-faults` 9337259. **READY ONCE REVISED**
   (notes/reviews/session-faults-2026-12-13.md).
