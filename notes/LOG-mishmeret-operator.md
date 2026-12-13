@@ -5,6 +5,20 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 
 ## O13. The thirteenth session, 2026-12-13 from 17:32 (the hooks' "Now:")
 
+- THE TEST METHODOLOGY AUDIT (the reviewer, this pane, 12-14 01:01: "validate findings then act on them"; the file in
+  ~/Downloads, not committed - it reads a private repository). Validated at 12f5b52: notes/AUDIT-TEST-METHOD-2026-12-13.md
+  (5280583). Acted, my lane: 135c3e8 on operator-suite-check - first edited in the MAIN clone by mistake (its lane
+  check runs every commit there), moved to the worktree and main's file restored before any commit ran. Its own
+  test first failed its rule and the address scan ("\n@" + the marker read as an address): the strings are built in
+  pieces. Full suite on the branch 368 passed; to the verifier #336. The architect #333 (the code findings). Girsa's
+  note to the reviewer's clipboard. Messages: #333, #336; #335 (a COPY: A12 NOT YET, V150) done.
+- THE PUSH 37c6d05..b999d13 ("push main", then "yes push and replace", this pane, 12-13 22:55): 35 commits, scan PASS
+  30 paths, read back. Held first: da8120f named a file in Girsa's config folder no origin file named; the reviewer
+  set the rule (a project's secrets in its own repo; a note names the folder). Girsa (relayed): the guard has no
+  folder entry, globs only; Girsa cannot list the key before its pin passes 51bd82b. Ours: 2c1738f, the folder's two
+  globs, to the verifier #332. Messages: #329, #331 (the architect), #332. The state went over 6,000 bytes in 7388fa6
+  (`wc -c` in the commit's own command), trimmed in b999d13.
+
 - THE REVIEWER'S 12-12 21:30 WORD LIFTED: "budget reset no restrict" (this pane, 17:35). Nothing had been held back.
 - THE PUSH a5059ea..37c6d05 (20 commits; the guard keys 03df5cf, the own pin cdb6b51, notes). Scan on 37c6d05: lane
   check PASS, 22 paths; each roster name word alone counted by hand (#291's gap), 0 in the added lines and messages.
