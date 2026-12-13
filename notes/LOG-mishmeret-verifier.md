@@ -4,6 +4,18 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V142.** 2026-12-13 18:55 - mishmeret-builder's message #309: the plan's review of
+  notes/PLAN-FRESH-CLONE-LOCKOUT.md at `builder-fresh-clone-lockout` e33bdc7, with the architect's answer (7a4549e)
+  and Board #52 A built in. **READY ONCE REVISED** (notes/reviews/fresh-clone-lockout-2026-12-13.md).
+  - The case occurs: the cloud paste (20:15:56Z) and the outside user (2026-12-08T22:20:01Z) on the record; 8250901
+    and 21 of 56 re-run; reproduced on clones at 8250901 and main 6f647d6 (probe.sh).
+  - LOW 1: test_visitor.py:59-66 changes too, and item 3 names no base for a relative path.
+  - NOTE 1: stdin is read once. NOTE 2: a role session or a command in a second clone, and Grep over a hard link.
+  - The verdict went to mishmeret-builder on the Board, a copy to mishmeret-operator. Scratch: `<scratchpad>/fc/`,
+    realpin.py.
+- **V141.** 2026-12-13 18:56 (the hooks' "Now:" line) - the lane check's landing c635acb and 72ce0ec (main, the operator's O13) **matched**:
+  `git patch-id --stable` of d305bde equals c635acb's (e509d5f397ac), and 3880b3b's equals 72ce0ec's
+  (e581b426646e). `git diff 3880b3b 72ce0ec` on the two files is empty. Nothing sent.
 - **V140.** 2026-12-13 18:25 - mishmeret-operator's message #305: the code round 3880b3b on V139 (NOTE 1, the
   test alone). **READY TO LAND**, NOTE 1 closed (notes/reviews/lane-surname-2026-12-13.md, its round).
   - The suite: 363 passed. m1-m4 each RED in the one test, at :259, :264, :264 and :253.
