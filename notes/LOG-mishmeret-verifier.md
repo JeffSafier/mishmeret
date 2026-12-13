@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V139.** 2026-12-13 18:16 - mishmeret-operator's message #303 (the reviewer's "go 291", #291 item 1): the lane
+  check matching each roster name alone, d305bde on main da8120f. **READY TO LAND**, NOTE 1
+  (notes/reviews/lane-surname-2026-12-13.md).
+  - The case ran: over 7cae678's range, da8120f names no line and d305bde names V134's line.
+  - The suite: 363 passed. The rule over every added and message line of 883 commits: 0 refused, old and new.
+  - Mutations: m1 (the operator's) and m2 (no `\b`) RED in the one test. m3 (no length threshold) GREEN: NOTE 1.
+  - The verdict went to mishmeret-operator on the Board.
+  - Scratch: `<scratchpad>/c303/` (clones new, old, mut), case303.sh, measure303.py, mut303.py.
 - **V138.** 2026-12-12 21:31 - mishmeret-operator's message #299: the own pin move landed as cdb6b51. It is
   **matched**: patch-id 81ca9bee7cdb = 6f1f06e's, the two diffs byte-identical; the trees differ only by the six notes
   files main took between the bases. The main clone's config equals cdb6b51's (03df5cf, the two paths listed); the
