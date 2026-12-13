@@ -35,7 +35,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NARROWS = re.compile(r"pytest\.(?:mark\.)?(?:skip|skipif|xfail)\b|\bimportorskip\b|unittest\.(?:skip\w*|expectedFailure)\b"
                      r"|\b__test__\s*=\s*False|\bcollect_ignore\w*|\bpytest_(?:collection_modifyitems|ignore_collect|"
                      r"deselected)\b|\baddopts\b|--deselect\b|\btestpaths\b|\bpython_(?:files|functions|classes)\b"
-                     r"|\bnorecursedirs\b|^\+\s*\[(?:pytest|tool[.:]pytest)")
+                     r"|\bnorecursedirs\b|^\+\s*\[(?:pytest|tool[.:]pytest)"
+                     # a session ended at 0, SkipTest, a bare mark, a skip imported by name (V152 LOW 1; the run's
+                     # exit 0 only: a bare sys.exit( stopped a conftest's stub script, 41857d1)
+                     r"|\b(?:os\._exit|sys\.exit)\s*\(\s*(?:0|None|False)?\s*\)|\bSkipTest\b"
+                     r"|(?<![\w.])mark\.(?:skip|skipif|xfail)\b"
+                     r"|\bfrom\s+pytest\s+import\b.*\b(?:skip|xfail)\b")
 TEST_DEF = re.compile(r"^[+-]\s*(?:async\s+)?def\s+test\w*\s*\(")
 PYTEST_CONFIG = {"conftest.py", "pytest.ini", "tox.ini", "setup.cfg", "pyproject.toml"}
 

@@ -293,7 +293,13 @@ def test_a_skip_a_narrowed_collection_or_a_test_fewer_needs_the_reviewers_words(
             ("tests/test_b.py", f"import {p}\n{p}." + "skip('x', allow_module_level=True)\n"),
             ("tests/test_c.py", f"import {p}\n" + "@" + p + ".mark." + "xfail\ndef test_c():\n    assert 0\n"),
             ("pytest.ini", "[" + p + "]\n" + "add" + "opts = -k 'not two'\n"),
-            ("pyproject.toml", "[tool." + p + ".ini_options]\n"))):
+            ("pyproject.toml", "[tool." + p + ".ini_options]\n"),
+            # V152 LOW 1: each passed the gate over a failing test, and this check
+            ("tests/conftest.py", "import os\nos." + "_exit(0)\n"),
+            ("tests/test_e.py", "import sys\nsys." + "exit()\n"),
+            ("tests/test_f.py", "import unittest\nraise unittest.Skip" + "Test('x')\n"),
+            ("tests/test_g.py", f"from {p} import mark\n" + "@" + "mark." + "skip\ndef test_g():\n    assert 0\n"),
+            ("tests/test_h.py", "from " + p + " import skip\nskip('x', allow_module_level=True)\n"))):
         stage(path, text)
         rc, out = check("mishmeret-builder")
         assert rc == 1 and f"THE SUITE: {path}: " in out and "what pytest collects" in out, (i, out)
@@ -303,6 +309,9 @@ def test_a_skip_a_narrowed_collection_or_a_test_fewer_needs_the_reviewers_words(
     stage("notes/x.md", p + ".mark." + "skip is a word in a note\n")    # outside a test file: words, not a skip
     assert check("mishmeret-builder")[0] == 0
     git("rm", "-q", "--cached", "notes/x.md")
+    stage("tests/conftest.py", "STUB = 'import sys; sys." + "exit(1)'\n")    # an exit that fails is no skip (41857d1)
+    assert check("mishmeret-builder")[0] == 0
+    git("reset", "-q", "--hard")
     stage("tests/test_a.py", "def test_one():\n    assert 1\n")
     rc, out = check("mishmeret-builder")
     assert rc == 1 and "THE SUITE: 1 test function fewer (1 removed, 0 added)" in out, out
