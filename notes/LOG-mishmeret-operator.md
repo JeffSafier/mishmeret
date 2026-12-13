@@ -41,7 +41,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   "main moved while the gate ran" - the architect's two notes landings (7a4549e, f97f906) during my hold: a notes
   landing takes no hold (land.py land(), code only), so a code landing then runs its gate again; by design. Pinned
   72ce0ec at once (188). Only .claude/lane_check.py and its test: nothing for girsa-operator or the normalizer.
-- MESSAGES SENT: #303 and #305 to mishmeret-verifier.
+- #51 B "With A12": the guard gap, the 1,024-byte cut and term.sh's environment sent to mishmeret-builder (#308),
+  to go into the A12 plan and back to the verifier; the builder asks the reviewer if it reads a fault as outside A12.
+- MESSAGES SENT: #303 and #305 to mishmeret-verifier; #308 to mishmeret-builder.
 
 ## O12. The twelfth session, 2026-12-12 from 18:47 (the hooks' "Now:")
 

@@ -45,8 +45,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - Found on #49 (O13), Girsa's side, not sent: the listed key file does not exist yet (Girsa's spaceship-cli-plan.md);
   ~/.config/girsa/credentials.json is listed by no config. To girsa-operator only on the reviewer's word.
 - #291 ("go 291", 12-13): the lane check's surname rule LANDED 72ce0ec (V139, V140), pinned; nothing for a
-  pinning project (no shipped file). Board #51, the reviewer's: when the builder takes the ( ... ) / $( ... ) guard
-  gap, the pi start line cut at 1,024 bytes (MAX_CANON), and term.sh's tmux environment (B recommended, with A12).
+  pinning project (no shipped file). Board #51 B: the ( ... ) / $( ... ) guard gap, the pi start line cut at 1,024
+  bytes (MAX_CANON) and term.sh's tmux environment go into the A12 plan - sent to the builder, #308.
 - THE ARCHITECT'S PI runs on a start line cut at 1,024 bytes (no push-and-pin or review skill, no --presence, no
   brief prompt). The reviewer has the restart by hand (/quit, then pi_start.py's full line from a file).
 - Turn not set: #107 with #111 and #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup;
@@ -62,7 +62,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 1. First: the start reads; `git rev-list --count origin/main..main`; the inbox (0 open at the O12 finish).
 2. THE REVIEWER'S WORD 12-12 21:30 ("don't send messages that will start the roles") is lifted: "budget reset no
    restrict" in this pane, 12-13 17:35. Messages that start roles go as usual.
-3. Pushed 37c6d05 (#49 A); main 7 past it since (72ce0ec and notes), no push asked. WAITING ON THE REVIEWER: #51;
+3. Pushed 37c6d05 (#49 A); main 7 past it since (72ce0ec and notes), no push asked. WAITING ON THE REVIEWER:
    whether the normalizer's notice was relayed; whether Girsa is told of credentials.json.
 4. At each landing: the new head's pin at once; girsa-operator told what it brings.
 
