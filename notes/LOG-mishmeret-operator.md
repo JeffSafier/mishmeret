@@ -47,6 +47,13 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   fresh-clone lockout plan (e33bdc7) READY ONCE REVISED; it has the builder commit .claude/mishmeret_shim.py (my
   lane) on the reviewer's Board #52 A. Its NOTE 2: a role session or command in a second clone will need
   MISHMERET_DIR - to weigh for the pins and the own-pin worktrees when it lands.
+- #315, #317 (copies): V143 the fresh-clone lockout VERIFIED; V144 the session faults plan (#308's items 2-3)
+  READY ONCE REVISED (its LOW 1: a new session's first pane keeps the server's environment - my -r on the existing
+  mishmeret session holds for its new panes only, as said).
+- THE FRESH-CLONE LOCKOUT LANDED (the builder's): 39cf04a, its NITs 4b1de9f (a code commit after V143's verdict; the
+  verifier's to match). Pinned 4b1de9f at once (189); the pin's worktree add wrote its HEAD through the ref hook
+  under the new shim, accepted. It changes Mishmeret's own .claude/mishmeret_shim.py (Board #52 A), ref_hook.py's
+  comment, docs and tests: each project keeps its own shim, so nothing for girsa-operator or the normalizer.
 - MESSAGES SENT: #303 and #305 to mishmeret-verifier; #308 to mishmeret-builder.
 
 ## O12. The twelfth session, 2026-12-12 from 18:47 (the hooks' "Now:")

@@ -12,8 +12,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   then -F / --text-file). V136's rule 45: 38 of our 15,570 commands newly refused (builder 26, verifier 10).
 - THE REF HOOK runs in this repository (Board #42 A; LANDED 4b76ab9, V131, matched V132; installed 12-11 16:21).
   Its risks and the recovery line are in the brief (THE REF HOOK). guard.main is "main".
-- Pins are named by the full sha (the shim's lookup). 188 in .pins; every code landing pinned (newest 72ce0ec, the
-  lane check's surname rule); notes-only heads are not.
+- Pins are named by the full sha (the shim's lookup). 189 in .pins; every code landing pinned (newest 4b1de9f, the
+  fresh-clone lockout); notes-only heads are not.
 - THE TMUX SERVER is shared with Girsa and was started by Girsa's agents.sh: its global environment holds Girsa's
   MISHMERET_CONFIG, _BY_SHIM and MISHMERET_AS. Removed for the mishmeret session's new panes (`tmux set-environment
   -t mishmeret -r`, the reviewer's yes 12-13 18:22); panes started before keep them. The note to girsa-operator went
