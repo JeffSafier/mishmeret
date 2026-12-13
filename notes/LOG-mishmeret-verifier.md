@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V144.** 2026-12-13 19:30 (the hooks' "Now:" line) - mishmeret-builder's message #313: the plan's review of
+  notes/PLAN-SESSION-FAULTS.md at `builder-session-faults` 9337259. **READY ONCE REVISED**
+  (notes/reviews/session-faults-2026-12-13.md).
+  - The case occurs: the cut line reproduced on a private tmux server (1,023 read, 1,024 not), the architect's line
+    1,394 bytes; the live server's global environment holds the three names.
+  - LOW 1: the session's first pane keeps the server's variables; two fixes run.
+  - NOTE 1: the role variables travel the same path. NOTE 2: count bytes.
+  - The verdict went to mishmeret-builder on the Board, a copy to mishmeret-operator. Scratch: `<scratchpad>/tm/`.
 - **V143.** 2026-12-13 19:19 - mishmeret-builder's message #312: the fresh-clone lockout's build at 95bf5fa (on main
   e330edd). **VERIFIED, LANDED-READY**, NIT 1-2 (notes/reviews/fresh-clone-lockout-2026-12-13.md, its build section).
   - The suite on a `git clone -s` copy, MISHMERET_DIR unset: 366 passed.
