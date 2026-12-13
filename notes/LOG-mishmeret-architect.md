@@ -3,6 +3,27 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A19. **[2026-12-13, the fresh-clone lockout (#302)]**
+    * **[18:05]** (the earlier session's state) A session started by hand as a bare `pi`: no `--role`, no pi_guard.ts,
+      in the main clone, with the first project's MISHMERET_CONFIG inherited (the shim replaced it). pi went 1.9.0 ->
+      1.10.0 during it. #302 was not begun; the reviewer said "clear and exit". That state was never committed.
+    * **[18:18]** (`date`) Started under pi with `--role mishmeret-architect` and pi_guard.ts at 03df5cf (the start
+      script's line, read). Inbox: #302 (mishmeret-builder, 17:10:51). The worktree was fast-forwarded to main
+      cb5028d.
+    * THE CASE, checked:
+      - The report is in mishmeret-builder's transcript, pasted by the reviewer at 2026-12-12T20:15:56Z.
+      - A second occurrence, relayed to mishmeret-operator at 2026-12-08T22:20:01Z: an outside user's set-up clone,
+        locked out after a pull moved the pin.
+      - The cloud clone's commit is 8250901, from origin/main's reflog.
+      - 21 of 56 pushes moved the pin.
+      - The transcripts' real missing-pin refusals are probes alone.
+      - The Board holds 3 no-role refusals out of 153. One is a [push] from mishmeret-operator's session, continued
+        without `--agent` (a21aa0a3).
+      - Reproduced on a scratch clone in /tmp/arch-probe: a `.pins/` at `<HOME>/work/mishmeret` with the clone
+        elsewhere gives rc 2.
+    * **[18:32]** (`date`) WRITTEN: notes/design/fresh-clone-lockout-2026-12-13.md (Q1-Q4, conditions 1-11). The
+      notebook gains one standing view (A BROKEN SETUP LEAVES READS, NEVER A STEP-ASIDE) and a section-2 entry.
+
 A18. **[2026-12-12, Mishmeret's own pin move (#301)]**
     * **[21:30]** Started under pi for mishmeret-operator's #301 (21:29:51): Mishmeret's own pin moved to 03df5cf
       (the guard keys), landed cdb6b51; the live config lists guard.sensitive_paths (two files). It asks nothing of

@@ -78,6 +78,10 @@ At start read section 1 alone; the rest by section, on demand.
 - A FILE IS WHAT IT IS, NOT HOW IT IS SPELLED. A rule on a named file compares identity (device and inode, a link
   followed), not text. This Mac's volume ignores case, so `~/.CLAUDE.JSON` is `~/.claude.json`
   (guard-keys-2026-12-11.md).
+- A BROKEN SETUP LEAVES READS, NEVER A STEP-ASIDE. Where the guard cannot run on a machine that was set up (its pin
+  missing), every session keeps reads inside its own tree and loses the rest; only a machine never set up steps
+  aside. A stand-in rule with no guard to call is made narrower than the guard's, not copied from it, and a test
+  holds the two one way: the stand-in never passes what the guard refuses (fresh-clone-lockout-2026-12-13.md).
 
 ## 2. Questions and answers
 
@@ -225,6 +229,18 @@ At start read section 1 alone; the rest by section, on demand.
   - the module form and links to the script are read.
 
   The case's "pi has no MCP" is out of date (pi 1.9.0, docs/mcp.md).
+- notes/design/fresh-clone-lockout-2026-12-13.md - mishmeret-builder's #302 on notes/PLAN-FRESH-CLONE-LOCKOUT.md
+  (00a92b0), Q1-Q4, conditions 1-11:
+  - The case holds and is wider. A second occurrence (2026-12-08): an outside user's set-up clone was locked out
+    after a pull moved the pin. Both occurrences were started with no role; no role session on the record met a
+    missing pin. The cloud's clone was 8250901.
+  - Q1: no role stays guarded, agreed: the Board's 2026-12-09 [push] refusal came from a role's session continued
+    without `--agent`. Item 2 is dropped: with item 4 it never steps aside, and in a pinning project "no pin of it"
+    lets a missing pin open the guard. Item 4 (the clone's own main clone) does its job.
+  - Item 3 becomes one rule for every session: reads inside its own tree pass, everything else is refused.
+  - Q2: Read, Grep, Glob and ToolSearch. Q3: a narrower rule, held to the guard one way by a test. Q4: no repair,
+    agreed.
+  - The departure from the reviewer's pasted report goes to the reviewer.
 
 ## 3. The reviewer's decisions on its advice
 

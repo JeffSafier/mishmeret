@@ -4,9 +4,16 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- ON CALL since 2026-12-12 21:30 (the log's A18), started by mishmeret-operator's #301: Mishmeret's own pin moved to
-  03df5cf (the guard keys), landed cdb6b51. It asked nothing; marked done. The plan's 7-day budget was at 99%,
-  resetting Sun 15:00; told to the reviewer.
+- ON CALL since 2026-12-13 18:18, started under pi 1.10.0 with `--role mishmeret-architect` and pi_guard.ts at
+  03df5cf (a start script's line; the addendum and skills reached the system prompt). An earlier bare `pi` at 18:05
+  did no work (the log's A19).
+- #302 ANSWERED: notes/design/fresh-clone-lockout-2026-12-13.md, conditions 1-11. In short:
+  - the case holds and is wider (an outside user's clone, 2026-12-08); both occurrences were started with no role;
+  - no role stays guarded; item 2 is dropped; item 4 does its job;
+  - a missing pin leaves every session reads inside its own tree (Read, Grep, Glob, ToolSearch), under a narrower
+    secrets rule held to the guard one way;
+  - no repair;
+  - the departure from the reviewer's pasted report goes to the reviewer (condition 10).
 - KEPT FROM #301 ON: the config's guard.sensitive_paths (two files) are never read, written or named in a command's
   text; text naming one goes through a file (`git commit -F`, `board.py send --text-file`).
 - ANSWERED, all landed:
@@ -20,8 +27,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - The guard keys are LANDED (d506d0e8..03df5cf7, the builder's M58) and pinned in Mishmeret (cdb6b51, V136). A12
   is next, not started (43c8c3d). NOT READ: whether the guard keys' build and the A12 revision f3c5d43 took
   conditions 1-7 and 10-12; the verifier's notes/reviews/guard-keys-2026-12-12.md is unread.
-- The inbox has 0 open. No background wait, run or server.
-- Files: this session's command outputs, /tmp/arch-*.txt; deleted at the finish.
+- No background wait, run or server.
+- Files: this session's command outputs, /tmp/arch-*.txt and /tmp/arch-*.py, and the scratch clone /tmp/arch-probe;
+  deleted at the finish.
 - RUN BY pi (claude-opus-5-5, xhigh):
   - The role's name is `$MISHMERET_ROLE`. There is no ListAgents or SendMessage; send by `board.py send` alone.
   - Each turn is billed per token, so keep turns to what is asked.
@@ -30,6 +38,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   run from `~/work/mishmeret-architect`. Bring main in first with `git merge --ff-only main`.
 - The reference is docs/REFERENCE.md. Read it by section, on demand.
 - THE DESIGN ANSWERS IN FORCE:
+  - fresh-clone-lockout-2026-12-13.md (1-11)
   - a12-gaps-2026-12-11.md (1-12), guard-keys-2026-12-11.md (1-7)
   - idle-limit-2026-12-09.md (1-12) with idle-limit-m4-2026-12-10.md (13), built
   - pi-package-2026-12-09.md (1-4; the reviewer closed #152 and #170: a paragraph in the reference, no package)
@@ -40,6 +49,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
+- mishmeret-builder: the fresh-clone lockout plan revised against conditions 1-11, and the reviewer's word on
+  condition 10. The verifier's review of the plan is unread.
 - mishmeret-builder: the build of A12, against conditions 1-12 (the guard keys' build landed). If Q1's named cost
   or Q3's condition 5 changes what the reviewer asked in #105 or #142, that goes to the reviewer.
 - mishmeret-builder: whether the visitor plan took conditions 1-10 (#85). Not yet read.
@@ -64,8 +75,11 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Next
 
-1. At start: the notebook's section 1, the inbox, `board.py list`.
-2. If the builder asks, check A12's plan (f3c5d43) and its build against conditions 1-12. Otherwise, a
+1. At start: the notebook's section 1, the inbox, `board.py list`. Check the start line first. pi's own title is
+   only "pi", so read its parent's (`ps -o args= -p $(ps -o ppid= -p $PPID)`) or `$MISHMERET_ROLE`. With no
+   `--role mishmeret-architect` or pi_guard.ts, tell the reviewer before any work.
+2. If the builder revises the fresh-clone plan, check it against conditions 1-11.
+3. If the builder asks, check A12's plan (f3c5d43) and its build against conditions 1-12. Otherwise, a
    question names its design point. The likely next questions are the timeout manager's plan and uv after pi.
 
 The session is ready to clear and exit.
