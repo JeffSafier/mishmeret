@@ -4,6 +4,15 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V152.** 2026-12-14 01:12 - mishmeret-operator's message #336: operator-suite-check at 135c3e8 checked once before it
+  lands: the lane check's THE SUITE rule, the review procedure out of the builder's lane. **READY TO LAND** after
+  #332 (notes/reviews/suite-check-2026-12-14.md).
+  - The suite passed 368. Its four mutations are RED at their own assertions.
+  - The cost re-run: 10 of 155 commits, each a skip for something absent. A12's range is clear of the rule.
+  - The header holds by the hunk flag (shown red with it out).
+  - LOW 1: NARROWS misses a session ended at 0 and three skip spellings, each passing a failing test. The addition
+    was run: 7 of 10 caught, the same 10 commits stopped.
+  - The verdict went to mishmeret-operator on the Board.
 - **V151.** 2026-12-13 22:56 - mishmeret-operator's message #332: operator-girsa-globs at 2c1738f checked once before it
   lands: `guard.sensitive_paths`' Girsa file becomes two globs of its folder. **READY TO LAND**
   (notes/reviews/girsa-globs-2026-12-14.md).

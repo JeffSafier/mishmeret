@@ -4,7 +4,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V151 are on main. It lands them itself, with `land.py land mishmeret-verifier
+- This role's notes through V152 are on main. It lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The hold of 2026-12-03 is lifted: message #48, the reviewer's "Both review now" (the pi and uv plans), relayed by
   mishmeret-operator. The order, the reviewer's (#49): the check wrapper's round, the one live reader, pi, then uv.
@@ -39,7 +39,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
      the builder's Open. All else held: 369 passed, 39 RED, probes 44/44, rule 45 as read.
    Next: A12's code round on MEDIUM 1, once. Re-run b330/unread.sh (GUARD_DIR, PIN_TREE) and pin.sh on it, test_guard,
    the new rows' mutations, and the `.pins` rows (pins.sh: decide_pins.py) against its guard.
-   - #332, operator-girsa-globs 2c1738f: READY TO LAND (V151). When it lands, match its patch-id.
+   - #332, operator-girsa-globs 2c1738f: READY TO LAND (V151); #336, operator-suite-check 135c3e8: READY TO LAND
+     after it (V152, LOW 1 the operator's). When each lands, match its patch-id.
    V131 LOW 1's code half (the hook's missing-shim sentence) is the builder's; no turn is set.
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at `builder-no-tmux` 2aa21b8 (V14,
    notes/reviews/no-tmux-2026-12-02.md), the builder's revision c7d756d notes only, not re-checked. The reviewer did
@@ -57,7 +58,7 @@ piece 1 (V40-V43, 9fe9ef9).
 ## Scratch
 
 - This session's scratchpad (`/private/tmp/claude-501/s/572599309919/scratchpad/`): c303/, c305/, fc/, b312/,
-  tm/, b319/ and b332/ are disposable (results in the reviews). Keep a12/ (probe7*.py) and b330/ (probes, the fix
+  tm/, b319/, b332/ and b336/ are disposable (results in the reviews). Keep a12/ (probe7*.py) and b330/ (probes, the fix
   copy, pinned layouts) for A12's round. Both hold private transcript commands (cmds-*.jsonl, r45-*), deleted once
   A12 lands.
 
