@@ -113,7 +113,7 @@ def install(root=None):
     moved = _git(root, "config", "--get", "core.hooksPath").stdout.strip()
     if moved:
         raise SystemExit(f"core.hooksPath is set ({moved}): git would not run a hook in {dirs[1]}/hooks - not installed")
-    checkout = os.environ.get("MISHMERET_DIR")      # the shim's own default (~/work/mishmeret) when unset
+    checkout = os.environ.get("MISHMERET_DIR")      # the shim's own default when unset (its checkout's rule)
     q = shlex.quote
     text = HOOK.format(project=rg._CFG["project"], shim=q(os.path.join(root, shim)), python=q(sys.executable),
                        path=q(os.environ.get("PATH", "")), home=q(os.path.expanduser("~")),

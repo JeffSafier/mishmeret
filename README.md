@@ -211,9 +211,9 @@ supplies its roles and rules in one config file.
 To see it run with no model: `python3 mishmeret/demo.py`. It builds a throwaway project in a temporary folder and shows
 the guard refusing a builder's calls, a landing through the gate (that step needs pytest), and the Board.
 
-To explore it with Claude Code: clone it, `cd mishmeret`, and run `claude`. In a clone with no Mishmeret set up (no `.pins/`
-in it), wherever it is, its hooks step aside for a session with no role, and the first session starts a tutorial (TUTORIAL.md). The tutorial is
-written for Claude Code; it has no pi path.
+To explore it with Claude Code: clone it, `cd mishmeret`, and run `claude`. In a clone with no Mishmeret set up (no
+`.pins/` in it), wherever it is, its hooks step aside for a session with no role, and the first session starts a
+tutorial (TUTORIAL.md). The tutorial is written for Claude Code; it has no pi path.
 
 To take the guard alone in your own project, one command writes what it needs
 ([The guard alone](docs/REFERENCE.md#the-guard-alone)):

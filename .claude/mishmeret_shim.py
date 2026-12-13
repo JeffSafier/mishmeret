@@ -1,9 +1,10 @@
 """HOW THIS PROJECT RUNS MISHMERET: every hook and command in `.claude/` is a few lines that call `stand_in` here. It runs
 the same-named module of the ONE Mishmeret commit `.claude/mishmeret.json` names (`mishmeret_commit`), from that commit's
 own worktree, `<checkout>/.pins/<sha>` - so the code every hook runs and the config it reads change in one commit. The
-checkout is `~/work/mishmeret`, or MISHMERET_DIR. A command (never a hook, whose environment is Claude Code's) may name
-another tree in MISHMERET_TREE - a branch being built. The README's "How a project uses it"; this file is the project's
-own, the one bootstrap copy (the first project's, Girsa's `.claude/mishmeret_shim.py`, less its retired variable names).
+checkout is MISHMERET_DIR, else this clone's own main clone (checkout()). A command (never a hook, whose environment
+is Claude Code's) may name another tree in MISHMERET_TREE - a branch being built. The README's "How a project uses
+it"; this file is the project's own, the one bootstrap copy (the first project's, Girsa's `.claude/mishmeret_shim.py`,
+less its retired variable names).
 
     stand_in(__name__, ".claude/board/board.py", "board", "command")
 
@@ -33,8 +34,8 @@ class Missing(Exception):
 def checkout():
     """The Mishmeret checkout whose `.pins/` this clone runs from: MISHMERET_DIR, else the main clone of this clone
     itself - config.main_clone's command on ROOT, never the session's cwd - else ROOT (no git: a zip download). Until
-    2026-12-13 it was `~/work/mishmeret`, so a clone anywhere else read another clone's `.pins/` (notes/PLAN-FRESH-CLONE-
-    LOCKOUT.md: a cloud clone and an outside user's were locked out, reads included)."""
+    2026-12-13 it was `~/work/mishmeret`, so a clone anywhere else read another clone's `.pins/`
+    (notes/PLAN-FRESH-CLONE-LOCKOUT.md: a cloud clone and an outside user's were locked out, reads included)."""
     if os.environ.get("MISHMERET_DIR"):
         return os.path.expanduser(os.environ["MISHMERET_DIR"])
     try:
@@ -125,7 +126,8 @@ def _kept(event):
 def _visitor(old, event):
     """True, once a SessionStart's context is printed, when the hook `old` runs in a visitor's session: no `.pins/` at
     the checkout tree() reads (none made on this machine), and no role signal - no `agent_type` in an input without an
-    `agent_id` (a subagent's is its own type), no MISHMERET_ROLE or CLAUDE_CODE_AGENT. Any role signal keeps the guard."""
+    `agent_id` (a subagent's is its own type), no MISHMERET_ROLE or CLAUDE_CODE_AGENT. Any role signal keeps the
+    guard."""
     if old not in VISITOR_HOOKS or event is None or _kept(event):
         return False
     if event.get("hook_event_name") == "SessionStart":
