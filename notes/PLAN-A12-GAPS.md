@@ -105,8 +105,8 @@ four Claude Code folders and pi's; the first project 212,807):
    `fs.writeFileSync`/`appendFileSync`, perl's `open` with `>`, `>>` or `+<`, ruby's `File.write` - refused when the
    path is a file git tracks in a guarded or foreign tree. The path is read when it is a literal, or a name bound once
    to a literal in the same text (`p = '...'`, `p = os.path.expanduser('~/...')`, `p = Path('...')`); an unread name
-   passes. The finder of an interpreter's inline text is a function of its own, shared with the guard keys' piece
-   (condition 9). Its targets also reach [pin] through item 1.
+   passes. The finder of an interpreter's inline text is a function of its own (condition 9): the guard keys landed
+   without one, reading the text whole, so A12 writes it (V148 NOTE 2). Its targets also reach [pin] through item 1.
 4. `awk -i inplace` (condition 7): counted at the build on the record; it joins [in-place] if the cost is small, and
    the plan says why if not.
 5. (a) NO RULE (Q1's answer): a named cost, in REFERENCE.md's "Not read" beside `tmux send-keys`, and in README's
@@ -120,9 +120,27 @@ four Claude Code folders and pi's; the first project 212,807):
 The plan goes back to mishmeret-verifier with this before the build. #308's items 2-3 (a pi start line cut at 1,024
 bytes, the tmux server's inherited config) were not guard gaps: the reviewer's Board #53 B gave them a piece of their
 own, LANDED 54515d5b..4e7f251f (notes/PLAN-SESSION-FAULTS.md).
-7. THE SUBSHELL HIDES A WRITE (V134, #291): the hand-over and in-place rules skip what stands in `( ... )` or
-   `$( ... )` - `rm ~/Downloads/f.txt` refused, `(rm ~/Downloads/f.txt)` run (the verifier's probe on main's guard);
-   an in-place edit of a tracked file the same. write_targets (item 1) reads inside them; through guard-measure.
+7. A COMMAND'S WORDS END EARLY (V134, #291; revised on V148 MEDIUM 1, #324). THE CAUSE: INPLACE and HANDOVER_PROG
+   read a program's words as `([^;&|\n]*)` to the line's end, so a closing `)` or backtick glued to the last word
+   stays on it, and a newline inside a quoted word ends them. THE CASE: as mishmeret-builder, `rmdir ~/Downloads`
+   ([handover]) and `sed -i '' s/a/b/ README.md` ([in-place]) are refused bare and let through in 13 of 22 forms -
+   `(W)`, `true && (W)`, `( (W) )`, `(W) &`, `time (W)`, `x=$(W)`, `echo $(W)`, `$(W)`, `x="$(W)"`, `echo "$(W)"`,
+   ``echo `W` ``, ``echo "`W`"``, `cat <(W)` (the verifier's probe7.py on main's guard); a space before the closer is
+   refused. On the record (rule 45, `each`): 0 of 233,087 commands take that form; the second form - a quoted sed
+   script over several lines, the file after the closing quote (`sed -i '' '1i\<newline>a line<newline>' README.md`)
+   - is let through on main, 5 rows of the first project (girsa-builder 2, girsa-verifier 2, girsa-operator 1: two
+   edited a file that already existed, a builder's script header and the operator's tracked book.json; three a file
+   the same command had just made). The five sibling patterns (GIT, LAND, tmux kill, PKILL, CP) refuse every glued
+   row probed. THE READER: ARGS's words (role_guard.py:1610-1614, the guard keys' own fix of the same flaw), read
+   through WORD, so a closing `)` or backtick ends them and a quoted word spans a newline - in place of
+   `([^;&|\n]*)` in INPLACE and HANDOVER_PROG, and so in write_targets (item 1) and every rule reading it ([pin],
+   (c), xargs). THE VERIFIER'S RUN of that change alone (R37): probe7.py 44 of 44 refused; the suite 367 passed; rule
+   45, Mishmeret 0 changed, the first project 5 newly refused (the rows above), 0 let through, 0 faults. TESTS: each
+   form a refused case for [handover], [in-place] and [pin]. The 5 rows are an intended refusal, named in rule 45's
+   reading and in the pin notice.
+8. NAMED, NOT IN A12 (V148 NOTE 1): [worktree-copy] lets `bash -c "cp -R <a linked worktree> <copy>"` through -
+   copy_refusal reads no `bash -c`; it refuses 21 of 22 substitution forms. Left for its own turn (the builder's
+   state, Open).
 
 ## Not in this piece
 

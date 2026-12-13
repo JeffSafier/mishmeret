@@ -61,7 +61,8 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
   hand-over rule reads no find -delete, unzip -o, tar -x, xargs, an interpreter's writes, ditto, dd.
   guard-measure's mutate.py copies no `.claude/` (M59). The demo with no `claude` CLI unmeasured. `--tools` reads no
   user-scope agent file; a GIT_INDEX_FILE from a variable is taken as temporary; a branch checked out nowhere is no
-  one's; a check's taught line keeps a retry loop's `while`/`until`/`{` (9 of 5,205).
+  one's; a check's taught line keeps a retry loop's `while`/`until`/`{` (9 of 5,205). [worktree-copy] reads no
+  `bash -c` (V148 NOTE 1).
 - One live reader's search test misses `"$CLAUDE" agents`, an f-string, a variable.
 - The ref hook: an operator's subagent has its rights; Linux, Windows and reftable unmeasured.
 - Under launchd the night run's layout start exits 1 (#3810 NOTE 1).
