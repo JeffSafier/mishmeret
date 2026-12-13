@@ -7,10 +7,11 @@ you run anything, and going where their questions go. Quote the files; do not an
 ## Visitor mode, first
 
 Say this before anything else. This repository's hooks would run Mishmeret's role guard on every tool call. On a
-machine with no Mishmeret set up (no `.pins/` folder in a Mishmeret checkout at `~/work/mishmeret` or MISHMERET_DIR)
-they step aside for a session started with no role, so this session runs unguarded: Claude Code's own permission
-prompts still apply, nothing of Mishmeret does. A session started as a role (`claude --agent ROLE`) is still refused
-until Mishmeret is set up. The code is `.claude/mishmeret_shim.py`, `_visitor`.
+clone with no Mishmeret set up (no `.pins/` folder in this clone's own main clone, or at MISHMERET_DIR when it is
+set) they step aside for a session started with no role, so this session runs unguarded: Claude Code's own permission
+prompts still apply, nothing of Mishmeret does. A session started as a role (`claude --agent ROLE`) may still read
+this clone (Read, Grep, Glob) but nothing else until Mishmeret is set up. The code is `.claude/mishmeret_shim.py`,
+`_visitor` and `_reads_pass`.
 
 ## 1. What Mishmeret is
 
@@ -66,7 +67,7 @@ A real role's session is not in the demo: it costs a model session. `agents.sh` 
 `setup_project.py` takes a project's guard alone, and writes nothing without `--write`. Walk it with them, a step at a
 time:
 1. Mishmeret's checkout must be at `~/work/mishmeret`, or MISHMERET_DIR names it: that is where setup_project.py and
-   every shim look.
+   every project's shim look.
 2. A dry run, from their project's main clone:
    `python3 ~/work/mishmeret/mishmeret/setup_project.py . --project NAME --operator ROLE --role ROLE=WORKTREE`.
    Read what it would write with them.

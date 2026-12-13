@@ -13,9 +13,11 @@ module is put in `sys.modules` under the old name, so the importer gets it.
 WHAT A FAULT DOES IS THE PATH'S OWN: a missing checkout or pin, an unreadable config, a fault in the import or the run -
 each prints its sentence and exits 2 where the path `refuses` (it guards: a 1 would let the action through), 1 where it
 `reports` or is a command."""
+import glob
 import json
 import os
 import runpy
+import subprocess
 import sys
 import traceback
 
@@ -28,6 +30,21 @@ class Missing(Exception):
     pass
 
 
+def checkout():
+    """The Mishmeret checkout whose `.pins/` this clone runs from: MISHMERET_DIR, else the main clone of this clone
+    itself - config.main_clone's command on ROOT, never the session's cwd - else ROOT (no git: a zip download). Until
+    2026-12-13 it was `~/work/mishmeret`, so a clone anywhere else read another clone's `.pins/` (notes/PLAN-FRESH-CLONE-
+    LOCKOUT.md: a cloud clone and an outside user's were locked out, reads included)."""
+    if os.environ.get("MISHMERET_DIR"):
+        return os.path.expanduser(os.environ["MISHMERET_DIR"])
+    try:
+        out = subprocess.run(["git", "-C", ROOT, "rev-parse", "--path-format=absolute", "--git-common-dir"],
+                             capture_output=True, text=True, timeout=10)
+    except (OSError, subprocess.SubprocessError):
+        return ROOT
+    return os.path.dirname(out.stdout.strip()) if out.returncode == 0 and out.stdout.strip() else ROOT
+
+
 def tree(kind):
     """The Mishmeret tree to run: MISHMERET_TREE for a command, else the pinned commit's worktree. Raises Missing with
     the sentence to print."""
@@ -35,15 +52,16 @@ def tree(kind):
         return os.environ["MISHMERET_TREE"]
     with open(CONFIG, encoding="utf-8") as fh:
         cfg = json.load(fh)
-    checkout = os.path.expanduser(os.environ.get("MISHMERET_DIR") or "~/work/mishmeret")
-    if not os.path.isdir(checkout):
-        raise Missing(f"Mishmeret is not at {checkout}: in your own terminal, clone {cfg['repository']} there, or set "
-                      f"MISHMERET_DIR to its checkout.")
+    where = checkout()
+    if not os.path.isdir(where):
+        raise Missing(f"Mishmeret is not at {where}: clone {cfg['repository']} there, or set MISHMERET_DIR to its "
+                      "checkout.")
     sha = cfg["mishmeret_commit"]
-    pin = os.path.join(checkout, ".pins", sha)
+    pin = os.path.join(where, ".pins", sha)
     if not os.path.isdir(os.path.join(pin, "mishmeret")):
-        raise Missing(f"Mishmeret's pinned commit {sha} has no worktree at {pin}: in your own terminal, run\n"
-                      f"git -C {checkout} fetch\nthen\ngit -C {checkout} worktree add --detach {pin} {sha}")
+        raise Missing(f"Mishmeret's pinned commit {sha} has no worktree at {pin}. It is made by the config's operator "
+                      f"({cfg.get('operator')}), or on a machine with none, from a terminal on it:\n"
+                      f"git -C {where} fetch\nthen\ngit -C {where} worktree add --detach {pin} {sha}")
     return pin
 
 
@@ -78,28 +96,90 @@ VISITOR_START = ("This is a fresh clone of Mishmeret, on a machine with no Mishm
 VISITOR_AGAIN = ("Visitor mode: this fresh clone's Mishmeret hooks step aside (no Mishmeret is set up on this machine). "
                  "The tutorial is TUTORIAL.md at the repository's root; go on from where the conversation is.")
 VISITOR_HINT = "\nExploring a fresh clone? See TUTORIAL.md."
+GUARD_HOOK = VISITOR_HOOKS[0]
 
 
-def _visitor(old):
-    """True, once a SessionStart's context is printed, when the hook `old` runs in a visitor's session: no `.pins/` at
-    the checkout tree() reads (none made on this machine), and no role signal - no `agent_type` in an input without an
-    `agent_id` (a subagent's is its own type), no MISHMERET_ROLE or CLAUDE_CODE_AGENT. Any role signal keeps the guard.
-    stdin is read only when it is not a terminal: a hook run by hand never waits."""
-    if old not in VISITOR_HOOKS:
-        return False
-    checkout = os.path.expanduser(os.environ.get("MISHMERET_DIR") or "~/work/mishmeret")
-    if os.path.isdir(os.path.join(checkout, ".pins")) or os.environ.get("MISHMERET_ROLE") \
-            or os.environ.get("CLAUDE_CODE_AGENT") or sys.stdin is None or sys.stdin.isatty():
-        return False
+def _event():
+    """The hook's input, read from stdin ONCE for _visitor() and _reads_pass() both (V142 NOTE 1) - None when stdin is
+    a terminal (a hook run by hand never waits) or holds no JSON object."""
+    if sys.stdin is None or sys.stdin.isatty():
+        return None
     try:
         event = json.loads(sys.stdin.read() or "{}")
     except ValueError:
-        return False
-    if not isinstance(event, dict) or (event.get("agent_type") and not event.get("agent_id")):
+        return None
+    return event if isinstance(event, dict) else None
+
+
+def _kept(event):
+    """Why a session is not a visitor: each role signal by its name and value, and the `.pins/` folder - [] for none."""
+    why = [f"{v}={os.environ[v]}" for v in ("MISHMERET_ROLE", "CLAUDE_CODE_AGENT") if os.environ.get(v)]
+    if event and event.get("agent_type") and not event.get("agent_id"):
+        why.append(f"agent_type {event['agent_type']} with no agent_id")
+    pins = os.path.join(checkout(), ".pins")
+    if os.path.isdir(pins):
+        why.append(f"the folder {pins}")
+    return why
+
+
+def _visitor(old, event):
+    """True, once a SessionStart's context is printed, when the hook `old` runs in a visitor's session: no `.pins/` at
+    the checkout tree() reads (none made on this machine), and no role signal - no `agent_type` in an input without an
+    `agent_id` (a subagent's is its own type), no MISHMERET_ROLE or CLAUDE_CODE_AGENT. Any role signal keeps the guard."""
+    if old not in VISITOR_HOOKS or event is None or _kept(event):
         return False
     if event.get("hook_event_name") == "SessionStart":
         text = VISITOR_START if event.get("source", "startup") == "startup" else VISITOR_AGAIN
         print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": text}}))
+    return True
+
+
+# A MISSING PIN, FOR EVERY SESSION THAT IS NOT A VISITOR (notes/PLAN-FRESH-CLONE-LOCKOUT.md, mishmeret-architect's
+# conditions 4-6; the reviewer's Board #52 A): with no guard to run, these tools alone pass, and only inside this clone,
+# and only while no `guard.sensitive_paths` entry lies inside it - a narrower rule than the guard's, never a copy of it,
+# held to it one way by a test (the shim never passes what the guard refuses). Every other tool is refused.
+READS = ("Read", "Grep", "Glob", "ToolSearch")
+
+
+def _inside(path, root):
+    path, root = os.path.realpath(path).casefold(), os.path.realpath(root).casefold().rstrip(os.sep)
+    return path == root or path.startswith(root + os.sep)
+
+
+def _reads_pass(event):
+    """True when the guard's hook may let `event`'s call through with its pin missing."""
+    tool, args, cwd = event.get("tool_name"), event.get("tool_input") or {}, event.get("cwd")
+    if tool not in READS:
+        return False
+    if tool == "ToolSearch":                    # a query: no file, nothing sent out
+        return True
+    try:
+        with open(CONFIG, encoding="utf-8") as fh:
+            listed = json.load(fh).get("guard", {}).get("sensitive_paths", [])
+    except (OSError, ValueError, AttributeError):
+        return False
+    files = [q for p in listed for q in glob.glob(os.path.expanduser(p))] + [os.path.expanduser(p) for p in listed]
+    if any(_inside(f, ROOT) for f in files):    # a secret inside the clone: nothing passes, as before
+        return False
+    path = os.path.expanduser(args.get("file_path" if tool == "Read" else "path") or ("" if tool == "Read" else "."))
+    if not path or not (os.path.isabs(path) or cwd):
+        return False                            # no base for a relative path (V142 LOW 1)
+    path = os.path.join(cwd or "", path)
+    if tool == "Glob":                          # the pattern joined and normalized: a `..` may not climb out
+        pattern = os.path.normpath(os.path.join(path, os.path.expanduser(args.get("pattern") or "")))
+        if not _inside(pattern, ROOT):
+            return False
+    if not _inside(path, ROOT):
+        return False
+    if tool == "Read":                          # a hard link inside the clone to a secret outside it
+        try:
+            st = os.stat(path)
+            for f in files:
+                g = os.stat(f) if os.path.exists(f) else None
+                if g and (g.st_dev, g.st_ino) == (st.st_dev, st.st_ino):
+                    return False
+        except OSError:
+            pass
     return True
 
 
@@ -116,8 +196,16 @@ def stand_in(name, old, module, kind):
     try:
         pkg = _prepare(old, kind)
     except Missing as e:
-        if _visitor(old):
+        event = _event() if old in VISITOR_HOOKS else None
+        if _visitor(old, event):
             sys.exit(0)
+        if old == GUARD_HOOK:
+            if event and _reads_pass(event):
+                sys.exit(0)
+            kept = _kept(event)
+            _fail(old, kind, f"{e}\nThe guard is kept because of {', '.join(kept) or 'no role signal and no .pins/'}; "
+                  f"Read, Grep and Glob inside {ROOT}, and ToolSearch, still pass - this "
+                  f"{(event or {}).get('tool_name') or 'call'} is refused until the pin is made." + VISITOR_HINT)
         _fail(old, kind, str(e) + VISITOR_HINT)
     except Exception:
         _fail(old, kind, "Mishmeret could not be found: " + traceback.format_exc().strip())

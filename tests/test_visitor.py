@@ -37,10 +37,10 @@ def clone(tmp_path, pins=False):
     return c, env
 
 
-def hook(c, env, name, event, **more):
+def hook(c, env, name, event, run_in=None, **more):
     stdin = event if isinstance(event, str) else json.dumps(event)
     r = subprocess.run([sys.executable, str(c / ".claude" / "hooks" / f"{name}.py")], input=stdin, env=dict(env, **more),
-                       capture_output=True, text=True, timeout=30)
+                       capture_output=True, text=True, timeout=30, cwd=run_in)
     return r.returncode, r.stdout, r.stderr
 
 
@@ -56,18 +56,125 @@ def test_a_visitors_hooks_step_aside_and_a_roles_fail_closed(tmp_path):
     assert hook(c, dict(env, MISHMERET_DIR=str(tmp_path / "none")), "role_guard", READ) == (0, "", "")   # no checkout
     # a visitor's subagent: its own agent_type, with an agent_id
     assert hook(c, env, "role_guard", dict(READ, agent_type="Explore", agent_id="a1"))[0] == 0
-    # a role signal from any source keeps the guard: the missing pin's sentence and the tutorial's line, rc 2
-    for event, more in ((dict(READ, agent_type="mishmeret-builder"), {}),
-                        (dict(READ, agent_type="Explore", agent_id="a1"), {"CLAUDE_CODE_AGENT": "mishmeret-builder"}),
-                        (dict(READ, agent_type="mishmeret-builder"), {"MISHMERET_ROLE": "mishmeret-builder"}),
-                        (READ, {"MISHMERET_ROLE": "mishmeret-builder"})):
-        rc, out, err = hook(c, env, "role_guard", event, **more)
-        assert rc == 2 and "has no worktree at" in err and "Exploring a fresh clone? See TUTORIAL.md." in err, \
-            (event, more, rc, err)
-    # this machine's .pins/ with the pin missing: a session with no role fails closed too
+    # a role signal from any source keeps the guard (notes/PLAN-FRESH-CLONE-LOCKOUT.md, V142 LOW 1): a Read inside the
+    # clone passes, one outside it or with no base for its relative path is refused - the missing pin's sentence, the
+    # signal named, the tutorial's line, rc 2 - and so is every tool but the four reads
+    outside = str(tmp_path / "outside.txt")
+    for event, more, signal in ((dict(READ, agent_type="mishmeret-builder"), {}, "agent_type mishmeret-builder"),
+                                (dict(READ, agent_type="Explore", agent_id="a1"),
+                                 {"CLAUDE_CODE_AGENT": "mishmeret-builder"}, "CLAUDE_CODE_AGENT=mishmeret-builder"),
+                                (dict(READ, agent_type="mishmeret-builder"), {"MISHMERET_ROLE": "mishmeret-builder"},
+                                 "MISHMERET_ROLE=mishmeret-builder"),
+                                (READ, {"MISHMERET_ROLE": "mishmeret-builder"}, "MISHMERET_ROLE=mishmeret-builder")):
+        assert hook(c, env, "role_guard", dict(event, cwd=str(c)), **more) == (0, "", ""), (event, more)
+        for refused in (event, dict(event, cwd=str(c), tool_input={"file_path": outside}),
+                        dict(event, cwd=str(c), tool_name="Edit"), dict(event, cwd=str(c), tool_name="Bash")):
+            rc, out, err = hook(c, env, "role_guard", refused, **more)
+            assert rc == 2 and "has no worktree at" in err and "Exploring a fresh clone? See TUTORIAL.md." in err \
+                and signal in err and "still pass" in err, (refused, more, rc, err)
+    # this machine's .pins/ with the pin missing, a session with no role (the outside user of 2026-12-08): its reads
+    # inside the clone pass, its Edit and Bash are refused, the folder named
     c2, env2 = clone(tmp_path / "set-up", pins=True)
-    rc, out, err = hook(c2, env2, "role_guard", READ)
-    assert rc == 2 and "has no worktree at" in err, (rc, err)
+    assert hook(c2, env2, "role_guard", dict(READ, cwd=str(c2))) == (0, "", "")
+    # no cwd in the event: no base for its relative path, even with the hook's own process inside the clone
+    assert hook(c2, env2, "role_guard", READ, run_in=str(c2))[0] == 2
+    for tool in ("Edit", "Bash"):
+        rc, out, err = hook(c2, env2, "role_guard", dict(READ, cwd=str(c2), tool_name=tool))
+        assert rc == 2 and "has no worktree at" in err and env2["MISHMERET_DIR"] in err, (tool, rc, err)
+    assert "remove" not in err and "in your own terminal" not in err, err     # condition 8: never how to step aside
+
+
+def git_clone(tmp_path):
+    """The cloud's layout: a placeholder clone that is a git repository with one commit, HOME a scratch folder,
+    MISHMERET_DIR unset. Returns (clone, env, home)."""
+    c, env = clone(tmp_path)
+    home = tmp_path / "home"
+    home.mkdir()
+    env = {k: v for k, v in env.items() if k not in ("MISHMERET_DIR", "HOME") and not k.startswith("GIT_")}
+    env.update(HOME=str(home), GIT_AUTHOR_NAME="placeholder", GIT_AUTHOR_EMAIL="placeholder@example.org",
+               GIT_COMMITTER_NAME="placeholder", GIT_COMMITTER_EMAIL="placeholder@example.org")
+    for args in (["init", "-q", "-b", "main"], ["commit", "-q", "--allow-empty", "-m", "placeholder"]):
+        subprocess.run(["git", "-C", str(c), *args], env=env, check=True, capture_output=True, timeout=30)
+    return c, env, home
+
+
+def test_the_checkout_is_the_clones_own_main_clone_not_home_work_mishmeret(tmp_path):
+    """The cloud's case (2026-12-12): a `.pins/` at `~/work/mishmeret` belonging to another clone locked a fresh clone
+    elsewhere out. The checkout is now the clone's own main clone: there it is a visitor; a `.pins/` in it is not."""
+    c, env, home = git_clone(tmp_path)
+    (home / "work" / "mishmeret" / ".pins").mkdir(parents=True)
+    assert hook(c, env, "role_guard", dict(READ, tool_name="Bash")) == (0, "", "")      # a visitor, every tool
+    (c / ".pins").mkdir()
+    rc, out, err = hook(c, env, "role_guard", dict(READ, tool_name="Bash", cwd=str(c)))
+    assert rc == 2 and os.path.join(str(c), ".pins") in err, (rc, err)
+    assert hook(c, env, "role_guard", dict(READ, cwd=str(c))) == (0, "", "")
+
+
+def test_checkout_is_config_main_clone_on_a_main_clone_a_worktree_and_no_git(tmp_path, monkeypatch):
+    """Condition 3: the shim cannot import config.py (it runs before any pin is reached), so a test holds its checkout()
+    to config.main_clone - on a main clone, a linked worktree of it, and a folder with no git (the folder itself)."""
+    sys.path.insert(0, PKG)
+    import config
+    c, env, home = git_clone(tmp_path)
+    wt = tmp_path / "wt"
+    subprocess.run(["git", "-C", str(c), "worktree", "add", "-q", "--detach", str(wt)], env=env, check=True,
+                   capture_output=True, timeout=30)
+    plain = tmp_path / "plain"
+    plain.mkdir()
+    spec = importlib.util.spec_from_file_location("shim_checkout", os.path.join(ROOT, ".claude", "mishmeret_shim.py"))
+    shim = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(shim)
+    monkeypatch.delenv("MISHMERET_DIR", raising=False)
+    monkeypatch.setenv("GIT_CEILING_DIRECTORIES", str(tmp_path))      # `plain` is in no repository above it
+    for root in (c, wt, plain):
+        monkeypatch.setattr(shim, "ROOT", str(root))
+        assert os.path.realpath(shim.checkout()) == os.path.realpath(config.main_clone(str(root))), root
+    assert os.path.realpath(shim.checkout()) == os.path.realpath(str(plain))
+    monkeypatch.setenv("MISHMERET_DIR", str(tmp_path / "set"))
+    assert shim.checkout() == str(tmp_path / "set")
+
+
+def test_the_shim_never_passes_what_the_guard_refuses(tmp_path, monkeypatch):
+    """Condition 6, ONE WAY: each case through role_guard.sensitive_tool_refusal and the shim's _reads_pass with the
+    same listed file - wherever the guard refuses, the shim refuses; and the shim passes a plain file inside the clone,
+    so the test can disagree."""
+    sys.path.insert(0, PKG)
+    import role_guard
+    c, env = clone(tmp_path)
+    secret = tmp_path / "secret" / "token.txt"
+    secret.parent.mkdir()
+    secret.write_text("placeholder", encoding="utf-8")
+    (c / "docs").mkdir()
+    (c / "docs" / "plain.md").write_text("x", encoding="utf-8")
+    os.symlink(secret, c / "docs" / "link.txt")
+    os.link(secret, c / "docs" / "hard.txt")
+    spec = importlib.util.spec_from_file_location("shim_rule", os.path.join(ROOT, ".claude", "mishmeret_shim.py"))
+    shim = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(shim)
+    monkeypatch.setattr(shim, "ROOT", str(c))
+    cfg = c / ".claude" / "mishmeret.json"
+    data = json.loads(cfg.read_text(encoding="utf-8"))
+    data.setdefault("guard", {})["sensitive_paths"] = [str(secret)]
+    cfg.write_text(json.dumps(data), encoding="utf-8")
+    monkeypatch.setattr(shim, "CONFIG", str(cfg))
+    cases = [("Read", {"file_path": str(secret)}), ("Read", {"file_path": str(secret).upper()}),
+             ("Read", {"file_path": "docs/link.txt"}), ("Read", {"file_path": "docs/hard.txt"}),
+             ("Grep", {"path": str(secret.parent)}), ("Glob", {"pattern": "../secret/*.txt"}),
+             ("Glob", {"path": str(secret.parent), "pattern": "*"}), ("Read", {"file_path": str(tmp_path / "x")}),
+             ("Read", {"file_path": "docs/plain.md"}), ("Grep", {"path": "docs"}), ("Glob", {"pattern": "**/*.md"})]
+    passed = []
+    for tool, args in cases:
+        guard = role_guard.sensitive_tool_refusal(tool, args, str(c), listed=[str(secret)])
+        ours = shim._reads_pass({"tool_name": tool, "tool_input": args, "cwd": str(c)})
+        assert not (guard and ours), (tool, args, guard)
+        passed.append(ours)
+    assert passed == [False] * 8 + [True] * 3, passed
+    # a listed path inside the clone: nothing passes, as before
+    data["guard"]["sensitive_paths"] = [str(c / "docs" / "plain.md")]
+    cfg.write_text(json.dumps(data), encoding="utf-8")
+    assert not shim._reads_pass({"tool_name": "Read", "tool_input": {"file_path": "README.md"}, "cwd": str(c)})
+    assert shim._reads_pass({"tool_name": "ToolSearch", "tool_input": {"query": "x"}})
+    assert not shim._reads_pass({"tool_name": "WebFetch", "tool_input": {"url": "x"}, "cwd": str(c)})
 
 
 def test_a_visitors_session_start_is_told_of_the_tutorial_by_its_source(tmp_path):

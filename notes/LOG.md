@@ -3,6 +3,19 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
+M59. **[2026-12-13, the fresh-clone lockout (notes/PLAN-FRESH-CLONE-LOCKOUT.md; #302, #307, #309, #310, Board #52 A)]**
+    * The reviewer's pasted cloud report (2026-12-12), its turn before A12 ("go", 2026-12-13); A12 held until the budget
+      reset, its plan given #308's three items on Board #51 B (394cd9c); their turn asked as Board #53.
+    * REPRODUCED on a scratch clone: the cloud's message needs a `.pins/`, or a role signal, at `~/work/mishmeret`.
+      A command setting CLAUDE_CODE_AGENT is refused by the guard [role-variable], so that case was read from code.
+    * The architect's #307 dropped item 2 (it would have killed visitor mode with item 4) and found the second
+      occurrence (2026-12-08); V142 READY ONCE REVISED (LOW 1: the role loop's relative Read had no base).
+    * FOUND at the build: mutate.py copies no `.claude/`, so the shim's rows ran through a scratch wrapper copying it
+      whole (the operator's lane: guard-measure's COPIED, not changed here); m4 was GREEN until the hook's own process
+      ran inside the clone - the trap V142 LOW 1 named. 13 rows RED (notes/fresh-clone/mutations.json), the demo's
+      tests left out of that run (they need a git repository; the suite runs them).
+    * project_shim.py unchanged (named in the plan, item 6).
+
 M58. **[2026-12-11, #245, the guard keys (notes/PLAN-GUARD-KEYS.md; #246, #261, Board #44 A)]**
     * The reviewer's "plan role-guards" (#245); the architect's Q1-Q5 agreed with conditions 1-7 (#261); V129 READY TO
       BUILD; Board #44 A put this piece before A12.

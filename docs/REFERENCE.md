@@ -19,6 +19,19 @@ The code every hook runs and the config it reads then change together, in one co
 edited: a change is a new commit and a new pin. The shim's helper is the project's (in Girsa,
 `.claude/mishmeret_shim.py`).
 
+**Mishmeret's own repository** finds its checkout from the clone itself: `MISHMERET_DIR` if set, else the main clone of
+the clone the hook is in (`git rev-parse --git-common-dir`), else that folder. A clone with no `.pins/` of its own is a
+visitor's: for a session with no role signal its hooks step aside (TUTORIAL.md). So a role session, or a shimmed
+command such as land.py or board.py, in a second clone or a `git clone` copy of Mishmeret finds no pin unless
+`MISHMERET_DIR` names the set-up checkout. A project that pins Mishmeret keeps `~/work/mishmeret` or `MISHMERET_DIR`.
+
+**A missing pin**, for every session that is not a visitor's - a role, a session with no role, a subagent - leaves
+reads: the guard's hook passes Read, Grep and Glob inside the clone's own tree, and ToolSearch, and refuses every other
+tool, saying why the guard was kept (the `.pins/` folder, or the role signal by name and value) and the two commands
+that make the pin - the config's operator's to run. Nothing passes while a `guard.sensitive_paths` entry lies inside
+the clone. Not read in that state: a Grep of a folder holding a hard link to a listed file (the guard's own Grep
+check compares paths too); no refusal row is written and a role cannot send on the Board. No hook makes a pin.
+
 ## The config
 
 `mishmeret/config.py` is its one reader; its `FIELDS` names the module that reads each field. Every field is required
