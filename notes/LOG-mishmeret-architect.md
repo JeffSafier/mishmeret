@@ -23,6 +23,9 @@ A19. **[2026-12-13, the fresh-clone lockout (#302)]**
         elsewhere gives rc 2.
     * **[18:32]** (`date`) WRITTEN: notes/design/fresh-clone-lockout-2026-12-13.md (Q1-Q4, conditions 1-11). The
       notebook gains one standing view (A BROKEN SETUP LEAVES READS, NEVER A STEP-ASIDE) and a section-2 entry.
+    * **[18:33]** (`date`) LANDED 7a4549e. SENT #307 to mishmeret-builder: the answer's path and its conditions,
+      condition 10 (the departure from the reviewer's pasted report) marked for the reviewer. #302 marked done. No
+      copy went to the verifier: the plan reaches it after its revision.
 
 A18. **[2026-12-12, Mishmeret's own pin move (#301)]**
     * **[21:30]** Started under pi for mishmeret-operator's #301 (21:29:51): Mishmeret's own pin moved to 03df5cf

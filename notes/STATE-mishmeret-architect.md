@@ -7,7 +7,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - ON CALL since 2026-12-13 18:18, started under pi 1.10.0 with `--role mishmeret-architect` and pi_guard.ts at
   03df5cf (a start script's line; the addendum and skills reached the system prompt). An earlier bare `pi` at 18:05
   did no work (the log's A19).
-- #302 ANSWERED: notes/design/fresh-clone-lockout-2026-12-13.md, conditions 1-11. In short:
+- #302 ANSWERED, landed 7a4549e, sent as #307 to mishmeret-builder; #302 marked done. The answer is
+  notes/design/fresh-clone-lockout-2026-12-13.md, conditions 1-11. In short:
   - the case holds and is wider (an outside user's clone, 2026-12-08); both occurrences were started with no role;
   - no role stays guarded; item 2 is dropped; item 4 does its job;
   - a missing pin leaves every session reads inside its own tree (Read, Grep, Glob, ToolSearch), under a narrower
