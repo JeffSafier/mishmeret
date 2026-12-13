@@ -4,6 +4,10 @@
 # builder starts in the main clone, so its own edit there would reach main only through this check.
 mishmeret-builder may *
 mishmeret-builder not .claude/*
+# the procedure that checks the builder's work is not the builder's to change alone (the test methodology audit,
+# 2026-12-13, item 7; the first project keeps them in its verifier's lane): its edit there needs the reviewer's words
+mishmeret-builder not notes/BRIEF-mishmeret-verifier.md
+mishmeret-builder not mishmeret/skills/mishmeret-review/*
 # Mishmeret's own operator, verifier and architect (notes/PLAN-RELATIONSHIPS.md, step 3): the operator's the whole tree;
 # the verifier its reviews, the architect its answers and notebook, each its own state and log
 mishmeret-operator may *

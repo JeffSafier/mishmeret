@@ -38,7 +38,7 @@
     "notes/LOG-mishmeret-verifier.md", "notes/LOG-mishmeret-architect.md"]},
   "effort": {
     "mishmeret-builder": ["high", "builds Mishmeret's code; every piece is checked by the verifier before it merges"],
-    "mishmeret-operator": ["high", "lands what the verifier passed, makes its pin, pushes on the reviewer's word"],
+    "mishmeret-operator": ["high", "pins each landing, pushes on the reviewer's word, keeps the lanes and the Board"],
     "mishmeret-verifier": ["xhigh", "checks each plan and build independently, on copies; a missed hole reaches every project"],
     "mishmeret-architect": ["xhigh", "answers each plan's design questions with evidence from the code and the record"]
   },

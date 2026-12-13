@@ -10,7 +10,9 @@ is not `## The case` (the builder's brief). Each role lands its own work (notes/
 `--range`, no role here could).
 
 Fails (exit 1) on a path outside ROLE's lane in `.claude/lanes.txt` - reported, not failed, under `--because`,
-the reviewer's words the commit message then carries; on a path not a `.md` under `--doc-only`; and, on every commit,
+the reviewer's words the commit message then carries; on THE SUITE weakened - an added line of a test file or a pytest
+config file that skips a test or narrows what pytest collects, or fewer test functions than before - reported, not
+failed, under `--because` too; on a path not a `.md` under `--doc-only`; and, on every commit,
 whatever its paths (this repository is PUBLIC), on an added line holding a personal address, a name or address from
 the local roster (the display name joined, or any of its words of three letters or more alone), or this machine's
 home folder - counted by file, the text never shown - and on a line of the commit's
@@ -26,6 +28,24 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# THE SUITE (the test methodology audit, 2026-12-13, section 2: the gate reads pytest's exit status alone, so a skip, a
+# deselect or a deleted test passes it): an added line that skips a test or narrows what pytest collects, in a test file
+# or a pytest config file, and a net fall in test functions. shortcut: a test body cut to `return` or a weakened assert
+# is not seen here - only a mutation or a gate that counts what ran catches it (the audit's items 3 and 5, the builder's)
+NARROWS = re.compile(r"pytest\.(?:mark\.)?(?:skip|skipif|xfail)\b|\bimportorskip\b|unittest\.(?:skip\w*|expectedFailure)\b"
+                     r"|\b__test__\s*=\s*False|\bcollect_ignore\w*|\bpytest_(?:collection_modifyitems|ignore_collect|"
+                     r"deselected)\b|\baddopts\b|--deselect\b|\btestpaths\b|\bpython_(?:files|functions|classes)\b"
+                     r"|\bnorecursedirs\b|^\+\s*\[(?:pytest|tool[.:]pytest)")
+TEST_DEF = re.compile(r"^[+-]\s*(?:async\s+)?def\s+test\w*\s*\(")
+PYTEST_CONFIG = {"conftest.py", "pytest.ini", "tox.ini", "setup.cfg", "pyproject.toml"}
+
+
+def suite_file(path):
+    name = os.path.basename(path)
+    return name in PYTEST_CONFIG or (name.endswith(".py") and ("/" + path).find("/tests/") >= 0 or
+                                     name.startswith("test_") and name.endswith(".py"))
+
+
 PERSONAL_ADDRESS = re.compile(r"[._%+-]*[A-Za-z0-9][A-Za-z0-9._%+-]*@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
 NOT_PERSONAL = re.compile(r"(?i)@(?:example\.(?:com|org|net)|[a-z]+\.example)\b|noreply@anthropic\.com"
                           r"|^ID\+login@users\.noreply\.github\.com$")
@@ -93,19 +113,33 @@ def main(argv):
             failed = True
     pattern, why = forbidden()
     carries = lambda line: [a for a in PERSONAL_ADDRESS.findall(line) if not NOT_PERSONAL.search(a)] or pattern.search(line)
-    added, path, hunk = {}, None, False
+    added, path, hunk, narrowed, tests = {}, None, False, {}, {"+": 0, "-": 0}
     for line in git(*diff, "-U0", "--no-color", "--no-renames").splitlines():
         # a "+++ " line is a header only before the file's first @@: an added line "++ x" reads "+++ x" too, and was
         # left unscanned, the file's next lines filed under it (notes/PLAN-KNOWN-GAPS.md, item 9)
         if line.startswith("diff --git "):
-            hunk = False
+            hunk, path = False, None
         elif line.startswith("@@"):
             hunk = True
-        elif not hunk and line.startswith("+++ "):
-            path = line[6:]
-        elif hunk and line.startswith("+") and path:
-            if carries(line):
+        elif not hunk and line[:4] in ("--- ", "+++ ") and line[4:] != "/dev/null":
+            path = line[6:]     # "+++ " after "--- ": a deleted file is named by its "--- " (its tests are counted)
+        elif hunk and line[:1] in "+-" and path:
+            if line[0] == "+" and carries(line):
                 added[path] = added.get(path, 0) + 1
+            if suite_file(path):
+                if line[0] == "+" and NARROWS.search(line):
+                    narrowed[path] = narrowed.get(path, 0) + 1
+                if TEST_DEF.match(line):
+                    tests[line[0]] += 1
+    said = f", ON THE REVIEWER'S WORD ({because})" if because else ""
+    for p, n in sorted(narrowed.items()):
+        out.append(f"  THE SUITE{said}: {p}: {n} added line{'s' * (n != 1)} skip{'s' * (n == 1)} a test or narrow"
+                   f"{'s' * (n == 1)} what pytest collects")
+        failed |= not because
+    if tests["-"] > tests["+"]:
+        out.append(f"  THE SUITE{said}: {tests['-'] - tests['+']} test function{'s' * (tests['-'] - tests['+'] != 1)} "
+                   f"fewer ({tests['-']} removed, {tests['+']} added)")
+        failed |= not because
     for p, n in sorted(added.items()):
         out.append(f"  {p}: {n} added line{' carries' if n == 1 else 's carry'} a personal address, a roster name or "
                    "this machine's home folder (the text is not shown here)")

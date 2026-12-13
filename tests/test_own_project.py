@@ -191,6 +191,16 @@ def test_the_lane_check_keeps_claude_from_the_builder_and_takes_the_reviewers_wo
     assert rc == 0 and "ON THE REVIEWER'S WORD (A - yes): .claude/settings.json" in out
     for refused in (("--range",), ("--plan",), ("--because",), ()):      # an option with no value
         assert check(*(("mishmeret-builder",) if refused else ()) + refused)[0] == 2, refused
+    subprocess.run(["git", "-C", str(staged[2]), "rm", "-q", "--cached", ".claude/settings.json"], check=True)
+    # the procedure that checks the builder is not its own (the test methodology audit, item 7)
+    for path in ("notes/BRIEF-mishmeret-verifier.md", "mishmeret/skills/mishmeret-review/SKILL.md"):
+        stage(path)
+        rc, out = check("mishmeret-builder")
+        assert rc == 1 and f"OUTSIDE THE LANE: {path}" in out, out
+        assert check("mishmeret-operator")[0] == 0, path
+        subprocess.run(["git", "-C", str(staged[2]), "rm", "-q", "--cached", path], check=True)
+    stage("notes/BRIEF-mishmeret-builder.md")                         # its own brief stays its own
+    assert check("mishmeret-builder")[0] == 0
 
 
 def test_the_lane_check_reads_a_landings_range_and_its_plans_case(staged):
@@ -262,6 +272,49 @@ def test_every_commit_is_scanned_for_an_address_a_roster_name_and_the_home_folde
     stage("notes/word.md", "a personal note, placeholders, grep -q x\n")
     rc, out = check("mishmeret-builder")
     assert rc == 0, out
+
+
+def test_a_skip_a_narrowed_collection_or_a_test_fewer_needs_the_reviewers_words(staged):
+    """The test methodology audit (2026-12-13), section 2: the gate reads pytest's exit status alone, so a conftest that
+    skips every test, a pytest option that deselects, or a deleted test passed it. The lane check refuses each - in a test
+    file or a pytest config file - unless the reviewer's words come with it; a test renamed or moved is not fewer."""
+    stage, check, top = staged
+    git = lambda *a: subprocess.run(["git", "-C", str(top), "-c", "user.name=t", "-c", "user.email=t@example.com", *a],
+                                    check=True, capture_output=True, text=True).stdout.strip()
+    stage("tests/test_a.py", "def test_one():\n    assert 1\n\n\ndef test_two():\n    assert 2\n")
+    stage("tests/conftest.py", "import pytest\n")
+    assert check("mishmeret-builder")[0] == 0
+    git("commit", "-qm", "base")
+    p = "pytest"     # in pieces: whole, these lines would be skips to the check itself (and "\n@" an address)
+    for i, (path, text) in enumerate((
+            ("tests/conftest.py", f"import {p}\ndef {p}_collection_" + "modifyitems(items):\n    pass\n"),
+            ("tests/test_a.py", f"import {p}\n" + "@" + p + ".mark." + "skip\ndef test_one():\n    assert 1\n\n\n"
+                                "def test_two():\n    assert 2\n"),
+            ("tests/test_b.py", f"import {p}\n{p}." + "skip('x', allow_module_level=True)\n"),
+            ("tests/test_c.py", f"import {p}\n" + "@" + p + ".mark." + "xfail\ndef test_c():\n    assert 0\n"),
+            ("pytest.ini", "[" + p + "]\n" + "add" + "opts = -k 'not two'\n"),
+            ("pyproject.toml", "[tool." + p + ".ini_options]\n"))):
+        stage(path, text)
+        rc, out = check("mishmeret-builder")
+        assert rc == 1 and f"THE SUITE: {path}: " in out and "what pytest collects" in out, (i, out)
+        rc, out = check("mishmeret-builder", "--because", "A - yes")
+        assert rc == 0 and f"THE SUITE, ON THE REVIEWER'S WORD (A - yes): {path}: " in out, (i, out)
+        git("reset", "-q", "--hard")            # a file added only to the index goes with it; .claude/ is untracked
+    stage("notes/x.md", p + ".mark." + "skip is a word in a note\n")    # outside a test file: words, not a skip
+    assert check("mishmeret-builder")[0] == 0
+    git("rm", "-q", "--cached", "notes/x.md")
+    stage("tests/test_a.py", "def test_one():\n    assert 1\n")
+    rc, out = check("mishmeret-builder")
+    assert rc == 1 and "THE SUITE: 1 test function fewer (1 removed, 0 added)" in out, out
+    stage("tests/test_d.py", "def test_two_moved():\n    assert 2\n")      # moved and renamed: none fewer
+    assert check("mishmeret-builder")[0] == 0
+    git("reset", "-q", "--hard")
+    git("rm", "-q", "tests/test_a.py")                                  # a test file deleted: its tests counted
+    rc, out = check("mishmeret-builder")
+    assert rc == 1 and "THE SUITE: 2 test functions fewer (2 removed, 0 added)" in out, out
+    git("commit", "-qm", "gone")
+    rc, out = check("mishmeret-builder", "--range", "HEAD^..HEAD")       # a landing's range, read the same
+    assert rc == 1 and "2 test functions fewer" in out, out
 
 
 def test_the_commit_message_is_scanned_as_the_added_lines_are(staged, monkeypatch, tmp_path_factory):
