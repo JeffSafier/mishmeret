@@ -17,6 +17,32 @@ below, with its conditions 10-12 (#272) on V125's MEDIUM 2: (a) a named cost, no
 PATH, whatever the writer, its pins those the guard runs from too; (c) as asked, named for what it is - in-place
 editing by an interpreter; a whole-file write (`cat >`, a redirect) stays not read.
 
+THE BUILD'S RUN OF RULE 45 (main 5703c0d against the build; the 12-13 extracts, Mishmeret 16,611 commands and the
+first project 217,191, the first with a copy of its config, its two `"idle": "mean"` set to 7200 and `config.root()`
+held at its real root; scripts and decision files in the builder's scratch a12/). Newly let through 0 and faults 0 in
+all six runs. Newly refused - Mishmeret: as a builder 68, the operator 81, `each` 88; the first project: as
+girsa-builder 4,748, girsa-operator 5,485, `each` 5,711. Each read:
+- Item 3, the interpreter's in-place edit, intended at its cost (Board #43 A): Mishmeret's 88 all python (3) or
+  python3 (85), 20 files, the most notes/STATE-mishmeret-operator.md (44), by mishmeret-operator 48, -builder 39,
+  -verifier 1; the first project's 5,706 python (2,645) or python3 (3,061), 503 files, the most PROJECT-STATUS-OPEN.md
+  (1,180) and design-study/STATE-girsa-operator.md (537), by girsa-builder 2,235, -operator 1,743, no role 479,
+  -architect 467, -ui-steward 429, -verifier 281, -demo-operator 63, a named subagent 14. The plan's estimate was
+  99 and 8,100 (the reader's bound names, on the 12-09 extracts); the build reads fewer. One of the first project's
+  is refused by its folder, a name it cannot read (`p='$1'` in a shell function that edits the main clone's tracked
+  files, as an unread `sed -i` name is judged).
+- Item 7's multi-line sed: the first project's 5 (girsa-builder 2, girsa-verifier 2, girsa-operator 1) - V148's own.
+- As a builder only, Mishmeret 2 [pin]: the operator's own prune, `git worktree remove .pins/$p` - its `each` lets
+  them through. Their message names `.pins/$(head`: an assignment's `$(...)` value is cut at its first space when
+  read (ASSIGN, older than A12, every rule's messages) - the decision right, the words not; named, not fixed here.
+- FOUND BY THE READING AND FIXED IN THE BUILD (each a false refusal, each with its test and mutation): `cd
+  "${S:?}"/copy` not followed - `_expand` reads `${S:?}`, `${S:-x}`, `${S=x}`; `C=${TMPDIR:-/tmp}/p; cd "$C"` - the
+  environment's `${X:-default}` read; `V=<folder>` on the line before `python - <<EOF ... "$V/x"` - the interpreter
+  reads assignments up to its program, as the in-place rule did. And in tests, `bash -c "..."`'s argument kept its
+  backslashes before `"` - `shell_arg` drops them, as bash does.
+- Item 4: `awk -i inplace` on the record, 0 commands in either project (3 mentions inside Mishmeret's heredocs), so
+  it joins [in-place].
+- Mutations: notes/a12-gaps/mutations.json, 39 rows, each RED on the final code.
+
 THE HOLE ON MAIN'S GUARD (guard-measure step 1; main a782121, a probe on placeholder paths with the placeholder
 project's `guard.trees` entry): every form below is let through, for a builder as for the operator.
 - (b): `rm -rf <tree>/.pins`, `rm -rf <tree>/.pins/<sha>`, `rm <tree>/.pins/<sha>/mishmeret/role_guard.py`,

@@ -26,8 +26,8 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## Next, in order (the operator's #105, #109, on the reviewer's word)
 
-1. The A12 guard gaps: V130 READY TO BUILD (`builder-a12-gaps`; #43 A, (c) at its cost; #142 with it; #308 item 1
-   added, back to the verifier first). Not started. It writes the interpreter-text finder.
+1. The A12 guard gaps (`builder-a12-gaps`; #43 A, #54 A for rules.py): BUILT (M61), at the verifier for its build
+   check; item 7's revision (#326) read with it. Rule 45 and the 39 mutations in the plan's head; scratch a12/.
 2. The timeout manager (notes/design/timeout-manager-2026-12-07.md, conditions 1-14). Its case: the watch stalled
    16 h on one `tmux send-keys` (12-10 21:14, #244); V122 (#249, #251 kept open): a start cut off mid-way logs "started"
    (agents.sh:309 on rc 0) - a killed call must give non-zero and its own line.
@@ -58,7 +58,7 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
   subshell's cd. `export GIT_DIR=` and eval not read; the file tools' edits into another role's worktree not refused.
   The piped-check rule misses `echo $(pytest | tail)`; the check-status rule passes `bash -c "<check>"; git commit`.
   The time check reads no `git commit --file=` nor an attached `-F<f>` (V89 NOTE 3; none on the record). The
-  hand-over rule reads no find -delete, unzip -o, tar -x, xargs, an interpreter's writes, ditto, dd.
+  hand-over rule reads no unzip -o, tar -x, ditto. ASSIGN cuts a `$(...)` value at its first space (M61).
   guard-measure's mutate.py copies no `.claude/` (M59). The demo with no `claude` CLI unmeasured. `--tools` reads no
   user-scope agent file; a GIT_INDEX_FILE from a variable is taken as temporary; a branch checked out nowhere is no
   one's; a check's taught line keeps a retry loop's `while`/`until`/`{` (9 of 5,205). [worktree-copy] reads no
@@ -69,8 +69,9 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 - The page's list times are 12-hour with seconds; a list unreadable at the first read shows no states. The Board's
   `--waiting-for` takes this config's roles alone. link_skills.py: a crash leaves `.<skill>.<pid>.tmp`. At the next
   touch: mishmeret-landing's SKILL.md line 8 and its `--plan`; role_usage.py :3, :28, role_sessions.py :9.
-- The guard-measure skill is the operator's lane (rules.py only on the reviewer's words). setup_project.py writes
-  no finish parts. A project set up before the check wrapper has no `.claude/check.py` (V44's NOTE 2).
+- The guard-measure skill is the operator's lane (rules.py only on the reviewer's words: #45 A, #54 A).
+  setup_project.py writes no finish parts. A project set up before the check wrapper has no `.claude/check.py`
+  (V44's NOTE 2).
 - land.py: a stop's signal during the release unmeasured. Not measured: pi, Windows, Linux; the night and morning
   runs past stubs. A `!` command bypasses the hook. A required config key cannot be added (M05); an optional one
   reaches a project only in its pin-move commit (#66).

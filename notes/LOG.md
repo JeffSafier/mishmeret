@@ -3,6 +3,20 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
+M61. **[2026-12-13, the A12 guard gaps (notes/PLAN-A12-GAPS.md; #105, #142, #308 item 1, Board #43 A, #51 B, #54 A)]**
+    * Item 7 revised on V148 (#324: the words end early, ARGS's words the fix); sent for its one read (#326). rules.py
+      is the operator's: asked on Board #54, answered A ("Yes"), carried as --because.
+    * BUILT: write_targets, the one reader the hand-over, in-place and new [pin] rules judge; the pins the guard runs
+      from; the interpreter's inline write (the finder and its readers, ast for python); `awk -i inplace` (0 on the
+      record); INPLACE gone, its loop the reader's. Two faults met while testing, fixed: shell_arg kept a double-quoted
+      `bash -c` argument's backslashes; ast.parse warned on stderr (the hook's).
+    * RULE 45'S READING found three false refusals in the reader's variables (`${S:?}`, the environment's
+      `${X:-default}`, an assignment on the line before an interpreter), each fixed with its test and mutation; rerun:
+      0 newly let through, 0 faults; every newly refused row the plan's intent (the plan's head). 39 mutations RED; the
+      first run's a6 and a17 GREEN until their cases were added.
+    * OPEN, named not fixed: an assignment's `$(...)` value cut at its first space (ASSIGN; a message's words, every
+      rule); [worktree-copy] reads no `bash -c` (V148 NOTE 1).
+
 M60. **[2026-12-13, the session faults (notes/PLAN-SESSION-FAULTS.md; #308 items 2-3, Board #53 B, #313, #316)]**
     * REPRODUCED on a private tmux server: a line typed before a pane's program reads it is cut at MAX_CANON - 1,000
       bytes arrive, 1,394 (the architect's line, 7 skills) give no line at all. V144 READY ONCE REVISED: LOW 1, the
