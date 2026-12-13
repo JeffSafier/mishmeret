@@ -115,6 +115,24 @@ four Claude Code folders and pi's; the first project 212,807):
 6. Words: REFERENCE.md's [in-place] and Not-read lines (the whole-file write named, with its counts; the interpreter's
    in-place edit read), its [pin] line, README's Limits.
 
+## Added on the reviewer's Board #51 B, "With A12" (2026-12-13; the operator's #308) - planned at A12's turn
+
+The plan goes back to mishmeret-verifier with these before the build. Items 8-9 are not guard gaps: #51's body asked
+them under the same item; their turn may be asked again (the builder's question to the reviewer, 2026-12-13).
+7. THE SUBSHELL HIDES A WRITE (V134, #291): the hand-over and in-place rules skip what stands in `( ... )` or
+   `$( ... )` - `rm ~/Downloads/f.txt` refused, `(rm ~/Downloads/f.txt)` run (the verifier's probe on main's guard);
+   an in-place edit of a tracked file the same. write_targets (item 1) reads inside them; through guard-measure.
+8. A PI ROLE'S START LINE CUT AT 1,024 BYTES (agents.sh's pi_line / term_send): typed into a new pane before zsh's
+   line editor is up, the terminal in canonical mode keeps MAX_CANON (1,024 on macOS) of a line. Seen 2026-12-13
+   18:09 in pane %13: the 1,394-byte line cut mid-path; pi started without four skills, `--presence` and its opening
+   prompt. The line grows with each skill: every pi role, Girsa's too. To weigh: wait for the shell's prompt, or type a
+   short line that runs the long one from a file.
+9. THE TMUX SERVER'S ENVIRONMENT (term.sh:56, `tmux new-session`): the server takes its starter's environment as its
+   global one; Girsa's agents.sh started the shared server, so every pane inherits Girsa's MISHMERET_CONFIG,
+   MISHMERET_CONFIG_BY_SHIM and MISHMERET_AS. Hooks and the Board are unharmed (the shim replaces a shim's value); a
+   script run bare from a pane reads Girsa's config. Fix: the server started without the three (`env -u`). Meanwhile
+   the operator removed them from the mishmeret session (`tmux set-environment -r`, the reviewer's yes, 18:22).
+
 ## Not in this piece
 
 - A script file's own write (`python3 tool.py`), an indirect path (computed, read from a file or an argument), an
