@@ -3,6 +3,19 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O13. The thirteenth session, 2026-12-13 from 17:32 (the hooks' "Now:")
+
+- THE REVIEWER'S 12-12 21:30 WORD LIFTED: "budget reset no restrict" (this pane, 17:35). Nothing had been held back.
+- THE PUSH a5059ea..37c6d05 (20 commits; the guard keys 03df5cf, the own pin cdb6b51, notes). Scan on 37c6d05: lane
+  check PASS, 22 paths; each roster name word alone counted by hand (#291's gap), 0 in the added lines and messages.
+  Board #48 asked it and said the push would make the registrar key file's path public - FALSE: origin a5059ea
+  already named it in 5 notes files; I had not grepped origin. #48 answered B. #49 corrected it and asked again:
+  answered A. Pushed 37c6d05 by sha; origin main read back 37c6d05 after a fetch, 0 commits past it.
+- FOUND, on #49, not acted on: the listed `~/.config/girsa/spaceship.json` does not exist yet (Girsa's
+  spaceship-cli-plan.md makes it later); `~/.config/girsa/` holds one file, credentials.json, listed by no config
+  (contents not read) - Girsa's side, sent to girsa-operator only if the reviewer wants.
+- MESSAGES SENT: none.
+
 ## O12. The twelfth session, 2026-12-12 from 18:47 (the hooks' "Now:")
 
 - #291 (the verifier's copy of V134, guard keys NOT YET): two items handed to this role to weigh - the lane check

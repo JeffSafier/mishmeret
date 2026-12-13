@@ -2,7 +2,7 @@
 
 Rewritten in place when it changes and at the end of a session; the log is `notes/LOG-mishmeret-operator.md`, by item.
 
-## Now (2026-12-12, O12)
+## Now (2026-12-13, O13)
 
 - MISHMERET'S OWN PIN is 03df5cf, the guard keys, with guard.sensitive_paths listing Girsa's two secret files
   (Board #46 A; LANDED cdb6b51, V136 READY TO LAND #298, the verifier to match it, #299). The Board's server runs it
@@ -14,9 +14,9 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   Its risks and the recovery line are in the brief (THE REF HOOK). guard.main is "main".
 - Pins are named by the full sha (the shim's lookup). 187 in .pins; every code landing pinned (03df5cf, cdb6b51);
   notes-only heads are not.
-- origin main a5059ea (the reviewer's "push" in this pane, 12-12 20:37; 46 commits, scan PASS, 19 paths; no
-  surname or first name in the added lines or messages, grepped by hand for #291's gap; read back after a fetch). A
-  push is by the scanned sha (the brief's THE PUSH), on the reviewer's word.
+- origin main 37c6d05 (Board #49 A, 12-13; 20 commits, scan PASS, 22 paths; each roster name word alone 0 hits, by
+  hand for #291's gap; read back after a fetch). A push is by the scanned sha (the brief's THE PUSH), on the
+  reviewer's word. Before writing that a push makes something public, grep origin for it (#48's false line, O13).
 - Messages go by `board.py send` alone; SendMessage only for an URGENT: pointer, or to another project's role (a
   send there says to copy it to the session; Girsa's pin does not ring ours).
 - Girsa pins 93798aa (all seven trees); its move waits for its rc22 cut (Girsa #378). Told: the idle-exit rule's
@@ -31,14 +31,15 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 1. LANDED: the guard keys, 03df5cf (Board #45 A let the builder commit guard-measure's rules.py); the own pin on it.
 2. NEXT: the A12 guard gaps (builder-a12-gaps): plan f3c5d43 READY TO BUILD after the guard keys (V130). Board #43 (the
-   builder's: the in-place rule refuses ~5,000-8,000 of Girsa's commands - build it?) is the reviewer's. Girsa's
+   in-place rule refuses ~5,000-8,000 of Girsa's commands): answered A, build as planned. Girsa's
    notice names that count and its pins in our .pins (V125).
 3. The timeout manager (notes/design/timeout-manager-2026-12-07.md); with it the watch's tmux calls' missing time
    limit (#251: one send-keys hung 16 h 26 min, 12-10 21:14 to 12-11 13:40) and a cut-off start read as done (#250).
 4. UV after pi; the push rules (#31); the #item-N links (#14); #10 open -t; the dangerous-open rule. no-tmux: HELD.
 - The normalizer's guard keys notice went to the reviewer's clipboard (12-12): the guard refuses a SendMessage to
   norm-operator ([urgent-only]) and the normalizer is not in our projects. Not confirmed relayed.
-- NOT PUSHED: the guard keys 03df5cf and the own pin cdb6b51 (origin a5059ea). A push waits on the reviewer's word.
+- Found on #49 (O13), Girsa's side, not sent: the listed key file does not exist yet (Girsa's spaceship-cli-plan.md);
+  ~/.config/girsa/credentials.json is listed by no config. To girsa-operator only on the reviewer's word.
 - Mine to weigh (#291), each its own piece, not yet put to the reviewer: the lane check (.claude/lane_check.py
   forbidden()) matches the display name joined, not a surname alone - one passed at the builder's commit; and main's
   handover and in-place rules let a write inside ( ... ) or $( ... ) through (the builder's code).
@@ -53,10 +54,10 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 ## Next
 
 1. First: the start reads; `git rev-list --count origin/main..main`; the inbox (0 open at the O12 finish).
-2. THE REVIEWER'S WORD 12-12 21:30: "don't send messages that will start the roles" - no message to a finished
-   role until they say whether it stands beyond that night (asked at O12's finish).
-3. The verifier's match of cdb6b51 (#299, the verifier's). WAITING ON THE REVIEWER: the push (main past a5059ea:
-   03df5cf, cdb6b51 and notes); #291's two items (blocks nothing landed); whether the normalizer's notice was relayed.
+2. THE REVIEWER'S WORD 12-12 21:30 ("don't send messages that will start the roles") is lifted: "budget reset no
+   restrict" in this pane, 12-13 17:35. Messages that start roles go as usual.
+3. Pushed 37c6d05 (#49 A). WAITING ON THE REVIEWER: #291's two items (blocks nothing landed); whether the
+   normalizer's notice was relayed; whether Girsa is told of credentials.json.
 4. At each landing: the new head's pin at once; girsa-operator told what it brings.
 - Disposable: O12's scratchpad (every draft is on the Board or in a commit). Nothing of an earlier day to delete.
 
