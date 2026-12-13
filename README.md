@@ -181,7 +181,9 @@ The guard reads a command's words. It is a guard on the ordinary forms, not a sa
 another interpreter or a deeper script is not read, which is why the ref hook judges what git actually writes. Every
 session runs as the same user, so the channel between projects stops a mistaken sender, not a lying one, and a path a
 project's `guard.sensitive_paths` closes stops a mistaken read, not a determined one - a role's own script that opens
-it passes, and only the projects that list it close it. The session
+it passes, and only the projects that list it close it. A model session a role starts runs without the guard unless
+it loads it: `claude` outside the project's trees or with `--setting-sources` that leaves out `project`; `pi` without
+Mishmeret's extension, anywhere. The session
 scripts are macOS-only (launchd, osascript); the Board, the hooks, the status line and the reports are portable;
 Linux and Windows are not measured. The Python is standard library only.
 
@@ -194,9 +196,8 @@ Not yet on main. The plans are in `notes/`:
   `uv tool run` and `uv run --with`, which run packages outside the lockfile, are refused. Each runner's shell gets
   the project's environment folder, so a worktree never makes a second `.venv`, and a landing that changes the
   dependencies is refused while `uv.lock` is out of date. Mishmeret itself stays standard library only.
-- **Next, in order**: `land.py`'s gate run by the project's own Python, not the one that started it; three guard gaps
-  (an unhooked `claude -p` outside a project, a pin a role could remove, an interpreter's heredoc that writes a
-  tracked file); a timeout manager; then uv.
+- **Next, in order**: `land.py`'s gate run by the project's own Python, not the one that started it; a timeout
+  manager; then uv.
 
 ## Where it came from
 

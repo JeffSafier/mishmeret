@@ -3373,3 +3373,169 @@ def test_a_landings_board_hint_names_the_boards_stand_in_not_land_py(monkeypatch
     assert said == [".claude/board/board.py"] * 2 and os.environ["MISHMERET_AS"] == ".claude/land.py"
     monkeypatch.delenv("MISHMERET_AS")
     assert land.board(None, "corner")[0] == 0 and said[-1] is None and "MISHMERET_AS" not in os.environ
+
+
+# notes/PLAN-A12-GAPS.md item 7 (V134; V148 MEDIUM 1): each form a command's words ended early in - at a glued closer
+SUBSHELL_FORMS = ("({})", "true && ({})", "( ({}) )", "({}) &", "time ({})", "x=$({})", "echo $({})", "$({})",
+                  'x="$({})"', 'echo "$({})"', "echo `{}`", 'echo "`{}`"', "cat <({})")
+
+
+def _a12_guard(tmp_path, name):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(name, os.path.join(PKG, "role_guard.py"))
+    rg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rg)
+    return rg
+
+
+def test_a_pin_is_kept_from_every_command_that_writes_into_it_or_removes_it(tmp_path):
+    """notes/PLAN-A12-GAPS.md item 2 (the reviewer's Board #43 A; the architect's conditions 1-4, 10-12): by path,
+    whatever the writer. Content written into a pin, or a name inside one: no role, the operator too. A pin, `.pins` or
+    a folder holding it removed or moved: the operator's of the config whose trees hold the checkout; no role's under
+    a config holding it foreign or not at all; and the pin the guard runs from, no role's. A name the guard cannot read,
+    its start in `.pins`: refused to a non-operator. Placeholder folders in tmp."""
+    rg = _a12_guard(tmp_path, "role_guard_pin")
+    root = os.path.realpath(tmp_path)
+    checkout, other = os.path.join(root, "checkout"), os.path.join(root, "other")
+    pins, pin, sib = os.path.join(checkout, ".pins"), os.path.join(checkout, ".pins", "a" * 40), None
+    sib = os.path.join(pins, "b" * 40)
+    fpins, fpin = os.path.join(other, ".pins"), os.path.join(other, ".pins", "c" * 40)
+    scratch = os.path.join(root, "scratch")
+    for d in (os.path.join(pin, "mishmeret"), os.path.join(sib, "mishmeret"), os.path.join(fpin, "mishmeret"), scratch):
+        os.makedirs(d)
+    for p in (pin, sib, fpin):
+        open(os.path.join(p, "mishmeret", "role_guard.py"), "w").close()
+    os.symlink(pin, os.path.join(scratch, "plink"))
+    rg.TREES = [checkout]
+    rg.__file__ = os.path.join(root, "elsewhere", "mishmeret", "role_guard.py")      # not run from a pin
+    guard = os.path.join(pin, "mishmeret", "role_guard.py")
+    no = lambda cmd, role="ex-builder", cwd=scratch: rg.pin_command_refusal(cmd, cwd, role)
+    every = [f"printf x > {guard}", f"echo x | tee {guard}", f"cp /dev/null {guard}", f"sed -i '' s/a/b/ {guard}",
+             f"python3 -c \"open('{guard}', 'w')\"", f"rm {guard}", f"bash -c 'rm {guard}'",
+             f"dd if=/dev/null of={guard}",
+             f"truncate -s 0 {guard}", f"echo x > {scratch}/plink/mishmeret/role_guard.py", f"mv {scratch}/x {guard}",
+             f"cd {pin} && rm mishmeret/role_guard.py"] + [f.format(f"rm {guard}") for f in SUBSHELL_FORMS]
+    for cmd in every:
+        for role in ("ex-builder", "ex-operator"):
+            why = no(cmd, role)
+            assert why and "[pin]" in why and "inside a pinned Mishmeret tree" in why, (cmd, role)
+    owner = [f"rm -rf {pin}", f"rm -rf {pins}", f"rm -rf {checkout}", f"rmdir {pin}", f"mv {pin} {scratch}/old",
+             f"git -C {checkout} worktree remove --force {pin}", f"git -C {checkout} worktree move {pin} {scratch}/x",
+             f"find {pins} -name x -delete", f"cd {pins} && rm -rf {'a' * 40}", f"(rm -rf {pin})",
+             f"echo `rm -rf {pin}`",
+             f"unlink {pin}", f"bash -c \"rm -rf {pin}\""]
+    for cmd in owner:
+        why = no(cmd)
+        assert why and "[pin]" in why and "the operator's (ex-operator)" in why, cmd
+        assert no(cmd, "ex-operator") is None, cmd
+    for cmd in (f"cd {pins} && ls | xargs rm -rf", f"rm -rf {pins}/$h",
+                f"git -C {checkout} worktree move {pins}/$h {pins}"):
+        assert "cannot read" in (no(cmd) or ""), cmd
+        assert no(cmd, "ex-operator") is None, cmd
+    fine = [f"ls {pin}", f"cat {guard}", f"cp {guard} {scratch}/copy.py", f"git -C {pin} log", f"echo rm -rf {pin}",
+            f"rm {scratch}/plink", f"sed -n p {guard}", f"python3 -c \"print(open('{guard}').read())\"",
+            f"git -C {checkout} worktree prune", f"rm -rf {scratch}", f"ln -s {pin} {scratch}/new",
+            f"rm -rf {fpin}", f"find {scratch} -delete"]
+    for cmd in fine:
+        assert no(cmd) is None and no(cmd, "ex-operator") is None, cmd
+    # the guard run from a pin of a checkout this config holds foreign or not at all: its `.pins` read; no role removes
+    rg.__file__ = os.path.join(fpin, "mishmeret", "role_guard.py")
+    assert rg.pins_folders() == {pins: True, fpins: False}
+    assert rg.pin_of(os.path.join(fpin, "mishmeret", "x.py")) == fpin
+    for cmd in (f"rm -rf {fpin}", f"rm -rf {fpins}", f"rm -rf {other}"):
+        why = no(cmd, "ex-operator")
+        assert why and "the pin this guard runs from" in why, cmd
+    os.makedirs(os.path.join(fpins, "d" * 40))
+    why = no(f"rm -rf {fpins}/{'d' * 40}", "ex-operator")
+    assert why and "holds foreign or not at all" in why
+    assert "inside a pinned" in (no(f"printf x > {fpin}/mishmeret/role_guard.py", "ex-operator") or "")
+    # the guard run from one of its own pins: that pin no role's, a sibling the operator's
+    rg.__file__ = guard
+    assert "the pin this guard runs from" in (no(f"rm -rf {pin}", "ex-operator") or "")
+    assert "the pin this guard runs from" in (no(f"rm -rf {pins}", "ex-operator") or "")
+    assert no(f"rm -rf {sib}", "ex-operator") is None and "[pin]" in (no(f"rm -rf {sib}") or "")
+    # as the hook runs it: check(), a builder refused, the operator let through
+    rg.__file__ = os.path.join(root, "elsewhere", "mishmeret", "role_guard.py")
+    event = lambda role, command: {"tool_name": "Bash", "agent_type": role, "cwd": scratch,
+                                   "tool_input": {"command": command}}
+    assert rg.check(event("ex-builder", f"rm -rf {sib}"), [""]) == 2
+    assert rg.check(event("ex-operator", f"rm -rf {sib}"), [""]) == 0
+
+
+def test_a_commands_words_end_at_its_closer_and_an_interpreters_inline_write_is_an_in_place_edit(tmp_path):
+    """notes/PLAN-A12-GAPS.md items 3 and 7. Item 7 (V134, V148 MEDIUM 1): the hand-over and in-place rules read a
+    program's words as shell words, so a glued `)` or backtick ends them and a quoted script spans a newline - each
+    subshell form refused as its bare command is. Item 3 (the operator's #142; Board #43 A): python, perl, ruby or
+    node fed `-c`/`-e` or a heredoc, whose text opens a file git tracks in a guarded tree for writing - its path a
+    literal or a name bound once to one - is an in-place edit. Let through: a read, a script file, a path built in
+    code, a name bound twice, an untracked file. Placeholder repositories."""
+    import subprocess
+    rg = _a12_guard(tmp_path, "role_guard_inline")
+    root = os.path.realpath(tmp_path)
+    H, tree, scratch = (os.path.join(root, n) for n in ("H", "tree", "scratch"))
+    for d in (H, os.path.join(tree, "notes"), scratch):
+        os.makedirs(d)
+    for f in (f"{H}/theirs.txt", f"{tree}/README.md", f"{tree}/notes/STATE.md", f"{tree}/loose.md", f"{scratch}/x.txt"):
+        with open(f, "w", encoding="utf-8") as fh:
+            fh.write("a\n")
+    subprocess.run(["git", "init", "-q", tree], check=True)
+    subprocess.run(["git", "-C", tree, "add", "README.md", "notes/STATE.md"], check=True)
+    guarded = lambda p: os.path.realpath(p).startswith(tree)
+    inplace = lambda command, cwd=tree: rg.inplace_refusal(command, cwd, guarded)
+    for form in SUBSHELL_FORMS:
+        assert rg.handover_refusal(form.format(f"rm {H}/theirs.txt"), scratch, (H,)), form
+        assert rg.handover_refusal(form.format(f"rmdir {H}"), scratch, (H,)), form
+        assert "in place" in (inplace(form.format("sed -i '' s/a/b/ README.md")) or ""), form
+        assert inplace(form.format("sed -n s/a/b/p README.md")) is None, form
+    multi = "sed -i '' '1i\\\na first line\n' README.md"                 # a quoted script over two lines, then the file
+    assert "in place" in (inplace(multi) or "") and inplace(multi.replace("README", "loose")) is None
+    assert rg.handover_refusal(f"sed -i '' '1i\\\nx\n' {H}/theirs.txt", scratch, (H,))
+    for command in ("python3 - <<'EOF'\np = 'notes/STATE.md'\ns = open(p).read()\nopen(p, 'w').write(s)\nEOF",
+                    "python3 -c \"open('README.md', 'w').write('x')\"",
+                    "python3 -c \"open(file='README.md', mode='a')\"",
+                    "python -c \"import io; io.open('README.md', 'r+')\"",
+                    "python3 -c \"from pathlib import Path; Path('README.md').write_text('x')\"",
+                    "python3 -c \"from pathlib import Path; p = Path('README.md'); p.open('w')\"",
+                    f"python3 -c \"import os; open(os.path.expanduser('{tree}/README.md'), 'x')\"",
+                    "perl -e 'open(my $f, \">\", \"README.md\")'", "perl -e 'open(F, \">>README.md\")'",
+                    "perl -e '$p = \"README.md\"; open(my $f, \">\", $p)'", "perl -le 'open(F, \"+<README.md\")'",
+                    "ruby -e 'File.write(\"README.md\", \"x\")'", "ruby -e 'p = \"README.md\"; File.write(p, \"x\")'",
+                    "ruby -e 'File.open(\"README.md\", \"a\")'",
+                    "node -e \"require('fs').writeFileSync('README.md', 'x')\"",
+                    "node -e \"const p = 'README.md'; require('fs').appendFileSync(p, 'x')\"",
+                    "node <<'EOF'\nrequire('fs').writeFileSync('README.md', 'x')\nEOF",
+                    f"cd {scratch} && python3 -c \"open('{tree}/README.md', 'w')\"",
+                    "(python3 -c \"open('README.md', 'w')\")",
+                    "bash -c \"python3 -c 'open(\\\"README.md\\\", \\\"w\\\")'\"",
+                    "gawk -i inplace '{print}' README.md", "awk -v x=1 -i inplace -f p.awk notes/STATE.md",
+                    "gawk -iinplace 1 README.md"):                       # item 4: awk -i inplace, 0 on the record
+        why = inplace(command)
+        assert why and "in place" in why and "[in-place]" in why, command
+    for command in ("python3 -c \"print(open('README.md').read())\"", "python3 -c \"open('README.md', 'r')\"",
+                    "python3 tool.py README.md", "python3 -c \"open('loose.md', 'w')\"",
+                    f"python3 -c \"open('{scratch}/x.txt', 'w')\"",
+                    "python3 -c \"import os; open(os.path.join('notes', 'STATE.md'), 'w')\"",
+                    "python3 -c \"p = 'loose.md'; p = 'README.md'; open(p, 'w')\"",       # bound twice: unread
+                    "python3 -c \"open(name, 'w')\"", "perl -ne 'print' README.md",
+                    "perl -e 'open(my $f, \"<\", \"README.md\")'", "ruby -e 'puts File.read(\"README.md\")'",
+                    "node -e \"require('fs').readFileSync('README.md')\"", "echo \"python3 -c open('README.md','w')\"",
+                    "python3 -c 'open(\"README.md\", \"w\"' ",                         # a syntax error: unread
+                    "awk '{print}' README.md", "gawk -i inplace '{print}' loose.md", "awk -f README.md x.txt",
+                    "gawk -i inplace README.md loose.md",       # the program's text names a tracked file: no file
+                    "python3 tool.py -c \"open('README.md', 'w')\"",            # a script file's own words
+                    "python3 tool.py <<'EOF'\nopen('README.md', 'w')\nEOF"):     # its input, not code
+        assert inplace(command) is None, command
+    # the build's rule 45 reading: a cd to `"${S:?}"/...` and to the environment's `${X:-default}` followed; an
+    # assignment on the line before an interpreter read
+    assert inplace(f"S={scratch}; cd \"${{S:?}}\"/ && sed -i '' s/a/b/ x.txt") is None
+    assert inplace(f"C=${{A12_UNSET_NAME:-{scratch}}}; cd \"$C\" && python3 -c \"open('x.txt', 'w')\"") is None
+    heredoc = f"V={tree}\npython3 - <<EOF\nopen('$V/README.md', 'w')\nEOF"
+    assert "README.md in place" in (inplace(heredoc, scratch) or "")
+    import warnings                 # a text's own bad escape: still read, and nothing on the hook's stderr
+    with warnings.catch_warnings(record=True) as seen:
+        warnings.simplefilter("always")
+        assert inplace("python3 -c 'print(\"a\\d\"); open(\"README.md\", \"w\")'")
+    assert not seen, [str(w.message) for w in seen]
+    # an interpreter's write reaches the hand-over rule too, through the one reader
+    assert rg.handover_refusal(f"python3 -c \"open('{H}/theirs.txt', 'w')\"", scratch, (H,))
+    assert rg.handover_refusal(f"python3 -c \"open('{H}/new.txt', 'w')\"", scratch, (H,)) is None

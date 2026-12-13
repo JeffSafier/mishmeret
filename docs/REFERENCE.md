@@ -90,7 +90,7 @@ has the Board or the sessions part.
 
 | Key | What it is |
 |---|---|
-| `trees` | Other trees whose main tree is the operator's, such as the Mishmeret checkout, whose `.pins/` no role writes into |
+| `trees` | Other trees whose main tree is the operator's, such as the Mishmeret checkout, whose `.pins/` no role writes into, and whose pins the operator alone removes |
 | `foreign` | Other projects' repositories no role changes, in any tree: every git write there is refused to every role (a fetch, a tag, a push and a worktree too), and an in-place edit of a file it tracks; reads pass, and the list, show and get forms of branch, tag, worktree, notes, reflog, remote, config and symbolic-ref |
 | `refs` | `{"refs/<ref glob>": "<role>"}`: refs only their owner moves |
 | `main` | Main's branch, by name |
@@ -177,12 +177,27 @@ is placed - an MCP tool too, since an account's connectors reach every session -
 does not know. `role_guard.py --tools` names each tool a role's agent file grants that the guard would refuse, and
 exits 1 when there is one: a pin bump runs it (`mishmeret-push-and-pin`).
 
-An in-place shell edit - sed or gsed with -i, -I or --in-place, perl or ruby with -i - of a file git tracks in a guarded
-tree is refused to every role, the operator too: such a file is changed through the Edit tool, which the guard and the
-file's own checks see. A scratch file, or one git does not track, is not refused; a name the guard cannot read whole
-(xargs, a `while read` loop, `$(...)`) is judged by the folder its readable start names, and `bash -c "..."`'s
-argument is read as a command. Not read: a redirect, tee, cp, `awk -i inplace`, find's -exec and a script's own
-write; a subshell's `(cd DIR; sed -i ...)` is judged by the folder before it. A file is judged as git tracks it at the moment the command is judged.
+An in-place shell edit - sed or gsed with -i, -I or --in-place, perl or ruby with -i, gawk with `-i inplace` - of a file
+git tracks in a guarded tree is refused to every role, the operator too: such a file is changed through the Edit tool,
+which the guard and the file's own checks see. So is an interpreter's inline write (notes/PLAN-A12-GAPS.md): python,
+perl, ruby or node fed `-c`/`-e` or a heredoc, whose text opens such a file for writing - `open(p, 'w')` and its
+modes, `Path(p).write_text`, perl's `open` with `>`, ruby's `File.write`, node's `writeFileSync` - with `p` a literal
+or a name bound once to one. A scratch file, or one git does not track, is not refused; a name the guard cannot read
+whole (xargs, a `while read` loop, `$(...)`) is judged by the folder its readable start names, and `bash -c "..."`'s
+argument is read as a command. A command's words are shell words: a subshell's `)` or a backquote ends them, and a
+quoted script runs over its newlines to the file after it. Not read: a whole-file write (a redirect, tee, cp, `cat
+>`), find's -exec, a script file's own write, a path built in code or a name bound twice; a subshell's `(cd DIR; sed
+-i ...)` is judged by the folder before it. A file is judged as git tracks it at the moment the command is judged.
+
+A pin is the code every hook runs, so a command is judged by the paths it writes, as the file tools are ([pin]). The
+pins are those in the `.pins/` of the config's `guard.trees`, and the `.pins/` the guard itself runs from. A command
+that writes into a pin - a redirect, tee, cp, an in-place edit, an interpreter's write, a name removed inside it - is
+refused to every role, the operator too. A command that removes or moves a pin, `.pins/` or a folder holding it (rm,
+rmdir, unlink, mv, find -delete, `git worktree remove|move`) is the operator's alone, where `guard.trees` holds the
+checkout - its prune of old pins; under a config that holds it foreign or not at all, no role's; and the pin the guard
+runs from is no role's, since with it gone every hook fails closed and its undo is refused too. A name the guard cannot
+read whole there (xargs, a variable) is refused to every role but the operator. Not read: a pin removed from inside an
+interpreter (`shutil.rmtree`) or by a script.
 
 Its costs: a project moves its matcher to `*` in its own settings, and brings `guard.tools` in the commit that moves its
 pin - under the old matcher the guard sees Bash and the file tools alone, as before; under `*` with no `guard.tools`,

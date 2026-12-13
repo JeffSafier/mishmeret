@@ -3,8 +3,8 @@ by (girsa-verifier's LOW 1 on 59f84a2 - each had its own, and probe.py asked one
 reads check()'s own calls and fails when a rule is in neither RULES nor LEFT_OUT."""
 import inspect
 
-RULES = ("refusal", "tmux_refusal", "copy_refusal", "inplace_refusal", "handover_refusal", "check_status_refusal",
-         "piped_check_refusal", "sensitive_refusal", "script_refusal")
+RULES = ("refusal", "tmux_refusal", "copy_refusal", "inplace_refusal", "handover_refusal", "pin_command_refusal",
+         "check_status_refusal", "piped_check_refusal", "sensitive_refusal", "script_refusal")
 # what check() also calls, and why a measure leaves it out
 LEFT_OUT = {"time_refusal": "judged against the clock - the same code on both sides of rule 45",
             "sensitive_tool_refusal": "the file tools', Grep's and Glob's, not a command's - counted from the transcripts",

@@ -42,6 +42,7 @@ usage:  python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/role_guard.py" [ROLE]   (ROLE
         python3 .claude/hooks/role_guard.py --tools   (each tool an agent file grants that it refuses as unknown)
 Exit 2 refuses the command and says why; exit 0 lets it run. Needs only Python's standard library.
 """
+import ast
 import fnmatch
 import glob
 import json
@@ -51,6 +52,7 @@ import shlex
 import stat
 import subprocess
 import sys
+import warnings
 
 import config
 
@@ -139,7 +141,10 @@ def shell_arg(m):
     shell joins them, or trap's command."""
     if m.group(3) is not None:
         return " ".join(_split(m.group(3)))
-    return _unquote(m.group(1) or m.group(2) or m.group(4))
+    text = m.group(1) or m.group(2) or m.group(4)
+    if len(text) > 1 and text[0] == text[-1] == '"':    # bash's double quotes drop the \ before " \ $ ` (A12's build)
+        return re.sub(r'\\([\\"$`])', r"\1", text[1:-1])
+    return _unquote(text)
 
 
 def shell_c(command, masked):
@@ -507,9 +512,15 @@ def _expand(path, text):
     for _ in range(8):                      # each round follows one more link; a loop of names stops here
         was = path
         for name, value in assigned:
+            # `${S:?}`, `${S:-x}`, `${S=x}`: the value, the variable set (A12's build: a cd to "${S:?}"/copy was unread)
+            path = re.sub(r"\$\{%s:?[-?=][^}]*\}" % re.escape(name), lambda _: _unquote(value), path)
             path = path.replace("${%s}" % name, _unquote(value)).replace("$" + name, _unquote(value))
         if path == was:
             break
+    # the environment's `${X:-default}` and `${X:?}` as the shell reads them (A12's build: `C=${TMPDIR:-/tmp}/p;
+    # cd "$C"`)
+    path = re.sub(r"\$\{(\w+):?([-?=])([^}]*)\}",
+                  lambda v: os.environ.get(v.group(1)) or (v.group(3) if v.group(2) in "-=" else v.group(0)), path)
     return os.path.expanduser(os.path.expandvars(path))
 
 
@@ -574,12 +585,32 @@ def guarded_git_dirs():
     return {dirs[1] for dirs in found if dirs}
 
 
+def _running_pin():
+    """(the `.pins` folder, the pin) this guard itself runs from - `<checkout>/.pins/<sha>/mishmeret/role_guard.py`, by
+    its own file's real path, no config read (notes/PLAN-A12-GAPS.md, V125 MEDIUM 2) - or (None, None)."""
+    parts = os.path.realpath(__file__).split(os.sep)
+    if len(parts) > 4 and parts[-4] == ".pins":
+        return os.sep.join(parts[:-3]), os.sep.join(parts[:-2])
+    return None, None
+
+
+def pins_folders():
+    """{each `.pins` folder the guard reads: True when it is one of TREES' - its config's operator removes a whole pin
+    there - False for the one the guard runs from outside them (a checkout this config holds foreign or not at all)}."""
+    out = {os.path.join(os.path.realpath(os.path.expanduser(t)), ".pins"): True for t in TREES}
+    running, _ = _running_pin()
+    if running:
+        out.setdefault(running, False)
+    return out
+
+
 def pin_of(path):
-    """The pin `path` is in - `<tree>/.pins/<sha>` of one of TREES - or None. By path alone, no git (the shim finds a
-    pin the same way): a pin is the code every hook runs, so nothing is written into one, by any role."""
+    """The pin `path` is in - `<tree>/.pins/<sha>` of one of TREES, or of the `.pins` the guard runs from - or None. By
+    path alone, no git (the shim finds a pin the same way): a pin is the code every hook runs, so nothing is written
+    into one, by any role."""
     real = os.path.realpath(os.path.expanduser(path))
-    for tree in TREES:
-        pins = os.path.join(os.path.realpath(os.path.expanduser(tree)), ".pins") + os.sep
+    for folder in pins_folders():
+        pins = folder + os.sep
         if real.startswith(pins) and real[len(pins):]:
             return pins + real[len(pins):].split(os.sep)[0]
     return None
@@ -1293,13 +1324,49 @@ def copy_refusal(command, cwd, is_worktree=lambda p: os.path.isfile(os.path.join
 # in-place edit - sed or gsed with -i, -I or --in-place, perl or ruby with -i, by any path to the program - of a file
 # git tracks in a guarded tree, or, where it cannot name the file (xargs, a variable the command does not set, a
 # substitution), run from such a tree (girsa-architect's Q-C). A scratch file, or one git does not track, is not
-# refused. `bash -c "..."`'s argument is read as a command (girsa-verifier's NOTE 2 on 040eb11). Not read: a redirect,
-# tee, cp, `awk -i inplace`, find's -exec, and a script's own write; a subshell's `(cd DIR; sed -i ...)` is judged by
-# the folder before it (`_dir_before`, as copy_refusal's).
-INPLACE = re.compile(BOUNDARY + "(" + PREFIX + r")(?:\S*/)?(g?sed|perl|ruby)(?=\s)([^;&|\n]*)", re.M)
+# refused. `bash -c "..."`'s argument is read as a command (girsa-verifier's NOTE 2 on 040eb11). AN INTERPRETER'S
+# INLINE WRITE too (notes/PLAN-A12-GAPS.md item 3, the operator's #142; the reviewer's Board #43 A at its counted
+# cost): python, perl, ruby or node fed `-c`/`-e` or a heredoc whose text opens a file for writing - its path a
+# literal, or a name bound once to one. Not read: a whole-file write (a redirect, tee, cp, `cat >`), `awk -i inplace`,
+# find's -exec, a script file's own write, a path built in code or an unread name; a subshell's `(cd DIR; sed -i
+# ...)` is judged by the folder before it (`_dir_before`, as copy_refusal's).
+REDIRECT = re.compile(r"\d*(?:>>?|<<?|&>>?)&?")                              # a redirect's word, its target attached or not
+# a command's words are shell words, so a subshell's `)` ends them (`(python3 tools/x.py)`); each pattern is a lookahead,
+# so a `$( )` inside another command's words is read too (`x=$(python3 tools/x.py)`, `echo $(grep -r t ~/.config)`) -
+# mishmeret-verifier's V134 MEDIUM 1
+# a redirect is one of them too, read and then dropped (`_no_redirects`): `grep -r t 2>/dev/null ~/.config` (V134 round)
+# The in-place and hand-over rules read them so too (notes/PLAN-A12-GAPS.md item 7, V148 MEDIUM 1): to the line's end,
+# a closing `)` or backtick stayed on the last word (`(rm ~/Downloads/f)`) and a quoted script's newline ended the words
+# before its file (a multi-line `sed -i '' '1i\`)
+ARGS = r"((?:[ \t]+(?:" + REDIRECT.pattern + r"[ \t]*)?" + WORD + r")*)"
 ARG_LETTERS = {"sed": "efl", "perl": "eEMmIFxCdD", "ruby": "eEIrCxFKW"}     # a cluster's letter that takes the rest
 SCRIPT_LETTERS = {"sed": "ef", "perl": "eE", "ruby": "e"}                    # the code itself, not a file to edit
-REDIRECT = re.compile(r"\d*(?:>>?|<<?|&>>?)&?")                              # a redirect's word, its target attached or not
+
+
+AWK_ARGS = ("-f", "-v", "-F", "-i", "-l", "-E", "--file", "--assign", "--field-separator", "--include", "--load",
+            "--exec")
+
+
+def _awk_in_place_files(words):
+    """gawk's `-i inplace` (notes/PLAN-A12-GAPS.md item 4: 0 on the record of both projects, so it joins [in-place]):
+    the files it edits - its words after the program text (or every one, with -f) - or None when not in place."""
+    inplace, files, program, k = False, [], False, 0
+    while k < len(words):
+        w = words[k]
+        if w in ("-i", "--include") and words[k + 1:k + 2] == ["inplace"]:
+            inplace = True
+            k += 1
+        elif w in ("-iinplace", "--include=inplace"):
+            inplace = True
+        elif w in AWK_ARGS:
+            program = program or w in ("-f", "--file", "-E", "--exec")
+            k += 1
+        elif not w.startswith("-") or w == "-":
+            if program:
+                files.append(w)
+            program = True
+        k += 1
+    return files if inplace else None
 
 
 def _in_place_files(prog, words):
@@ -1369,35 +1436,24 @@ def in_guarded_or_foreign(path):
 
 
 def inplace_refusal(command, cwd, guarded=in_guarded_or_foreign, tracked=_tracked):
-    """None, or the reason to refuse an in-place shell edit of a file git tracks in a guarded tree."""
-    masked = mask(command)
-    for m in INPLACE.finditer(masked):
-        prog = m.group(2).lstrip("g")
-        files = _in_place_files(prog, _split(command[m.start(3):m.end(3)]))
-        if files is None:
+    """None, or the reason to refuse an in-place edit of a file git tracks in a guarded tree: an in-place editor's (sed,
+    perl or ruby -i) or an interpreter's inline write (notes/PLAN-A12-GAPS.md item 3) - write_targets' EDITS."""
+    for prog, kind, path in write_targets(command, cwd):
+        if kind != EDITS:
             continue
-        here = _dir_before(command, masked, m.start(), cwd)
-        # an assignment PREFIX took into the match (`S=<scratch>` on the line before) is read: up to the program's words
-        named = [_expand(n, command[:m.start(3)]) for f in files for n in _loop_words(f, command, masked, m.start())]
         # a name it cannot read whole is judged by the folder its readable start names (`$S/x$i.txt` the scratch
         # folder S is; `"$f"` the folder it runs in); xargs's or no name at all, by that folder
-        cuts = [n[:u.start()] for n in named if (u := UNREAD.search(n))]
-        if "xargs" in m.group(1).split() or not named:
-            cuts.append("")
-        if any(guarded(os.path.join(here, os.path.dirname(c))) for c in cuts):
-            return (f"refused by the role guard [in-place]: `{prog}` edits files in place that this guard cannot name, in a "
-                    "guarded tree - change a tracked file through the Edit tool, which the guard and the file's "
-                    "checks see; a scratch copy may be edited by any means")
-        for name in (n for n in named if not UNREAD.search(n)):
-            for path in glob.glob(os.path.join(here, name)) or [os.path.join(here, name)]:
-                if os.path.isfile(path) and guarded(os.path.dirname(path)) and tracked(path):
-                    return (f"refused by the role guard [in-place]: `{prog}` edits {_home_as_tilde(path)} in place, a file git "
-                            "tracks in a guarded tree - change it through the Edit tool, which the guard and the "
-                            "file's checks see; a scratch copy may be edited by any means")
-    for m in shell_c(command, masked):          # `bash -c "..."`: its argument is a command, as the other rules read it
-        why = inplace_refusal(shell_arg(m), _dir_before(command, masked, m.start(), cwd), guarded, tracked)
-        if why:
-            return why
+        if (u := UNREAD.search(path)):
+            if guarded(os.path.dirname(path[:u.start()])):
+                return (f"refused by the role guard [in-place]: `{prog}` edits files in place that this guard cannot "
+                        "name, in a guarded tree - change a tracked file through the Edit tool, which the guard and "
+                        "the file's checks see; a scratch copy may be edited by any means")
+            continue
+        for p in glob.glob(path) or [path]:
+            if os.path.isfile(p) and guarded(os.path.dirname(p)) and tracked(p):
+                return (f"refused by the role guard [in-place]: `{prog}` edits {_home_as_tilde(p)} in place, a file "
+                        "git tracks in a guarded tree - change it through the Edit tool, which the guard and the "
+                        "file's checks see; a scratch copy may be edited by any means")
     return None
 
 
@@ -1414,7 +1470,7 @@ def inplace_refusal(command, cwd, guarded=in_guarded_or_foreign, tracked=_tracke
 # -x into it, xargs, an interpreter's or a script's own writes, ditto, dd, wget with no -O (it makes `<name>.1`).
 HANDOVER = tuple(os.path.realpath(os.path.expanduser(f)) for f in GUARD.get("handover", ()))  # absent: none
 HANDOVER_PROG = re.compile(BOUNDARY + "(" + PREFIX + r")(?:\S*/)?(ln|cp|install|rsync|mv|rm|unlink|rmdir|tee|curl|wget"
-                           r"|g?sed|perl|ruby|truncate)(?=\s)([^;&|\n]*)", re.M)
+                           r"|g?sed|perl|ruby|g?awk|truncate|find|dd)(?=\s)" + ARGS, re.M)
 REDIRECT_TO = re.compile(r"(?:&>>?|>>|>\||(?<![<>&=-])>)(?!&)[ \t]*(" + WORD + ")")
 NAMES, CONTENT = "names", "content"
 OPT_ARGS = {"cp": "t", "mv": "t", "ln": "t", "install": "tmogS", "rsync": "eTf", "curl": "oHdXAeburTwFKxEmyYzCQ",
@@ -1520,11 +1576,166 @@ def _landing(prog, opts, paths, here):
     return out
 
 
-def handover_refusal(command, cwd, folders=None):
-    """None, or the reason to refuse a command that changes a file or a folder in a hand-over folder."""
-    folders = HANDOVER if folders is None else folders
-    if not folders:
-        return None
+# ONE READER OF WRITE TARGETS (notes/PLAN-A12-GAPS.md item 1, mishmeret-architect's condition 8): each path a command
+# writes and how - a NAME changed (rm, unlink, rmdir, mv's source and target, ln, find -delete, `git worktree
+# remove|move`), CONTENT written (cp, install, rsync, tee, truncate, a redirect, curl -o, wget -O, dd of=), EDITS (an
+# in-place editor's files, an interpreter's inline write - the in-place rule reads these alone), or DELETES (rsync
+# --delete's destination, the names under it its source lacks). The hand-over, in-place and pin rules each judge them.
+# A name it cannot read stays in the path (UNREAD finds it): xargs's names, and an in-place editor naming no file, as
+# the folder the command runs in (`$xargs`, `$unnamed`).
+EDITS, DELETES = "edits", "deletes"
+A_REDIRECT = "a redirect"
+INTERPRETER = re.compile(BOUNDARY + "(" + PREFIX + r")(?:\S*/)?(python[\d.]*|perl|ruby|node)(?=\s)" + ARGS, re.M)
+CODE_FLAGS = {"perl": ("-e", "-E"), "ruby": ("-e",), "node": ("-e", "--eval", "-p", "--print")}
+
+
+def _heredoc_body(text, at):
+    """The body of the heredoc opened at `at`: from the line after its own, past the bodies of those opened before it on
+    that line, to its tag alone on a line."""
+    eol = text.find("\n", at)
+    if eol < 0:
+        return ""
+    j = eol + 1
+    for h in HEREDOC.finditer(text, text.rfind("\n", 0, at) + 1, eol):
+        end = re.compile(r"^\s*%s\s*$" % re.escape(h.group(2)), re.M).search(text, j)
+        if h.start() == at:
+            return text[j:end.start() if end else len(text)]
+        j = end.end() if end else len(text)
+    return ""
+
+
+def interpreter_texts(command, masked):
+    """Each (program, its inline code, where it starts) - python fed `-c` or a heredoc (`python3 - <<'EOF'`), perl and
+    ruby `-e`, node `-e`/`--eval`/`-p`, or any of them a heredoc with no script named (A12's condition 9: the one
+    finder; the guard keys landed without one). A script file it runs is not read."""
+    out = []
+    for m in INTERPRETER.finditer(masked):
+        prog, span = m.group(2), command[m.start(3):m.end(3)]
+        words, codes, script, k = _split(span), [], False, 0
+        python = prog.startswith("python")
+        while k < len(words):
+            w = words[k]
+            short = w.startswith("-") and not w.startswith("--") and len(w) > 1
+            if python and (w == "-c" or (short and w.endswith("c"))):
+                codes += words[k + 1:k + 2]
+                break
+            if not python and (w in CODE_FLAGS[prog] or (prog == "perl" and short and w[-1] in "eE")):
+                codes += words[k + 1:k + 2]     # perl's -ne, -pe: the cluster's last letter takes the code
+                k += 2
+                continue
+            if not (w == "-" or w.startswith(("-", "<")) or REDIRECT.match(w)):
+                script = True                   # a script file: its own writes are not read
+                break
+            k += 1
+        here = HEREDOC.search(command, m.start(3), m.end(3))
+        if not codes and not script and here:
+            codes.append(_heredoc_body(command, here.start()))
+        # where its program starts: an assignment PREFIX took into the match (`V=<folder>` on the line before) is read
+        out += [(prog, code, m.start(2)) for code in codes if code]
+    return out
+
+
+PY_OPENERS = ("io", "codecs", "builtins", "os")
+
+
+def _py_literal(node, bound):
+    """The path a Python expression names, when it is a literal - a string, expanduser of one, Path of one, or a name
+    bound once to one (`bound`) - else None."""
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return node.value
+    if isinstance(node, ast.Name):
+        return bound.get(node.id)
+    if isinstance(node, ast.Call) and len(node.args) == 1 and not node.keywords:
+        f = node.func
+        name = f.attr if isinstance(f, ast.Attribute) else f.id if isinstance(f, ast.Name) else None
+        inner = _py_literal(node.args[0], bound)
+        if inner is not None and name in ("Path", "PurePath", "PosixPath", "str", "abspath", "realpath"):
+            return inner
+        if inner is not None and name == "expanduser":
+            return os.path.expanduser(inner)
+    if isinstance(node, ast.Call) and not node.args and isinstance(node.func, ast.Attribute) and \
+            node.func.attr == "expanduser":     # Path('~/x').expanduser()
+        inner = _py_literal(node.func.value, bound)
+        return os.path.expanduser(inner) if inner is not None else None
+    return None
+
+
+def _py_writes(text):
+    """The literal paths Python `text` opens for writing: open(p, 'w'|'a'|'x'|'+' ...), Path(p).open('w'),
+    .write_text, .write_bytes - p a literal, or a name bound once to one."""
+    try:
+        with warnings.catch_warnings():         # a text's own escapes warn on stderr, which the hook keeps clean
+            warnings.simplefilter("ignore")
+            tree = ast.parse(text)
+    except (SyntaxError, ValueError):
+        return []
+    stores = {}
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store):
+            stores[n.id] = stores.get(n.id, 0) + 1
+    bound = {}
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name) \
+                and stores.get(n.targets[0].id) == 1:
+            value = _py_literal(n.value, {})
+            if value is not None:
+                bound[n.targets[0].id] = value
+    out = []
+    for n in ast.walk(tree):
+        if not isinstance(n, ast.Call):
+            continue
+        f, mode, path = n.func, None, None
+        kw = {k.arg: k.value for k in n.keywords}
+        if isinstance(f, ast.Attribute) and f.attr in ("write_text", "write_bytes"):
+            path, mode = _py_literal(f.value, bound), "w"
+        elif (isinstance(f, ast.Name) and f.id == "open") or (
+                isinstance(f, ast.Attribute) and f.attr == "open"
+                and isinstance(f.value, ast.Name) and f.value.id in PY_OPENERS):
+            path = _py_literal(n.args[0], bound) if n.args else _py_literal(kw["file"], bound) if "file" in kw else None
+            mode = n.args[1] if len(n.args) > 1 else kw.get("mode")
+        elif isinstance(f, ast.Attribute) and f.attr == "open":                     # Path(p).open('w')
+            path = _py_literal(f.value, bound)
+            mode = n.args[0] if n.args else kw.get("mode")
+        if isinstance(mode, ast.Constant) and isinstance(mode.value, str):
+            mode = mode.value
+        if path is not None and isinstance(mode, str) and set(mode) & set("wax+"):
+            out.append(path)
+    return out
+
+
+QUOTED_PATH = r"""(?:'([^']*)'|"([^"]*)"|\$?(\w+))"""
+OTHER_WRITES = {
+    "perl": (re.compile(r"\bopen\s*\(?\s*(?:my\s+)?[\$\w]+\s*,\s*(['\"])\s*(?:\+?>>?|\+<)\s*\1\s*,\s*" + QUOTED_PATH),
+             re.compile(r"\bopen\s*\(?\s*(?:my\s+)?[\$\w]+\s*,\s*(['\"])\s*(?:\+?>>?|\+<)\s*([^'\"\s][^'\"]*)\1"),
+             re.compile(r"(?:\bmy\s+)?\$(\w+)\s*=(?!=)\s*(['\"])([^'\"]*)\2")),
+    "ruby": (re.compile(r"\b(?:File|IO)\.(?:write|binwrite)\(\s*" + QUOTED_PATH),
+             re.compile(r"\bFile\.open\(\s*" + QUOTED_PATH + r"\s*,\s*['\"][^'\"]*[wa+]"),
+             re.compile(r"(?:^|[;\s])(\w+)\s*=(?!=)\s*(['\"])([^'\"]*)\2")),
+    "node": (re.compile(r"\.(?:writeFileSync|appendFileSync|writeFile|appendFile)\(\s*" + QUOTED_PATH),
+             None, re.compile(r"\b(?:const|let|var)\s+(\w+)\s*=\s*(['\"`])([^'\"`]*)\2")),
+}
+
+
+def _other_writes(prog, text):
+    """The literal paths perl, ruby or node `text` writes, a name bound once to a literal read as it."""
+    first, second, binding = OTHER_WRITES[prog]
+    bound = {}
+    for b in binding.finditer(text):
+        bound[b.group(1)] = None if b.group(1) in bound else b.group(3)
+    out = []
+    for pattern in (first, second):
+        for w in (pattern.finditer(text) if pattern else ()):
+            groups = w.groups()[-3:] if pattern is not OTHER_WRITES["perl"][1] else (w.group(2), None, None)
+            literal = next((g for g in groups[:2] if g is not None), None)
+            path = literal if literal is not None else bound.get(groups[2]) if groups[2] else None
+            if path:
+                out.append(path)
+    return out
+
+
+def write_targets(command, cwd):
+    """Each (program, kind, path) `command` writes, from `cwd`: the reader every write rule judges (the comment
+    above)."""
     masked = mask(command)
     for m in HANDOVER_PROG.finditer(masked):
         prog = m.group(2)
@@ -1533,59 +1744,159 @@ def handover_refusal(command, cwd, folders=None):
         for w in _split(command[m.start(3):m.end(3)]):
             words += _loop_words(w, command, masked, m.start()) if "$" in w else [w]
         words = [_expand(w, command[:m.start(3)]) for w in words]
+        editor = prog.lstrip("g") if prog.lstrip("g") in ARG_LETTERS or prog.lstrip("g") == "awk" else None
+        if editor:                              # sed, perl, ruby, awk: only the files an in-place edit names
+            files = _awk_in_place_files(words) if editor == "awk" else _in_place_files(editor, words)
+            if files is None:
+                continue
+            for p in files or ["$unnamed"]:
+                yield editor, EDITS, os.path.join(here, p)
+            if "xargs" in m.group(1).split():
+                yield editor, EDITS, os.path.join(here, "$xargs")
+            continue
+        if "xargs" in m.group(1).split():       # `... | xargs rm`: its names come from its input, unread
+            kind = NAMES if prog in ("rm", "unlink", "rmdir", "mv", "find") else CONTENT
+            yield prog, kind, os.path.join(here, "$xargs")
         opts, paths = _args(prog, words)
-        if prog.lstrip("g") in ARG_LETTERS:         # sed, perl, ruby: only the files an in-place edit names
-            changed = [(CONTENT, os.path.join(here, p)) for p in _in_place_files(prog.lstrip("g"), words) or []]
-        elif prog in ("rm", "unlink", "rmdir"):
-            changed = [(NAMES, os.path.join(here, p)) for p in paths]
+        if prog in ("rm", "unlink", "rmdir"):
+            changed = [(NAMES, p) for p in paths]
         elif prog in ("tee", "truncate"):
-            changed = [(CONTENT, os.path.join(here, p)) for p in paths]
+            changed = [(CONTENT, p) for p in paths]
+        elif prog == "find":                    # -delete removes names under each starting folder
+            starts = []
+            for w in words:
+                if w.startswith(("-", "(", "!")):
+                    break
+                starts.append(w)
+            changed = [(NAMES, p) for p in starts or ["."]] if "-delete" in words else []
+        elif prog == "dd":
+            changed = [(CONTENT, w[3:]) for w in words if w.startswith("of=")]
         elif prog == "curl":
             out = _opt(opts, "o", "--output")
             urls = [p for p in paths if "://" in p]
             remote = any(not o.startswith("--") and "O" in o[1:] or o.startswith("--remote-name") for o in opts)
             header = any(not o.startswith("--") and "J" in o[1:] or o == "--remote-header-name" for o in opts)
-            changed = [(CONTENT, os.path.join(here, out))] if out else []
+            changed = [(CONTENT, out)] if out else []
             if remote and header:
-                changed.append((CONTENT, os.path.join(here, "$header")))      # the server names it: unreadable
+                changed.append((CONTENT, "$header"))                            # the server names it: unreadable
             elif remote:
-                changed += [(CONTENT, os.path.join(here, os.path.basename(u.split("?")[0].rstrip("/")))) for u in urls]
+                changed += [(CONTENT, os.path.basename(u.split("?")[0].rstrip("/"))) for u in urls]
         elif prog == "wget":
             out = _opt(opts, "O", "--output-document")
-            changed = [(CONTENT, os.path.join(here, out))] if out and out != "-" else []
+            changed = [(CONTENT, out)] if out and out != "-" else []
         else:
-            if prog == "rsync" and any(o.startswith("--delete") or o.startswith("--del ") or o == "--del" for o in opts):
-                dest = os.path.realpath(os.path.join(here, paths[-1])) if paths else ""
-                if _within(dest, folders):
-                    return (f"refused by the role guard [handover]: `rsync --delete` into {_home_as_tilde(dest)} removes "
-                            "the names its source lacks - a file or folder there is the reviewer's (the config's "
-                            "`guard.handover`)")
+            if prog == "rsync" and paths and any(o.startswith("--delete") or o.startswith("--del ") or o == "--del"
+                                                 for o in opts):
+                yield prog, DELETES, os.path.join(here, paths[-1])
             changed = _landing(prog, opts, paths, here)
         for kind, path in changed:
-            if (u := UNREAD.search(path)):
-                if _within(os.path.realpath(os.path.dirname(path[:u.start()]) or os.sep), folders):
-                    return (f"refused by the role guard [handover]: `{prog}` names a path in a hand-over folder that the "
-                            f"guard cannot read ({_home_as_tilde(path)}) - write the name plainly")
-                continue
-            for p in glob.glob(path) or [path]:
-                why = (content_refusal(prog, p, folders) if kind == CONTENT else _name_refusal(prog, p, folders))
-                if why:
-                    return why
+            yield prog, kind, os.path.join(here, path)
+    for prog, code, at in interpreter_texts(command, masked):     # item 3: an interpreter's inline write
+        here = _dir_before(command, masked, at, cwd)
+        for path in (_py_writes(code) if prog.startswith("python") else _other_writes(prog, code)):
+            yield prog, EDITS, os.path.join(here, _expand(path, command[:at]) if "$" in path else path)
+    for m in GIT.finditer(masked):              # `git worktree remove|move <path>`: the worktree's name
+        verb = _word(command[m.start(2):m.end(2)])
+        if verb != "worktree":
+            continue
+        _, _, rest = _parse(_git_words(command, masked, m), verb)
+        names = [w for w in rest if w != "--"]
+        if names[:1] in (["remove"], ["move"]) and len(names) > 1:
+            for where in _git_trees(command, masked, m, cwd):
+                yield f"git worktree {names[0]}", NAMES, os.path.join(where, _expand(names[1], command[:m.start()]))
     for m in REDIRECT_TO.finditer(masked):
         name = _expand(_word(command[m.start(1):m.end(1)]), command[:m.start()])
-        path = os.path.join(_dir_before(command, masked, m.start(), cwd), name)
+        yield A_REDIRECT, CONTENT, os.path.join(_dir_before(command, masked, m.start(), cwd), name)
+    for m in shell_c(command, masked):          # `bash -c "..."`: its argument is a command
+        yield from write_targets(shell_arg(m), _dir_before(command, masked, m.start(), cwd))
+
+
+def _said(prog):
+    return prog if prog == A_REDIRECT else f"`{prog}`"
+
+
+def handover_refusal(command, cwd, folders=None):
+    """None, or the reason to refuse a command that changes a file or a folder in a hand-over folder."""
+    folders = HANDOVER if folders is None else folders
+    if not folders:
+        return None
+    for prog, kind, path in write_targets(command, cwd):
+        if kind == DELETES:
+            dest = os.path.realpath(path)
+            if _within(dest, folders):
+                return (f"refused by the role guard [handover]: `rsync --delete` into {_home_as_tilde(dest)} removes "
+                        "the names its source lacks - a file or folder there is the reviewer's (the config's "
+                        "`guard.handover`)")
+            continue
         if (u := UNREAD.search(path)):
             if _within(os.path.realpath(os.path.dirname(path[:u.start()]) or os.sep), folders):
-                return (f"refused by the role guard [handover]: a redirect names a path in a hand-over folder that the "
-                        f"guard cannot read ({_home_as_tilde(path)}) - write the name plainly")
+                return (f"refused by the role guard [handover]: {_said(prog)} names a path in a hand-over folder that "
+                        f"the guard cannot read ({_home_as_tilde(path)}) - write the name plainly")
             continue
-        why = content_refusal("a redirect", path, folders)
-        if why:
-            return why
-    for m in shell_c(command, masked):
-        why = handover_refusal(shell_arg(m), _dir_before(command, masked, m.start(), cwd), folders)
-        if why:
-            return why
+        for p in ([path] if prog == A_REDIRECT else glob.glob(path) or [path]):
+            why = content_refusal(prog, p, folders) if kind != NAMES else _name_refusal(prog, p, folders)
+            if why:
+                return why
+    return None
+
+
+# A PIN CHANGED BY A COMMAND (notes/PLAN-A12-GAPS.md item 2; mishmeret-architect's conditions 1-4, 10-12; the reviewer's
+# Board #43 A), by path, whatever the writer - the file tools' [pin] line drawn for the shell. The pins: TREES' `.pins`
+# and the one this guard runs from. CONTENT written into a pin (links followed), or a name inside one: refused to every
+# role. A pin itself, `.pins`, or a folder holding it, removed or moved (a NAME: rm, rmdir, unlink, find -delete, xargs,
+# mv's source, ln's target, `git worktree remove|move`): the operator's alone, where its config's TREES hold the
+# checkout (its prune, #109); every role's, the operator too, under a config holding the checkout foreign or not at all;
+# and the pin the guard runs from, no role's - its removal locks the project out, the undo included. A name the guard
+# cannot read whole, its readable start in `.pins` or a pin: refused to a non-operator. A removed pin fails closed (the
+# shim exits 2). Not read: a pin changed from inside an interpreter (`shutil.rmtree`), a script's own removal.
+def _pin_place(path, folders):
+    """(`.pins` folder, what `path` is there): "inside" a pin's files, "pin", "pins" (the folder), "holds" (a folder
+    holding it) - or (None, None)."""
+    for f in folders:
+        if path == f:
+            return f, "pins"
+        if path.startswith(f + os.sep):
+            return f, "inside" if os.sep in path[len(f) + 1:] else "pin"
+        if f.startswith(path.rstrip(os.sep) + os.sep):
+            return f, "holds"
+    return None, None
+
+
+def pin_command_refusal(command, cwd, role=None):
+    """None, or the reason to refuse a command that writes into a pin, or removes or moves one, `.pins`, or a folder
+    holding it (the comment above)."""
+    folders = pins_folders()
+    if not folders:
+        return None
+    _, running = _running_pin()
+    for prog, kind, path in write_targets(command, cwd):
+        if (u := UNREAD.search(path)):
+            start = os.path.realpath(os.path.dirname(path[:u.start()]) or os.sep)
+            if role != OPERATOR and _pin_place(start, folders)[1] in ("pins", "pin", "inside"):
+                return (f"refused by the role guard [pin]: {_said(prog)} names a path in {_home_as_tilde(start)}, a "
+                        "pinned Mishmeret folder, that the guard cannot read - a pin is the operator's to remove, and "
+                        f"no role writes into one; {ask(OPERATOR)}")
+            continue
+        for p in ([path] if prog == A_REDIRECT else glob.glob(path) or [path]):
+            name = kind in (NAMES, DELETES) and not p.endswith(os.sep)    # a link's own name, not where it points
+            real = (os.path.join(os.path.realpath(os.path.dirname(p.rstrip(os.sep)) or os.sep), os.path.basename(p))
+                    if name else os.path.realpath(p))
+            folder, place = _pin_place(real, folders)
+            if not place or (place in ("pins", "holds") and kind not in (NAMES, DELETES)):
+                continue
+            if kind not in (NAMES, DELETES) or place == "inside":
+                return (f"refused by the role guard [pin]: {_said(prog)} would write into {_home_as_tilde(real)}, "
+                        "inside a pinned Mishmeret tree - every hook runs its code, so no role, the operator too, "
+                        "changes it: a change is a new Mishmeret commit and its own pin")
+            if running and (running == real or running.startswith(real.rstrip(os.sep) + os.sep)):
+                return (f"refused by the role guard [pin]: {_said(prog)} would remove or move {_home_as_tilde(real)}, "
+                        f"which is or holds {_home_as_tilde(running)}, the pin this guard runs from - with it gone "
+                        "every hook fails closed and the undo is refused too; no role, the operator too, removes it")
+            if role != OPERATOR or not folders[folder]:
+                return (f"refused by the role guard [pin]: {_said(prog)} would remove or move {_home_as_tilde(real)}, "
+                        f"which is or holds a pinned Mishmeret tree in {_home_as_tilde(folder)} - "
+                        + (f"the operator's ({OPERATOR}) to remove; {ask(OPERATOR)}" if folders[folder] else
+                           "a checkout this project holds foreign or not at all, whose pins its own operator removes"))
     return None
 
 
@@ -1607,11 +1918,6 @@ SCRIPTS = GUARD.get("scripts", {})                                              
 GLOBBY = re.compile(r"[*?\[]")
 PATHISH = re.compile(r"[^\s'\"`;|&<>(),=]+")
 QUOTED_WORD = re.compile(r"""(?<![^\s;&|()<>=])(?=[^\s;&|()<>]*["'])""" + WORD)    # `"$HOME"/.claude.json`, one word
-# a command's words are shell words, so a subshell's `)` ends them (`(python3 tools/x.py)`); each pattern is a lookahead,
-# so a `$( )` inside another command's words is read too (`x=$(python3 tools/x.py)`, `echo $(grep -r t ~/.config)`) -
-# mishmeret-verifier's V134 MEDIUM 1
-# a redirect is one of them too, read and then dropped (`_no_redirects`): `grep -r t 2>/dev/null ~/.config` (V134 round)
-ARGS = r"((?:[ \t]+(?:" + REDIRECT.pattern + r"[ \t]*)?" + WORD + r")*)"
 READS_UNDER = re.compile("(?=" + BOUNDARY + "(" + PREFIX + r")(?:\S*/)?(e?grep|fgrep|rg|cp|rsync|tar|zip|ditto|find)"
                          r"(?![^\s;&|()<>])" + ARGS + ")", re.M)
 CLAUDE_MCP = re.compile("(?=" + BOUNDARY + "(" + PREFIX + r")(?:\S*/)?claude\s+mcp\s+(get|add-json|add)(?![^\s;&|()<>])"
@@ -2687,7 +2993,8 @@ def check(event, argv):
     command = (event.get("tool_input") or {}).get("command") or ""
     cwd = event.get("cwd") or os.getcwd()
     why = (refusal(role, command, cwd) or tmux_refusal(command, cwd) or copy_refusal(command, cwd)
-           or inplace_refusal(command, cwd) or handover_refusal(command, cwd) or check_status_refusal(command, cwd)
+           or inplace_refusal(command, cwd) or handover_refusal(command, cwd) or pin_command_refusal(command, cwd, role)
+           or check_status_refusal(command, cwd)
            or piped_check_refusal(command, cwd) or sensitive_refusal(command, cwd, role)
            or script_refusal(command, cwd, role))
     return refuse(why, event, role) if why else 0
