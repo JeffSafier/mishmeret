@@ -247,8 +247,8 @@ def test_every_commit_is_scanned_for_an_address_a_roster_name_and_the_home_folde
     assert rc == 1 and "notes/plus.md: 2 added lines carry" in out and address not in out, out
     subprocess.run(["git", "-C", str(root), "rm", "-q", "--cached", "notes/plus.md"], check=True)
     (root / ".claude" / "roster.local.json").write_text(json.dumps(
-        {"reviewers": {"r1": {"display": "Placeholder Person", "email": "pp" + "@" + "mail.co"}}}), encoding="utf-8")
-    stage("notes/named.md", "as placeholder.person said\n")
+        {"reviewers": {"r1": {"display": "Placeholder Q Person", "email": "pp" + "@" + "mail.co"}}}), encoding="utf-8")
+    stage("notes/named.md", "as PlaceholderQPerson said\n")     # joined, no word alone: the joined pattern's case
     rc, out = check("mishmeret-builder")
     assert rc == 1 and "notes/named.md: 1 added line" in out and "no name was checked" not in out, out
     subprocess.run(["git", "-C", str(root), "rm", "-q", "--cached", "notes/named.md"], check=True)
@@ -258,7 +258,8 @@ def test_every_commit_is_scanned_for_an_address_a_roster_name_and_the_home_folde
         rc, out = check("mishmeret-builder")
         assert rc == 1 and f"notes/alone{i}.md: 1 added line carries" in out, out
         subprocess.run(["git", "-C", str(root), "rm", "-q", "--cached", f"notes/alone{i}.md"], check=True)
-    stage("notes/word.md", "a personal note, placeholders\n")
+    # an initial is not matched alone (V139 NOTE 1): it would refuse "grep -q x"
+    stage("notes/word.md", "a personal note, placeholders, grep -q x\n")
     rc, out = check("mishmeret-builder")
     assert rc == 0, out
 
