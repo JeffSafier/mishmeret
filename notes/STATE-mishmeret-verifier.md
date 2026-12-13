@@ -29,23 +29,14 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 1. pi piece 2's idle-limit step is read at the architect's first start after a means run (V51). #68, #70 and #74
    landed as 8c009b0 (V64); NOTE 1 is open in its As built. Landed and matched (the log has each): V70-V118,
    through #170 (a647ac5) and the own pin move to cb2ab28 (122789f, V118).
-   #199, Girsa's idle-exit rule: VERIFIED (V119), landed 167da29 and matched (V120). The own pin move to it:
-   landed 27d4eaf and matched (V121-V122). REFERENCE's pi paragraph: landed 8b9e62c and
-   matched (V123-V124). The guard keys' plan: READY TO BUILD at 46bf1a3 (V127,
-   V129). The A12 plan: READY TO BUILD at f3c5d43 (V125-V130), built after the guard keys (#44 A).
-   The own ref hook: landed 4b76ab9, installed and matched (V131-V132). The guard keys: NOT YET at 7cae678 (V134);
-   its code round at c376083 (build 1078612) VERIFIED with findings (V135, notes/reviews/guard-keys-2026-12-12.md:
-   LOW 1, NOTE 1, the builder's; the round has come back once); landed as 03df5cf with a fix of both. The own pin
-   move to 03df5cf with the two paths listed: READY TO LAND at 6f1f06e (V136), landed cdb6b51 and matched (V138).
-   2026-12-13:
-   - The lane check's names alone (#291 item 1): d305bde and round 3880b3b READY TO LAND (V139, V140), landed as
-     c635acb and 72ce0ec, matched (V141).
-   - The fresh-clone lockout: plan READY ONCE REVISED (V142); build 95bf5fa VERIFIED (V143); landed 39cf04a, matched
-     (V145). Reviewed in notes/reviews/fresh-clone-lockout-2026-12-13.md.
-   - The session faults: plan READY ONCE REVISED (V144); build 9bccddf VERIFIED, LANDED-READY (V146,
-     notes/reviews/session-faults-2026-12-13.md). Its landing is not yet matched.
-   Next: match the session faults' landing to 9bccddf, then A12's build. V131 LOW 1's code half (the hook's
-   missing-shim sentence) is the builder's; no turn is set.
+   Then V119-V138, each landed and matched: #199 (167da29), the pin moves (27d4eaf, cdb6b51), REFERENCE's pi
+   paragraph (8b9e62c), the own ref hook (4b76ab9), the guard keys (03df5cf). The A12 plan: READY TO BUILD at f3c5d43
+   (V125-V130). 2026-12-13, each landed and matched: the lane check's names (c635acb, 72ce0ec; V139-V141), the
+   fresh-clone lockout (39cf04a; V142-V145), the session faults (4e7f251; V144-V147).
+   - A12's item 7 (#323, ceca772): READY ONCE REVISED (V148), MEDIUM 1 (a multi-line `sed -i` script, 5 rows on
+     record; the fix ARGS). Items 1-6 stand: role_guard.py is unchanged since 26d3cb0.
+   Next: read item 7's revision once, then A12's build. At the build, re-run `<scratchpad>/a12/probe7*.py`, kept.
+   V131 LOW 1's code half (the hook's missing-shim sentence) is the builder's; no turn is set.
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at `builder-no-tmux` 2aa21b8 (V14,
    notes/reviews/no-tmux-2026-12-02.md), the builder's revision c7d756d notes only, not re-checked. The reviewer did
    not approve the plan at 62d8d6d (Board #6: refine first). At 3b522c3 the builder has answered the reviewer's
@@ -62,15 +53,16 @@ piece 1 (V40-V43, 9fe9ef9).
 ## Scratch
 
 - This session's scratchpad (`/private/tmp/claude-501/s/572599309919/scratchpad/`) holds V139-V146's clones and
-  probes: c303/, c305/, fc/, b312/, tm/, b319/. Every result is in the reviews, so all of it is disposable.
+  probes: c303/, c305/, fc/, b312/, tm/, b319/. Every result is in the reviews, so all of it is disposable. Keep
+  a12/: its probe7*.py and decide_g.py are re-run at A12's build. Its cmds-*.jsonl hold private transcript commands.
 
 ## How to resume
 
 - The start reads, then the inbox. Since the own pin is at bbb99fa (f1d863e), every message goes on the Board alone
   and the watch rings it; SendMessage carries only "URGENT: message #N" after a Board text beginning "URGENT:".
 - The watch starts this role while mishmeret-builder runs, and finishes it once the builder is down.
-- First: the inbox. Then a plan, a build or a round when one comes (Next 0a, 1, 2). The session faults' landing
-  report and then A12's build are likely next.
+- First: the inbox. Then a plan, a build or a round when one comes (Next 0a, 1, 2). Item 7's revision and then
+  A12's build are likely next.
 - Since 39cf04a, Mishmeret's own shim finds its checkout from the clone's own main clone, not `~/work/mishmeret`. A
   `git clone` copy is then its own checkout, with no pin: run shimmed commands from a worktree, or set MISHMERET_DIR.
 - The guard refuses every command whose text names either file in `guard.sensitive_paths` (live since cdb6b51,
