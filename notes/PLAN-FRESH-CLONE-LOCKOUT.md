@@ -4,7 +4,8 @@ Its turn, the reviewer's (2026-12-12, the builder's pane): BEFORE the A12 guard 
 mishmeret-architect's answer to Q1-Q4 (#307; notes/design/fresh-clone-lockout-2026-12-13.md, conditions 1-11) is built
 in below. Condition 10, the departure from the reviewer's report: the reviewer's Board #52, "A - Build as planned"
 (2026-12-13, no note) - sessions with no role stay guarded, no repair, and the builder commits `.claude/mishmeret_shim.py`
-(the operator's lane), carried as `--because`.
+(the operator's lane), carried as `--because`. mishmeret-verifier's V142 (#310; notes/reviews/fresh-clone-lockout-2026-12-13.md):
+READY ONCE REVISED - LOW 1, NOTE 1, NOTE 2 revised in below.
 
 ## The case
 
@@ -56,7 +57,10 @@ mishmeret-operator's session a21aa0a3, continued without `--agent`, had a push r
    (real path, case-folded; Glob's joined pattern normalized, a `..` escaping refused) AND no `guard.sensitive_paths`
    entry lies inside the tree - if one does, nothing passes, as today. Read also compares the file's st_dev and
    st_ino with each listed file's (a hard link inside the clone to a secret outside). Not a copy of the guard's check:
-   a narrower rule, held to it ONE WAY by a test (below).
+   a narrower rule, held to it ONE WAY by a test (below). THE BASE (V142 LOW 1): a relative path is read against the
+   event's `cwd`, an absent Grep or Glob path as "." there, as sensitive_tool_refusal's `at` does (role_guard.py:1669);
+   an event with no `cwd` and a relative path is refused. The event is read from stdin ONCE (V142 NOTE 1): stand_in
+   reads it and hands it to _visitor() and the missing-pin rule alike.
 4. THE MESSAGE (condition 8): why the guard was kept - the `.pins/` folder at its path, or the role signal by name and
    value (MISHMERET_ROLE, CLAUDE_CODE_AGENT, or `agent_type` with no `agent_id`); what is missing; that reads inside
    this clone still pass; the two commands with this checkout's paths; who makes the pin - the config's operator, or
@@ -74,6 +78,11 @@ mishmeret-operator's session a21aa0a3, continued without `--agent`, had a push r
 - In the degraded state a role cannot send on the Board; its refusal shows in its own pane, and no refusal row is
   written (the Board's code is in the pin). No read reaches outside the clone.
 - A Grep that follows a link inside the clone to a folder outside it is not read (the guard's `_holds` reads none).
+- A Grep of a folder inside the clone holding a hard link to a listed file passes: the inode check is Read's alone, and
+  the guard's `_holds` compares paths, so the guard passes it too (V142 NOTE 2(b)). Named, not built.
+- A ROLE session, or a shimmed command (land.py, board.py), in a second clone or a `git clone` copy of Mishmeret finds
+  no pin unless MISHMERET_DIR names the set-up checkout (V142 NOTE 2(a)); once on the record, a probe that set
+  MISHMERET_DIR itself. Said in REFERENCE.md too.
 
 ## Not in this piece
 
@@ -89,7 +98,10 @@ mishmeret-operator's session a21aa0a3, continued without `--agent`, had a push r
   clone, the pin missing: guarded - a Read inside the clone passes, an Edit and a Bash call refused with the message.
   `checkout()` held to config.main_clone on a main clone, a worktree and a folder with no git.
 - test_visitor.py:67-70 changes: a session with no role on a set-up machine, its pin missing, now has its Read pass
-  (the second occurrence) and its Edit and Bash refused.
+  (the second occurrence) and its Edit and Bash refused. test_visitor.py:59-66 changes too (V142 LOW 1): a role
+  signal's Read, its pin missing, given the clone as `cwd` - a Read inside the clone seen to pass, one outside it
+  refused, and a relative path with no `cwd` refused.
+- The suite run in the worktree and on a `git clone` copy (V142 NOTE 2(a)).
 - THE ONE-WAY TEST (condition 6): a table - the listed file by its path, by `~`, through a link inside the clone,
   case-changed, by a hard link; Grep on a folder holding it; Glob naming it and a `..` pattern; a target outside the
   clone - each through role_guard.sensitive_tool_refusal (its `listed`) and the shim's rule: wherever the guard
