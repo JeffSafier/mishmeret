@@ -4,7 +4,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V138 are on main. It lands them itself, with `land.py land mishmeret-verifier
+- This role's notes through V146 are on main. It lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The hold of 2026-12-03 is lifted: message #48, the reviewer's "Both review now" (the pi and uv plans), relayed by
   mishmeret-operator. The order, the reviewer's (#49): the check wrapper's round, the one live reader, pi, then uv.
@@ -15,8 +15,6 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
   to mishmeret-builder, none a HIGH or a MEDIUM, not re-checked at main here. Girsa's numbers: #3810, #3447, #3231,
   #3676, #3780, #3798; and three unnumbered (the terminal adapter's LOW 1, the landing skill's `.claude/land.py`, the
   LOW on 075f49a).
-- Sent: a NOTE to mishmeret-builder (V01). The watch cannot finish a Mishmeret role, because the config names no
-  `night.finish_exit_command` and the settings name no Stop hook. Answered by the own-finish piece.
 
 ## Next
 
@@ -39,7 +37,15 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    its code round at c376083 (build 1078612) VERIFIED with findings (V135, notes/reviews/guard-keys-2026-12-12.md:
    LOW 1, NOTE 1, the builder's; the round has come back once); landed as 03df5cf with a fix of both. The own pin
    move to 03df5cf with the two paths listed: READY TO LAND at 6f1f06e (V136), landed cdb6b51 and matched (V138).
-   Next: A12's build. V131 LOW 1's code half (the hook's missing-shim sentence) is the builder's, no turn set.
+   2026-12-13:
+   - The lane check's names alone (#291 item 1): d305bde and round 3880b3b READY TO LAND (V139, V140), landed as
+     c635acb and 72ce0ec, matched (V141).
+   - The fresh-clone lockout: plan READY ONCE REVISED (V142); build 95bf5fa VERIFIED (V143); landed 39cf04a, matched
+     (V145). Reviewed in notes/reviews/fresh-clone-lockout-2026-12-13.md.
+   - The session faults: plan READY ONCE REVISED (V144); build 9bccddf VERIFIED, LANDED-READY (V146,
+     notes/reviews/session-faults-2026-12-13.md). Its landing is not yet matched.
+   Next: match the session faults' landing to 9bccddf, then A12's build. V131 LOW 1's code half (the hook's
+   missing-shim sentence) is the builder's; no turn is set.
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at `builder-no-tmux` 2aa21b8 (V14,
    notes/reviews/no-tmux-2026-12-02.md), the builder's revision c7d756d notes only, not re-checked. The reviewer did
    not approve the plan at 62d8d6d (Board #6: refine first). At 3b522c3 the builder has answered the reviewer's
@@ -55,13 +61,17 @@ piece 1 (V40-V43, 9fe9ef9).
 
 ## Scratch
 
-- None kept. V138's scratch (the inbox and status outputs, the diff of the two diffs) is disposable.
+- This session's scratchpad (`/private/tmp/claude-501/s/572599309919/scratchpad/`) holds V139-V146's clones and
+  probes: c303/, c305/, fc/, b312/, tm/, b319/. Every result is in the reviews, so all of it is disposable.
 
 ## How to resume
 
 - The start reads, then the inbox. Since the own pin is at bbb99fa (f1d863e), every message goes on the Board alone
   and the watch rings it; SendMessage carries only "URGENT: message #N" after a Board text beginning "URGENT:".
 - The watch starts this role while mishmeret-builder runs, and finishes it once the builder is down.
-- First: the inbox. Then a plan, a build or a round when one comes (Next 0a, 1, 2): A12's build is likely next.
+- First: the inbox. Then a plan, a build or a round when one comes (Next 0a, 1, 2). The session faults' landing
+  report and then A12's build are likely next.
+- Since 39cf04a, Mishmeret's own shim finds its checkout from the clone's own main clone, not `~/work/mishmeret`. A
+  `git clone` copy is then its own checkout, with no pin: run shimmed commands from a worktree, or set MISHMERET_DIR.
 - The guard refuses every command whose text names either file in `guard.sensitive_paths` (live since cdb6b51,
   V138): a message or note naming them goes as a file (`--text-file`, `-F`).
