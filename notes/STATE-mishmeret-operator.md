@@ -9,8 +9,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   worktree's config governs its land.py alone. A command whose text names a listed file is refused, mine too.
 - THE REF HOOK runs in this repository (Board #42 A; LANDED 4b76ab9, V131, matched V132; installed 12-11 16:21).
   Its risks and the recovery line are in the brief (THE REF HOOK). guard.main is "main".
-- Pins are named by the full sha (the shim's lookup). 193 in .pins; every code landing pinned (newest b96e896 and
-  22d16d5, mine, nothing shipped: Girsa not told; 4e7f251 told, its #6164); notes-only heads are not.
+- Pins are named by the full sha (the shim's lookup). 194 in .pins; every code landing pinned (newest 2a82c88,
+  b96e896, 22d16d5, mine, nothing shipped: Girsa not told; 4e7f251 told, its #6164); notes-only heads are not.
 - THE TMUX SERVER (Girsa's agents.sh started it) holds Girsa's MISHMERET_CONFIG, _BY_SHIM, MISHMERET_AS globally;
   removed for the mishmeret session's new panes (12-13 18:22); older panes keep them.
 - origin main b999d13 ("yes push", this pane, 12-13 22:55; 35 commits, scan PASS, 30 paths; read back after a
@@ -33,7 +33,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - THE TEST METHODOLOGY AUDIT (the reviewer's ~/Downloads, "validate findings then act on them", 12-14 01:00):
   validated, notes/AUDIT-TEST-METHOD-2026-12-13.md (5280583). Mine LANDED b96e896 (V152; the lane check fails a
   skip, a narrowed collection or fewer tests without --because; the verifier's brief and review skill out of the
-  builder's lane); its LOW 1 round bc48820 (operator-suite-low1) at the verifier, #339. Builder told, #340. The
+  builder's lane); its LOW 1 round LANDED 2a82c88 (V153), pinned. Builder told, #340. The
   code findings (the fast-forward bypass, a verdict to land, a gate that counts, --tests, escapes, the method's
   document) to the architect, #333; their turn against A12 asked of the reviewer. Girsa's note: clipboard.
 3. The timeout manager (notes/design/timeout-manager-2026-12-07.md); with it the watch's tmux calls' missing time
