@@ -61,11 +61,9 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 ## Next
 
 1. First: the start reads; `git rev-list --count origin/main..main`; the inbox (0 open at the O12 finish).
-2. THE REVIEWER'S WORD 12-12 21:30 ("don't send messages that will start the roles") is lifted: "budget reset no
-   restrict" in this pane, 12-13 17:35. Messages that start roles go as usual.
-3. PUSH HELD: "push main" (12-13 22:12); 5703c0d scanned PASS (33 commits, 30 paths), not pushed - da8120f names a
+2. PUSH HELD: "push main" (12-13 22:12); 5703c0d scanned PASS (33 commits, 30 paths), not pushed - da8120f names a
    file in Girsa's config folder no origin file names; held until Girsa guards the folder (the reviewer's "yes").
    WAITING ON THE REVIEWER: Girsa's word on the folder; whether the normalizer's notice was relayed.
-4. At each landing: the new head's pin at once; girsa-operator told what it brings.
+3. At each landing: the new head's pin at once; girsa-operator told what it brings.
 
 The session is ready to clear and exit.
