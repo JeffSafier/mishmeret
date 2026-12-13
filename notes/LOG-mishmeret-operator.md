@@ -14,7 +14,34 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - FOUND, on #49, not acted on: the listed `~/.config/girsa/spaceship.json` does not exist yet (Girsa's
   spaceship-cli-plan.md makes it later); `~/.config/girsa/` holds one file, credentials.json, listed by no config
   (contents not read) - Girsa's side, sent to girsa-operator only if the reviewer wants.
-- MESSAGES SENT: none.
+- THE TMUX WINDOW re-tiled (the reviewer's "fix it", 18:11): `bash agents.sh mishmeret-architect` had split the
+  builder's pane; panes swapped into page_order (architect, operator / verifier, builder) and `select-layout tiled`.
+- THE ARCHITECT'S PI START LINE CUT AT 1,024 BYTES (the reviewer: "skill path does not exist"): agents.sh typed it
+  into the new pane before zsh's line editor was up, and macOS keeps 1,024 bytes of canonical input (MAX_CANON,
+  `getconf MAX_CANON` 1024); the full line is 1,394. pi started without the push-and-pin and review skills, the two
+  project skills, --presence and its opening prompt. The builder's code (agents.sh/term.sh); its turn on Board #51.
+  My /quit typed into its pane was refused by the permission check; the full line is in the scratchpad's
+  start-architect.sh for a restart by hand.
+- MY SHELL'S MISHMERET_CONFIG IS GIRSA'S CONFIG (~/work/sefer-digitization-pipeline/.mishmeret/config.json):
+  pi_start.py run bare here read it and failed on its retired "mean". Traced: the one tmux server was started by
+  Girsa's agents.sh, and its global environment holds Girsa's MISHMERET_CONFIG, MISHMERET_CONFIG_BY_SHIM and
+  MISHMERET_AS (term.sh:56 passes none of its own). Hooks unharmed (mishmeret_shim.py:54 replaces a shim's value);
+  a script run bare reads Girsa's. On the reviewer's "yes" (18:22): `tmux set-environment -t mishmeret -r` for the
+  three (new panes only). The term.sh fix added to the Board item: #50 withdrawn, asked again as #51. The note to
+  girsa-operator went to the reviewer's clipboard (18:22), not sent.
+- #291 ("go 291", 18:13): item 1, mine - the lane check matches each roster name word (3+ letters) alone, a whole
+  word: d305bde on operator-lane-surname (worktree ~/work/mishmeret-operator-lane-surname); whole-word 0 hits in all
+  history before; the new test red with the rule out. At the verifier, message #303. Item 2 (the builder's guard
+  code): its turn asked, Board #51 (B recommended, with A12; #50 withdrawn for it).
+- V139 (#304, review landed cb5028d): d305bde READY TO LAND with NOTE 1 (no test covered the 1-2 letter threshold;
+  its m3 GREEN). Fixed in the test, 3880b3b: an initial in the fixture's name, "grep -q x" asserted to pass; the
+  joined-name case made "PlaceholderQPerson" (with the initial, the dotted form was caught by the word rule alone, and
+  the joined pattern could go unseen - my m4). m1-m4 each RED at its own assertion. Back at the verifier, #305.
+- V140 (#306, 04e2ea4): 3880b3b READY TO LAND. LANDED f97f906..72ce0ec (gate 363 twice); the first try refused
+  "main moved while the gate ran" - the architect's two notes landings (7a4549e, f97f906) during my hold: a notes
+  landing takes no hold (land.py land(), code only), so a code landing then runs its gate again; by design. Pinned
+  72ce0ec at once (188). Only .claude/lane_check.py and its test: nothing for girsa-operator or the normalizer.
+- MESSAGES SENT: #303 and #305 to mishmeret-verifier.
 
 ## O12. The twelfth session, 2026-12-12 from 18:47 (the hooks' "Now:")
 

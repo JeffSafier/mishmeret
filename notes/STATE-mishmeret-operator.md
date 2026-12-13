@@ -12,8 +12,12 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   then -F / --text-file). V136's rule 45: 38 of our 15,570 commands newly refused (builder 26, verifier 10).
 - THE REF HOOK runs in this repository (Board #42 A; LANDED 4b76ab9, V131, matched V132; installed 12-11 16:21).
   Its risks and the recovery line are in the brief (THE REF HOOK). guard.main is "main".
-- Pins are named by the full sha (the shim's lookup). 187 in .pins; every code landing pinned (03df5cf, cdb6b51);
-  notes-only heads are not.
+- Pins are named by the full sha (the shim's lookup). 188 in .pins; every code landing pinned (newest 72ce0ec, the
+  lane check's surname rule); notes-only heads are not.
+- THE TMUX SERVER is shared with Girsa and was started by Girsa's agents.sh: its global environment holds Girsa's
+  MISHMERET_CONFIG, _BY_SHIM and MISHMERET_AS. Removed for the mishmeret session's new panes (`tmux set-environment
+  -t mishmeret -r`, the reviewer's yes 12-13 18:22); panes started before keep them. The note to girsa-operator went
+  to the reviewer's clipboard.
 - origin main 37c6d05 (Board #49 A, 12-13; 20 commits, scan PASS, 22 paths; each roster name word alone 0 hits, by
   hand for #291's gap; read back after a fetch). A push is by the scanned sha (the brief's THE PUSH), on the
   reviewer's word. Before writing that a push makes something public, grep origin for it (#48's false line, O13).
@@ -40,9 +44,12 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   norm-operator ([urgent-only]) and the normalizer is not in our projects. Not confirmed relayed.
 - Found on #49 (O13), Girsa's side, not sent: the listed key file does not exist yet (Girsa's spaceship-cli-plan.md);
   ~/.config/girsa/credentials.json is listed by no config. To girsa-operator only on the reviewer's word.
-- Mine to weigh (#291), each its own piece, not yet put to the reviewer: the lane check (.claude/lane_check.py
-  forbidden()) matches the display name joined, not a surname alone - one passed at the builder's commit; and main's
-  handover and in-place rules let a write inside ( ... ) or $( ... ) through (the builder's code).
+- #291 ("go 291", 12-13): the lane check's surname rule LANDED 72ce0ec (V139, V140), pinned; nothing for a
+  pinning project (no shipped file). Board #51, the reviewer's: when the builder takes the ( ... ) / $( ... ) guard
+  gap, the pi start line cut at 1,024 bytes (MAX_CANON), and term.sh's tmux environment (B recommended, with A12).
+- THE ARCHITECT'S PI runs on a start line cut at 1,024 bytes (no push-and-pin or review skill, no --presence, no
+  brief prompt). My /quit into its pane was refused by the permission check; the reviewer has the restart by hand
+  (/quit, then the full line from a file - pi_start.py with MISHMERET_CONFIG set to ours).
 - Turn not set: #107 with #111 and #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup;
   V131 LOW 1's code half (the ref hook's refusal naming the restore line). CLOSED: #152, #170 (the REFERENCE
   paragraph landed 8b9e62c).
@@ -56,8 +63,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 1. First: the start reads; `git rev-list --count origin/main..main`; the inbox (0 open at the O12 finish).
 2. THE REVIEWER'S WORD 12-12 21:30 ("don't send messages that will start the roles") is lifted: "budget reset no
    restrict" in this pane, 12-13 17:35. Messages that start roles go as usual.
-3. Pushed 37c6d05 (#49 A). WAITING ON THE REVIEWER: #291's two items (blocks nothing landed); whether the
-   normalizer's notice was relayed; whether Girsa is told of credentials.json.
+3. Pushed 37c6d05 (#49 A); main 7 past it since (72ce0ec and notes), no push asked. WAITING ON THE REVIEWER: #51;
+   whether the normalizer's notice was relayed; whether Girsa is told of credentials.json.
 4. At each landing: the new head's pin at once; girsa-operator told what it brings.
 - Disposable: O12's scratchpad (every draft is on the Board or in a commit). Nothing of an earlier day to delete.
 
