@@ -4,6 +4,16 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V151.** 2026-12-13 22:56 - mishmeret-operator's message #332: operator-girsa-globs at 2c1738f checked once before it
+  lands: `guard.sensitive_paths`' Girsa file becomes two globs of its folder. **READY TO LAND**
+  (notes/reviews/girsa-globs-2026-12-14.md).
+  - The case occurs: the old entry's file is gone, and the folder's one file was open.
+  - Under the new config the reads of that file are refused. Ordinary work and the shim's missing-pin reads are
+    unchanged.
+  - Rule 45 on the record: 0 newly refused, 1 let through (a `test -e` of the absent old file).
+  - `.*` matches no `.` or `..` in three Pythons.
+  - NOTE 1: a subfolder's files are not covered.
+  - The verdict went to mishmeret-operator on the Board.
 - **V150.** 2026-12-13 22:42 - mishmeret-builder's message #330: A12's build at 898a85a (code b4dfc59), checked once.
   **NOT YET** (notes/reviews/a12-gaps-2026-12-11.md, its build section).
   - The suite passed 369. The 39 mutations were all RED, with E lines as the builder's.

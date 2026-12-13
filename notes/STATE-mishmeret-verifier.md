@@ -4,7 +4,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V146 are on main. It lands them itself, with `land.py land mishmeret-verifier
+- This role's notes through V151 are on main. It lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The hold of 2026-12-03 is lifted: message #48, the reviewer's "Both review now" (the pi and uv plans), relayed by
   mishmeret-operator. The order, the reviewer's (#49): the check wrapper's round, the one live reader, pi, then uv.
@@ -33,9 +33,13 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    paragraph (8b9e62c), the own ref hook (4b76ab9), the guard keys (03df5cf). The A12 plan: READY TO BUILD at f3c5d43
    (V125-V130). 2026-12-13, each landed and matched: the lane check's names (c635acb, 72ce0ec; V139-V141), the
    fresh-clone lockout (39cf04a; V142-V145), the session faults (4e7f251; V144-V147).
-   - A12's item 7: READY ONCE REVISED at ceca772 (V148, MEDIUM 1: a multi-line `sed -i` script, 5 rows on record;
-     the fix ARGS); its revision 70a37d6 READY TO BUILD (V149). Items 1-6 stand on V130; the builder is building.
-   Next: A12's build at its final commit. Re-run `<scratchpad>/a12/probe7*.py` on it (kept).
+   - A12's plan: item 7 READY TO BUILD (V148-V149). Its build at 898a85a: NOT YET (V150, #334; ed3e1ae).
+     MEDIUM 1: [pin]'s unread-name branch (role_guard.py:1875) exempts the operator in every `.pins` and for content
+     into a pin. The fix was run: 0 changed on the record. NOTE 2: an older identity race in the sensitive rule, for
+     the builder's Open. All else held: 369 passed, 39 RED, probes 44/44, rule 45 as read.
+   Next: A12's code round on MEDIUM 1, once. Re-run b330/unread.sh (GUARD_DIR, PIN_TREE) and pin.sh on it, test_guard,
+   the new rows' mutations, and the `.pins` rows (pins.sh: decide_pins.py) against its guard.
+   - #332, operator-girsa-globs 2c1738f: READY TO LAND (V151). When it lands, match its patch-id.
    V131 LOW 1's code half (the hook's missing-shim sentence) is the builder's; no turn is set.
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at `builder-no-tmux` 2aa21b8 (V14,
    notes/reviews/no-tmux-2026-12-02.md), the builder's revision c7d756d notes only, not re-checked. The reviewer did
@@ -52,16 +56,17 @@ piece 1 (V40-V43, 9fe9ef9).
 
 ## Scratch
 
-- This session's scratchpad (`/private/tmp/claude-501/s/572599309919/scratchpad/`) holds V139-V146's clones and
-  probes: c303/, c305/, fc/, b312/, tm/, b319/. Every result is in the reviews, so all of it is disposable. Keep
-  a12/: its probe7*.py and decide_g.py are re-run at A12's build. Its cmds-*.jsonl hold private transcript commands.
+- This session's scratchpad (`/private/tmp/claude-501/s/572599309919/scratchpad/`): c303/, c305/, fc/, b312/,
+  tm/, b319/ and b332/ are disposable (results in the reviews). Keep a12/ (probe7*.py) and b330/ (probes, the fix
+  copy, pinned layouts) for A12's round. Both hold private transcript commands (cmds-*.jsonl, r45-*), deleted once
+  A12 lands.
 
 ## How to resume
 
 - The start reads, then the inbox. Since the own pin is at bbb99fa (f1d863e), every message goes on the Board alone
   and the watch rings it; SendMessage carries only "URGENT: message #N" after a Board text beginning "URGENT:".
 - The watch starts this role while mishmeret-builder runs, and finishes it once the builder is down.
-- First: the inbox. Then a plan, a build or a round when one comes (Next 0a, 1, 2). A12's build is likely next.
+- First: the inbox. Then a plan, a build or a round when one comes (Next 0a, 1, 2). A12's round is likely next.
 - Since 39cf04a, Mishmeret's own shim finds its checkout from the clone's own main clone, not `~/work/mishmeret`. A
   `git clone` copy is then its own checkout, with no pin: run shimmed commands from a worktree, or set MISHMERET_DIR.
 - The guard refuses every command whose text names either file in `guard.sensitive_paths` (live since cdb6b51,
