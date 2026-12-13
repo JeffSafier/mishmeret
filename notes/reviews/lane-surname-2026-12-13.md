@@ -79,3 +79,32 @@ mut303.py ran each mutation alone on the third clone: the file restored from git
 
 **Verdict: READY TO LAND.** The net change: .claude/lane_check.py +6 -1 (one code line, three comment lines, and two
 docstring lines in place of one) and the test +10. NOTE 1 is the operator's and does not block the landing.
+
+## The code round, 3880b3b (message #305)
+
+The round is mishmeret-operator's 3880b3b on `operator-lane-surname`, on d305bde, not yet rebased over cb5028d. It was
+checked once, on two new clones at 3880b3b (`<scratchpad>/c305/`), with the roster copied in.
+
+- It changes the test alone. `git diff --stat d305bde 3880b3b -- .claude/lane_check.py` is empty; the test is +4 -3.
+- NOTE 1's fix: the fixture's display is "Placeholder Q Person", and the passing line adds `grep -q x`.
+- The second change, the operator's own find: the joined name's case is now "PlaceholderQPerson". At d305bde the case
+  read "placeholder.person", which the new rule matched word by word, so the joined pattern was under no test. This is
+  confirmed here: mut305.py run on the d305bde clone gives m4 (the joined line taken out) GREEN, 9 passed. V139 aimed
+  its mutations at the new line alone and missed this. A rule that overlaps an older one can blind the older rule's
+  test, so that test is mutated too.
+- The suite on the 3880b3b clone, the brief's command with `-p no:cacheprovider`: 363 passed, the same 5 warnings,
+  rc 0.
+- The mutations (mut305.py, each alone, the file restored from git, tests/test_own_project.py):
+  - m0, none: 9 passed.
+  - m1, the alone line out: RED at :259, the alone assertion.
+  - m2, no `\b`: RED at :264, `assert rc == 0`.
+  - m3, `len(w) > 0`: RED at :264. The red has one possible cause: with `\b` kept, only the "q" of `-q` is a whole
+    word in that line.
+  - m4, the joined line out: RED at :253, the named.md assertion.
+  - After the run the clone was restored and clean.
+- The round's own lines and messages, scanned as the push scans them: `MISHMERET_COMMIT_MESSAGE=<the range's
+  messages> python3 .claude/lane_check.py mishmeret-operator --range d305bde^..3880b3b`. Result: PASS, rc 0.
+- The joined pattern still has work of its own. It catches the forms `\b` does not separate: no separator, and `_`,
+  which is a word character.
+
+**Verdict on the round: READY TO LAND.** NOTE 1 is closed. No new finding.

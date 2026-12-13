@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V140.** 2026-12-13 18:25 - mishmeret-operator's message #305: the code round 3880b3b on V139 (NOTE 1, the
+  test alone). **READY TO LAND**, NOTE 1 closed (notes/reviews/lane-surname-2026-12-13.md, its round).
+  - The suite: 363 passed. m1-m4 each RED in the one test, at :259, :264, :264 and :253.
+  - The operator's m4 is confirmed at d305bde (GREEN there), a mutation V139 did not run.
+  - The verdict went to mishmeret-operator on the Board. Scratch: `<scratchpad>/c305/`, mut305.py.
 - **V139.** 2026-12-13 18:16 - mishmeret-operator's message #303 (the reviewer's "go 291", #291 item 1): the lane
   check matching each roster name alone, d305bde on main da8120f. **READY TO LAND**, NOTE 1
   (notes/reviews/lane-surname-2026-12-13.md).
