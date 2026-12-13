@@ -4,6 +4,17 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V150.** 2026-12-13 22:42 - mishmeret-builder's message #330: A12's build at 898a85a (code b4dfc59), checked once.
+  **NOT YET** (notes/reviews/a12-gaps-2026-12-11.md, its build section).
+  - The suite passed 369. The 39 mutations were all RED, with E lines as the builder's.
+  - Item 7's probes: 44 of 44 refused, the multi-line `sed` too. (b)'s hole is refused, including from the pin the
+    guard runs from.
+  - Rule 45 matches the builder's rows. The first project's +34 under `each` are a worktree remade after its run.
+  - MEDIUM 1: [pin]'s unread-name branch exempts the operator in every `.pins` and for content into a pin. The fix
+    was run: 0 decisions changed on the `.pins` rows.
+  - NOTE 2: an older race in the sensitive rule's identity match, met once by rule 45.
+  - A code round comes back here once. The verdict went to mishmeret-builder on the Board, a copy to
+    mishmeret-operator.
 - **V149.** 2026-12-13 20:50 - mishmeret-builder's message #326: item 7's revision at 70a37d6, read once. **READY TO
   BUILD**: MEDIUM 1 is in whole. NOTE 1 is named as item 8, outside A12; NOTE 2 is in item 3. The builder builds items
   1-6 on V130 meanwhile. The verdict went to mishmeret-builder on the Board, a copy to mishmeret-operator.
