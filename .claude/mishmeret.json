@@ -45,7 +45,7 @@
   "guard": {"fallback_roots": [], "trees": ["~/work/mishmeret"],
     "foreign": ["~/work/sefer-digitization-pipeline", "~/work/hashorashim"],
     "retired_remotes": [], "checks": ["lane_check.py", "pytest"], "handover": ["~/Downloads"], "main": "main",
-    "sensitive_paths": ["~/.claude.json", "~/.config/girsa/spaceship.json"]},
+    "sensitive_paths": ["~/.claude.json", "~/.config/girsa/*", "~/.config/girsa/.*"]},
   "land": {"planned": "mishmeret-builder", "verifier": "mishmeret-verifier", "lane_check": ".claude/lane_check.py",
     "gate_sets": {"landing": ["tests/"]}, "gate_env": {}, "hand_run": {}},
   "budget": {"warn_percent": 80}
