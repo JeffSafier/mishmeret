@@ -4,12 +4,11 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 ## Now (2026-12-13, O13)
 
-- MISHMERET'S OWN PIN is 03df5cf, the guard keys (Board #46 A; LANDED cdb6b51, V136). The Board's server runs it
-  (pid 27801). Every session's hooks read the main clone's config, so the guard binds all roles at once; a
-  worktree's config governs its land.py alone. A command whose text names a listed file is refused, mine too.
+- MISHMERET'S OWN PIN is b330abc, A12 (838c7a5, V156); the Board's server runs it (pid 58474). The main clone's
+  config binds every role's guard at once; a worktree's config governs its land.py alone. A command whose text names a listed file is refused, mine too.
 - THE REF HOOK runs in this repository (Board #42 A; LANDED 4b76ab9, V131, matched V132; installed 12-11 16:21).
   Its risks and the recovery line are in the brief (THE REF HOOK). guard.main is "main".
-- Pins are named by the full sha (the shim's lookup). 195 in .pins; every code landing pinned (newest b330abc, A12;
+- Pins are named by the full sha (the shim's lookup). 196 in .pins; every code landing pinned (newest 838c7a5, b330abc;
   2a82c88, b96e896, 22d16d5, mine, nothing shipped: Girsa not told; 4e7f251 told, its #6164); notes-only heads are not.
 - THE TMUX SERVER (Girsa's agents.sh started it) holds Girsa's MISHMERET_CONFIG, _BY_SHIM, MISHMERET_AS globally;
   removed for the mishmeret session's new panes (12-13 18:22); older panes keep them.
@@ -28,7 +27,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 1. LANDED: the guard keys, 03df5cf (Board #45 A let the builder commit guard-measure's rules.py); the own pin on it.
 2. LANDED: A12, b330abc (V154 VERIFIED), pinned; Girsa told, its #6291 (the in-place cost, 5,711; [pin]). Our own pin
-   is still 03df5cf: "move" (12-14 03:01): 9efbbb5 on operator-own-pin-b330abc at the verifier, #349.
+   moved 03df5cf -> b330abc ("move", 12-14 03:01): LANDED 838c7a5 (V156), pinned; Board server restarted (pid
+   58474); roles told #352-#354. Keep .pins/03df5cf while a branch or server names it (V156 NOTE 2).
 - THE TEST METHODOLOGY AUDIT (the reviewer's ~/Downloads, "validate findings then act on them", 12-14 01:00):
   validated, notes/AUDIT-TEST-METHOD-2026-12-13.md (5280583). Mine LANDED b96e896 (V152; the lane check fails a
   skip, a narrowed collection or fewer tests without --because; the verifier's brief and review skill out of the
