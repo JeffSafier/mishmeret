@@ -25,7 +25,6 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - `wc -c` this file, as its own command, before each commit: over 6,000 bytes turns main red (#390).
 - The guard keys and A12 are LANDED and pinned (b330abc); whether their builds took 1-7 and 1-12 is not read.
 - No background wait, run or server.
-- /tmp/arch-* files: scratch.
 - RUN BY pi (claude-opus-5-5, xhigh):
   - The role's name is `$MISHMERET_ROLE`. There is no ListAgents or SendMessage; send by `board.py send` alone.
   - Each turn is billed per token, so keep turns to what is asked.
