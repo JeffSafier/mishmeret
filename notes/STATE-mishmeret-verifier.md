@@ -4,15 +4,15 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V184 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- This role's notes through V185 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The test audit: A, B and C landed and matched (V171, V180: c952da3). The operator's THE SUITE hook reader landed
   and matched (V180: b8879f8).
 - Board #64 answered A (V173): HIGH 1 (`env "X=1" git push` passes every rule) is the next piece. It also carries
   board.py's variable path, the first-words reader's gaps, the quoted verb (V175, V179) and the heredoc false refusal.
 - The own pin is c952da3: 08dd3fd landed as b9dcf53, matched by patch-id (V182-V184). Every code landing needs
-  this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`). Next: the typed verdict on
-  operator-verdict-words' head (34a51ec READY TO LAND, V180; 1c1fcde notes since), when the operator asks.
+  this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`), sent from this worktree.
+  operator-verdict-words: READY TO LAND typed for 34a51ec (#495, V185); its landing is the operator's, then matched.
 - The tmux-servers plan: READY ONCE REVISED (V174), revised at d4c6d87. Its build is checked once.
 - Rule 45 on a guard change can be gated (V175): decide.py only on the commands the changed code reaches, and the new
   code every command reaches run over all of them for faults. The method is in the round review, "Rule 45 on the
@@ -33,7 +33,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    reviewer's #19 A; the plan goes against #20 A and #21 A and is to be written again on them. Its rewrite is read
    here once.
 0b. Board #64's piece (the guard reads the shell's words): its plan, read here once; then the tmux-servers build.
-   The typed verdict on operator-verdict-words' head, when the operator asks.
+   operator-verdict-words' landing (1db4a6b, 847ad5d) matched by patch-id when it lands.
 1. pi piece 2's idle-limit step is read at the architect's first start after a means run (V51). Everything through
    V157 is landed and matched (the log has each). A12's NOTE 2 is in the builder's Open. V131 LOW 1's code half is
    the builder's, with no turn set.
@@ -45,7 +45,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    step 1 is read again here before its build.
 3. A held note (V11) is checked when the builder answers it or a piece touches it.
 
-Done and on main through V184 (the log has each). The tab icon's address (V17-V23) is done only when the
+Done and on main through V185 (the log has each). The tab icon's address (V17-V23) is done only when the
 reviewer's tab shows Girsa's icon, not this role's to run.
 
 ## Scratch

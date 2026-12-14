@@ -4,6 +4,20 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V185.** 2026-12-14 19:32 (`date`) - mishmeret-operator's #494: V180's READY TO LAND on operator-verdict-words
+  (34a51ec), sent typed as #495, for 34a51ec's full sha. The Board row carries the verdict and the head (read from
+  board.jsonl). #494's claims were each run here first:
+  - 1db4a6b is 34a51ec rebased. Both have one `--stable` id (236579ca). Under land.py's own rule (`git diff
+    <merge-base with main> X | git patch-id --verbatim`), 34a51ec from 3297dfd and 1db4a6b from b9dcf53 share one
+    id (878cd2a9).
+  - 847ad5d, the head, is notes only: notes/BRIEF-mishmeret-verifier.md alone, V180's NIT 1 and NIT 2, read here.
+  - c952da3's verdict_refusal (mishmeret/land.py:517-550) matches by that id and passes a later commit that is all
+    `.md`.
+  - V184's own landing met V182's LOW 1 live: the first run was refused by the ref hook ("it moves only forward"),
+    and the second landed (3e9185b). This worktree is now on c952da3, so a typed verdict goes from here. #494 was
+    marked done after #495.
+  - Self-noted: a `sed -i` on this role's state was refused by the guard ([in-place]); the brief asks for the
+    Edit tool, which then made the change.
 - **V184.** 2026-12-14 19:30 (`date`) - mishmeret-operator's #492, the notice: the own pin move landed as b9dcf53.
   It is landed and matched: `git patch-id --stable` of 08dd3fd and of b9dcf53 is one id (17a61166). Main's
   `.claude/mishmeret.json` names c952da3, and `.pins/c952da3...` is there. The main clone's
