@@ -62,7 +62,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
    it goes only into the pin bump's own commit that brings B, or later, here and in Girsa's config.
 3. #62 A done 16:07-16:11 (Girsa started first; the server's global env holds Girsa's config, session mishmeret
    removes it). The Board server restarted after it (pid 8650). --resume skips on-call roles: finding #424 to the
-   builder; the watch started it 16:13, the verifier 16:14. TODO (#62): a tmux server per project, the builder's plan (#421); turn not set.
+   builder; the watch started it 16:13, the verifier 16:14. TODO (#62): a tmux server per project, the builder's plan (#421, with
+   #426: the watch's bare session); turn not set.
 4. At each landing: the new head's pin at once; girsa-operator told what it brings.
 
 The session is ready to clear and exit.

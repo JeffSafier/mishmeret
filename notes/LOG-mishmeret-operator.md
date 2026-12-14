@@ -83,6 +83,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   again (--detach, pid 8650, 200). The normalizer's 8452 also answers nothing - not mine. `bash agents.sh
   mishmeret-builder` refused me ([wezterm-live]: the script holds a kill-pane). Finding to the builder, #424: the
   watch started the builder in %13 at 16:13:13 by it, the verifier in %12 at 16:14:16 (with it). Architect: on call.
+- #425 (16:21, girsa-operator): Girsa's watch ran at 16:07:14, before its --resume, and with no session made a bare
+  one (panes stacked, its other roles' panes missing, no layout, roles fresh); --resume only attached. Asked: the
+  watch lays out the whole session or starts nothing; a start lays out missing panes; plan with #421. To the builder
+  #426. Answered #6525 (correction: our start ran second, not first).
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 
