@@ -90,6 +90,13 @@ At start read section 1 alone; the rest by section, on demand.
   worktree ownership and gate, and has an address of its own for its messages, corner and ring, read by one function
   from what the runner reports. Its worktree is listed under its role, or the guard gives it to no role
   (session-addresses-2026-12-14.md).
+- WHAT A RESTART MAKES, THE FIRST PASS AFTER A KILL DOES NOT. After a kill, whatever comes first (launchd's watch,
+  within the minute) must not make what the restart's own start makes. Otherwise the restart finds it made and does
+  nothing: the first project's watch made a bare session in the kill's own second, and `--resume` only attached. One
+  maker per whole; a part's caller starts nothing while the whole is missing, and says so (tmux-servers-2026-12-14.md).
+- "ITS OWN" IS READ AS A FILE, NOT GRANTED BY A SPELLING. An exemption keyed on a value the command sets (a
+  TMUX_TMPDIR, a socket) holds only when that value resolves somewhere other than the live thing. Today any
+  `TMUX_TMPDIR=\S` is "its own", and `TMUX_TMPDIR=/tmp` is the live server's folder (tmux-servers-2026-12-14.md).
 
 ## 2. Questions and answers
 
@@ -290,6 +297,17 @@ At start read section 1 alone; the rest by section, on demand.
     instance.
   - Found: the six instance worktrees are no role's to the guard (`worktree_owner` -> None under 93798aa). The fix is
     the first project's config, `roles[].worktrees`, with no Mishmeret code.
+- notes/design/tmux-servers-2026-12-14.md - mishmeret-builder's #428 on notes/PLAN-TMUX-SERVERS.md (08adf53), Q1-Q3.
+  Conditions 1-13:
+  - The case holds and is stronger: the first project's old-pin watch started the shared server at the kill's second,
+    so its config is the server's global environment today.
+  - Q1: absent means the default server (agreed). The value is a name, not `default`; TERM_DROP and CLEAN stay.
+  - Q2: a rule on the folder (agreed), with "its own folder" resolved as a file. `TMUX_TMPDIR=/tmp` passes today and
+    reaches the live server, and the named-session exemption holds only for the bare form.
+  - Q3: `board.ended` (agreed), but item 5 never runs while the watch makes the session first (#425). So the roles'
+    session has one maker; the watch starts nothing while it is missing.
+  - Found: the first project's config does not load at 00c958e (two `"idle": "mean"`). Sent as Girsa's #6538 and
+    #429.
 
 ## 3. The reviewer's decisions on its advice
 

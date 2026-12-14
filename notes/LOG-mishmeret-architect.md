@@ -3,6 +3,24 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A22. **[2026-12-14, a tmux server per project (#428, mishmeret-builder)]**
+    * **[16:23]** Started under pi for #428 (session start row 16:23:22). `$MISHMERET_ROLE` is mishmeret-architect, so
+      pi_guard.ts is loaded; the start line itself is not visible (pi's parent is a shell).
+    * MEASURED:
+      - Both Boards' end rows at 16:07:14 (3 and 12).
+      - `tmux ls`: girsa created 16:07:14, mishmeret 16:11:23. The live server's global environment holds the first
+        project's MISHMERET_CONFIG, and Mishmeret's session removes it.
+      - `tmux_refusal` at 099ad67 on the plan's forms and their siblings. `env -u TMUX TMUX_TMPDIR=/tmp tmux ls`
+        reaches the live server.
+      - extract.py over both records (19,044 and 224,827 triples), counting kills through `-L`, `-S` and
+        TMUX_TMPDIR, and the named-session exemption.
+      - `board.ended` and the end rows without `said` (35: 27 empty, 8 with words).
+      - A byte search of Claude Code 2.1.346 for its tmux calls.
+    * FOUND: the first project's config fails to load at 00c958e (two `"idle": "mean"`; run read-only). SENT Girsa's
+      #6538 to girsa-operator, its relay put on the reviewer's clipboard, and #429 to mishmeret-operator (with the
+      push-and-pin skill's step 3 gap).
+    * WRITTEN: notes/design/tmux-servers-2026-12-14.md, conditions 1-13. The notebook gains two standing views.
+
 A21. **[2026-12-14, a session's own address on the Board (#381, Girsa/girsa-architect)]**
     * **[10:24]** Started by the watch for #381 (MISHMERET_WOKEN), under pi, in pane %13; the start line carries
       `--role mishmeret-architect` and pi_guard.ts. The plan's 5-hour window stood at 98%, resetting 11:00. No
