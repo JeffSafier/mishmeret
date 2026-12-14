@@ -64,8 +64,8 @@ reviewer's tab shows Girsa's icon, not this role's to run.
 - The watch starts this role while mishmeret-builder runs, and finishes it once the builder is down.
 - First: the inbox. Then Board #64's plan (Next 0b), and any other plan, build or round as it comes.
 - Waiting on the reviewer: the no-tmux route (Next 2), the lessons' suggestions.
-- The ref hook is reinstalled from c952da3 (V184). This worktree's first landing since may be refused "it moves only
-  forward" (V182 LOW 1): the landing has rebased the branch already; land again.
+- The ref hook is reinstalled from c952da3 (V184); this worktree's first landing since was refused once (V182 LOW 1)
+  and passed the second time (V185). A landing refused "it moves only forward" has already rebased: land again.
 - Since 39cf04a, Mishmeret's own shim finds its checkout from the clone's own main clone, not `~/work/mishmeret`. A
   `git clone` copy is then its own checkout, with no pin: run shimmed commands from a worktree, or set MISHMERET_DIR.
 - The guard refuses every command whose text names either file in `guard.sensitive_paths` (live since cdb6b51,
