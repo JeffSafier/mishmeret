@@ -97,6 +97,10 @@ At start read section 1 alone; the rest by section, on demand.
 - "ITS OWN" IS READ AS A FILE, NOT GRANTED BY A SPELLING. An exemption keyed on a value the command sets (a
   TMUX_TMPDIR, a socket) holds only when that value resolves somewhere other than the live thing. Today any
   `TMUX_TMPDIR=\S` is "its own", and `TMUX_TMPDIR=/tmp` is the live server's folder (tmux-servers-2026-12-14.md).
+- A GATE IS AS STRONG AS WHERE ITS READER LOOKS. Before guarding the writers of a record a gate reads (the Board's
+  verdict), ask whether the gate's reader can be pointed elsewhere. land.py reads the verdict from whatever Board
+  MISHMERET_BOARD_DIR names, so a refused forged send is beside an open door: a `printf` into a scratch Board
+  (wrapper-hole-2026-12-14.md).
 
 ## 2. Questions and answers
 
@@ -311,6 +315,12 @@ At start read section 1 alone; the rest by section, on demand.
   - Amended on #437 (522adae): Q4 agreed, condition 9 whole with its alert, plus 14: agents.sh's start holds a lock
     the watch stands down for (`run_going`). Q5 is not in this piece: its one case goes with item 6, and
     pane_for_role already splits a missing pane.
+- notes/design/wrapper-hole-2026-12-14.md - mishmeret-builder's #498 on notes/PLAN-WRAPPER-HOLE.md (0afb361), Q1-Q3.
+  Conditions 1-4:
+  - Found: `MISHMERET_BOARD_DIR=<scratch> land.py land` passes the guard, and land.py's verdict follows the variable
+    (a planted row is read). Condition 1 refuses it in the project's own trees; copies keep it.
+  - Q1: item 4 here, as one word reader. Q2: keep refusing (the exemption adds a way to the forged verdict, and
+    reaches the first project only through its shim's names). Q3: the cost (0 on rule 45; one reader kept).
 
 ## 3. The reviewer's decisions on its advice
 

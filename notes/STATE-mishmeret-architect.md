@@ -6,17 +6,13 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 - Started 16:23 for #428 (under pi; the log's A22). The own pin is c952da3 (#493): a code landing needs the
   verifier's typed READY TO LAND; notes-only passes. No write into a pin.
-- ANSWERED this session: #428 and #437 (mishmeret-builder): tmux-servers-2026-12-14.md, conditions 1-14, on
-  notes/PLAN-TMUX-SERVERS.md (08adf53, then 522adae). Q1-Q4 agreed with conditions; Q5 not in this piece. Sent #438
-  and #444.
-  - Found there: the first project's config fails to load at 00c958e (two `"idle": "mean"`). Sent as Girsa's #6538
-    (its relay on the reviewer's clipboard) and #429 to mishmeret-operator.
-- ANSWERED earlier, all landed and sent:
-  - #381: session-addresses-2026-12-14.md, 1-8 (Girsa's #6411; Board #61 A, build it; to the builder as #422);
-  - #302: fresh-clone-lockout-2026-12-13.md, conditions 1-11 (#307);
-  - #333 and #350: test-audit-code-2026-12-14.md, conditions 1-16 (#355, #356). Amended (its own section): 10
-    dropped on #375; 9 on #393; 5 and 6 on #407 (--verbatim, no abbreviation);
-  - #329, #331 and #341: secrets-homes-2026-12-14.md, conditions 1-7 (#357). Condition 7 is confirmed by Board #56 A.
+- ANSWERED this session: #498 (mishmeret-builder): wrapper-hole-2026-12-14.md, conditions 1-4 on
+  notes/PLAN-WRAPPER-HOLE.md (0afb361). Found: land.py's verdict follows MISHMERET_BOARD_DIR (condition 1).
+- #428 and #437: tmux-servers-2026-12-14.md, 1-14 (#438, #444); taken whole at d4c6d87. Found there: the first
+  project's config fails to load at 00c958e (Girsa's #6538, #429).
+- ANSWERED earlier, all landed and sent: #381 (session addresses, 1-8; Board #61 A; #422), #302 (fresh-clone
+  lockout, 1-11), #333/#350 (test-audit code, 1-16; amended on #375, #393, #407), #329/#331/#341 (secrets homes, 1-7;
+  7 by Board #56 A).
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. Text naming one goes through the
   Write tool and a file (`--text-file`, `-F`); a heredoc in the command is refused, as the log's A20 shows. A secret
   is named by its folder (LESSONS.md).
@@ -33,7 +29,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   run from `~/work/mishmeret-architect`. Bring main in first with `git merge --ff-only main`.
 - The reference is docs/REFERENCE.md. Read it by section, on demand.
 - THE DESIGN ANSWERS IN FORCE:
-  - tmux-servers-2026-12-14.md (1-14), session-addresses-2026-12-14.md (1-8)
+  - wrapper-hole-2026-12-14.md (1-4), tmux-servers-2026-12-14.md (1-14), session-addresses (1-8)
   - secrets-homes-2026-12-14.md (1-7), test-audit-code-2026-12-14.md (1-16)
   - fresh-clone-lockout-2026-12-13.md (1-11)
   - a12-gaps-2026-12-11.md (1-12), guard-keys-2026-12-11.md (1-7)

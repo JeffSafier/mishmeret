@@ -3,6 +3,17 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A23. **[2026-12-14, the wrapper hole (#498, mishmeret-builder)]**
+    * **[20:14]** #498: Q1-Q3 on notes/PLAN-WRAPPER-HOLE.md at 0afb361.
+    * MEASURED:
+      - probe.py at main e683599 on git's own quoted options and the plan's forms.
+      - Board overrides with land.py: `MISHMERET_BOARD_DIR=/tmp/s ... land.py land` passes the guard. `messages()`
+        with the variable at a scratch folder read a planted verdict row.
+      - The records' commands setting a BOARD_DIR with land.py: 12, of which 11 are rehearsals in copies and 1 is
+        heredoc text.
+    * WRITTEN: notes/design/wrapper-hole-2026-12-14.md, conditions 1-4. The notebook gains a standing view, A GATE IS
+      AS STRONG AS WHERE ITS READER LOOKS.
+
 A22. **[2026-12-14, a tmux server per project (#428, mishmeret-builder)]**
     * **[16:23]** Started under pi for #428 (session start row 16:23:22). `$MISHMERET_ROLE` is mishmeret-architect, so
       pi_guard.ts is loaded; the start line itself is not visible (pi's parent is a shell).
