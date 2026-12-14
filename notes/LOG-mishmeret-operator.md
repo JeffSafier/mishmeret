@@ -225,6 +225,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   kill-session -t norm), Norm's Board (8452) and the watch ringing. Norm's steps (its tree): pin eafb678 -> c952da3
   (eafb678 LACKS 4e7f251, the session-env fix - one shared tmux server), config tmux true + the sessions part, the
   agents.sh shim, the watch installed. The request for norm-operator, with the two earlier notes, on the clipboard.
+- #512 Girsa: its pin 93798aa -> 00c958e, landed 02d539ce8 (girsa-verifier #6704); 00c958e has 4e7f251. #6649 and
+  #6655 kept for its next move.
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 

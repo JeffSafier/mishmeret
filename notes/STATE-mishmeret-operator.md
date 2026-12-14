@@ -17,9 +17,10 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   paths; read back). Every pin up to 9d35233 is pushed. Before writing that a push makes something public, grep origin for it.
 - THE TMUX SERVER, new since #62 A (16:07; Girsa's start first), holds Girsa's MISHMERET_CONFIG, _BY_SHIM, _AS
   globally; session mishmeret removes them (4e7f251). --resume skips on-call roles (#424).
-- Girsa pins 93798aa; its move to 00c958e under way (its #402 4A; "mean" values change in it, #6538). Pin notices on its Board: #6094 (167da29),
-  #6101 (03df5cf), #6164 (4e7f251), #6291 (b330abc, A12's in-place cost 5,711); the audit's note #6341.
-- The citation normalizer (~/work/sefaria-citation-normalizer) pins eafb678; its Board (~/work/norm-board, 8452).
+- Girsa pins 00c958e (landed 02d539ce8, #512; it has 4e7f251). For its next move: #6649, #6655 (land.verdict false
+  in that bump; the ref hook only after its land.py passes the token). Earlier notices #6094, #6101, #6164, #6291.
+- The citation normalizer (~/work/sefaria-citation-normalizer) pins eafb678 (LACKS 4e7f251); its Board
+  (~/work/norm-board, 8452). Asked (via the reviewer, 21:17): one tmux session "norm" with the watch, pin to c952da3.
 - MISHMERET-ARCHITECT RUNS UNDER PI, on call, Board messages only; since the reviewer's /quit (#57) the watch
   starts it in %13 itself (next.log 12-14 10:24:18, message #381; pi the pane shell's child).
 
