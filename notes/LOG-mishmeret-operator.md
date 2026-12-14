@@ -129,6 +129,13 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - LOW RESOURCE MODE ON 17:55: the check loop fired (idle 15.30% at 17:54:59, 12.81% at 17:55; sys 27-36%). Heaviest:
   Spotlight's mds_stores (~111%), python pids 2157, 21373, 13753, 27265. To #457-#459, Girsa #6571 and its session.
   My scratch copies (mut-suitehooks, probe-hook) removed. A loop waits for idle over 30% twice.
+- #460 the builder: 27265/27268 its rule 45 on Girsa's record; its full suite waits for the mode's end. #461
+  girsa-operator called it off for Girsa at 18:01 (30.9%, 36.4%); mine read 26.85% at 18:01:49 - kept on.
+- #462 (18:02) V on c3e47a9 NOT YET: MEDIUM 1, F1-F3, F5, F6 forge the pass otherwise (a hook in a module a conftest
+  imports, a lambda, pytest's private runtest patched); NOTE 1, F4 (a name built at run time) no pattern reads. Its
+  fix in kind built: a28ef21 - the 52 hook names (no prefix in the file) and the private module, whole words, in any
+  .py. Mutations red on their own cases; history 4 lines (the record plugin's 3, my comment). To the verifier #463.
+  At its landing: tell the builder a change to mishmeret/pytest_record/ now needs the reviewer's words.
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 
