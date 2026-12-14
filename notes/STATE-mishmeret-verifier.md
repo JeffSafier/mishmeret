@@ -4,9 +4,9 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V168 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- This role's notes through V169 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
-- #385, bd53b24 (R33): READY TO LAND (10:29; notes/reviews/r33-scratch-board-2026-12-14.md); match it when it lands.
+- #385, bd53b24 (R33): landed as 00c958e and matched (V169).
 - #388, the test audit's A at 5e3f7b7: NOT YET (V167; HIGH 1, MEDIUM 1, MEDIUM 2, each with its fix run). Next: the
   round, checked once at its final commit; MEDIUM 2's (b) takes absent ids (#394, afeb896).
 - The hold of 2026-12-03 is lifted: message #48, the reviewer's "Both review now" (the pi and uv plans), relayed by
