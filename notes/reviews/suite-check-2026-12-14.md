@@ -120,3 +120,6 @@ Checked on `git clone -s` copies at bc48820 in `<scratchpad>/b339/`.
 - The round's own range (b96e896..bc48820) passes its rule. A12's range shows no THE SUITE line.
 
 **Verdict: READY TO LAND** - LOW 1 closed.
+
+LANDED AS CHECKED (V155): bc48820 and 2a82c88 both patch-id 44698d76b49b (`git patch-id --stable`), on main
+(`git merge-base --is-ancestor` rc 0).
