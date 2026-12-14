@@ -4,7 +4,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- RUNNING since 2026-12-14 10:24, started by the watch for #381 in pane %13 (under pi; the log's A21). The own pin is
+- ENDED by the tmux restart (#419, Board #62 A), after 15:14; started 10:24 for #381 (under pi; the log's A21). The own pin is
   b330abc (A12): an interpreter's in-place edit of a tracked file is refused; no write into a pin.
 - ANSWERED this session: #381 (Girsa/girsa-architect, another project's request): session-addresses-2026-12-14.md,
   conditions 1-8, landed 1e1040e. Sent as Girsa's #6411; its copy to girsa-architect's session was put on the
@@ -53,8 +53,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## The reviewer's
 
-- Board #61 (asked 12:35, after the reviewer's "explain" and "yes"): build #381's session addresses - A now (my
-  recommendation), B never, C later. The watch rings its answer in; on A, tell mishmeret-builder the conditions.
+- Board #61 answered A (15:11:25): build the session addresses, planned after the pieces in flight and before Girsa's
+  pin moves to the watch's doorbell. Conditions 1-8 sent to mishmeret-builder as #422.
 - The fresh-clone lockout's condition 10: whether to depart from the reviewer's pasted report (no-role allow,
   repair). The builder asks; it blocks that build.
 - mishmeret-builder: whether the visitor plan took conditions 1-10 (#85). Not yet read.
