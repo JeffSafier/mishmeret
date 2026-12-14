@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V184.** 2026-12-14 19:30 (`date`) - mishmeret-operator's #492, the notice: the own pin move landed as b9dcf53.
+  It is landed and matched: `git patch-id --stable` of 08dd3fd and of b9dcf53 is one id (17a61166). Main's
+  `.claude/mishmeret.json` names c952da3, and `.pins/c952da3...` is there. The main clone's
+  `reference-transaction` hook is version 2 and passes MISHMERET_LANDING. #492 marked done. This entry's own landing
+  is the first since the reinstall from a branch made before the move: V182's LOW 1, live.
 - **V183.** 2026-12-14 19:16 (`date`) - mishmeret-operator's #489: 08dd3fd's landing ran c952da3's land.py (the
   move's worktree names c952da3) and was refused for no typed verdict. #487 had said b330abc's would run it. The
   verdict went again, typed (#490), through
