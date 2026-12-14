@@ -62,7 +62,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 4. At each landing: the new head's pin at once; girsa-operator told what it brings. AT THE VERIFIER: c3e47a9
    (~/work/mishmeret-op-suitehooks), THE SUITE reads any pytest hook (#455, #456); land it on READY TO LAND.
 5. THE CPU (the reviewer, #431): I check CPU idle (top's 2nd sample), not the load average (it read 14 at 52% idle);
-   idle < 15% twice a minute apart = LOW RESOURCE MODE to the roles and girsa-operator; off at > 30%. OFF since
-   16:44 (#439-#441, #6540; was ON 16:42). Written in ~/work/CLAUDE.md "Machine load" (#65 A, 16:56).
+   idle < 15% twice a minute apart = LOW RESOURCE MODE to the roles and girsa-operator; off at > 30%. ON since
+   17:55 (#457-#459, #6571; idle 12.8%). Written in ~/work/CLAUDE.md "Machine load" (#65 A, 16:56).
 
 The session is ready to clear and exit.

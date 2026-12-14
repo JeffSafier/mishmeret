@@ -126,6 +126,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   pytest11. 0 history lines in main's 21 suite files; each form out alone fails its own case (11-14) - my first
   mutation left the paren in a comment and failed for a syntax error (THE MUTATION RED FOR ANOTHER REASON), redone.
   c3e47a9; to the verifier #456; girsa-verifier answered #6569 and its session. CPU at the time 11-17% idle, once each.
+- LOW RESOURCE MODE ON 17:55: the check loop fired (idle 15.30% at 17:54:59, 12.81% at 17:55; sys 27-36%). Heaviest:
+  Spotlight's mds_stores (~111%), python pids 2157, 21373, 13753, 27265. To #457-#459, Girsa #6571 and its session.
+  My scratch copies (mut-suitehooks, probe-hook) removed. A loop waits for idle over 30% twice.
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 
