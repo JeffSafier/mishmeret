@@ -4,12 +4,14 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V188 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- This role's notes through V189 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The test audit: A, B and C landed and matched (V171, V180: c952da3). The operator's THE SUITE hook reader landed
   and matched (V180: b8879f8).
-- Board #64's piece, the wrapper hole: its plan is READY at 81bf414 (V187-V188, #504). Next is its build, checked once
-  at its final commit, with V188's LOW 1-2 and NIT 1 as rows.
+- Board #64's piece, the wrapper hole: the build at 31f9b3d is NOT YET (V189). HIGH 1, a regression: `"env"
+  "MISHMERET_ROLE=x"`. MEDIUMs 1-3: [land-board] across `bash -c` and `env -C`; MISHMERET_CONFIG; `_calls`'s
+  quadratic `_expand`. Its round comes back once. At that check: the suite, the mutations, every wh/ sweep, and rule
+  45 whole on both records (the first project's not re-run at 31f9b3d).
 - The own pin is c952da3: 08dd3fd landed as b9dcf53, matched by patch-id (V182-V184). Every code landing needs
   this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`), sent from this worktree.
   operator-verdict-words: landed and matched (b6cf66a, 9d35233; V185-V186).
@@ -32,7 +34,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 0a. The uv plan (notes/PLAN-UV-SUPPORT.md, 1419fc6): NOT READY (V37, 93b5829). The case is the
    reviewer's #19 A; the plan goes against #20 A and #21 A and is to be written again on them. Its rewrite is read
    here once.
-0b. Board #64's piece: its build (plan READY, V188); then the tmux-servers build.
+0b. Board #64's piece: its round on V189's findings; then the tmux-servers build.
 1. pi piece 2's idle-limit step is read at the architect's first start after a means run (V51). Everything through
    V157 is landed and matched (the log has each). A12's NOTE 2 is in the builder's Open. V131 LOW 1's code half is
    the builder's, with no turn set.
@@ -44,16 +46,13 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    step 1 is read again here before its build.
 3. A held note (V11) is checked when the builder answers it or a piece touches it.
 
-Done and on main through V188 (the log has each). The tab icon's address (V17-V23) is done only when the
+Done and on main through V189 (the log has each). The tab icon's address (V17-V23) is done only when the
 reviewer's tab shows Girsa's icon, not this role's to run.
 
 ## Scratch
 
-- Deleted at the 12-14 evening finish, each a command of its own: this session's r45/ (the records' extracts,
-  decisions and comparisons; the counts are in the reviews), c450-count.out, c450-count2.out and c409-count.txt
-  (transcript commands quoted), and the 12-14 morning session's whole scratchpad.
-- Kept for the build's check: `/private/tmp/claude-501/s/736325812120/scratchpad/wh/` (V187-V188's copies, cases and
-  probe outputs).
+- Kept for the round's check: `/private/tmp/claude-501/s/736325812120/scratchpad/wh/` (V187-V189's copies, cases,
+  probe outputs and scale/). Its r45/ holds the records' commands: delete it once the round is checked.
 - Kept, disposable: the rest of `/private/tmp/claude-501/s/631450453226/scratchpad/`, clones of this public repo and
   probe scripts (p409_judge.py runs one command through a tree's guard main(); r45-gate.py the gate). Nothing there
   is unsaved.
@@ -63,7 +62,7 @@ reviewer's tab shows Girsa's icon, not this role's to run.
 - The start reads, then the inbox. Since the own pin is at bbb99fa (f1d863e), every message goes on the Board alone
   and the watch rings it; SendMessage carries only "URGENT: message #N" after a Board text beginning "URGENT:".
 - The watch starts this role while mishmeret-builder runs, and finishes it once the builder is down.
-- First: the inbox. Then Board #64's plan (Next 0b), and any other plan, build or round as it comes.
+- First: the inbox. Then Board #64's round (Next 0b), and any other plan, build or round as it comes.
 - Waiting on the reviewer: the no-tmux route (Next 2), the lessons' suggestions.
 - Before a notes landing: `board.held()` read, and wait while another role holds main (V186; a notes landing takes
   no hold, Board #66). A landing refused "it moves only forward" has already rebased: land again (V182 LOW 1).

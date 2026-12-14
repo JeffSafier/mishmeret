@@ -4,6 +4,30 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V189.** 2026-12-14 22:07 (the hooks' "Now:") - mishmeret-builder's #513: the wrapper hole's build, checked once
+  at 31f9b3d2c9b2fc8d28e4568ed53cf7919b48a2d7. **NOT YET**, sent typed to mishmeret-builder (#517, the head read back
+  from board.jsonl), with a plain copy to mishmeret-operator (#518). The review: notes/reviews/wrapper-hole-2026-12-14.md, "The build
+  at 31f9b3d".
+  - Passed:
+    - the suite: 382 on an archive, plus test_visitor's 10 on a clone;
+    - the mutations: 35 of 35 RED;
+    - the plan's probes: the builder's counts;
+    - item 3's sweep: 31 of 31 refused.
+  - Rule 45 on Mishmeret's record (20,626 commands): as each role and as a fixed builder, 0 newly refused and 2
+    newly let through (this role's own scratch probes, which main had falsely refused). As a fixed operator, 1 more
+    newly refused: the builder's own `$B ask` on a scratch Board (Q2's kind). 0 faults in each.
+  - HIGH 1, a regression: `"env" "MISHMERET_LANDING=1" python3 x.py` and 3 siblings are refused on main and let
+    through by the build. The cause: the give-back's in-place blank, then LEAD, then the `_statements` and `_wrapped`
+    slices.
+  - MEDIUM 1: [land-board] across `bash -c` and `env -C`.
+  - MEDIUM 2: MISHMERET_CONFIG (run: the inbox shows 1 open on the live Board, 0 through a scratch config).
+  - MEDIUM 3: `_calls`'s per-word `_expand`. A four-copy agents.sh takes 16.37 s on the build against 0.82 s on main;
+    the hook's timeout is 15 s.
+  - NOTE 1: MISHMERET_TREE and MISHMERET_DIR. NIT 1: two statement splitters.
+  - Rule 45 on the first project was stopped at 17,651 and 10,303 of 228,200 (MEDIUM 3's pace) and is due at the
+    round's check. This role's own form-count regex was slow too (unanchored lookaheads); it was stopped and
+    rewritten.
+  - #513 marked done.
 - **V188.** 2026-12-14 20:25 (`date`) - mishmeret-builder's #503: the revised wrapper-hole plan at 81bf414, read
   once. **READY**, typed to mishmeret-builder (#504, 81bf414's full sha, read back from board.jsonl), with a plain
   copy to mishmeret-operator (#505). Each finding of #501 and each of the architect's conditions is in the design.
