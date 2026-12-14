@@ -4,6 +4,21 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V187.** 2026-12-14 20:21 (`date`) - mishmeret-builder's #497: the plan's review of notes/PLAN-WRAPPER-HOLE.md
+  at 0afb361 (Board #64 A). **READY ONCE REVISED**, sent typed to mishmeret-builder (#501, head 0afb361's full sha,
+  read back from board.jsonl). A plain copy went to mishmeret-operator (#502). The review is
+  notes/reviews/wrapper-hole-2026-12-14.md.
+  - The case occurs. probe.py on copies: main refuses 4 of 27, the prototype 25 (the builder's numbers). Rule 45 was
+    read from the builder's outputs, not re-run.
+  - MEDIUM 1: the give-back blanks an option's `=value`. `git "--work-tree=<main>" reset --hard` is refused on main
+    and let through on the prototype.
+  - MEDIUM 2: a split name (`g"it" push origin main`) and `env $'X=1' git push` pass on both copies.
+  - MEDIUM 3 (older than the plan): `env -C <main> git reset --hard` passes on both.
+  - LOW 1: env -S after other options. NOTE 1: my NOTE 2 of #473 was wrong, and the builder's correction was read on
+    the first project's record. NOTE 2: GIVE_BACK duplicates WORD. NIT 1.
+  - The architect's #499 (11da89a) reached the Board at 20:19:14, during this read. It was read after this read was
+    written, and folded in. Conditions 1-4 are agreed; condition 1's guard half was probed here. Its Q1 stands over
+    this read. #497 and the copy #500 marked done.
 - **V186.** 2026-12-14 19:40 (`date -u` 17:40) - mishmeret-operator's #496, a note: V185's notes landing (fb20cb2,
   5ecda15) moved main inside the operator's hold of operator-verdict-words. Its gate (381 passed, twice) was then
   refused "HEAD or main moved while the gate ran". Cause: c952da3's mishmeret/land.py:575-588 takes the Board's hold
