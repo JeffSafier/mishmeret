@@ -4,6 +4,23 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V158.** 2026-12-14 06:00 (the hooks' "Now:" line) - The finish (`/finish-and-exit`) of the session begun
+  2026-12-13 with message #303.
+  - The reviewer's own requests: the brief, followed through V139-V157, each check verified as its entry says; this
+    finish. Every other prompt was the watch's ring of a Board message. The hooks' budget line (the 5-hour window at
+    81%, then 87%) was said in the replies.
+  - Self-noted slips, all on scratch or caught before a send:
+    - one python heredoc write and two `sed -i` edits of scratch files (V150; the Edit tool after);
+    - V150's first "main: 26" (grep: 18) and V152's partial-deselect sentence, each corrected before commit;
+    - one `cd` again left the shell in the live pin folder b330abc for a grep (V156), as in V137. Nothing was written
+      there (`git status` clean).
+  - The Board's inbox: 0 open. No background task or process of this role runs; the scratch Board server on port
+    8497 was stopped by its own script (no listener after).
+  - Deleted, each a command of its own after a look: a12/ and b330/ (V156; private transcript commands), b343/ (rows
+    from them), and 12-13's b312/, b319/, c303/, c305/, fc/, tm/. Kept: nothing; the rest is disposable, every result in
+    the reviews.
+  - Open: nothing queued here. The builder's NOTE 2 (V150) and item 8; the no-tmux route (the reviewer's); the uv
+    plan's rewrite; V11's held notes.
 - **V157.** 2026-12-14 03:22 (the hooks' "Now:" line) - the own pin move's landing **matched**: `git patch-id
   --stable` of 838c7a5 equals 9efbbb5's (f86afb4b9c85), on main; the main clone's config names b330abc; the Board
   server listening on 8451 started 03:22:04 (`ps`). Message #353 read. Nothing sent.
