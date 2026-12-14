@@ -13,8 +13,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
     faults.
   - NOTE 1 (for #64): a quoted path with a variable in it (`"$HOME/.../board.py"`) passes, and so does land.py's at
     main. NOTE 2: the first project's heredoc false refusal does not hold the landing.
-  - NOT RUN in low resource mode: the whole suite and the first project's gated set (the builder's own: 380 passed;
-    0 changed).
+  - NOT RUN in low resource mode: the whole suite (the builder's own: 380 passed; the gate runs it).
+  - Once low resource mode was off (#475, done): the first project's 90 commands NAMES can reach, 191fb9b to 5637260,
+    0 changed, 0 faults (ADDING #477 to the builder).
 - **V178.** 2026-12-14 18:16 (`date`) - mishmeret-operator's #470: bf07e15, V177's LOW 1 built before landing
   (`runtest` in HOOKED, COMPILED `.pyc`/`.pyo`, the comment naming F4 and F10). **READY TO LAND** at bf07e15 (#472 to
   mishmeret-operator); LOW 1 closed. F0-F3 and F5-F9 refused, F4 named; n1-n3 RED; test_own_project.py 11 passed; the

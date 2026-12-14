@@ -308,7 +308,11 @@ VERDICT: READY TO LAND at 5637260.
   gated 4,252 (a superset), from 191fb9b's decisions to 5637260's: 0 newly refused, 0 let through, 0 faults, as each
   role and as a fixed mishmeret-builder and mishmeret-operator.
 - NOT RUN here, in low resource mode (#467, on since 18:10): the whole suite (the builder's 380 passed at 18:08; the
-  landing's gate runs it), and the first project's gated set (the builder's 0 changed of 38,325, as each role).
+  landing's gate runs it).
+- Run once low resource mode was off (#475, 18:30): the first project. Of its gated 38,882, 90 hold a quoted or escaped
+  `board.py` word that NAME_WORD gives back (r45-471g.py); Mishmeret's 4,252 hold 42. Those 90, from 191fb9b's
+  decisions to 5637260's through decide_girsa.py: 0 newly refused, 0 let through, 0 faults, as each role and as a
+  fixed girsa-builder and girsa-operator.
 
 NOTE 1, for Board #64's piece: a quoted path with a variable in it, `python3 "$HOME/work/mishmeret/.claude/board/board.py"
 send --role mishmeret-verifier ...`, passes at 5637260. NAME_WORD allows only `[\w.~/-]` inside the quotes. land.py's
