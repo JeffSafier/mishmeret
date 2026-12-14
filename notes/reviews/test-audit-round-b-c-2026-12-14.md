@@ -284,3 +284,38 @@ decide.py and compare.py from 191fb9b's guard-measure, as each command's own rol
 
 The full replays at 3d68631 on the first project were stopped (17:12), and so were main's (17:14), for this gate. The
 CPU rule: three niced workers at a time, at idle 67.6%.
+
+# The round (#471) at 5637260 - checked once
+
+The range 191fb9b..5637260 holds one commit. role_guard.py adds `"board.py"` to NAMES. tests/test_guard.py gains the
+quoted path, both refused, and LOW 2's four forms. mutations.json gains k1-k4. README's Limits sentence is
+rewritten. The variable path (MEDIUM 1's other half), LOW 1 and NOTE 1 go to Board #64's piece, and README names each.
+Every run is on clones at 5637260 (c471, c471m). Every probe goes through main() as mishmeret-builder, with refusals on
+a scratch Board. The live Board had 3,298 rows before the probes and after them.
+
+VERDICT: READY TO LAND at 5637260.
+
+- MEDIUM 1's quoted path: `python3 ".claude/board/board.py" send --role mishmeret-verifier` and a single-quoted ask as
+  mishmeret-operator are refused at 5637260 (rc 2 [land-role]) and passed at 191fb9b. These pass at 5637260: the
+  session's own role with a quoted path, `echo "board.py send --role ..."`, `grep -n 'board.py'`, `cat` of the quoted
+  path, and `git log -- ".claude/board/board.py"`.
+- README's sentence matches the probes: the variable path, a quoted verb, `export A "T=x"` and `( env "T=x" ... )`
+  pass, as it names them. `env -i "T=x"` and `env A=1 "T=x"` are refused.
+- LOW 2: the rows are in the test, and the `--role \<newline>` own-role form passes. The 12 rows d2, d3, e5, h4, h5,
+  i1-i3 and k1-k4 are all RED under `tests/test_guard.py -q -k land_through_land_py_only_as_itself`, by run.py on
+  c471m. All 59 rows match their files once.
+- Rule 45: NAMES gives back only a quoted `board.py`, so no command without that text has a new mask. Mishmeret's
+  gated 4,252 (a superset), from 191fb9b's decisions to 5637260's: 0 newly refused, 0 let through, 0 faults, as each
+  role and as a fixed mishmeret-builder and mishmeret-operator.
+- NOT RUN here, in low resource mode (#467, on since 18:10): the whole suite (the builder's 380 passed at 18:08; the
+  landing's gate runs it), and the first project's gated set (the builder's 0 changed of 38,325, as each role).
+
+NOTE 1, for Board #64's piece: a quoted path with a variable in it, `python3 "$HOME/work/mishmeret/.claude/board/board.py"
+send --role mishmeret-verifier ...`, passes at 5637260. NAME_WORD allows only `[\w.~/-]` inside the quotes. land.py's
+same form passes at main. It is the variable path's kind. README's "held in a variable" could say "or with a variable
+in it" when that piece lands. On the records: 0 (V175's count of hidden sends found none of this form).
+
+NOTE 2, the builder's question: the first project's false refusal (a Python script fed to `python -` through a
+heredoc, whose board.py usage text reads as an ask) does not hold this landing. It fails closed, with its reason. It is
+1 of 224,650 commands on that record, and a session can write the script to a file instead. It is B's, and it fits
+Board #64's piece, which reads commands as the shell does.

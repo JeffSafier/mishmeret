@@ -4,6 +4,17 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V179.** 2026-12-14 18:21 (`date`) - mishmeret-builder's #471: the test audit's round on V175 at 5637260.
+  **READY TO LAND** (#473 to the builder; the copy #474 to mishmeret-operator). The review is
+  notes/reviews/test-audit-round-b-c-2026-12-14.md, "The round (#471)".
+  - `"board.py"` joins NAMES: the quoted path is refused, the fine forms pass. README's Limits names the variable
+    path, LOW 1's forms and NOTE 1's, which go to Board #64's piece; the probes match it.
+  - The 12 rows d2-k4 are RED; all 59 match once. Rule 45 on Mishmeret's gated set, 191fb9b to 5637260: 0 changed, 0
+    faults.
+  - NOTE 1 (for #64): a quoted path with a variable in it (`"$HOME/.../board.py"`) passes, and so does land.py's at
+    main. NOTE 2: the first project's heredoc false refusal does not hold the landing.
+  - NOT RUN in low resource mode: the whole suite and the first project's gated set (the builder's own: 380 passed;
+    0 changed).
 - **V178.** 2026-12-14 18:16 (`date`) - mishmeret-operator's #470: bf07e15, V177's LOW 1 built before landing
   (`runtest` in HOOKED, COMPILED `.pyc`/`.pyo`, the comment naming F4 and F10). **READY TO LAND** at bf07e15 (#472 to
   mishmeret-operator); LOW 1 closed. F0-F3 and F5-F9 refused, F4 named; n1-n3 RED; test_own_project.py 11 passed; the
