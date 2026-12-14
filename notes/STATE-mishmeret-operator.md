@@ -58,8 +58,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
    it goes only into the pin bump's own commit that brings B, or later, here and in Girsa's config.
 3. TODO (#62): a tmux server per project, the builder's plan (#421; with #424, #426 the watch's bare session);
    turn not set. The push-and-pin skill's retired values: the builder's, #432.
-4. At each landing: the new head's pin at once; girsa-operator told what it brings. AT THE VERIFIER: a28ef21
-   (~/work/mishmeret-op-suitehooks), THE SUITE reads pytest's hooks in any .py (#455, #462, #463); land on READY TO
+4. At each landing: the new head's pin at once; girsa-operator told what it brings. AT THE VERIFIER: bf07e15
+   (~/work/mishmeret-op-suitehooks), THE SUITE reads pytest's hooks in any .py (#455, #469, #470); land on READY TO
    LAND, then tell the builder: pytest_record/ changes need the reviewer's words.
 5. THE CPU (the reviewer, #431): I check CPU idle (top's 2nd sample), not the load average (it read 14 at 52% idle);
    idle < 15% twice a minute apart = LOW RESOURCE MODE to the roles and girsa-operator; off at > 30%. ON since

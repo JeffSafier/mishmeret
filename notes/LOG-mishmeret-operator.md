@@ -142,6 +142,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   architect: each message starts its pi, and it runs no heavy job. SLIP: the copy into girsa-operator's session
   said #6589, a number I had not read; corrected at once. Three calls in 15 minutes: the marks may need a longer
   window - for the reviewer.
+- #469 (18:11): READY TO LAND at a28ef21 with LOW 1 (the comment's claim; F7-F10 pass). Taken in before landing,
+  one pin: the run method's name and .pyc/.pyo (0 history lines each, its measure), the comment naming the class
+  (F4, F10). bf07e15; mutations red on their own cases; to the verifier #470. Landing waits for the mode's end.
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 
