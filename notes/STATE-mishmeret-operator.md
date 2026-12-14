@@ -9,8 +9,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   a listed file is refused, mine too. Keep .pins/03df5cf while a branch or server names it (V156 NOTE 2).
 - THE REF HOOK runs in this repository (Board #42 A; LANDED 4b76ab9, V131; installed 12-11 16:21). Its risks and the
   recovery line are in the brief (THE REF HOOK). guard.main is "main".
-- Pins by the full sha (the shim's lookup); every code landing pinned (newest 5580303, 6d67023, 838c7a5, b330abc
-  A12); notes-only heads are not. Girsa told of 6d67023 and 5580303 (#6395, text only).
+- Pins by the full sha (the shim's lookup); every code landing pinned (newest 00c958e, 5580303, 6d67023, b330abc
+  A12); notes-only heads are not. Girsa told of all three (#6395, #6417; text only).
 - origin main faadd0d (pushed on the reviewer's #58 A, 12-14 10:21; suite 370 passed, scan PASS; read back). Main
   18 past it then (two code landings, notes), not pushed. Before writing that a push makes something public, grep origin for it.
 - THE TMUX SERVER (Girsa's agents.sh started it) holds Girsa's MISHMERET_CONFIG, _BY_SHIM, MISHMERET_AS globally;
@@ -46,8 +46,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - Turn not set: guard-measure's mutate.py copies no .claude/ (the builder's #312, #318; my lane); #107 with #111 and
   #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup; V131 LOW 1's code half.
 - Branches: not merged builder-audit-fixes (in flight), builder-no-tmux (HELD); the builder's merged ones not
-  deleted (theirs). Mine: operator-r33-scratch-board (~/work/mishmeret-op-r33, bd53b24: R33's probe sets
-  MISHMERET_BOARD_DIR to a scratch folder, the verifier's #384), at the verifier #385.
+  deleted (theirs). Mine: none (R33 LANDED 00c958e, its worktree removed).
 - FLAKE: test_board.py's corner Start test (Playwright goto 30 s) red once under load in a frozen gate; to the
   builder #379. The normalizer not yet told R7's default would start notes/reviews/ there (V160 NOTE 2).
 - Pins: a new head pinned at once; a prune keeps every pin a config names - each project's main clone AND each
@@ -56,7 +55,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 ## Next
 
 1. First: the start reads; `git rev-list --count origin/main..main`; the inbox.
-2. AT THE VERIFIER: #385 (bd53b24, R33); on READY TO LAND, land it as code from its worktree, pin, remove it.
+2. Nothing at the verifier. The builder's A (#388) in flight.
 3. #60 B (the verifier's words: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET)
    to the builder #386 and verifier #387. NEXT FOR ME: on the builder's board.py commit holding that set, write
    the words into the verifier's brief and the review skill. Nothing waits on the reviewer now.

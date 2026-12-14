@@ -45,6 +45,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #57 A "I will /quit" (the reviewer). #58 A: PUSHED e75143f..faadd0d, read back faadd0d.
 - THE ARCHITECT FIXED: the reviewer's /quit in %13 (#57); next.log 10:24:18 "started in %13 (message #381)"; its
   pi (32814) the pane shell's child, start-architect.sh gone. The scratch script is no longer used.
+- R33 (#389 READY TO LAND, no finding; my #385 named the wrong base, e6c2026 for df05842): the first landing REFUSED
+  at 11:07, main red - the architect's state 6,254 bytes since its finish a5fd3fd (a notes commit runs no test);
+  asked #390, fixed 9db7e1e. LANDED befb3e37..00c958e5 at the second try, both gates 370 passed, pinned; the
+  verifier #396; Girsa #6417 with a SendMessage copy.
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 
