@@ -58,7 +58,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
    TODO (the reviewer, 12-14 20:49): an ARCHIVED MESSAGES VIEW on the page - done messages, now only in
    board.jsonl (the page drops a message at done). The builder's build, girsa-ui-steward's look; turn not set.
    THE BOARD'S RECORD in a private repository: ~/work/mishmeret-board (git, no remote), committed hourly by
-   launchd com.mishmeret.board-record (commit_record.py; errors to commit_record.log). Girsa #6685; Norm via clipboard.
+   launchd com.mishmeret.board-record (commit_record.py; errors to commit_record.log). Girsa's done (#519); Norm via clipboard.
 4. At each landing: the new head's pin at once; girsa-operator told what it brings. #66 A (after #64's piece).
 5. THE CPU (the reviewer, #431): I check CPU idle (top's 2nd sample), not the load average (it read 14 at 52% idle);
    idle < 15% twice a minute apart = LOW RESOURCE MODE to the roles and girsa-operator; off at > 30%. OFF since

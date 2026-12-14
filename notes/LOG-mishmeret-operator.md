@@ -231,6 +231,17 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   skips a name not a config role (board.py:822); the guard refuses an URGENT pointer to them. To the builder #515;
   the turn put as Board #70 (A next after the wrapper hole, recommended). Girsa #6746; CORRECTED #6747: I wrote the
   move only showed the gap - wrong, 93798aa had no message rule, so direct messages reached them before.
+- #516 the builder: the same cause (and role_guard.py:2990-2993); its shape for the architect: `<role>-<n>` is one of
+  the role's sessions, a message's optional --for <session>, the URGENT pointer to any session of the role. Open:
+  listing -<n> in the config; a --for session gone. Its queue: the wrapper hole's check (#513), the showcase (#69),
+  #480, #510 - #70's "A" places this after the wrapper hole.
+- #518 (my copy; the builder's typed NOT YET is #517): the wrapper hole's build 31f9b3d - HIGH 1 a regression (a
+  quoted "env" at a statement's start hides the rest: role variables and the landing token set), MEDIUM 1-3
+  ([land-board] past bash -c and env -C; MISHMERET_CONFIG past it - its record cost 4 of the operator's own
+  pin-worktree commits; the guard 1.2-16 s on agents.sh-sized scripts, past the hook's 15 s), NOTE 1, NIT 1.
+- #519 Girsa: its Board record in ~/work/girsa-board, private, no remote (its Board #415 A), launchd
+  com.girsa.board-record hourly, plus a daily git gc; first commit 373489d, 26,007 lines whole. Mishmeret's own: the
+  hourly run committed 26eaa0d, no error log.
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 
