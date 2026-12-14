@@ -61,7 +61,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 3. TODO (#62): a tmux server per project, the builder's plan (#421; with #424, #426 the watch's bare session);
    turn not set. The push-and-pin skill's retired values: the builder's, #432.
 4. At each landing: the new head's pin at once; girsa-operator told what it brings.
-5. THE CPU (the reviewer, #431): I check the load; 1- and 5-min >= 10 (10 cores) = LOW RESOURCE MODE to the roles
-   and girsa-operator; off at 5-min < 8. ON since 16:42 (#433-#435, #6539). Where the rule is written: #65.
+5. THE CPU (the reviewer, #431): I check CPU idle (top's 2nd sample), not the load average (it read 14 at 52% idle);
+   idle < 15% twice a minute apart = LOW RESOURCE MODE to the roles and girsa-operator; off at > 30%. OFF since
+   16:44 (#439-#441, #6540; was ON 16:42). Where the rule is written: #65 (its text says load: to correct).
 
 The session is ready to clear and exit.

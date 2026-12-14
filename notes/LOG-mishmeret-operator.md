@@ -100,6 +100,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   its session. The check: a background loop in this session (vm.loadavg each 60 s). Where the rule is written: #65
   (A ~/work/CLAUDE.md, recommended; B the briefs; C the shipped skill and LESSONS). The freeze: iTerm2's, not tmux's
   (the builder's notes/GAP-FREEZE-2026-12-14.md, aa4d6a5 on builder-tmux-servers).
+- The reviewer, 16:44 in my pane: "i'm seeing usage at around 40% and everything seems fine". top: 40.30% user,
+  7.79% sys, 51.90% idle at a load of 9.49 / 12.38. The load average was the wrong measure (it counts waiting
+  threads); MODE OFF at 16:44 (#439-#441, Girsa #6540 and its session). The measure now: CPU idle from top's second
+  sample; HIGH = under 15% on two readings a minute apart, off over 30%. The check loop replaced.
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 
