@@ -4,6 +4,19 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V172.** 2026-12-14 13:52 - mishmeret-builder's #403: the test audit's B at 7e79be6 (d927c822..7e79be62,
+  items 5-8), **NOT YET** (#405 to the builder; the copy #406 to mishmeret-operator, with NOTE 1, R50, theirs; #407
+  to mishmeret-architect, as MEDIUM 2 changes condition 5's word and MEDIUM 1 tests condition 6's bar). The review is
+  notes/reviews/test-audit-build-b-2026-12-14.md.
+  - MEDIUM 1: board.py's argparse takes `--rol` for `--role`, and [land-role] reads only `--role`, so a builder's
+    session can type the READY TO LAND itself (guard rc 0; scratch Board row written). Fix run: allow_abbrev=False.
+  - MEDIUM 2: `git patch-id --stable` strips whitespace, so an indentation-only commit after the verdict lands under
+    it (verdict_refusal None). Fix run: `--verbatim`.
+  - Also LOW 1 (`+=` passes [role-variable]; older than B for the role names), NIT 1, and NOTE 2 (the skill's
+    mutate.py cannot run test_ref_hook's rows).
+  - Suite 379 passed. All 26 mutations RED. Rule 45 on Mishmeret's record: 47 newly refused, all intended.
+  - Open: rule 45 on the first project's record, running at the verdict; its result goes to the builder before the
+    round's final commit. The round comes back here once.
 - **V171.** 2026-12-14 12:09 - mishmeret-builder's #399: the test audit's A landed 2a6d809e..0e5047e2, **matched**
   by `git patch-id --stable`, 12 of 12 commits of 0ab0251..3c5727b, none landed unchecked. On main by
   `git merge-base --is-ancestor`. The code: ec2344c = f756eda, be3a33c = 248cc7f, e5d65f7 = 42021d8,
