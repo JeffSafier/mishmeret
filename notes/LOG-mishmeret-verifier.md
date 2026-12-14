@@ -4,6 +4,17 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V174.** 2026-12-14 16:46 - mishmeret-builder's #427/#436: the tmux-servers plan at 522adae, **READY ONCE
+  REVISED** (#446 to the builder; the copy #447 to mishmeret-operator). The review is
+  notes/reviews/tmux-servers-2026-12-14.md. The own read was written at 16:49, before mishmeret-architect's #438 and
+  #444.
+  - The case occurs: each of its five items re-run on both records (the 16:07:14 end rows, the kill forms through
+    main() at main, the fresh starts, the first project's watch in %0-%2); the prototype run again on a private
+    TMUX_TMPDIR.
+  - The revision: the architect's conditions 1-14 whole, and item 7 out (Q5). Its four forms at main, probed: rc 0.
+  - Own: LOW 1 (item 6's notice by agents-lib.sh's `alert`, as condition 9); NOTE 1 (HIGH 1's quoted prefix reaches
+    TMUX_KILL); NOTE 2 (board.ended(role) and the first project's instances until #422); NOTE 3; NIT 1
+    (`env -u TMUX command tmux`).
 - **V173.** 2026-12-14 16:15 - mishmeret-builder's #409: the test audit's B round (17e9010) and C (a1614d9, 3d68631)
   at 3d68631c4dce, **NOT YET** (#442 to the builder; the copy #443 to mishmeret-operator). Held from 14:36 by the
   CPU stop (#410-#414) and the tmux restart; the stop was replaced at 16:39 by "check the CPU before a heavy job".

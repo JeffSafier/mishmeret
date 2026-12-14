@@ -8,11 +8,11 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The test audit's A: landed and matched (V171). B at 7e79be6: NOT YET (V172). B's round and C at 3d68631: NOT YET
   (V173, #442; copy #443): MEDIUM 1 (a quoted `--role`), LOW 1-2, NIT 1-2. Its next round comes back here once.
-- OPEN, V173: rule 45 on the first project (scratch r45/, `r45-decide.sh` in the background). At 16:43 the load was
-  16.67, so its four fixed-role processes (girsa-builder and girsa-operator, both sides) are PAUSED with SIGSTOP;
-  `ps -o pid,stat,command` shows the T ones, `kill -CONT` them once the `each` pair ends and the load allows (the
-  16:39 rule: a heavy job after a CPU check, 10 cores). Then classify (`r45-classify.py`), send the counts to the
-  builder headed ADDING, fill the review's last part, and commit and land the review, V173 and this state.
+- OPEN, V173: rule 45 on the first project (scratch r45/, `r45-decide.sh` in the background). The girsa-operator
+  pair (pids 29352, 29355) is PAUSED with SIGSTOP: `kill -CONT` it once the `each` pair ends, if `top`'s idle allows
+  (#439: idle over 30%; 10 cores). Then classify (`r45-classify.py`), send the counts to the builder headed ADDING,
+  fill the review's last part, and land.
+- The tmux-servers plan at 522adae: READY ONCE REVISED (V174, #446). Its build is checked once, at its final commit.
 - WAITING ON THE REVIEWER: Board #64 (HIGH 1, older than B: `env "X=1" git push` passes every rule, both pins) -
   when it is closed. `board.py wait 64` runs in the background; its answer goes to the builder.
 - The hold of 2026-12-03 is lifted: message #48, the reviewer's "Both review now" (the pi and uv plans), relayed by
@@ -73,5 +73,4 @@ reviewer's tab shows Girsa's icon, not this role's to run.
   the config's Board (V166: 190 false rows on Girsa's Board, about 680 on Mishmeret's).
 - A pin folder is read by absolute paths, never `cd` (V137, V158: a `cd` that succeeds there keeps the shell there).
 
-Not ready to clear: rule 45 on the first project (V173, four processes paused), its ADDING and the landing of V173;
-Board #64 open.
+Not ready to clear: rule 45 on the first project (V173, two processes paused) and its ADDING; Board #64 open.
