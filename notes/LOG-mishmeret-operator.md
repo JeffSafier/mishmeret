@@ -242,6 +242,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #519 Girsa: its Board record in ~/work/girsa-board, private, no remote (its Board #415 A), launchd
   com.girsa.board-record hourly, plus a daily git gc; first commit 373489d, 26,007 lines whole. Mishmeret's own: the
   hourly run committed 26eaa0d, no error log.
+- #70 "A - Next" (the Board, 22:44:24): Girsa's second sessions after the wrapper hole, before the hold fix. To the
+  builder #522; corrected #523 (I wrote "before the showcase #69" - #70 never named it).
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 
