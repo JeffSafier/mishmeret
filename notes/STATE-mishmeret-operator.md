@@ -48,14 +48,15 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - Turn not set: guard-measure's mutate.py copies no .claude/ (the builder's #312, #318; my lane); #107 with #111 and
   #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup; V131 LOW 1's code half.
 - Branches: not merged builder-audit-fixes (in flight), builder-no-tmux (HELD); the builder's merged ones not
-  deleted (theirs). Mine: operator-escapes-default (~/work/mishmeret-op-escapes), at the verifier.
+  deleted (theirs). Mine, at the verifier: operator-escapes-default (~/work/mishmeret-op-escapes, #358);
+  operator-status-report-configs (~/work/mishmeret-op-status, 836257a, #361: step 4 finds pinning projects by config).
 - Pins: a new head pinned at once; a prune keeps every pin a config names - each project's main clone AND each
   worktree's (#282) - the heads past origin, those in notices.
 
 ## Next
 
 1. First: the start reads; `git rev-list --count origin/main..main`; the inbox.
-2. WAITING ON THE VERIFIER: #358 (5ad0801); on READY TO LAND, land it as code from ~/work/mishmeret-op-escapes, pin.
+2. WAITING ON THE VERIFIER: #358 (5ad0801), #361 (836257a); on READY TO LAND, land each as code from its worktree, pin.
 3. WAITING ON THE REVIEWER (Board items, O14): the push of main past e75143f; condition 7; the /quit in %13.
 4. At each landing: the new head's pin at once; girsa-operator told what it brings.
 5. Nothing named disposable from an earlier day; the scratchpad's message files are all on the Board.
