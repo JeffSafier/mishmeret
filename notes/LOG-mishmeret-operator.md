@@ -43,6 +43,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   the live Boards (Girsa's 190, ours 680; append-only, they stay). R33 now sets MISHMERET_BOARD_DIR to a scratch
   folder: bd53b24 on operator-r33-scratch-board, its tests 11 passed, to the verifier #385.
 - #57 A "I will /quit" (the reviewer). #58 A: PUSHED e75143f..faadd0d, read back faadd0d.
+- THE ARCHITECT FIXED: the reviewer's /quit in %13 (#57); next.log 10:24:18 "started in %13 (message #381)"; its
+  pi (32814) the pane shell's child, start-architect.sh gone. The scratch script is no longer used.
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 

@@ -20,10 +20,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - Girsa pins 93798aa (all seven trees); its move waits for its rc22 cut. Pin notices on its Board: #6094 (167da29),
   #6101 (03df5cf), #6164 (4e7f251), #6291 (b330abc, A12's in-place cost 5,711); the audit's note #6341.
 - The citation normalizer (~/work/sefaria-citation-normalizer) pins eafb678; its Board (~/work/norm-board, 8452).
-- MISHMERET-ARCHITECT RUNS UNDER PI, on call, Board messages only. Its pi still runs from my scratch
-  start-architect.sh (pid 21881, %13; the watch: "runs outside the pane", nothing rung since 12-13 20:34); typed into
-  by hand, it answered all six (0 open, 12-14 08:12). Cure: /quit in %13 (the reviewer's hands), then the watch
-  starts it whole by b330abc's agents.sh; check next.log says it rang.
+- MISHMERET-ARCHITECT RUNS UNDER PI, on call, Board messages only; since the reviewer's /quit (#57) the watch
+  starts it in %13 itself (next.log 12-14 10:24:18, message #381; pi the pane shell's child).
 - The state and the log change through the Edit tool alone; .claude/ changes in a worktree (the brief).
 
 ## The builder's queue (the reviewer's turns)
@@ -59,8 +57,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 1. First: the start reads; `git rev-list --count origin/main..main`; the inbox.
 2. AT THE VERIFIER: #385 (bd53b24, R33); on READY TO LAND, land it as code from its worktree, pin, remove it.
-3. THE REVIEWER said #57 A "I will /quit" (10:20); at 10:21 pi 21881 still ran. Once gone, check next.log rings
-   the architect's #382. #60 B (the verifier's words: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET)
+3. #60 B (the verifier's words: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET)
    to the builder #386 and verifier #387. NEXT FOR ME: on the builder's board.py commit holding that set, write
    the words into the verifier's brief and the review skill. Nothing waits on the reviewer now.
 4. At each landing: the new head's pin at once; girsa-operator told what it brings.
