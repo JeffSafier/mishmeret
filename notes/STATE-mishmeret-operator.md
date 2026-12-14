@@ -54,8 +54,10 @@ Rewritten in place when it changes and at the end of a session; the log is `note
    Before each main-tree commit: board.held() - wait while another role holds (#479).
 3. TODO (#62): a tmux server per project, the builder's plan (#421; with #424, #426 the watch's bare session);
    turn not set. The push-and-pin skill's retired values: the builder's, #432.
-4. At each landing: the new head's pin at once; girsa-operator told what it brings. #66 at the reviewer (when a
-   main-tree commit waits for another's hold).
+   TODO (the reviewer, 12-14 20:49): an ARCHIVED MESSAGES VIEW on the page - done messages, now only in
+   board.jsonl (the page drops a message at done). The builder's build, girsa-ui-steward's look; turn not set.
+   The board.jsonl in git (Mishmeret, Girsa, Norm): my concerns put to the reviewer, not done.
+4. At each landing: the new head's pin at once; girsa-operator told what it brings. #66 A (after #64's piece).
 5. THE CPU (the reviewer, #431): I check CPU idle (top's 2nd sample), not the load average (it read 14 at 52% idle);
    idle < 15% twice a minute apart = LOW RESOURCE MODE to the roles and girsa-operator; off at > 30%. OFF since
    20:38 (#508, #509, #6673; on 20:30-20:38; flips not sent to the architect). Written in ~/work/CLAUDE.md "Machine load" (#65 A, 16:56).

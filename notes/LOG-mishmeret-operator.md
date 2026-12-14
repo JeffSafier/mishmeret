@@ -205,6 +205,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   session (not the architect, as before). Watching for two readings over 30%.
 - LOW RESOURCE MODE OFF: idle over 30% twice (36.4% at 20:38:12). Builder #508, verifier #509, Girsa #6673 and its
   session. The watch for two readings under 15% runs again.
+- THE REVIEWER (20:46-20:49): README's "kept until its receiver marks it done" was wrong - the page drops a message at
+  done; board.jsonl keeps all (509, #1-#509, no gap). README fixed (the paragraph on the clipboard); test_readme_counts
+  and test_own_project 17 passed. TODO: an archived messages view. board.jsonl in git in Mishmeret, Girsa and Norm:
+  asked; concerns put first (public repository, main moved by every message, one file written by all roles).
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 
