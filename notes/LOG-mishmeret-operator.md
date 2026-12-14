@@ -109,6 +109,17 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   from every guard rule, at b330abc and 93798aa; 0 of 243,606 recorded commands. Not on main's notes yet (grep).
   Mine at a push: the review that records it goes public with the push - say so when a push is asked before #64's
   fix. Its CPU pause (four of six r45 processes stopped at load 16.67) predates #439, which says the measure.
+- THE PUSH, the reviewer's "push" in my pane (16:48), after my note on #64's review going public. Fetched: main
+  64 past origin (faadd0d..7348fc6); scan PASS (38 paths, messages read); the secret file name: 0 added, 12 removed,
+  0 in messages; the HIGH's recipe not in the range (my 16:45 log line names its class). Code since 0e5047e: none.
+  The whole suite run on a scratch worktree of 7348fc6: 375 passed (7m55s). PUSHED faadd0d..7348fc6 by its full sha;
+  ls-remote reads 7348fc6; the scratch worktree removed. Girsa told (its move target 00c958e now on origin).
+- The reviewer's pasted plan request (16:48): the action journal, a plan only - to the builder #445, verbatim, with
+  a note that the lane check may refuse the credit's name (the URL alone then).
+- #449 (16:53): #64 A, "Next, after the test audit". Girsa told of the live hole, #6542 and its session (my draft
+  said the ref hook did not cover Girsa; Girsa's repository has it - the sentence dropped before sending).
+- #65 A (16:54), and "append now" (16:56): the CPU rule appended to ~/work/CLAUDE.md as "Machine load", with the
+  idle measure and the freeze's lesson (shown first, on the clipboard). The memory note corrected to point there.
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 

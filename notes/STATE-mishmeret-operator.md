@@ -12,8 +12,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - Pins by the full sha (the shim's lookup); every code landing pinned (newest 0e5047e the audit's A, 00c958e,
   5580303, 6d67023, b330abc A12); notes-only heads are not. Girsa told of each (#6395, #6417; #6420 the audit's A:
   its landings change - main's gate beside the branch's, gate_timeout; not measured on Girsa).
-- origin main faadd0d (pushed on the reviewer's #58 A, 12-14 10:21; suite 370 passed, scan PASS; read back). Main
-  18 past it then (two code landings, notes), not pushed. Before writing that a push makes something public, grep origin for it.
+- origin main 7348fc6 (pushed on the reviewer's "push" in my pane, 12-14 16:48; suite 375 passed, scan PASS 38
+  paths; read back). Every pin up to 0e5047e is pushed. Before writing that a push makes something public, grep origin for it.
 - THE TMUX SERVER, new since #62 A (16:07; Girsa's start first), holds Girsa's MISHMERET_CONFIG, _BY_SHIM, _AS
   globally; session mishmeret removes them (4e7f251). --resume skips on-call roles (#424).
 - Girsa pins 93798aa; its move to 00c958e under way (its #402 4A; "mean" values change in it, #6538). Pin notices on its Board: #6094 (167da29),
@@ -63,6 +63,6 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 4. At each landing: the new head's pin at once; girsa-operator told what it brings.
 5. THE CPU (the reviewer, #431): I check CPU idle (top's 2nd sample), not the load average (it read 14 at 52% idle);
    idle < 15% twice a minute apart = LOW RESOURCE MODE to the roles and girsa-operator; off at > 30%. OFF since
-   16:44 (#439-#441, #6540; was ON 16:42). Where the rule is written: #65 (its text says load: to correct).
+   16:44 (#439-#441, #6540; was ON 16:42). Written in ~/work/CLAUDE.md "Machine load" (#65 A, 16:56).
 
 The session is ready to clear and exit.
