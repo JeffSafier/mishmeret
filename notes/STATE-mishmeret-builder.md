@@ -2,7 +2,7 @@
 
 Rewritten in place when a piece lands and at the end of a session; the log is `notes/LOG.md`, by item.
 
-## Built, on main (main 4e7f251)
+## Built, on main (main e4723c1)
 
 - To 2026-12-07: the log's M01-M50 (pi pieces 1-2, the push hole, the time and corners, #79, #81, #86, #83). Open
   from them: pi piece 1's V47 NIT 1, NOTE 2, NOTE 3; Board #25's NOTE 1; V55 NOTE 3's wrappers; time-corners' NOTE 1
@@ -19,6 +19,8 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 - The fresh-clone lockout (the shim, Board #52 A): LANDED 9678bd77..4b1de9f6 (V142, V143; M59); pinned 4b1de9f
   (f2d1e02); #318. project_shim.py unchanged (named).
 - The session faults (Board #53 B): LANDED 54515d5b..4e7f251f (V144, V146; M60); #322 to the operator.
+- The A12 guard gaps (#43 A, #51 B, #54 A): LANDED e6fee634..b330abc6 (V130, V149, V150, V154; M61); pinned by
+  the operator (e4723c1), Girsa's notice #6291; its item 3 cost sent to the operator to check in that notice.
 
 ## In flight
 
@@ -26,14 +28,12 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## Next, in order (the operator's #105, #109, on the reviewer's word)
 
-1. The A12 guard gaps (`builder-a12-gaps`; #43 A, #54 A for rules.py): BUILT (M61); V150 NOT YET, MEDIUM 1 (an
-   unread name in [pin] the operator's anywhere) fixed in a code round, back to the verifier once. Scratch a12/.
-2. The timeout manager (notes/design/timeout-manager-2026-12-07.md, conditions 1-14). Its case: the watch stalled
+1. The timeout manager (notes/design/timeout-manager-2026-12-07.md, conditions 1-14). Its case: the watch stalled
    16 h on one `tmux send-keys` (12-10 21:14, #244); V122 (#249, #251 kept open): a start cut off mid-way logs "started"
    (agents.sh:309 on rc 0) - a killed call must give non-zero and its own line.
    - Later, turn not set: V131 LOW 1 (#284, held here) - ref_hook.py's HOOK shell refuses every transaction when the
      main clone's shim is missing, before the refs/ filter: a revert or checkout to before the shim locks every ref.
-3. UV after pi (review 93b5829 NOT READY, MEDIUM 1-3; #21 A; its item 3 meets #102 at project_python()). Then the
+2. UV after pi (review 93b5829 NOT READY, MEDIUM 1-3; #21 A; its item 3 meets #102 at project_python()). Then the
    push skills (#31), the `#item-N` links (#14), #10 open -t, the dangerous-open rule.
 - To-do, turn not set: #107 + #111 - setup_project.py's starter brief and state per role kind, and a kept guard hook
   narrower than `*` said, never "as it is"; #123 joined (the reviewer's "y"): setup_project.py offers the board
