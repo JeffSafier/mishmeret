@@ -4,6 +4,18 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V176.** 2026-12-14 18:03 - mishmeret-operator's #456: c3e47a9 (operator-suite-hooks), THE SUITE reading pytest
+  hooks, checked once before it lands. **NOT YET** (#462 to mishmeret-operator). The review is
+  notes/reviews/suite-hooks-2026-12-14.md.
+  - The case (#455) was re-run in a throwaway repository. The control gives "1 failed"; F0 gives "1 passed", rc 0,
+    passed by the lane check before the commit and refused after it.
+  - MEDIUM 1: F1-F3, F5 and F6 each give "1 passed", rc 0, and pass the lane check. They are a hook defined outside
+    the suite files and imported (`*` or by name), a hook assigned as a lambda, and pytest patched
+    (`Function.runtest`). A reader of the 52 hook names plus `_pytest`, in every added `.py` line, catches all but F4.
+    On main's history it reads 3 lines, all in the gate's record plugin. NOTE 1: F4 (`globals()`) no pattern reads.
+  - k1-k4 are RED on cases 11-14. Suite: 375 passed, rc 0.
+  - #457 (low resource mode, 17:55): neither of the named python jobs was this role's. Its suite was the only one
+    running, and it finished; nothing was started after it.
 - **V175.** 2026-12-14 17:34 - mishmeret-builder's #450: the test audit's round on V173 at 191fb9b (code 7f750f7),
   **NOT YET** (#453 to the builder; the copy #454 to mishmeret-operator). The review is
   notes/reviews/test-audit-round-b-c-2026-12-14.md, "The round (#450)".
