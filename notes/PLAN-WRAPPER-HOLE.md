@@ -45,40 +45,72 @@ let through on main (.../wh/c4.json):
 
 ## The design
 
-1. THE MASK GIVES BACK A QUOTED OR ESCAPED WORD'S HEAD where the shell reads an assignment or an option there (a new
-   pass at mask()'s end, beside NAMES'): a word holding a quote or a backslash, whose one shlex word is `NAME=...` or
-   `-...`, becomes `_=` (an assignment with no name: PREFIX needs none, and SETS_AGENT must not read a text's
-   `"CLAUDE_CODE_AGENT=..."` as a setting) or the option's head (`-n`, `--`), padded with spaces to its length. A word
-   holding `$(` or a backtick is left as it is (its command stays readable). The prototype gave back the name, and
-   rule 45 found 8 false refusals on Mishmeret's record, each an echo or grep of a role variable's text; `_=` is the
-   fix.
-   COST, NAMED: `"X=1" git push` and `X=1 "Y=2" git push`, which run a command named `X=1` or `Y=2`, are refused. A
-   position-blind mask cannot tell them from env's words; they fail closed.
+1. THE MASK GIVES BACK A QUOTED OR ESCAPED WORD AS THE SHELL READS IT - one pass at mask()'s end over WORD_AT's words
+   (V NOTE 2), replacing NAME_WORD's pass. A word standing in command text and holding a quote, a backslash or `$'`
+   is read to its shell value (`$'...'` decoded as bash does, then shlex: V MEDIUM 2(b)); when that value is one word:
+   - a NAME, by its last part (`g"it"`, `/usr/bin/g"it"`, `gi''t`, `g\it`, `tm"ux"`, `no"hup"`; V MEDIUM 2(a)): the
+     value, padded with spaces to the word's length;
+   - an assignment: `_=` padded (PREFIX needs no name, and SETS_AGENT must not read a text's
+     `"CLAUDE_CODE_AGENT=..."`: the prototype gave back the name and rule 45 found 8 false refusals, each an echo or
+     grep of a role variable's text);
+   - an option: the whole value, its `=value` kept (V MEDIUM 1: `git "--work-tree=<main>" reset --hard` must stay
+     [git-alias]'s), a blank or `;&|()<>` in the value given as `_` (no path in a project's trees holds one).
+   A word holding `$(` or a backtick is left as the mask has it (its command stays readable). The value never outgrows
+   the word: quotes and escapes only shorten it, and `$'\x41'`'s decoding too.
+   COST, NAMED (condition 4): `"X=1" git push` and `X=1 "Y=2" git push`, which run a command named `X=1` or `Y=2`
+   (exit 127), are refused: a position-blind mask cannot tell them from env's words.
 2. NAMES GAINS THE WRAPPERS: WRAP_NAMES, timeout, gtimeout, chrt, flock and script, so `"nohup" git push`, `\nohup`
    and `'stdbuf'` are read as the wrapper the shell runs.
-3. ENV'S SPLIT STRING IS A COMMAND: SHELL_C reads `env [options] -S STRING`, `-S"STRING"` and `--split-string[=
-   ]STRING`, quoted, as it reads `bash -c`'s argument. Unquoted, `env -S git push` is PREFIX's already (refused).
+3. ENV'S WORDS, BY THE WORD READER (condition 2):
+   a. Its split string is a command (V LOW 1): `-S` or `--split-string` in any form - after options with an argument
+      (`-u X -S ...`, `-C <dir> -S ...`), in a cluster (`-iS ...`), attached (`-S<cmd>`, `--split-string=<cmd>`),
+      quoted whole (`"-S<cmd>"`) or escaped (`-S git\ push\ origin\ main`) - its value read as `bash -c`'s argument.
+   b. Its `-C <dir>` / `--chdir[=]<dir>` is a cd for the command after it (V MEDIUM 3, older than the plan: `env -C
+      <main> git reset --hard` passes on main, `cd <main> && git reset --hard` is refused; this machine's env has -C).
+      Taken here: the same class, a wrapper's word hiding what runs where. `_git_trees` and `_dir_before` read it as
+      they read a cd.
+   NIT 1 (`tmux "-Lx" kill-server` refused on the prototype, `-Lx` unquoted not): read at the build; it fails closed.
 4. THE MOVED FORMS, read on a statement's words as the shell gives them (`_split`, `_expand`) - Q1:
    a. [land-role] and land.py's rules find board.py or land.py as a word whose expanded value's last part is the
       name, and its verb as the next word, quoted or not. Not read: a variable the command does not set (its value
-      is the guard's own environment, as today) and `$'...'`.
+      is the guard's own environment, as today). `$'...'` is decoded, as in item 1.
    b. `_sets_agent` skips a statement's leading `(`, `{`, `!` and keywords; reads a continuation as a space; takes
       env's argument options (`-u`, `--unset`, `-P`, `-C`, `--chdir`, `-S`); and reads every word after export,
       declare, typeset, local or readonly to the statement's end.
-   c. A scratch Board (Q2).
+   c. A scratch Board's send or ask as another role stays refused (Q2).
 5. The docs: README's Limits sentence shrinks to what stays unread; the reference's guard section names the give-back.
 
-## Asked of mishmeret-architect
+## Asked and answered (mishmeret-architect, #499; notes/design/wrapper-hole-2026-12-14.md, 11da89a)
 
-- Q1: item 4 in this piece, or a piece of its own after #480 (the hold fix, Board #66 A, next after this one)? Items
-  1-3 close the HIGH; item 4 closes LOWs and NOTEs no one typed. My proposal: in this piece, as one reader of a
-  statement's words that 4a and 4b share.
-- Q2: a send or ask as another role, in a command that points the Board at another folder (`MISHMERET_BOARD_DIR` or
-  the project's own variable, set in the same command): let through when that folder's real path is not the live
-  Board's, refused when it is or cannot be read (a variable the command does not set)? Or keep it refused (a test of
-  the Board runs as its own role, or in the test suite)?
-- Q3: item 1's cost (two forms no one runs, refused) against reading a word's position (env's operands alone), which
-  needs the word reader of Q1 in every PREFIX rule.
+- Q1, item 4 in this piece: AGREED. Condition 2: one word reader, called by `_sets_agent`, 4a's finding of board.py
+  and land.py, and BOARD_AS's arguments.
+- Q2, a scratch Board's send or ask as another role: KEEP REFUSING (4c dropped). While condition 1 is open a send as
+  the verifier to a scratch Board is a verdict land.py reads; the first project's variable is its own shim's name.
+  Its 3 tests run as their own role or in the suite. An exemption, if the reviewer wants one, comes after 1, reads
+  MISHMERET_BOARD_DIR alone and resolves the folder as a file.
+- Q3, item 1's cost: AGREED. Condition 4: the two refused forms are named in README's Limits and the reference. The
+  give-back meets Board #64's "as the shell gives them" for every form that runs: a form it refuses that the shell
+  does not read as env's operand runs a command named `X=1` (exit 127).
+- FOUND by the architect, condition 1 (item 6 below): land.py's verdict and hold can be read from another Board.
+- Condition 3: PREFIX's comment lists the rules that compile it (GIT, CP, HANDOVER_PROG, INTERPRETER, READS_UNDER,
+  CLAUDE_MCP, RUNS, TMUX_KILL, PKILL, WEZ_KILL, TMUX_SCRIPT) and those that read through the word reader; a test fails
+  when a rule compiles PREFIX and is not listed.
+
+6. LAND.PY ON ANOTHER BOARD (condition 1): `MISHMERET_BOARD_DIR=<a scratch folder> python3 .claude/land.py land
+   <role> code` passes the guard, and land.py's verdict_refusal reads `board_py.messages()` from that folder
+   (config.load applies MISHMERET_<FIELD> over every str field), as does its hold. A printf writes a READY TO LAND row
+   there. Refused: land.py land or commit in the project's own trees (the main clone, a role's worktree) while the
+   command sets MISHMERET_BOARD_DIR or another MISHMERET_<FIELD> land.py judges by, the list taken from config.FIELDS
+   with a test. A copy keeps it. On the record (the architect's count): 12 commands set a BOARD_DIR and name land.py
+   land or commit; 11 cd into a scratch copy first, 1 is heredoc text; none in a project's tree.
+
+## The review (mishmeret-verifier, #501: READY ONCE REVISED on 0afb361; notes/reviews/wrapper-hole-2026-12-14.md)
+
+- MEDIUM 1, an option's value blanked: item 1 gives back the whole option. MEDIUM 2, a split name and `$'...'`: item
+  1's one pass. MEDIUM 3, `env -C`: item 3b, in this piece. LOW 1, -S's forms: item 3a. NOTE 1: the case's
+  correction agreed. NOTE 2: item 1 is one pass over WORD_AT's words, NAME_WORD's pass with it. NIT 1: item 3's note.
+- Q1-Q3 as the architect answered. The probes: the verifier's <scratchpad>/wh/ (sib.json, sib2.json, arch1.json),
+  each a row of the build's tests.
 
 ## Measure
 
@@ -94,7 +126,8 @@ let through on main (.../wh/c4.json):
 
 ## Files
 
-- mishmeret/role_guard.py: the give-back, NAMES, SHELL_C, the word reader, `_sets_agent`.
+- mishmeret/role_guard.py: the give-back, NAMES, SHELL_C, the word reader, `_sets_agent`, PREFIX's comment, item 6.
+- mishmeret/config.py read only (FIELDS, for item 6's list).
 - tests/test_guard.py: the rows. notes/test-audit/mutations.json or the piece's own mutation list: its rows.
 - README.md: Limits; the guard's reference.
 - notes/PLAN-WRAPPER-HOLE.md (this), notes/LOG.md, notes/STATE-mishmeret-builder.md.
