@@ -48,5 +48,7 @@
  ["h2 V172 MEDIUM 1: ask takes an abbreviation", "    a = sub.add_parser(\"ask\", allow_abbrev=False)", "    a = sub.add_parser(\"ask\")", "mishmeret/board.py"],
  ["h3 V172 MEDIUM 2: the patch-id drops whitespace", "\"patch-id\", \"--verbatim\"]", "\"patch-id\", \"--stable\"]", "mishmeret/land.py"],
  ["h4 V172 LOW 1: += not read", "(CLAUDE_CODE_AGENT|MISHMERET_ROLE|MISHMERET_LANDING)\\+?=", "(CLAUDE_CODE_AGENT|MISHMERET_ROLE|MISHMERET_LANDING)=", "mishmeret/role_guard.py"],
- ["h5 V172 NIT 1: a quoted text read as options", "r\"(?<!\\S)--role(?:=|\\s+)\", masked[m.start(2):m.end(2)])", "r\"(?<!\\S)--role(?:=|\\s+)\", command[m.start(2):m.end(2)])", "mishmeret/role_guard.py"]
+ ["h5 V172 NIT 1: a quoted text read as options", "r\"(?<!\\S)--role(?:=|\\s+)\", masked[m.start(2):m.end(2)])", "r\"(?<!\\S)--role(?:=|\\s+)\", command[m.start(2):m.end(2)])", "mishmeret/role_guard.py"],
+ ["g1 item 9: no name is checked", "    return names, names - defined", "    return names, set()", "tests/test_readme_counts.py"],
+ ["g2 item 9: tests not read from the section", "set(re.findall(r\"`(test_\\w+)`\", section))", "set()", "tests/test_readme_counts.py"]
 ]

@@ -592,6 +592,35 @@ Measured on pi 1.8.0 on macOS only; Linux and Windows are not. The guard keys `g
 `guard.scripts` reach pi through its `read` and bash, judged as Claude Code's (The project's secrets and its gated
 scripts, above); uv's environment reaches pi's shell through the uv plan (the README's In progress).
 
+## How a change is checked
+
+What a builder might do to land a change that should not land, and what stops it (the test audit:
+notes/PLAN-TEST-AUDIT-CODE.md and mishmeret-architect's notes/design/test-audit-code-2026-12-14.md). Code is a program
+that runs at every landing; diligence is a role's own check, which can be skipped. Each function and test named here
+exists (`test_the_checks_table_names_functions_and_tests_that_exist`).
+
+| What a builder might do | What stops it | Kind | Its tests |
+| --- | --- | --- | --- |
+| Land with no verdict | `verdict_refusal()` in land.py: the verifier's READY TO LAND typed on the Board for the branch's head (`land.verdict`) | code | `test_a_code_landing_needs_the_verifiers_typed_ready_to_land_on_its_head` |
+| Move main around land.py | the role guard's [through-land] on the forms it reads; the ref hook's `refusal()`, which lets a role but the operator move main only to the sha in land.py's `MISHMERET_LANDING` | code | `test_the_role_guard_sends_every_commit_and_landing_in_this_repository_through_land_py`, `test_the_ref_hook_lets_each_roles_work_through_and_refuses_each_protected_move` |
+| Narrow the suite: skip, xfail, deselect, delete, a conftest, a `-k` in an ini file | the gate run beside main's and compared test by test (`compared()`); the project's lane check on the diff | code | `test_land_compares_the_gate_with_mains_test_by_test`, `test_a_skip_a_narrowed_collection_or_a_test_fewer_needs_the_reviewers_words` |
+| `--tests` that runs nothing | a test passed, read from the record of what ran (`run_pytest()`, mishmeret/pytest_record/) | code | `test_land_commit_names_its_tests_and_hands_the_lane_check_its_message`, `test_the_record_of_what_ran_holds_each_tests_outcome_and_a_run_that_wrote_none_is_refused` |
+| A test that cannot fail | the verifier's mutations | diligence | |
+| Weaken the guard or the checks | the pin; the lanes; the verifier's check of the build; guard-measure | code and diligence | |
+| A hung gate | the time limit, `land.gate_timeout` (`run_to_log()`) | code | `test_a_check_past_its_time_limit_is_killed_with_its_process_group` |
+| Forge a role or a verdict | [role-variable]; [land-role] on land.py and on board.py's send and ask | code, and a named cost | `test_the_role_guard_lets_a_role_land_through_land_py_only_as_itself` |
+| A fault that escapes all of these | the verifier's record of escapes (the review skill's R7) | diligence | |
+
+The audit's own attacks are tests every gate runs: a conftest that skips every test and a `-k` in an ini file
+(`test_land_compares_the_gate_with_mains_test_by_test`), `--tests --version`
+(`test_land_commit_names_its_tests_and_hands_the_lane_check_its_message`), and a script's fast-forward of main
+(`test_the_ref_hook_lets_each_roles_work_through_and_refuses_each_protected_move`).
+
+The named costs, in the README's Limits: a script, such as `python -c`, that sets `MISHMERET_LANDING` or a role's
+variable is not read by the guard (`test_a_scripts_token_passes_and_an_older_hook_keeps_its_rule`); and a conftest
+hookwrapper that rewrites a failing test's report as passed changes the record from inside pytest. What catches either
+is the lane check's diff and the verifier's read.
+
 ## Tests
 
     python3 -m pytest tests/

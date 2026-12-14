@@ -1964,7 +1964,7 @@ def test_land_commit_names_its_tests_and_hands_the_lane_check_its_message(tmp_pa
     (tree / "test_red.py").write_text("def test_red():\n    assert False\n", encoding="utf-8")      # untracked, unstaged
     with pytest.raises(land.Red, match="the tests named exited 1"):
         land.commit("ex-builder", "code", str(message), ["placeholder.py"], tests="test_red.py", cwd=str(tree))
-    # notes/PLAN-TEST-AUDIT-CODE.md item 1: exit 0 with no test passed is refused, read from pytest's own summary
+    # notes/PLAN-TEST-AUDIT-CODE.md item 1: exit 0 with no test passed is refused, read from the record of what ran
     passing = "def test_green():\n    assert True\n"
     (tree / "test_green.py").write_text(passing, encoding="utf-8")
     left_out = "sk" + "ip"                      # built in pieces: the lane check reads a test file's added words (#340)
@@ -2095,8 +2095,8 @@ def test_land_compares_the_gate_with_mains_test_by_test(tmp_path, monkeypatch, c
     """notes/PLAN-TEST-AUDIT-CODE.md item 3 (the test audit's finding 3; V162 MEDIUM 1): main's gate runs beside the
     branch's at a code landing, and the two records are compared by id. A swap - one test skipped, another added, the
     count unchanged - is refused, and lands on the reviewer's words; then the audit's own attack, a conftest that skips
-    every test (exit 0), is refused; and an id main passed that the branch does not collect (V167 MEDIUM 2) is lost.
-    Real pytest, a placeholder repository."""
+    every test (exit 0), is refused, and so is its other narrowing, a `-k` in an ini file; and an id main passed that
+    the branch does not collect (V167 MEDIUM 2) is lost. Real pytest, a placeholder repository."""
     real_gate = _land().run_gate
     land, main, tree, git, calls = _placeholder_clone_and_worktree(tmp_path, monkeypatch)
     monkeypatch.setattr(land, "run_gate", real_gate)
@@ -2131,6 +2131,15 @@ def test_land_compares_the_gate_with_mains_test_by_test(tmp_path, monkeypatch, c
     with pytest.raises(land.Refused, match=r"the branch passes 0 tests and main 2; passed on main and skipped, "
                                            r"xfailed, deselected or not collected here \(2\): tests/test_p.py::test_a, "
                                            r"tests/test_p.py::test_c"):
+        land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
+    assert git(main, "rev-parse", "main").strip() == head
+    # the audit's other narrowing (C, item 9): a `-k` in an ini file the gate's pytest reads, no test file touched
+    git(tree, "rm", "-q", "tests/conftest.py")
+    (tree / "pytest.ini").write_text("[pytest]\naddopts = -k test_c\n", encoding="utf-8")
+    git(tree, "add", "pytest.ini")
+    git(tree, "commit", "-q", "-m", "placeholder: the conftest out, an ini's -k in")
+    with pytest.raises(land.Refused, match=r"the branch passes 1 tests and main 2; passed on main and skipped, "
+                                           r"xfailed, deselected or not collected here \(1\): tests/test_p.py::test_a"):
         land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
     assert git(main, "rev-parse", "main").strip() == head
     assert land.compared({"a": "passed", "b": "passed"}, {"a": "passed", "b": "failed"}) == (1, 2, [])   # (a) alone

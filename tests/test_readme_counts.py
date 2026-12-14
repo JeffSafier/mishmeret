@@ -49,3 +49,26 @@ def test_a_stale_count_fails(count):
     texts[which] = changed
     with pytest.raises(AssertionError):
         check(texts["readme"], texts["reference"])
+
+
+def named(section):
+    """The functions (`name()`) and tests (`test_...`) a section of the reference names in backticks, and those not
+    defined in mishmeret/, .claude/ or tests/."""
+    names = set(re.findall(r"`(\w+)\(\)`", section)) | set(re.findall(r"`(test_\w+)`", section))
+    defined = set()
+    for top in ("mishmeret", ".claude", "tests"):
+        for folder, _, files in os.walk(os.path.join(ROOT, top)):
+            for f in files:
+                if f.endswith(".py"):
+                    defined |= set(re.findall(r"^\s*def (\w+)\(", read(folder, f), re.M))
+    return names, names - defined
+
+
+def test_the_checks_table_names_functions_and_tests_that_exist():
+    """notes/PLAN-TEST-AUDIT-CODE.md item 9 (mishmeret-architect's condition 15): "How a change is checked" names the
+    code and the tests behind each control; a name renamed or removed fails here, not in a reader's hands. A name
+    made up is caught (the control)."""
+    section = read("docs", "REFERENCE.md").split("## How a change is checked", 1)[1].split("\n## ", 1)[0]
+    names, missing = named(section)
+    assert len(names) >= 10 and not missing, (len(names), missing)
+    assert named(section + " `no_such_function()` `test_no_such_test`")[1] == {"no_such_function", "test_no_such_test"}

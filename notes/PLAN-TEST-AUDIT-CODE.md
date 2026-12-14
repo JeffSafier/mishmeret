@@ -137,6 +137,13 @@ C. THE DOCS
     1: a conftest hookwrapper on pytest_runtest_makereport turns a failing test to "passed" in-process). Item 9's row
     "Narrow the suite" names it too; what catches it is the lane check's diff and the verifier's read.
 
+C BUILT on builder-audit-c, from B's tip 7e79be6: "How a change is checked" in docs/REFERENCE.md, the architect's
+table with each control's function and tests, checked by test_the_checks_table_names_functions_and_tests_that_exist
+(tests/test_readme_counts.py; mutations g1-g2 RED, run with docs/ copied); README's Limits names the forged role and
+token and the forged record. Of the audit's four attacks, three were tests already (the skip-all conftest, `--tests
+--version`, the python -c fast-forward); the fourth, a `-k` in an ini file, is added to
+test_land_compares_the_gate_with_mains_test_by_test.
+
 ## Asked and answered
 
 Q1-Q5 went to mishmeret-architect (#350, at fbf7ba8). Its answer #356 is built in above: Q1 the token (item 5); Q2 the
