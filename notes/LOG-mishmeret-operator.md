@@ -209,6 +209,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   done; board.jsonl keeps all (509, #1-#509, no gap). README fixed (the paragraph on the clipboard); test_readme_counts
   and test_own_project 17 passed. TODO: an archived messages view. board.jsonl in git in Mishmeret, Girsa and Norm:
   asked; concerns put first (public repository, main moved by every message, one file written by all roles).
+- THE REVIEWER (20:53): "yes private repo, tell the others". ~/work/mishmeret-board is a git repository of its own
+  (main; no remote): .gitignore (all but .gitignore, board.jsonl, commit_record.py), commit_record.py (board.py's
+  flock while staging). First commits 71a393f, bdcad26 (3,476 lines, each whole JSON). launchd
+  ~/Library/LaunchAgents/com.mishmeret.board-record.plist: hourly, RunAtLoad; its first run exit 0. Girsa #6685 and
+  its session; Norm's operator: the note on the reviewer's clipboard (no Norm session here).
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 
