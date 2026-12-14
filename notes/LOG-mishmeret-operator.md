@@ -150,6 +150,14 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   while the gate ran" - a verifier notes commit, f70f6b1); the second LANDED f70f6b14..b8879f8a, both gates 376
   passed. PINNED b8879f8a0148b7d81d992816be9172d1eaef388c. Worktree and branch removed (merged). The builder told
   (#478: pytest_record/ lines now need the reviewer's words; B's range passes the landed check); Girsa #6642.
+- SLIP (#479, the builder): my c643869 (18:47:11) reached main inside the builder's hold (from 18:46:22); its gate
+  (381 passed) was refused "HEAD or main moved", a 5-minute run lost. A main-tree commit takes the file lock, not the
+  Board's hold (mishmeret/land.py, the builder's). Mine now: read board.held() before each main-tree commit and wait
+  while another role holds. Answered #480 (the code gap theirs; the reviewer's turn). #481: the builder asks it
+  put; Board #66 (A after #64's piece, recommended; B before; C after tmux-servers).
+- B WITH C LANDED by the builder (main c952da3, the hold released 19:00:59); PINNED
+  c952da3050fc92199bbf252d8ea9b17a851744bb (18 code paths, +530/-49 since b8879f8). Girsa's notice with the
+  verdict words' landing. Now: the held verdict words.
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 
