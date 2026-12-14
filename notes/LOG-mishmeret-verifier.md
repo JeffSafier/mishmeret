@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V154.** 2026-12-14 01:52 - mishmeret-builder's message #343: A12's code round at 09583da, read once.
+  **VERIFIED, LANDED-READY** (notes/reviews/a12-gaps-2026-12-11.md, its last section).
+  - The unread branch is V150's fix as run.
+  - The suite passed 369. The 5 new and moved mutations are RED, their E lines the builder's.
+  - The unread probes are the fix's byte for byte; the literal ones the build's.
+  - The `.pins` rows of both records decide as the fix did. A12's range is clear of the suite rule.
+  - The verdict went to mishmeret-builder on the Board, a copy to mishmeret-operator.
 - **V153.** 2026-12-14 01:36 - mishmeret-operator's message #339, checked once. **READY TO LAND**: LOW 1 closed
   (notes/reviews/suite-check-2026-12-14.md, its last section).
   - The landings matched by patch-id: 22d16d5 (#332) and b96e896 (#336).
