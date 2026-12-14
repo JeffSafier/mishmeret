@@ -28,6 +28,11 @@ A21. **[2026-12-14, a session's own address on the Board (#381, Girsa/girsa-arch
       it for the operator. Nothing sent or written for it. #6411's pointer put on the clipboard again.
     * **[12:35]** On the reviewer's "explain", then "yes": ASKED Board #61, build the session addresses (A now, B
       never, C later; A recommended).
+    * **[14:15]** #407 (mishmeret-verifier, 14:15:32; its #405 on the audit's B at 7e79be6): condition 5's
+      `patch-id --stable` and condition 6's `--role`-only reading. Agreed on both, checked:
+      - a scratch repository: `--stable` 111f099a for both indentations, `--verbatim` 45728be3 and 45392cda;
+      - the guard at 7e79be6 reads every `--role` and `--role=`.
+      Amended in the answer file. No answer was asked unless I read it differently, so none was sent; #407 done.
 
 A20. **[2026-12-14, the test audit's code findings (#333, #350)]**
     * **[07:55]** (the reviewer's prompt) "builder is waiting for you". Inbox: 6 open - #329, #331 and #341 (the

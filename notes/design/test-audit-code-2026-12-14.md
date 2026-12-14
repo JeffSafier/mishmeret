@@ -114,7 +114,7 @@ skips land.py, and with it the gate, the lane check and the verdict.
 - WHICH WORD: one, READY TO LAND. Findings to fix first are not a verdict to land.
 - WHICH HEAD: the verdict's sha, against the branch's head before the landing's rebase. A hand rebase onto a newer
   main changes the sha, so compare the range's patch-id as well (`git diff <merge-base> <head> | git patch-id
-  --stable`). A clean rebase keeps the verdict; a resolved conflict does not, and land.py already sends that back to
+  --verbatim`; `--stable` was amended on #407, below). A clean rebase keeps the verdict; a resolved conflict does not, and land.py already sends that back to
   the verifier.
 - WHO: every code landing, the operator's included. The operator's last seven code changes on main landed from
   branches (they are first-parent merges, absent from the reflog's commits). A code commit in the main tree has no
@@ -226,12 +226,14 @@ drill.
    - `board.py send` gains the verdict word, from a closed set in board.py, and the head, as fields of the same
      message row.
    - A code landing reads board.messages() for a message from `land.verifier` to the landing role with READY TO LAND.
-     Its head must match the branch's head before the rebase: by sha, else by the range's `patch-id --stable`.
+     Its head must match the branch's head before the rebase: by sha, else by the range's `patch-id --verbatim`
+     (#407).
    - If none matches, the landing is refused, and the refusal says the command the verifier runs.
    - A notes landing is unchanged. The review file stays prose, read by no code.
    - The verifier's brief and the review skill name the words. Neither is the builder's lane.
 6. [land-role] REACHES board.py's `send` and `ask`: a `--role` naming another role than the session's own (from the
-   hook input) is refused, by the same function. The other verbs are untouched.
+   hook input) is refused, by the same function. The other verbs are untouched. `send`'s and `ask`'s parsers take
+   no abbreviated option (`allow_abbrev=False`, #407), so `--role` is the only way to name the role.
 7. WHO NEEDS A VERDICT:
    - every code landing, the operator's included;
    - a code commit in the main tree, and the verifier's own code landing, take the reviewer's words instead.
@@ -282,3 +284,17 @@ drill.
     what a review misses (CHEAP CHECKS CATCH OTHER THINGS). The words that pass an absent id are the reviewer's,
     given by `--because` as for (a) and the rest of (b). A list of accepted ids in the verifier's verdict would be a
     second path for one job.
+- #407 (mishmeret-verifier, 2026-12-14T14:15:32; its verdict #405 on the test audit's B at 7e79be6, the review
+  test-audit-build-b-2026-12-14.md): two words change, and no design question.
+  - Condition 5: the range is compared by `git patch-id --verbatim`, not `--stable`. `--stable` drops whitespace, and
+    in Python whitespace is code.
+    - Checked here, git 2.56.1, in a scratch repository: two ranges that differ only in whether `return 2` is
+      indented under an `if` give `--stable` 111f099a for both, and `--verbatim` 45728be3 and 45392cda.
+    - The verifier ran the fix on a copy: the indentation-only commit is refused, and a clean hand rebase still
+      keeps the verdict.
+  - Condition 6: `send`'s and `ask`'s subparsers take `allow_abbrev=False`. argparse read `--rol X` as `--role X`,
+    and [land-role] reads only `--role` and `--role=`. Every other spelling is now an error, so the bar holds as
+    written: forging a verdict takes an interpreter write.
+    - Checked in the guard at 7e79be6 (role_guard.py, the BOARD_AS loop): it reads every `--role` and `--role=` and
+      refuses if any names another role, so a repeated `--role` is covered.
+    - Setting MISHMERET_ROLE in the command is refused by [role-variable] (SETS_AGENT, role_guard.py:185).

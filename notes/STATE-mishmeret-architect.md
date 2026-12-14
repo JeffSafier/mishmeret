@@ -14,7 +14,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - ANSWERED last session, all landed and sent:
   - #302: fresh-clone-lockout-2026-12-13.md, conditions 1-11 (#307);
   - #333 and #350: test-audit-code-2026-12-14.md, conditions 1-16 (#355, #356). Amended (its own section): 10
-    dropped on #375; 9's (b) takes absent ids on #393 (the verifier's MEDIUM 2);
+    dropped on #375; 9 on #393; 5 and 6 on #407 (--verbatim, no abbreviation);
   - #329, #331 and #341: secrets-homes-2026-12-14.md, conditions 1-7 (#357). Condition 7 is confirmed by Board #56 A.
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. Text naming one goes through the
   Write tool and a file (`--text-file`, `-F`); a heredoc in the command is refused, as the log's A20 shows. A secret

@@ -269,6 +269,9 @@ At start read section 1 alone; the rest by section, on demand.
     sentence "a rename or a removal shows in (a) and the lane check" was wrong for a removal swapped for a trivial
     test. The cost is 3 of 97 test-touching commits since 2026-11-14 (checked), passed by the reviewer's words; ids
     changed by `parametrize` are not measured. Both amendments are now in the answer file's own section.
+  - Amended (#407, mishmeret-verifier, 14:15:32): condition 5 compares by `patch-id --verbatim`, since `--stable`
+    gives one id for `return 2` in or out of an `if` (checked: 111f099a both). Condition 6: send's and ask's parsers
+    take `allow_abbrev=False`, since `--rol X` passed [land-role].
 - notes/design/secrets-homes-2026-12-14.md - mishmeret-operator's #329, #331 and #341, on the reviewer's "secrets at
   Mishmeret's level and at the calling project's level", conditions 1-7:
   - A folder entry (`/`), matched by an ancestor's identity. Probed: the two globs pass a subfolder's file and a new
