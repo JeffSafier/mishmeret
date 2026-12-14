@@ -260,6 +260,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   HIGH comes to me first. LOW 1-2, NOTE 1 to the builder's queue.
 - #533 (copy): the showcase plan READY ONCE REVISED (MEDIUM 1: a stub `claude` on the demo's PATH, no server flag).
   Its order against Girsa's second sessions never asked (NOTE 2): Board #71 (A second sessions first, recommended).
+- #536 the builder: 1. the one check (already #535: yes); 2. the showcase's stand-in claude vs #69's --demo: Board
+  #72 (A stand-in, recommended). Answered #537.
+- #540 the one check (32dc9f1): NOT YET, FIX HIGH 1 - a "$(...)" inside a quoted word cuts the statement, so a quoted
+  role variable or MISHMERET_LANDING is let through (main refuses); 383 passed, 44/44 mutations red. The third HIGH in
+  the word reader. Put as Board #73 (A the rule first, the architect, a generated grid - recommended; B as before;
+  C set aside). Builder and verifier told to hold (#541, #542).
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 
