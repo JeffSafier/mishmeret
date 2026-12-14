@@ -192,7 +192,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - SLIP: #67, answered "A" in my pane at 19:08, left open on the Board; the reviewer answered it there again at
   19:40:50 and asked why the Board was not cleared. The practice (#15, #16: withdraw, --why naming the pane answer)
   was missed. Now in my memory notes.
-- THE REVIEWER, in my pane (19:46): "push".
+- THE REVIEWER, in my pane (19:46): "push". After the landing: fetched; 7348fc6..0ffcb95 56 commits, a
+  fast-forward; lane check scan PASS (38 paths); the secret file's name 0 added, 0 removed, 0 in messages; the
+  suite: the landing's main gate on 9d35233, 381 passed, only notes after it (not run again). Pushed by the full
+  sha; ls-remote 0ffcb95. Girsa #6659 and its session.
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 

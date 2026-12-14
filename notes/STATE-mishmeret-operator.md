@@ -13,8 +13,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - Pins by the full sha (the shim's lookup); every code landing pinned (newest c952da3 B+C, b8879f8, 0e5047e
   the audit's A, 00c958e, 5580303, 6d67023, b330abc A12); notes-only heads are not. Girsa told of each (#6420 A,
   #6642 b8879f8: only our own lane check, #6649 c952da3).
-- origin main 7348fc6 (pushed on the reviewer's "push" in my pane, 12-14 16:48; suite 375 passed, scan PASS 38
-  paths; read back). Every pin up to 0e5047e is pushed. Before writing that a push makes something public, grep origin for it.
+- origin main 0ffcb95 (pushed on the reviewer's "push" in my pane, 12-14 19:46; 56 commits; gate 381, scan PASS 38
+  paths; read back). Every pin up to 9d35233 is pushed. Before writing that a push makes something public, grep origin for it.
 - THE TMUX SERVER, new since #62 A (16:07; Girsa's start first), holds Girsa's MISHMERET_CONFIG, _BY_SHIM, _AS
   globally; session mishmeret removes them (4e7f251). --resume skips on-call roles (#424).
 - Girsa pins 93798aa; its move to 00c958e under way (its #402 4A; "mean" values change in it, #6538). Pin notices on its Board: #6094 (167da29),
