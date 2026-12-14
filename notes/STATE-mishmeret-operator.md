@@ -60,9 +60,9 @@ Rewritten in place when it changes and at the end of a session; the log is `note
    On B's landing: rebase, run tests/test_shipped_skills.py, commit code, to the verifier (#402). B was NOT YET
    at 7e79be6 (#405/#406). V NOTE 1: `land.verdict` in a config breaks every older pin's config.py (ConfigError);
    it goes only into the pin bump's own commit that brings B, or later, here and in Girsa's config.
-3. #62 A (the tmux restart: one kill-server, theirs; Mishmeret's `agents.sh --resume` first - Girsa's 93798aa lacks
-   4e7f251). Saved: builder #417, verifier #418; architect #419/#420. Girsa #6516. Then: no pane holds Girsa's
-   config; the watch rings. TODO (#62): a tmux server per project, the builder's plan (#421); turn not set.
+3. #62 A done 16:07-16:11 (Girsa started first; the server's global env holds Girsa's config, session mishmeret
+   removes it). The Board server restarted after it (pid 8650). --resume skips on-call roles: finding #424 to the
+   builder; the watch started it 16:13, the verifier 16:14. TODO (#62): a tmux server per project, the builder's plan (#421); turn not set.
 4. At each landing: the new head's pin at once; girsa-operator told what it brings.
 
 The session is ready to clear and exit.

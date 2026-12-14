@@ -75,6 +75,14 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #62 ANSWERED (seen 15:12): "yes let's do A - but add a todo and start planning a move to sep tmux servers for each
   project". Builder (14:58) and verifier (14:57) marked saved; the architect held, waiting for the python stop's lift
   (its pane) - sent it the reviewer's 14:53 words, #420. The plan to the builder, #421; Girsa told #6516.
+- Both READY (Girsa #423, 15:16). THE RESTART: session girsa made 16:07:14, mishmeret 16:11:23 - Girsa's start ran
+  FIRST, against #62's order, so the server's global env holds Girsa's MISHMERET_CONFIG (and _BY_SHIM, _AS). Session
+  mishmeret removes all six (4e7f251 works): my env has no MISHMERET_CONFIG. Resumed alone (%11): the builder, the
+  verifier and the architect are on call, not morning, so --resume left %10, %12, %13 at zsh; every message to them
+  done (#410-#423), so the watch had nothing to start them by. The Board server (8451) had died with tmux: started
+  again (--detach, pid 8650, 200). The normalizer's 8452 also answers nothing - not mine. `bash agents.sh
+  mishmeret-builder` refused me ([wezterm-live]: the script holds a kill-pane). Finding to the builder, #424: the
+  watch started the builder in %13 at 16:13:13 by it, the verifier in %12 at 16:14:16 (with it). Architect: on call.
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 
