@@ -4,9 +4,14 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- FINISHED 2026-12-14 10:20 by finish-and-exit (the session of 2026-12-13 18:18 to 2026-12-14, under pi 1.10.0).
-  The own pin is b330abc (A12): an interpreter's in-place edit of a tracked file is refused; no write into a pin.
-- ANSWERED this session, all landed and sent:
+- RUNNING since 2026-12-14 10:24, started by the watch for #381 in pane %13 (under pi; the log's A21). The own pin is
+  b330abc (A12): an interpreter's in-place edit of a tracked file is refused; no write into a pin.
+- ANSWERED this session: #381 (Girsa/girsa-architect, another project's request): session-addresses-2026-12-14.md,
+  conditions 1-8, landed 1e1040e. Sent as Girsa's #6411; its copy to girsa-architect's session was put on the
+  reviewer's clipboard to relay (no SendMessage under pi). #381 marked done.
+  - Found there: Girsa's six instance worktrees are no role's to the guard (`worktree_owner` -> None under 93798aa);
+    the fix is Girsa's config, `roles[].worktrees`. Told to girsa-architect for its operator.
+- ANSWERED last session, all landed and sent:
   - #302: fresh-clone-lockout-2026-12-13.md, conditions 1-11 (#307);
   - #333 and #350: test-audit-code-2026-12-14.md, conditions 1-16 (#355, #356). Condition 10 was dropped on #375
     (V162's count: 0 hits in 7);
@@ -14,19 +19,12 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. Text naming one goes through the
   Write tool and a file (`--text-file`, `-F`); a heredoc in the command is refused, as the log's A20 shows. A secret
   is named by its folder (LESSONS.md).
-- ANSWERED, all landed:
-  - #243, the A12 gaps: notes/design/a12-gaps-2026-12-11.md, conditions 1-12.
-    - Conditions 1-9 were sent as #260; the amendment on #264 (the reader grows from `handover_refusal`) as #265;
-      conditions 10-12 on #271 (pin ownership in a shared `.pins`) as #272.
-    - Copies went to the verifier as #266 and #273.
-  - #246, the guard keys: notes/design/guard-keys-2026-12-11.md, conditions 1-7, sent as #261.
-  - #262 to mishmeret-operator: Mishmeret's own repository had no ref hook. Done: landed 4b76ab9, installed
-    16:21 (#288). A refusal saying "the operator installs it again" goes to the operator; hooks are never switched off.
+- A refusal saying "the operator installs it again" (the ref hook) goes to the operator; hooks are never switched
+  off.
 - The guard keys and A12 are LANDED and pinned (b330abc). NOT READ: whether their builds took conditions 1-7 and
   1-12; the verifier's reviews of them.
 - No background wait, run or server.
-- Files: every /tmp/arch-* of this session was deleted at the finish (the log's A20); none is kept. The finish's
-  summary file /tmp/arch-finish.txt is disposable.
+- Files: this session's /tmp/arch-* files are scratch (inbox, counts, the probe, the message); all disposable.
 - RUN BY pi (claude-opus-5-5, xhigh):
   - The role's name is `$MISHMERET_ROLE`. There is no ListAgents or SendMessage; send by `board.py send` alone.
   - Each turn is billed per token, so keep turns to what is asked.
@@ -54,8 +52,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## The reviewer's
 
-- Board #57 (mishmeret-operator): this role runs outside its pane, so the watch never rings it. It blocks the ring
-  for this role; the reviewer's answer decides where the next session starts.
+- #381's design: whether Mishmeret builds a session's address (`<role>-N`), and when. Mishmeret's README defines a
+  role as one session at a time. Not on the Board yet; told in the pane on 2026-12-14.
 - The fresh-clone lockout's condition 10: whether to depart from the reviewer's pasted report (no-role allow,
   repair). The builder asks; it blocks that build.
 - mishmeret-builder: whether the visitor plan took conditions 1-10 (#85). Not yet read.
@@ -83,10 +81,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 1. At start: the notebook's section 1, the inbox, `board.py list`. Check the start line first. pi's own title is
    only "pi", so read its parent's (`ps -o args= -p $(ps -o ppid= -p $PPID)`) or `$MISHMERET_ROLE`. With no
    `--role mishmeret-architect` or pi_guard.ts, tell the reviewer before any work.
-2. #381 (Girsa/girsa-architect, 2026-12-14T10:13:45), open, no date asked: should a corner and the inbox's
-   addressing be keyed by a session's name (role-N) instead of the role, with the role kept for lanes and the guard?
-   This is another project's request. Its "yours by Board #358 A" is that project's claim (Mishmeret's Board has no
-   #358 question). Take it when the reviewer gives the turn, or when no question of this project waits.
+2. If girsa-architect answers #6411, or the reviewer puts the addresses to a plan, check the plan against
+   conditions 1-8.
 3. If the builder revises the fresh-clone or the test audit plan, check it against its conditions. The likely
    next questions are the timeout manager's plan and uv after pi.
 
