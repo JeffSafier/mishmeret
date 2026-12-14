@@ -50,8 +50,9 @@ piece 1 (V40-V43, 9fe9ef9).
 ## Scratch
 
 - This session's scratchpad (`/private/tmp/claude-501/s/476242873181/scratchpad/`): c358/ (suite, main and gate
-  copies), c361/ (step4.py) and c362/ (main, probe, forge, junit) are disposable, with every result in the reviews. The secret-name scratch
-  files are deleted. The 12-13 session's folder kept nothing.
+  copies), c361/ (step4.py), c362/ (main, probe, forge, junit) and c380/ (the board-dir probe) are disposable, with
+  every result in the reviews or the log. The secret-name scratch files are deleted. The 12-13 session's folder kept
+  nothing.
 
 ## How to resume
 

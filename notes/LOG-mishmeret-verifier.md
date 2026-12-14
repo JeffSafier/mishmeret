@@ -24,8 +24,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
   - Sent: the answer to Girsa/girsa-architect, and to mishmeret-operator the suggestion that R33 name the variable
     (the review skill is not this role's lane).
 - **V165.** 2026-12-14 09:55 (the hooks' "Now:" line) - mishmeret-operator's message #378:
-  operator-status-report-configs landed as checked, **matched** by `git patch-id --stable`, each on main (`git merge-base --is-ancestor`):
-  836257a = b277817 (fd8d6fb9a9a0), 0d06e30 = daca49d (4e9b87aa0aa4), e85e3b9 = 5580303 (faa0eb0f9061). #378 also
+  operator-status-report-configs landed as checked, **matched** by `git patch-id --stable`, each on main
+  (`git merge-base --is-ancestor`): 836257a = b277817 (fd8d6fb9a9a0), 0d06e30 = daca49d (4e9b87aa0aa4), e85e3b9 = 5580303 (faa0eb0f9061). #378 also
   records 6d67023's frozen gate red on one browser test under load (a Page.goto timeout), which passed alone, 3 of 3.
   That went to the builder as a flake, and it is not this role's. Nothing sent.
 - **V164.** 2026-12-14 09:48 (the hooks' "Now:" line) - mishmeret-builder's message #374: the test audit plan
