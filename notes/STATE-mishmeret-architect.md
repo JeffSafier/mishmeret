@@ -53,8 +53,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## The reviewer's
 
-- #381's design: whether Mishmeret builds a session's address (`<role>-N`), and when. Mishmeret's README defines a
-  role as one session at a time. Not on the Board yet; told in the pane on 2026-12-14.
+- Board #61 (asked 12:35, after the reviewer's "explain" and "yes"): build #381's session addresses - A now (my
+  recommendation), B never, C later. The watch rings its answer in; on A, tell mishmeret-builder the conditions.
 - The fresh-clone lockout's condition 10: whether to depart from the reviewer's pasted report (no-role allow,
   repair). The builder asks; it blocks that build.
 - mishmeret-builder: whether the visitor plan took conditions 1-10 (#85). Not yet read.

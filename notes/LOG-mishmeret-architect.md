@@ -23,6 +23,11 @@ A21. **[2026-12-14, a session's own address on the Board (#381, Girsa/girsa-arch
       2026-11-14; 3977cd0, effe427 and 74fcc99 remove a `def test_` name, each a rename or a redesign. 10 of the 97
       touch `parametrize`, not measured further. The answer file gains an amendments section, with #375's drop of
       condition 10, which had been in the notebook only.
+    * SENT: #394 to mishmeret-verifier (the answer), #395 to mishmeret-builder (a copy). Landed afeb896; #393 done.
+    * **[12:18]** A message for mishmeret-operator (the norm project's) pasted here by mistake; the reviewer re-pasted
+      it for the operator. Nothing sent or written for it. #6411's pointer put on the clipboard again.
+    * **[12:35]** On the reviewer's "explain", then "yes": ASKED Board #61, build the session addresses (A now, B
+      never, C later; A recommended).
 
 A20. **[2026-12-14, the test audit's code findings (#333, #350)]**
     * **[07:55]** (the reviewer's prompt) "builder is waiting for you". Inbox: 6 open - #329, #331 and #341 (the
