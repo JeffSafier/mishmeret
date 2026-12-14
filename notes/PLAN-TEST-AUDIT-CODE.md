@@ -116,6 +116,19 @@ Limits). THE BUILD'S RUN OF RULE 45 (items 5 and 7; main at 697a42a against the 
      the cost above. As a fixed role: 6,384 (girsa-builder), 6,571 (girsa-operator).
    - The token's [role-variable]: no newly refused command names MISHMERET_LANDING on either record.
 
+B's ROUND (V172, NOT YET at 7e79be6; notes/reviews/test-audit-build-b-2026-12-14.md):
+   - MEDIUM 1, `--rol X` read by argparse as `--role X` past [land-role]: board.py's send and ask take no abbreviation
+     (allow_abbrev=False); test_board's verdict test runs `--rol`, `--ro=` and an ask's `--rol`, each exit 2.
+   - MEDIUM 2, `patch-id --stable` blind to indentation: `--verbatim`; the verdict test commits an indentation-only
+     change straight after the verdict, refused.
+   - LOW 1, `+=`: SETS_AGENT reads `\+?=`, for all three names (the gap was older than B for the role's two).
+     `printf -v` and `read` are not read: named in REFERENCE.md and C's Limits, the verifier's other choice.
+   - NIT 1, a quoted text's `--role` read as an option: the option found in the mask, its value read from the
+     command, a quoted word whole.
+   - NOTE 2: the mutations run by run.py in the session's scratch, guard-measure's mutate.py with `.claude/` copied
+     whole (and docs/ for g1-g2); the skill's own COPIED is an open item.
+   - Mutations h1-h5: RED.
+
 C. THE DOCS
 9. "How a change is checked" in docs/REFERENCE.md (condition 15): the architect's threat table, with a test that every
    function and test it names exists. The audit's attacks (a skip-all conftest, a `-k` in an ini file, `--tests

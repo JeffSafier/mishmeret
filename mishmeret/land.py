@@ -503,18 +503,21 @@ def named_plan(where, cwd, plan):
 
 
 def _patch_id(top, base, head):
-    """`git diff BASE HEAD | git patch-id --stable`'s id, or None where git cannot give one."""
+    """`git diff BASE HEAD | git patch-id --verbatim`'s id, or None where git cannot give one. Verbatim: `--stable`
+    drops whitespace, so a change of indentation alone - which can change what Python does - kept the verdict's id
+    (V172 MEDIUM 2)."""
     diff = git(top, "diff", base, head)
     if diff.returncode != 0 or not diff.stdout:
         return None
-    pid = subprocess.run(["git", "-C", top, "patch-id", "--stable"], input=diff.stdout, capture_output=True, text=True)
+    pid = subprocess.run(["git", "-C", top, "patch-id", "--verbatim"], input=diff.stdout, capture_output=True,
+                         text=True)
     return pid.stdout.split()[0] if pid.returncode == 0 and pid.stdout.strip() else None
 
 
 def verdict_refusal(where, role, because):
     """A CODE LANDING NEEDS THE VERIFIER'S WORD (notes/PLAN-TEST-AUDIT-CODE.md item 6; mishmeret-architect's conditions
     5 and 7): the Board's READY TO LAND (board.LANDS) from `land.verifier` to ROLE, typed with its head. It matches the
-    newest commit C of the branch it can, by `git patch-id --stable` of the range from main up to it - the verified
+    newest commit C of the branch it can, by `git patch-id --verbatim` of the range from main up to it - the verified
     head itself, or the same change after a clean hand rebase - and every commit after C passes the lane check's
     doc-only test (V162 MEDIUM 2: a state or
     log commit after the verdict passes; a code fix goes back). The verifier's own code landing takes the reviewer's

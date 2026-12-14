@@ -298,7 +298,8 @@ role, so a role's own subagent is refused a git write in its parent's worktree t
 The guard reads a command's words; a script, or a form it cannot read, moves a ref it never sees. Git's own
 `reference-transaction` hook sees every ref update of the repository, whatever makes it, and `ref_hook.py` judges it by
 the guard's own rule: main's branch may move forward for any role as a landing - a fast-forward to exactly the sha
-`land.py` names in `MISHMERET_LANDING` on its one merge, a variable the guard refuses any command to set - and
+`land.py` names in `MISHMERET_LANDING` on its one merge, a variable the guard refuses a command's words to set (by
+`=` or `+=`; a script, `printf -v` or `read` is not read: the README's Limits) - and
 forward otherwise, back, be deleted or made a link only by the operator; a `guard.refs` ref and a replacement are their owner's alone. A role's branch stays the guard's. The
 role is the session's (`MISHMERET_ROLE`, else `CLAUDE_CODE_AGENT`); with none - a session with no role, or the reviewer's own terminal - a
 protected move is refused and the refusal names the owner's pane. A copy of the main clone has its own refs, and is

@@ -608,6 +608,13 @@ def test_a_verdict_is_typed_on_its_message_from_a_closed_set_with_its_head(tmp_p
                          ("READY TO LAND", head.upper())):          # another project's Board: the test above
         with pytest.raises(ValueError):
             bd.send("ex-verifier", "ex-builder", "VERDICT placeholder", verdict, sha)
+    # V172 MEDIUM 1: no abbreviated option for send or ask - `--rol X` had been `--role X`, which the guard does not read
+    for argv in (["send", "--rol", "ex-verifier", "--to", "ex-builder", "--text", "x", "--verdict", "READY TO LAND",
+                  "--head", head], ["send", "--ro=ex-verifier", "--to", "ex-builder", "--text", "x"],
+                 ["ask", "--rol", "ex-operator", "--title", "x"]):
+        with pytest.raises(SystemExit) as stop:
+            bd.main(argv)
+        assert stop.value.code == 2, argv
     assert len(bd.messages()) == 2, "nothing refused was kept"
 
 

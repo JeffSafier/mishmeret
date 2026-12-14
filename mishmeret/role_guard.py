@@ -180,9 +180,8 @@ HEREDOC = re.compile(r"<<-?\s*(['\"]?)([A-Za-z_]\w*)\1")
 # session but the operator's.
 LAND = re.compile(r"(?<![\w./-])(?:\S*/)?land\.py(?![\w.])\s+([a-z][\w-]*)([^;&|\n]*)")
 LAND_AS_ROLE = ("commit", "land")
-BOARD_AS = re.compile(r"(?<![\w./-])(?:\S*/)?board\.py(?![\w.])\s+(send|ask)(?![\w-])([^;&|\n]*)")   # item 7
-# config.ROLE_VARS, both names; and land.py's token to the ref hook (the test audit's item 5, condition 2)
-SETS_AGENT = re.compile(r"(?<![\w$])(CLAUDE_CODE_AGENT|MISHMERET_ROLE|MISHMERET_LANDING)=")
+BOARD_AS = re.compile(r"(?<![\w./-])(?:\S*/)?board\.py(?![\w.])\s+(send|ask)(?![\w-])([^;&|\n]*)")   # item 7# config.ROLE_VARS, both names; and land.py's token to the ref hook (the test audit's item 5, condition 2)
+SETS_AGENT = re.compile(r"(?<![\w$])(CLAUDE_CODE_AGENT|MISHMERET_ROLE|MISHMERET_LANDING)\+?=")     # V172 LOW 1: +=
 # THE SCRIPT IS THE ONLY WAY IN (the reviewer, 2026-10-26: "add the extra guard"; the landing plan's section 6): in this
 # repository - its main clone or a linked worktree, not a copy and not a corpus root - `git commit` is refused for every
 # role, and `git merge` in the main tree (a landing) too, but `git merge --abort`: land.py commit and land.py land do
@@ -1293,9 +1292,10 @@ def refusal(role, command, cwd, main_tree=is_main_tree, read=_read, depth=0, pro
     # the session's - from the hook input - are refused here, as land.py's are; its other verbs are not (an inbox read
     # or a hold as another role is common, the architect measured)
     for m in BOARD_AS.finditer(masked):
-        words = command[m.start(2):m.end(2)].split()
-        given = [w[len("--role="):] if w.startswith("--role=") else nxt
-                 for w, nxt in zip(words, words[1:] + [""]) if w == "--role" or w.startswith("--role=")]
+        # the option found in the mask, so a quoted text's words are none (V172 NIT 1); its value read from the
+        # command at the same place, a quoted word whole
+        given = [(re.match(WORD, command[m.start(2) + r.end():]) or re.match("", "")).group(0)
+                 for r in re.finditer(r"(?<!\S)--role(?:=|\s+)", masked[m.start(2):m.end(2)])]
         named = [_expand(_unquote(g), command[:m.start()]) for g in given]
         other = next((n for n in named if n != role), None)
         if other is not None:

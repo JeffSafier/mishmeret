@@ -988,19 +988,24 @@ def test_the_role_guard_lets_a_role_land_through_land_py_only_as_itself():
                  "python3 .claude/board/board.py inbox --role ex-operator",
                  "python3 .claude/board/board.py hold --role ex-operator --why x",
                  "python3 .claude/board/board.py send --help",
-                 "echo 'board.py send --role ex-verifier' > notes.md"):
+                 "echo 'board.py send --role ex-verifier' > notes.md",
+                 # V172 NIT 1: a quoted text's words are no option
+                 "python3 .claude/board/board.py send --role ex-builder --to ex-verifier --text 'a note on --role "
+                 "ex-verifier'", 'python3 .claude/board/board.py send --role "ex-builder" --to ex-verifier --text x'):
         assert no("ex-builder", fine) is None, fine
     for other in ("python3 .claude/board/board.py send --role ex-verifier --to ex-builder --text-file v.txt "
                   "--verdict 'READY TO LAND' --head 0123", "board.py ask --role=ex-operator --question x",
                   "V=ex-verifier; python3 /work/book/.claude/board/board.py send --role $V --to ex-builder --text x",
                   "env -u CLAUDE_CODE_AGENT python3 .claude/board/board.py send --role ex-verifier --to ex-builder "
-                  "--text x", 'bash -c "python3 .claude/board/board.py send --role ex-verifier --to ex-builder --text x"'):
+                  "--text x", 'bash -c "python3 .claude/board/board.py send --role ex-verifier --to ex-builder --text x"',
+                  "python3 .claude/board/board.py send --role 'ex-verifier' --to ex-builder --text 'a note'"):
         why = no("ex-builder", other)
         assert why and "[land-role]" in why and "sends and asks only as itself" in why, other
     assert no("ex-verifier", "python3 .claude/board/board.py send --role ex-verifier --to ex-builder --text x") is None
     # (2) setting either variable land.py reads (config.session_role: MISHMERET_ROLE, else Claude Code's), in any form
     for var in ("CLAUDE_CODE_AGENT", "MISHMERET_ROLE", "MISHMERET_LANDING"):     # the last, land.py's token (item 5)
         for sets in (f"{var}=ex-operator python3 tools/land.py land ex-operator code", f"export {var}=ex-operator",
+                     f"{var}+=ex-operator python3 x.py", f"export {var}+=x",           # V172 LOW 1
                      f"env {var}=ex-operator python3 x.py", f"X=1 {var}=ex-builder python3 tools/land.py land ex-builder code"):
             for role in ("ex-builder", "ex-operator"):
                 why = no(role, sets)
@@ -2161,6 +2166,13 @@ def test_a_code_landing_needs_the_verifiers_typed_ready_to_land_on_its_head(tmp_
     assert "no READY TO LAND" in land.verdict_refusal(where, "ex-builder", None)
     board.send("ex-verifier", "ex-builder", "placeholder verdict", "READY TO LAND", head)
     assert land.verdict_refusal(where, "ex-builder", None) is None
+    # V172 MEDIUM 2: a change of indentation alone, straight after the verdict, is a change - `--stable`'s id had not
+    # seen it, so the new head matched the verdict itself with nothing after it to check
+    (tree / "placeholder.py").write_text("def kept():\n        return 2\n", encoding="utf-8")
+    git(tree, "commit", "-q", "-am", "placeholder: indentation alone")
+    moved = git(tree, "rev-parse", "--short=8", "HEAD").strip()
+    assert f"and {moved} after it change(s) more than documents" in land.verdict_refusal(where, "ex-builder", None)
+    git(tree, "reset", "-q", "--hard", "HEAD~1")
     (tree / "notes.md").write_text("placeholder state\n", encoding="utf-8")        # a state commit after the verdict
     git(tree, "add", "notes.md")
     git(tree, "commit", "-q", "-m", "placeholder: the state")

@@ -43,5 +43,10 @@
  ["e5 item 5: the token no role variable", "(CLAUDE_CODE_AGENT|MISHMERET_ROLE|MISHMERET_LANDING)=", "(CLAUDE_CODE_AGENT|MISHMERET_ROLE)=", "mishmeret/role_guard.py"],
  ["e6 item 5: an older hook says nothing", "            if landing is None and o[1] == \"main\" and role != o[0]:", "            if False:", "mishmeret/ref_hook.py"],
  ["f1 item 8: the probe measures nothing", "        return os.path.exists(seen) and \"refs/heads/probe\" in open(seen, encoding=\"utf-8\").read()", "        return True", "mishmeret/ref_hook.py"],
- ["f2 item 8: the install says nothing", "    if not symbolic_ref_seen():", "    if False:", "mishmeret/ref_hook.py"]
+ ["f2 item 8: the install says nothing", "    if not symbolic_ref_seen():", "    if False:", "mishmeret/ref_hook.py"],
+ ["h1 V172 MEDIUM 1: send takes an abbreviation", "    se = sub.add_parser(\"send\", allow_abbrev=False)", "    se = sub.add_parser(\"send\")", "mishmeret/board.py"],
+ ["h2 V172 MEDIUM 1: ask takes an abbreviation", "    a = sub.add_parser(\"ask\", allow_abbrev=False)", "    a = sub.add_parser(\"ask\")", "mishmeret/board.py"],
+ ["h3 V172 MEDIUM 2: the patch-id drops whitespace", "\"patch-id\", \"--verbatim\"]", "\"patch-id\", \"--stable\"]", "mishmeret/land.py"],
+ ["h4 V172 LOW 1: += not read", "(CLAUDE_CODE_AGENT|MISHMERET_ROLE|MISHMERET_LANDING)\\+?=", "(CLAUDE_CODE_AGENT|MISHMERET_ROLE|MISHMERET_LANDING)=", "mishmeret/role_guard.py"],
+ ["h5 V172 NIT 1: a quoted text read as options", "r\"(?<!\\S)--role(?:=|\\s+)\", masked[m.start(2):m.end(2)])", "r\"(?<!\\S)--role(?:=|\\s+)\", command[m.start(2):m.end(2)])", "mishmeret/role_guard.py"]
 ]
