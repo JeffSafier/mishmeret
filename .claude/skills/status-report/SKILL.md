@@ -28,10 +28,11 @@ nothing and proposes nothing new.
    ```
 4. EACH PROJECT THAT PINS MISHMERET - found by its trees under `~/work` whose config (`.mishmeret/config.json`, else
    its old home `.claude/mishmeret.json`, the order config.py reads them) names a `mishmeret_commit`, Mishmeret's own
-   trees left out, a project with no tree under `~/work` not found; `guard.foreign` is not the list (it misses a project that names none, and holds repositories that
-   pin nothing). Read only: the commit each tree names - every tree in each project's `git worktree list`, wherever
-   it sits (a release copy outside ~/work included) - against Mishmeret's main, and the open items on each project's
-   Board (its config's `board_dir`, once) that ask about Mishmeret - the reviewer answers those there, not here:
+   trees left out, a project with no tree under `~/work` not found; `guard.foreign` is not the list (it misses a
+   project that names none, and holds repositories that pin nothing). Read only: the commit each tree names - every
+   tree in each project's `git worktree list`, wherever it sits (a release copy in a subfolder included) - against
+   Mishmeret's main, and the open items on each project's Board (its config's `board_dir`, once) that ask about
+   Mishmeret - the reviewer answers those there, not here:
    ```
    python3 -c '
    import glob, json, os, subprocess
