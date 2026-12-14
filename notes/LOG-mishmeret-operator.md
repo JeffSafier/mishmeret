@@ -3,6 +3,21 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`O01.`, `O02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+## O14. The fourteenth session, 2026-12-14 from 07:56 (the hooks' "Now:")
+
+- START: inbox 0 open; main 7 past origin e75143f (not fetched). The architect's pi still runs from my scratch
+  start-architect.sh (pid 21881, TMUX_PANE %13); next.log's last architect line is 12-13 20:34 "runs outside the pane",
+  yet it answered all six messages (inbox 0 open) - so typed into by hand, not rung. The /quit in %13 still due.
+- THE ARCHITECT'S ANSWERS: #355 (to #333, 99812b1, notes/design/test-audit-code-2026-12-14.md, conditions 1-16) and
+  #357 (to #329, #331, #341, e736403, notes/design/secrets-homes-2026-12-14.md, conditions 1-7). Notes only: not pinned.
+- #357 FOUND the first project's secret file named by its file name: my log's two (lines 48, 217) replaced by its
+  folder in this commit; both on origin since da8120f, so history keeps them. The builder's (tests/test_guard.py,
+  notes/PLAN-GUARD-KEYS.md) told in #359; the verifier's two reviews in #358.
+- #355 condition 14, mine: R7 of the shipped review skill names notes/reviews/ESCAPES.md as the default - 5ad0801 on
+  operator-escapes-default (~/work/mishmeret-op-escapes), --tests none; to the verifier #358. Condition 5's verdict
+  words in the verifier's brief and the review skill wait on the builder's board.py change. Condition 3: I reinstall
+  the ref hook at the own pin move that brings the token; girsa-operator told of its tools/land.py at that notice.
+
 ## O13. The thirteenth session, 2026-12-13 from 17:32 (the hooks' "Now:")
 
 - THE FINISH (the watch typed it, idle 120 min; the hooks' "Now:" 06:00). Removed, each clean and merged: my five
@@ -45,7 +60,7 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   Board #48 asked it and said the push would make the registrar key file's path public - FALSE: origin a5059ea
   already named it in 5 notes files; I had not grepped origin. #48 answered B. #49 corrected it and asked again:
   answered A. Pushed 37c6d05 by sha; origin main read back 37c6d05 after a fetch, 0 commits past it.
-- FOUND, on #49, not acted on: the listed `~/.config/girsa/spaceship.json` does not exist yet (Girsa's
+- FOUND, on #49, not acted on: the listed file in `~/.config/girsa/` does not exist yet (Girsa's
   spaceship-cli-plan.md makes it later); `~/.config/girsa/` holds one file, credentials.json, listed by no config
   (contents not read) - Girsa's side, sent to girsa-operator only if the reviewer wants.
 - THE TMUX WINDOW re-tiled (the reviewer's "fix it", 18:11): `bash agents.sh mishmeret-architect` had split the
@@ -214,7 +229,7 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   own process. The builder revises; a question for the reviewer only if the plan keeps per-project lists. #275 done.
 - #278 (the verifier, a copy): the guard keys' plan revised (46bf1a3) READY TO BUILD (V129; c0a2ee5, acf06ec
   pinned). It keeps per-project lists: at the landing this role asks the reviewer whether our own config lists
-  Girsa's two secret paths (~/.config/girsa/spaceship.json, ~/.claude.json), in the own pin move's commit (the
+  Girsa's two secret paths (a file in ~/.config/girsa/, ~/.claude.json), in the own pin move's commit (the
   older reader refuses the key). Not asked now: nothing can use the answer before the landing. #278 done.
 - Board #42 answered A (Install it) on the Board. 1ea55a8 in ~/work/mishmeret-ref-hook (branch operator-ref-hook,
   from fc0a793): .claude/hooks/ref_hook.py (the shim, 755) and guard.main "main". config.load at 167da29 rc 0; the
