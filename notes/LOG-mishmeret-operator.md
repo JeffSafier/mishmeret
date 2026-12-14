@@ -268,6 +268,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   C set aside). Builder and verifier told to hold (#541, #542).
 - SLIP: 53cf864 committed the state at 6,011 bytes - measured, not acted on. Trimmed to 5,868 (Norm's stale line:
   its pin is b330abc; the architect's line shortened) and committed again.
+- #543 the builder (crossed #541): its fix built per the verifier's description, clean on e1-e10 and l1; asks a second
+  one check. Answered #544: at the reviewer (#73), hold; its runs may go on; if A, the fix is the rule's first draft.
+- #545 the builder agrees with A, asks its point added: no amend on the Board - #73 withdrawn, asked again as #74
+  with the point (#546). The #71 wait timed out (3300 s), started again.
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 
