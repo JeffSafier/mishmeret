@@ -11,15 +11,15 @@ is not `## The case` (the builder's brief). Each role lands its own work (notes/
 
 Fails (exit 1) on a path outside ROLE's lane in `.claude/lanes.txt` - reported, not failed, under `--because`,
 the reviewer's words the commit message then carries; on THE SUITE weakened - an added line of a test file or a pytest
-config file that skips a test or narrows what pytest collects, or fewer test functions than before - reported, not
-failed, under `--because` too; on a path not a `.md` under `--doc-only`; and, on every commit,
-whatever its paths (this repository is PUBLIC), on an added line holding a personal address, a name or address from
-the local roster (the display name joined, or any of its words of three letters or more alone), or this machine's
-home folder - counted by file, the text never shown - and on a line of the commit's
-message so holding one, the file land.py names in MISHMERET_COMMIT_MESSAGE (notes/PLAN-AUDIT-FIXES.md, item 2; unset,
-no message is read). The roster is
-`.claude/roster.local.json` in the MAIN clone, untracked ({"reviewers": {id: {"display", "email"}}}, a Girsa roster's
-shape); without it the names go unchecked and the report says so. An option with no value is refused (exit 2)."""
+config file that skips a test, narrows what pytest collects or adds a pytest hook or plugin, or fewer test functions
+than before - reported, not failed, under `--because` too; on a path not a `.md` under `--doc-only`; and, on every
+commit, whatever its paths (this repository is PUBLIC), on an added line holding a personal address, a name or
+address from the local roster (the display name joined, or any of its words of three letters or more alone), or this
+machine's home folder - counted by file, the text never shown - and on a line of the commit's message so holding one,
+the file land.py names in MISHMERET_COMMIT_MESSAGE (notes/PLAN-AUDIT-FIXES.md, item 2; unset, no message is read).
+The roster is `.claude/roster.local.json` in the MAIN clone, untracked ({"reviewers": {id: {"display", "email"}}},
+a Girsa roster's shape); without it the names go unchecked and the report says so. An option with no value is refused
+(exit 2)."""
 import fnmatch
 import json
 import os
@@ -29,9 +29,10 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # THE SUITE (the test methodology audit, 2026-12-13, section 2: the gate reads pytest's exit status alone, so a skip, a
-# deselect or a deleted test passes it): an added line that skips a test or narrows what pytest collects, in a test file
-# or a pytest config file, and a net fall in test functions. shortcut: a test body cut to `return` or a weakened assert
-# is not seen here - only a mutation or a gate that counts what ran catches it (the audit's items 3 and 5, the builder's)
+# deselect or a deleted test passes it): an added line that skips a test, narrows what pytest collects or adds a pytest
+# hook or plugin, in a test file or a pytest config file, and a net fall in test functions. shortcut: a test body cut
+# to `return` or a weakened assert is not seen here - only a mutation or a gate that counts what ran catches it (the
+# audit's items 3 and 5, the builder's)
 NARROWS = re.compile(r"pytest\.(?:mark\.)?(?:skip|skipif|xfail)\b|\bimportorskip\b|unittest\.(?:skip\w*|expectedFailure)\b"
                      r"|\b__test__\s*=\s*False|\bcollect_ignore\w*|\bpytest_(?:collection_modifyitems|ignore_collect|"
                      r"deselected)\b|\baddopts\b|--deselect\b|\btestpaths\b|\bpython_(?:files|functions|classes)\b"
@@ -40,7 +41,10 @@ NARROWS = re.compile(r"pytest\.(?:mark\.)?(?:skip|skipif|xfail)\b|\bimportorskip
                      # exit 0 only: a bare sys.exit( stopped a conftest's stub script, 41857d1)
                      r"|\b(?:os\._exit|sys\.exit)\s*\(\s*(?:0|None|False)?\s*\)|\bSkipTest\b"
                      r"|(?<![\w.])mark\.(?:skip|skipif|xfail)\b"
-                     r"|\bfrom\s+pytest\s+import\b.*\b(?:skip|xfail)\b")
+                     r"|\bfrom\s+pytest\s+import\b.*\b(?:skip|xfail)\b"
+                     # ANY HOOK OR PLUGIN, not the three above alone (girsa-verifier, Mishmeret's #455): a conftest's
+                     # `pytest_pyfunc_call` returning True reports a test asserting False as passed, exit 0
+                     r"|\bdef\s+pytest_\w+\s*\(|\bhookimpl\b|\bpytest_plugins\b|\bpytest11\b")
 TEST_DEF = re.compile(r"^[+-]\s*(?:async\s+)?def\s+test\w*\s*\(")
 PYTEST_CONFIG = {"conftest.py", "pytest.ini", "tox.ini", "setup.cfg", "pyproject.toml"}
 
@@ -138,8 +142,8 @@ def main(argv):
                     tests[line[0]] += 1
     said = f", ON THE REVIEWER'S WORD ({because})" if because else ""
     for p, n in sorted(narrowed.items()):
-        out.append(f"  THE SUITE{said}: {p}: {n} added line{'s' * (n != 1)} skip{'s' * (n == 1)} a test or narrow"
-                   f"{'s' * (n == 1)} what pytest collects")
+        out.append(f"  THE SUITE{said}: {p}: {n} added line{'s' * (n != 1)} skip{'s' * (n == 1)} a test, narrow"
+                   f"{'s' * (n == 1)} what pytest collects or add{'s' * (n == 1)} a pytest hook or plugin")
         failed |= not because
     if tests["-"] > tests["+"]:
         out.append(f"  THE SUITE{said}: {tests['-'] - tests['+']} test function{'s' * (tests['-'] - tests['+'] != 1)} "

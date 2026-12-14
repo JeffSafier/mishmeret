@@ -299,7 +299,12 @@ def test_a_skip_a_narrowed_collection_or_a_test_fewer_needs_the_reviewers_words(
             ("tests/test_e.py", "import sys\nsys." + "exit()\n"),
             ("tests/test_f.py", "import unittest\nraise unittest.Skip" + "Test('x')\n"),
             ("tests/test_g.py", f"from {p} import mark\n" + "@" + "mark." + "skip\ndef test_g():\n    assert 0\n"),
-            ("tests/test_h.py", "from " + p + " import skip\nskip('x', allow_module_level=True)\n"))):
+            ("tests/test_h.py", "from " + p + " import skip\nskip('x', allow_module_level=True)\n"),
+            # any hook or plugin (#455): a hook returning True passed a test asserting False, at exit 0
+            ("tests/conftest.py", f"def {p}_pyfunc" + "_call(pyfuncitem):\n    return True\n"),
+            ("tests/conftest.py", f"import {p}\n@{p}.hook" + f"impl(tryfirst=True)\ndef f(item):\n    pass\n"),
+            ("tests/conftest.py", f"{p}_plu" + "gins = ['x']\n"),
+            ("pyproject.toml", "[project.entry-points." + p + "11]\nx = 'y'\n"))):
         stage(path, text)
         rc, out = check("mishmeret-builder")
         assert rc == 1 and f"THE SUITE: {path}: " in out and "what pytest collects" in out, (i, out)
