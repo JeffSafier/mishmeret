@@ -9,8 +9,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   worktree's config governs its land.py alone. A command whose text names a listed file is refused, mine too.
 - THE REF HOOK runs in this repository (Board #42 A; LANDED 4b76ab9, V131, matched V132; installed 12-11 16:21).
   Its risks and the recovery line are in the brief (THE REF HOOK). guard.main is "main".
-- Pins are named by the full sha (the shim's lookup). 194 in .pins; every code landing pinned (newest 2a82c88,
-  b96e896, 22d16d5, mine, nothing shipped: Girsa not told; 4e7f251 told, its #6164); notes-only heads are not.
+- Pins are named by the full sha (the shim's lookup). 195 in .pins; every code landing pinned (newest b330abc, A12;
+  2a82c88, b96e896, 22d16d5, mine, nothing shipped: Girsa not told; 4e7f251 told, its #6164); notes-only heads are not.
 - THE TMUX SERVER (Girsa's agents.sh started it) holds Girsa's MISHMERET_CONFIG, _BY_SHIM, MISHMERET_AS globally;
   removed for the mishmeret session's new panes (12-13 18:22); older panes keep them.
 - origin main b999d13 ("yes push", this pane, 12-13 22:55; 35 commits, scan PASS, 30 paths; read back after a
@@ -28,8 +28,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 ## The builder's queue (the reviewer's turns)
 
 1. LANDED: the guard keys, 03df5cf (Board #45 A let the builder commit guard-measure's rules.py); the own pin on it.
-2. NOW: A12 (builder-a12-gaps) built at 898a85a: NOT YET (V150, #334: MEDIUM 1, [pin] lets a name the guard cannot
-   read through), one code round. Girsa's notice: the in-place rule's count (#43 A) and its pins in our .pins (V125).
+2. LANDED: A12, b330abc (V154 VERIFIED), pinned; Girsa told, its #6291 (the in-place cost, 5,711; [pin]). Our own pin
+   is still 03df5cf: its move to b330abc asked of the reviewer.
 - THE TEST METHODOLOGY AUDIT (the reviewer's ~/Downloads, "validate findings then act on them", 12-14 01:00):
   validated, notes/AUDIT-TEST-METHOD-2026-12-13.md (5280583). Mine LANDED b96e896 (V152; the lane check fails a
   skip, a narrowed collection or fewer tests without --because; the verifier's brief and review skill out of the
