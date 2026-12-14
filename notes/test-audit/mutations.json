@@ -17,5 +17,10 @@
  ["a16 V167 MEDIUM 1: a group started after the stop runs on", "                if STOPPING:", "                if False:", "mishmeret/check.py"],
  ["a17 V167 MEDIUM 1: a stop in run_to_log kills the leader alone", "                _kill_now(proc.pid) if timeout is not None else proc.kill()", "                proc.kill()", "mishmeret/check.py"],
  ["a18 V167 MEDIUM 1: a running group not kept for a stop", "                LIVE.add(proc.pid)\n", "                pass\n", "mishmeret/check.py"],
- ["a19 V167 MEDIUM 2: a test not collected on the branch not read", "branch.get(i, \"absent\") in (", "branch.get(i) in (", "mishmeret/land.py"]
+ ["a19 V167 MEDIUM 2: a test not collected on the branch not read", "branch.get(i, \"absent\") in (", "branch.get(i) in (", "mishmeret/land.py"],
+ ["b1 item 6: a word outside the set", "    if verdict is not None and verdict not in VERDICTS:", "    if False:", "mishmeret/board.py"],
+ ["b2 item 6: a short head", "    if head is not None and not re.fullmatch(r\"[0-9a-f]{40}|[0-9a-f]{64}\", head):", "    if False:", "mishmeret/board.py"],
+ ["b3 item 6: a verdict with no head", "    if (verdict is None) != (head is None):", "    if False:", "mishmeret/board.py"],
+ ["b4 item 6: the fields not on the row", "\"role\": role, \"to\": to, \"text\": text.strip(), **typed})", "\"role\": role, \"to\": to, \"text\": text.strip()})", "mishmeret/board.py"],
+ ["b5 item 6: a verdict to another project", "    if typed and \"/\" in to:", "    if False:", "mishmeret/board.py"]
 ]

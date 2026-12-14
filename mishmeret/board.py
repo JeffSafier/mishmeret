@@ -53,6 +53,7 @@ import argparse
 import fcntl
 import json
 import os
+import re
 import sys
 import time
 from datetime import datetime, timedelta, timezone
@@ -942,16 +943,27 @@ def qas(events=None):
     return out
 
 
-def send(role, to, text):
+def send(role, to, text, verdict=None, head=None):
     """A MESSAGE BETWEEN ROLES, KEPT (Board #150 B; the reviewer, 2026-11-04: "B"): a message sent from one session to
     another was lost when the receiver's session ended - nothing on disk held it, and the next session under that name
     never saw it. Each is also written here with its receiver, numbered on its own (message #1, #2 ...); the receiver reads
     what is open for it at its start (`inbox`) and marks each one done when acted on. The live message stays the
-    doorbell."""
+    doorbell.
+    A VERDICT, TYPED (notes/PLAN-TEST-AUDIT-CODE.md item 6): `verdict`, one of VERDICTS, and `head`, the full sha it
+    was given at, are fields of the same row - land.py reads them, never the text (FLAT COORDINATE KEYS)."""
     import role_usage
     _check_role(role)
     if not text.strip():
         raise ValueError("a message needs its text")
+    if (verdict is None) != (head is None):
+        raise ValueError("a verdict names the head it was given at: --verdict and --head together")
+    if verdict is not None and verdict not in VERDICTS:
+        raise ValueError(f"--verdict is one of {', '.join(repr(v) for v in VERDICTS)}, not {verdict!r}")
+    if head is not None and not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", head):
+        raise ValueError(f"--head is the full sha (`git rev-parse HEAD`), not {head!r}")
+    typed = {"verdict": verdict, "head": head} if verdict else {}
+    if typed and "/" in to:
+        raise ValueError("a verdict is this project's: another project's Board takes a message, not a verdict")
     if role_usage.is_ping(text):            # condition 8: every path, --text-file and another project's role too
         raise ValueError("keep-alives are retired (Mishmeret's Board #38): an idle role is finished at its limit and "
                          "started again by its work - a message to it does that; never begin one with KEEPALIVE")
@@ -959,7 +971,14 @@ def send(role, to, text):
         return _send_out(role, to, text)
     if to not in ROLES or to == role:
         raise ValueError(f"--to is another role, not {to!r}")
-    return _append(lambda events: {"type": "message", "msg": _next(events, "message", "msg"), "ts": _now(), "role": role, "to": to, "text": text.strip()})
+    return _append(lambda events: {"type": "message", "msg": _next(events, "message", "msg"), "ts": _now(),
+                                   "role": role, "to": to, "text": text.strip(), **typed})
+
+
+# THE VERIFIER'S WORDS, A CLOSED SET (the reviewer's Board #60 B, #386): a plan's three, then a build's (or a check's
+# before a landing) two. LANDS alone lets a head land (land.py; mishmeret-architect's condition 5)
+VERDICTS = ("READY", "READY ONCE REVISED", "NOT READY", "READY TO LAND", "NOT YET")
+LANDS = "READY TO LAND"
 
 
 # ANOTHER PROJECT'S MESSAGE IS A REQUEST (the first project's Board #336 B; notes/PLAN-RELATIONSHIPS.md step 4): said
@@ -1285,6 +1304,8 @@ def parser():
     se.add_argument("--to", required=True)
     se.add_argument("--text")
     se.add_argument("--text-file")
+    se.add_argument("--verdict", help=f"the verifier's verdict, one of: {', '.join(VERDICTS)} - with --head")
+    se.add_argument("--head", help="the full sha the verdict was given at (git rev-parse)")
     ib = sub.add_parser("inbox")
     ib.add_argument("--role", required=True)
     dn = sub.add_parser("done")
@@ -1441,7 +1462,7 @@ def main(argv=None):
             if (args.text is None) == (args.text_file is None):
                 raise ValueError("give the text once: --text or --text-file")
             text = open(args.text_file, encoding="utf-8").read() if args.text_file else args.text
-            m = send(args.role, args.to, text)
+            m = send(args.role, args.to, text, args.verdict, args.head)
             if "/" in args.to:
                 print(f"message #{m['msg']} to {args.to} kept on {args.to.split('/')[0]}'s Board - now send it to "
                       f"{m['to']}'s session as well, headed \"message #{m['msg']} on {args.to.split('/')[0]}'s Board\"; "

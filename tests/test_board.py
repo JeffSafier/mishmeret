@@ -514,6 +514,8 @@ def test_a_message_to_another_projects_role_goes_on_its_board_when_it_accepts_th
                              ("ex-builder", "Bproj/b-nobody", "has no role 'b-nobody'")):
         with pytest.raises(ValueError, match=said):
             bd.send(sender, to, "x")
+    with pytest.raises(ValueError, match="another project's Board takes a message, not a verdict"):   # item 6
+        bd.send("ex-builder", "Bproj/b-operator", "x", "READY TO LAND", "0" * 40)
     assert len((b_root / "board-b" / "board.jsonl").read_text(encoding="utf-8").splitlines()) == 2, "none refused written"
     assert bd.main(["send", "--role", "ex-builder", "--to", "Bproj/b-operator", "--text", "a second"]) == 0
     assert "message #7 to Bproj/b-operator kept on Bproj's Board" in capsys.readouterr().out
@@ -581,6 +583,32 @@ def test_a_message_between_roles_is_kept_until_its_receiver_marks_it_done(tmp_pa
     assert "\">${ms.length} open message${ms.length > 1 ? \"s\" : \"\"}</button>" in bs.PAGE
     assert 'title="${esc(ms.map(' in bs.PAGE, "a role's text escaped in the title (the browser test reads it)"
     assert "openPill(r.unacted || [])" in bs.PAGE and "${openPill(ms)}${refused(" in bs.PAGE, "one pill, two places"
+
+
+def test_a_verdict_is_typed_on_its_message_from_a_closed_set_with_its_head(tmp_path, monkeypatch, capsys):
+    """notes/PLAN-TEST-AUDIT-CODE.md item 6 (the reviewer's Board #60 B, #386): `send --verdict WORD --head SHA` keeps
+    the verdict and the full sha it was given at as fields of the message's own row, the word from the closed set of
+    five; a word outside it, a short or missing head, a head with no verdict, and a verdict to another project's Board
+    are refused. A message with none is as before. Placeholder messages in a temporary board."""
+    import importlib.util
+    monkeypatch.setenv("MISHMERET_BOARD_DIR", str(tmp_path / "board"))
+    monkeypatch.syspath_prepend(PKG)
+    spec = importlib.util.spec_from_file_location("board", os.path.join(PKG, "board.py"))
+    bd = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bd)
+    assert bd.VERDICTS == ("READY", "READY ONCE REVISED", "NOT READY", "READY TO LAND", "NOT YET")
+    assert bd.LANDS == "READY TO LAND"
+    head = "0123456789abcdef" * 2 + "01234567"
+    assert bd.main(["send", "--role", "ex-verifier", "--to", "ex-builder", "--text", "VERDICT placeholder",
+                    "--verdict", "READY TO LAND", "--head", head]) == 0
+    m = bd.messages()[1]
+    assert (m["verdict"], m["head"], m["text"]) == ("READY TO LAND", head, "VERDICT placeholder"), m
+    assert "verdict" not in bd.send("ex-verifier", "ex-builder", "NOTE placeholder")
+    for verdict, sha in (("VERIFIED", head), ("READY TO LAND", head[:8]), ("READY TO LAND", None), (None, head),
+                         ("READY TO LAND", head.upper())):          # another project's Board: the test above
+        with pytest.raises(ValueError):
+            bd.send("ex-verifier", "ex-builder", "VERDICT placeholder", verdict, sha)
+    assert len(bd.messages()) == 2, "nothing refused was kept"
 
 
 STRIP = """() => { const h = document.querySelector("header"), s = document.getElementById("cornerless");
