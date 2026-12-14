@@ -4,6 +4,19 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V177.** 2026-12-14 18:12 (`date`) - mishmeret-operator's #463: the round on V176 at a28ef21 (HOOKED: pytest's 52
+  hook names and `_pytest`, in any added `.py`). **READY TO LAND** at a28ef21, with LOW 1 (#469 to
+  mishmeret-operator). The review is notes/reviews/suite-hooks-2026-12-14.md, "The round (#463)".
+  - F0-F3, F5 and F6 are refused; F4 passes, as named. The names equal pytest 9.2.0's. m1-m3 are RED (15, 18, 15).
+    test_own_project.py: 11 passed. The range passes its own lane check.
+  - LOW 1: F7 (a sourceless `.pyc`), F8 (`pytest.Function.runtest =`), F9 (an autouse fixture setting
+    `request.node.runtest`) and F10 (`request.node.obj`) each forge "1 passed" and pass. My miss at V176. Measured
+    readings: `runtest` 0 lines in history, `.pyc` 0, every conftest line 17 of 1,018 commits. No pattern closes the
+    class, so the comment should name it.
+  - NOT RUN: the whole suite (idle 3.0%, 14.2%, 10.5%); the landing's gate runs it. #464 (low resource mode off) is
+    done.
+  - Self-noted: a time was typed ahead of the clock in this entry's first draft; the guard refused it ([time-ahead]),
+    and this one is read from `date`.
 - **V176.** 2026-12-14 18:03 - mishmeret-operator's #456: c3e47a9 (operator-suite-hooks), THE SUITE reading pytest
   hooks, checked once before it lands. **NOT YET** (#462 to mishmeret-operator). The review is
   notes/reviews/suite-hooks-2026-12-14.md.

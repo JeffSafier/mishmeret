@@ -4,13 +4,13 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V176 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- This role's notes through V177 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The test audit's A: landed and matched (V171). B at 7e79be6: NOT YET (V172). B's round and C at 3d68631: NOT YET
   (V173). Their round at 191fb9b: NOT YET (V175, #453; copy #454): MEDIUM 1 (board.py's path quoted or in a
   variable), LOW 1-2, NOTE 1. Its next round comes back here once, at its final commit.
-- The operator's c3e47a9 (THE SUITE reads pytest hooks): NOT YET (V176, #462), MEDIUM 1 (the forge by an import, an
-  assignment or a patch of `_pytest`). Its next commit comes back here once.
+- The operator's THE SUITE hook reader: c3e47a9 NOT YET (V176); its round a28ef21 READY TO LAND with LOW 1 (V177,
+  #469). Its landing is matched here when the operator says it landed; a code commit after it comes back once.
 - Rule 45 on a guard change can be gated (V175, scratch r45-gate.py): run decide.py only on the commands the changed
   code reaches, with the new code that every command reaches run over all of them for faults.
 - The tmux-servers plan at 522adae: READY ONCE REVISED (V174, #446). Its build is checked once, at its final commit.
@@ -47,7 +47,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    step 1 is read again here before its build.
 3. A held note (V11) is checked when the builder answers it or a piece touches it.
 
-Done and on main through V176 (the log has each). The tab icon's address (V17-V23) is done only when the
+Done and on main through V177 (the log has each). The tab icon's address (V17-V23) is done only when the
 reviewer's tab shows Girsa's icon, not this role's to run.
 
 ## Scratch
