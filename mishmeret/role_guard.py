@@ -180,7 +180,9 @@ HEREDOC = re.compile(r"<<-?\s*(['\"]?)([A-Za-z_]\w*)\1")
 # session but the operator's.
 LAND = re.compile(r"(?<![\w./-])(?:\S*/)?land\.py(?![\w.])\s+([a-z][\w-]*)([^;&|\n]*)")
 LAND_AS_ROLE = ("commit", "land")
-SETS_AGENT = re.compile(r"(?<![\w$])(CLAUDE_CODE_AGENT|MISHMERET_ROLE)=")     # config.ROLE_VARS, both names
+BOARD_AS = re.compile(r"(?<![\w./-])(?:\S*/)?board\.py(?![\w.])\s+(send|ask)(?![\w-])([^;&|\n]*)")   # item 7
+# config.ROLE_VARS, both names; and land.py's token to the ref hook (the test audit's item 5, condition 2)
+SETS_AGENT = re.compile(r"(?<![\w$])(CLAUDE_CODE_AGENT|MISHMERET_ROLE|MISHMERET_LANDING)=")
 # THE SCRIPT IS THE ONLY WAY IN (the reviewer, 2026-10-26: "add the extra guard"; the landing plan's section 6): in this
 # repository - its main clone or a linked worktree, not a copy and not a corpus root - `git commit` is refused for every
 # role, and `git merge` in the main tree (a landing) too, but `git merge --abort`: land.py commit and land.py land do
@@ -861,7 +863,8 @@ def may_move(role, owner, kind, forward=False):
     guard's on the words it reads and git's reference-transaction hook's on what git is about to write (ref_hook.py;
     girsa-architect's follow-up at the first project's 350e01e37: one function, two callers). A `guard.refs` ref and a
     replacement are their owner's alone; a role's branch its own and the operator's (#310 A); main's branch the
-    operator's, but a fast-forward - what a landing does - is any role's, and only the hook can tell one (`forward`)."""
+    operator's, but a landing's fast-forward is any role's, and only the hook can tell one (`forward`: a fast-forward
+    to exactly the sha land.py's token names, from a hook of ref_hook.VERSION 2; any fast-forward from an older one)."""
     return role == owner or (role == OPERATOR and kind == "worktree") or (kind == "main" and forward)
 
 
@@ -1261,8 +1264,10 @@ def refusal(role, command, cwd, main_tree=is_main_tree, read=_read, depth=0, pro
                         f"merge --ff-only`, or {ask(OPERATOR, 'a HANDOFF')}" + no_role)
     sets = SETS_AGENT.search(masked)
     if sets:
-        return (f"refused by the role guard [role-variable]: a command may not set {sets.group(1)} - the session's start sets it to "
-                "the session's role, and land.py lands as that role" + no_role)
+        why = ("land.py sets it on its own merge alone, the token by which the ref hook lets main move"
+               if sets.group(1) == "MISHMERET_LANDING" else
+               "the session's start sets it to the session's role, and land.py lands as that role")
+        return (f"refused by the role guard [role-variable]: a command may not set {sets.group(1)} - {why}" + no_role)
     for m in LAND.finditer(masked):
         verb = m.group(1)
         if verb not in LAND_AS_ROLE:
@@ -1283,6 +1288,20 @@ def refusal(role, command, cwd, main_tree=is_main_tree, read=_read, depth=0, pro
         if verb == "commit" and role != OPERATOR and owner and owner != role:
             return (f"refused by the role guard [others-branch]: `land.py commit` here commits onto {owner}'s branch, in its worktree - "
                     "commit in your own" + no_role)
+    # A VERDICT ON THE BOARD LETS CODE LAND (notes/PLAN-TEST-AUDIT-CODE.md item 7; mishmeret-architect's condition 6):
+    # board.py's as_self reads the environment, which `env -u` empties, so `send` and `ask` naming another role than
+    # the session's - from the hook input - are refused here, as land.py's are; its other verbs are not (an inbox read
+    # or a hold as another role is common, the architect measured)
+    for m in BOARD_AS.finditer(masked):
+        words = command[m.start(2):m.end(2)].split()
+        given = [w[len("--role="):] if w.startswith("--role=") else nxt
+                 for w, nxt in zip(words, words[1:] + [""]) if w == "--role" or w.startswith("--role=")]
+        named = [_expand(_unquote(g), command[:m.start()]) for g in given]
+        other = next((n for n in named if n != role), None)
+        if other is not None:
+            return (f"refused by the role guard [land-role]: `board.py {m.group(1)}` names the role {other or '(none)'}, "
+                    f"and this session is {role} - a role sends and asks only as itself (a verifier's verdict on the "
+                    f"Board lets code land)" + no_role)
     return None
 
 

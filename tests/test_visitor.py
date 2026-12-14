@@ -232,7 +232,7 @@ def test_the_demo_runs_to_its_end_and_leaves_nothing_behind(tmp_path):
     assert r.returncode == 0, (r.returncode, out, r.stderr)
     for line in ("== 1. setup_project.py", "== 2. the role guard", "== 3. a landing", "== 4. the Board",
                  "rc 0, let through", "[push]", "[main-tree-edit]", "[through-land]", "LANDED", "main released",
-                 "message #1 from builder", "The demo is done."):
+                 "the verifier (here the operator): ", "message #2 from builder", "The demo is done."):
         assert line in out, (line, out)
     assert out.count("REFUSED") == 3, out
     assert list(home.iterdir()) == [] and [p for p in tmp_path.iterdir() if p.name != "home"] == [], \

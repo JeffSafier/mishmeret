@@ -33,6 +33,10 @@ a remote is the reviewer's own `!` command.
    `MISHMERET_CONFIG=<the config in that worktree> python3 <the checkout>/.pins/<sha>/mishmeret/role_guard.py --tools`.
    Its exit 1 names each one the new guard refuses; each is placed in the project's `guard.tools` in the bump's commit
    (3), or the agent file stops granting it.
+7. The ref hook installed again once the bump lands, where the project has it, in its main clone through its shim
+   (`ref_hook.py --install`): its text is written by the pin, and a newer pin's rule may need what the older text does
+   not pass. The hook's VERSION 2 (the test audit's item 5) passes land.py's landing token; until the install runs,
+   any role's fast-forward of main still passes, and the hook's note says so at each one.
 
 **The rules:**
 - What was pushed and what a project pins are read from git and the config in the same turn, never from a message.

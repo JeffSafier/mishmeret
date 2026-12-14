@@ -297,8 +297,9 @@ role, so a role's own subagent is refused a git write in its parent's worktree t
 
 The guard reads a command's words; a script, or a form it cannot read, moves a ref it never sees. Git's own
 `reference-transaction` hook sees every ref update of the repository, whatever makes it, and `ref_hook.py` judges it by
-the guard's own rule: main's branch may move forward (a landing) for any role, and back, be deleted or made a link only
-by the operator; a `guard.refs` ref and a replacement are their owner's alone. A role's branch stays the guard's. The
+the guard's own rule: main's branch may move forward for any role as a landing - a fast-forward to exactly the sha
+`land.py` names in `MISHMERET_LANDING` on its one merge, a variable the guard refuses any command to set - and
+forward otherwise, back, be deleted or made a link only by the operator; a `guard.refs` ref and a replacement are their owner's alone. A role's branch stays the guard's. The
 role is the session's (`MISHMERET_ROLE`, else `CLAUDE_CODE_AGENT`); with none - a session with no role, or the reviewer's own terminal - a
 protected move is refused and the refusal names the owner's pane. A copy of the main clone has its own refs, and is
 left alone. Main's branch is named in the config (`guard.main`) so that a detached or mid-rebase main clone does not
@@ -309,11 +310,16 @@ Installed by the operator, once per clone, in the main clone, through the projec
 `python3 .claude/hooks/ref_hook.py --install`. It writes `.git/hooks/reference-transaction`, which the worktrees share,
 naming the shim, the Python and the Mishmeret checkout by path and taking PATH and HOME as they were at the install -
 the command's own environment (another config, another Python, git's exec path, a field's override) does not reach it.
-It replaces its own older hook and refuses another's, and refuses when `core.hooksPath` is set. The order matters: the
+It replaces its own older hook and refuses another's, and refuses when `core.hooksPath` is set. It also measures
+whether this machine's git runs the hook for `git symbolic-ref`, on a scratch repository with a recording hook, and
+says so when it does not: main's branch made a link then passes the hook, and the role guard alone refuses it by its
+words. Which git version first runs it is not measured, so no version is named. The order matters: the
 pin bump that brings the hook lands first, then the install; before the pin ever moves back to a commit without it,
 the hook is removed - else every commit in every tree is refused, the pin's own revert too. A hook installed before the
 role's two names (notes/PLAN-GUARD-ONLY.md) passes `CLAUDE_CODE_AGENT` alone and still works; the install run again at
-the bump that brings them writes the text that passes both. The hook fails closed: a
+the bump that brings them writes the text that passes both. One installed before the landing token passes no
+`MISHMERET_HOOK_VERSION`: it lets any role's fast-forward of main pass, as before, with a note at each to install it
+again. The hook fails closed: a
 missing shim, a missing pin or its own fault refuses every transaction naming a ref under `refs/`. The reviewer's way
 out is their own terminal's `git -c core.hooksPath=/dev/null ...`.
 

@@ -31,5 +31,17 @@
  ["c6 item 6: any verdict word lands", "m.get(\"verdict\") == board_py.LANDS]", "m.get(\"verdict\")]", "mishmeret/land.py"],
  ["c7 item 6: a main-tree code commit with no words", "    if kind == \"code\" and where.in_main and LAND_VERDICT and not because:", "    if False:", "mishmeret/land.py"],
  ["c8 item 6: the switch not read", "    if not LAND_VERDICT:\n        return None\n    if role", "    if False:\n        return None\n    if role", "mishmeret/land.py"],
- ["c9 item 6: the landing does not ask", "        refusal = verdict_refusal(where, role, because)", "        refusal = None", "mishmeret/land.py"]
+ ["c9 item 6: the landing does not ask", "        refusal = verdict_refusal(where, role, because)", "        refusal = None", "mishmeret/land.py"],
+ ["d1 item 7: another role's name let through", "        if other is not None:\n            return (f\"refused by the role guard [land-role]: `board.py", "        if False:\n            return (f\"refused by the role guard [land-role]: `board.py", "mishmeret/role_guard.py"],
+ ["d2 item 7: --role=X not read", "w[len(\"--role=\"):] if w.startswith(\"--role=\") else nxt", "nxt", "mishmeret/role_guard.py"],
+ ["d3 item 7: a variable not expanded", "        named = [_expand(_unquote(g), command[:m.start()]) for g in given]", "        named = [_unquote(g) for g in given]", "mishmeret/role_guard.py"],
+ ["d4 item 7: ask not read", "board\\.py(?![\\w.])\\s+(send|ask)(?![\\w-])", "board\\.py(?![\\w.])\\s+(send)(?![\\w-])", "mishmeret/role_guard.py"],
+ ["e1 item 5: the hook text passes no token", "    MISHMERET_LANDING=\"${{MISHMERET_LANDING-}}\" MISHMERET_HOOK_VERSION", "    MISHMERET_HOOK_VERSION", "mishmeret/ref_hook.py"],
+ ["e2 item 5: any fast-forward is a landing", "        landed = forward and (landing is None or landing == new)", "        landed = forward", "mishmeret/ref_hook.py"],
+ ["e3 item 5: the version not read", "    landing = os.environ.get(\"MISHMERET_LANDING\", \"\") if version.isdigit() and int(version) >= 2 else None", "    landing = None", "mishmeret/ref_hook.py"],
+ ["e4 item 5: land.py sets no token", "env=dict(os.environ, MISHMERET_LANDING=head))", "env=dict(os.environ))", "mishmeret/land.py"],
+ ["e5 item 5: the token no role variable", "(CLAUDE_CODE_AGENT|MISHMERET_ROLE|MISHMERET_LANDING)=", "(CLAUDE_CODE_AGENT|MISHMERET_ROLE)=", "mishmeret/role_guard.py"],
+ ["e6 item 5: an older hook says nothing", "            if landing is None and o[1] == \"main\" and role != o[0]:", "            if False:", "mishmeret/ref_hook.py"],
+ ["f1 item 8: the probe measures nothing", "        return os.path.exists(seen) and \"refs/heads/probe\" in open(seen, encoding=\"utf-8\").read()", "        return True", "mishmeret/ref_hook.py"],
+ ["f2 item 8: the install says nothing", "    if not symbolic_ref_seen():", "    if False:", "mishmeret/ref_hook.py"]
 ]

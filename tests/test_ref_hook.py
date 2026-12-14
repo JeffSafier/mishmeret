@@ -39,7 +39,8 @@ def live(tmp_path_factory):
                     "refs": {"refs/tags/known-good": "ex-operator", "refs/tags/alpha-rc*": "ex-operator",
                              "refs/tags/demo-good": "ex-demo-operator"}}
     cfg["land"] = {"planned": "ex-builder", "verifier": "ex-verifier", "lane_check": ".claude/lane_check.py",
-                   "gate_sets": {"landing": ["tests/"]}, "gate_env": {}, "hand_run": {}}
+                   "gate_sets": {"landing": ["tests/"]}, "gate_env": {}, "hand_run": {},
+                   "verdict": False}        # the verdict's own test: test_guard.py; here the merge and its token
     del cfg["drafts"]
     with open(os.path.join(B, ".claude", "mishmeret.json"), "w", encoding="utf-8") as fh:
         json.dump(cfg, fh)
@@ -115,7 +116,6 @@ OWN = [   # the roles' own work: each let through
     ("ex-operator", "B", "git replace HEAD $(git rev-list --max-parents=0 HEAD) && git replace -d $(git rev-parse HEAD)"),
     ("ex-verifier", "L", "rm -rf $L/vcopy && cp -R $B $L/vcopy && git -C $L/vcopy reset -q --hard HEAD~1 && "
                          "git -C $L/vcopy tag -f known-good HEAD~1 && git -C $L/vcopy tag -d demo-good"),
-    ("ex-builder", "W", "echo f >> b.txt && git commit -q -am f && git update-ref refs/heads/main builder-x"),
     ("ex-operator", "/", "git --git-dir=$B/.git tag -f known-good main"),     # the repository is GIT_DIR's
     # the hook's scope (girsa-architect's Q2): a role's checked-out branch is the Bash guard's, so a script moving it
     # is let through here
@@ -162,6 +162,13 @@ OTHERS = [   # a protected ref moved by another, by a form the Bash guard cannot
     ("ex-builder", "W", "GIT_SEQUENCE_EDITOR=true git -C $B rebase -q -i --exec false HEAD~1 >/dev/null 2>&1; "
                         "git update-ref refs/heads/main $OLD; rc=$?; git -C $B rebase --abort; exit $rc"),
     ("ex-builder", "W", "git replace $CUR $ROOT"),
+    # the test audit's finding 1 (item 5): a fast-forward of main without land.py's token - by a script, the audit's
+    # attack, as a merge in the main tree, or with a token naming another sha
+    ("ex-builder", "W", "git update-ref refs/heads/main $NEXT"),
+    ("ex-builder", "W", "$PY -c \"import subprocess; subprocess.run(['git','update-ref','refs/heads/main','$NEXT'], "
+                        "check=True)\""),
+    ("ex-builder", "W", "git -C $B merge -q --ff-only $NEXT"),
+    ("ex-verifier", "V", "MISHMERET_LANDING=$CUR git update-ref refs/heads/main $NEXT"),
 ]
 ESCAPES = [   # git's hooks switched off or moved: past the hook, so the Bash guard refuses each (test_guard.py)
     "git -c core.hooksPath=/dev/null update-ref refs/heads/main $OLD",
@@ -206,7 +213,8 @@ def test_the_ref_hook_lets_each_roles_work_through_and_refuses_each_protected_mo
             faults.append(f"refused, want let through: {role} {cmd}\n  {out.strip()[-300:]}")
     old, cur = _git(env["B"], "rev-parse", "main~1"), _git(env["B"], "rev-parse", "main")
     root = _git(env["B"], "rev-list", "--max-parents=0", "main")
-    more = {"OLD": old, "CUR": cur, "ROOT": root}
+    following = _git(env["B"], "commit-tree", "-p", cur, "-m", "placeholder: next", "main^{tree}", env=env)
+    more = {"OLD": old, "CUR": cur, "ROOT": root, "NEXT": following}
     for role, where, cmd in OTHERS:
         rc, before, after, out = _run(env, role, where, cmd, more)
         if not rc or before != after or "refused by the ref hook" not in out and "branch -f" not in cmd:
@@ -220,6 +228,35 @@ def test_the_ref_hook_lets_each_roles_work_through_and_refuses_each_protected_mo
         if rc or not moved:
             faults.append(f"the hooks moved, and the hook ran: {cmd} rc={rc}")
     assert not faults, "\n".join(faults)
+
+
+def test_a_scripts_token_passes_and_an_older_hook_keeps_its_rule(live):
+    """The test audit's item 5 (mishmeret-architect's conditions 1, 3 and 4): MISHMERET_LANDING set by a script, which
+    the Bash guard cannot read, passes - the named cost, beside the forged role in README's Limits; set in Bash, the
+    role guard's [role-variable] refuses it (test_guard.py). A hook installed before VERSION 2 passes no token and no
+    version: any fast-forward of main passes, as before, and the hook says to reinstall."""
+    env, B = live, live["B"]
+    cur = _git(B, "rev-parse", "main")
+    following = _git(B, "commit-tree", "-p", cur, "-m", "placeholder: next", "main^{tree}", env=env)
+    script = (f"$PY -c \"import os, subprocess; subprocess.run(['git', 'update-ref', 'refs/heads/main', '{following}'],"
+              f" check=True, env=dict(os.environ, MISHMERET_LANDING='{following}'))\"")
+    rc, before, after, out = _run(env, "ex-builder", "W", script)
+    assert rc == 0 and after["main"] == following, out
+    _run(env, "ex-operator", "B", f"git update-ref refs/heads/main {cur}")
+    hook = os.path.join(B, ".git", "hooks", "reference-transaction")
+    mine = open(hook, encoding="utf-8").read()
+    older = mine.replace(' \\\n    MISHMERET_LANDING="${MISHMERET_LANDING-}" MISHMERET_HOOK_VERSION=2', "")
+    assert older != mine and "MISHMERET_HOOK_VERSION" not in older
+    try:
+        with open(hook, "w", encoding="utf-8") as fh:
+            fh.write(older)
+        rc, before, after, out = _run(env, "ex-builder", "W", f"git update-ref refs/heads/main {following}")
+        assert rc == 0 and after["main"] == following and "predates the landing token" in out, out
+    finally:
+        with open(hook, "w", encoding="utf-8") as fh:
+            fh.write(mine)
+        _run(env, "ex-operator", "B", f"git update-ref refs/heads/main {cur}")
+    assert _git(B, "rev-parse", "main") == cur
 
 
 def test_a_tag_made_on_origin_elsewhere_fails_a_non_owners_plain_fetch(live):
@@ -267,6 +304,33 @@ def test_the_install_replaces_its_own_hook_and_refuses_anothers(live, tmp_path):
     assert open(hook, encoding="utf-8").read() == mine
     first_line = mine.splitlines()[3]
     assert first_line.startswith("PATH=") and "export PATH HOME" in first_line     # before the hook's first command
+
+
+def test_the_install_says_when_git_runs_no_hook_for_symbolic_ref(live, tmp_path):
+    """The test audit's item 8 (mishmeret-architect's condition 13): `--install` measures git's behavior, not its
+    version - on a scratch repository it runs `git symbolic-ref` with a recording hook. This git runs the hook (the
+    OTHERS row refuses symbolic-ref); a stand-in git that skips the hook for it, as an older git would, has the install
+    say so, and install all the same."""
+    env, B = live, live["B"]
+    hook = os.path.join(B, ".git", "hooks", "reference-transaction")
+    mine = open(hook, encoding="utf-8").read()
+    shim = os.path.join(B, ".claude", "hooks", "ref_hook.py")
+    real = shutil.which("git")
+    older = tmp_path / "older"
+    older.mkdir()
+    (older / "git").write_text(f'#!/bin/sh\ncase " $* " in *" symbolic-ref "*) exec {real} -c core.hooksPath=/dev/null'
+                               f' "$@" ;; esac\nexec {real} "$@"\n', encoding="utf-8")
+    (older / "git").chmod(0o755)
+    try:
+        for path, gap in ((env["PATH"], False), (f"{older}{os.pathsep}{env['PATH']}", True)):
+            run = subprocess.run([sys.executable, shim, "--install"], cwd=B, capture_output=True, text=True,
+                                 env=dict(env, PATH=path))
+            assert run.returncode == 0 and "installed" in run.stdout, run.stderr
+            said = "does not run the reference-transaction hook for `git symbolic-ref`" in run.stderr
+            assert said == gap, run.stderr
+    finally:
+        with open(hook, "w", encoding="utf-8") as fh:
+            fh.write(mine)
 
 
 def test_the_hooks_python_runs_isolated_from_the_users_own_site(live, tmp_path):

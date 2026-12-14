@@ -29,8 +29,9 @@ Walk through these, each with the file that does it - ask which they want first:
   that the guard does not place (who may use it).
 - THE PIN: a project runs ONE commit of Mishmeret, checked out at `<checkout>/.pins/<sha>`; each hook in the project is
   a shim (`.claude/mishmeret_shim.py`) that runs that commit's module. docs/REFERENCE.md's "How a project uses it".
-- THE LANDING: `mishmeret/land.py` - `commit`, then `land`: the lane check, the gate (the project's tests), a merge
-  `--ff-only` while main is held, the gate again on a copy.
+- THE LANDING: `mishmeret/land.py` - `commit`, then `land`: the verifier's READY TO LAND for the head, typed on the
+  Board; the lane check; the gate (the project's tests); a merge `--ff-only` while main is held; the gate again on a
+  copy.
 - THE BOARD: `mishmeret/board.py` (the record, append-only) and `mishmeret/board_server.py` (its page on 127.0.0.1).
 - THE CONFIG: `mishmeret/config.py` is its one reader; this repository's own is `.claude/mishmeret.json`.
 - THE RECORD OF ITS OWN WORK: `notes/` - each piece's plan (`notes/PLAN-*.md`), its reviews (`notes/reviews/`), the
@@ -39,7 +40,8 @@ Walk through these, each with the file that does it - ask which they want first:
 ## 3. See it run
 
 `python3 mishmeret/demo.py` builds a throwaway project in a temporary folder, written by `setup_project.py`, and shows
-the guard judging a builder's calls through the project's own hook, a landing through the gate, and the Board. No
+the guard judging a builder's calls through the project's own hook, a landing through the verifier's verdict and the
+gate, and the Board. No
 model, no tmux, nothing written outside that folder. It needs git; its landing needs pytest in the Python that runs it.
 Check first with `python3 -m pytest --version`. Without pytest the demo skips the landing and says so. A Python that
 refuses pip (an "externally-managed" error, as Homebrew's does) takes a venv outside the clone:

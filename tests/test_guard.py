@@ -980,8 +980,26 @@ def test_the_role_guard_lets_a_role_land_through_land_py_only_as_itself():
         why = no("ex-builder", other)
         assert why and "only as itself" in why, other
     assert "only as itself" in no(rg.NO_ROLE, "python3 tools/land.py land ex-builder code")
+    # (1b) board.py's send and ask (notes/PLAN-TEST-AUDIT-CODE.md item 7): a verdict there lets code land, so naming
+    # another role is refused as land.py's is - in any form; its other verbs, and words in quotes, are not commands
+    for fine in ("python3 .claude/board/board.py send --role ex-builder --to ex-verifier --text-file m.txt",
+                 "python3 .claude/board/board.py ask --role=ex-builder --question 'placeholder?'",
+                 "R=ex-builder; python3 .claude/board/board.py send --role $R --to ex-operator --text x",
+                 "python3 .claude/board/board.py inbox --role ex-operator",
+                 "python3 .claude/board/board.py hold --role ex-operator --why x",
+                 "python3 .claude/board/board.py send --help",
+                 "echo 'board.py send --role ex-verifier' > notes.md"):
+        assert no("ex-builder", fine) is None, fine
+    for other in ("python3 .claude/board/board.py send --role ex-verifier --to ex-builder --text-file v.txt "
+                  "--verdict 'READY TO LAND' --head 0123", "board.py ask --role=ex-operator --question x",
+                  "V=ex-verifier; python3 /work/book/.claude/board/board.py send --role $V --to ex-builder --text x",
+                  "env -u CLAUDE_CODE_AGENT python3 .claude/board/board.py send --role ex-verifier --to ex-builder "
+                  "--text x", 'bash -c "python3 .claude/board/board.py send --role ex-verifier --to ex-builder --text x"'):
+        why = no("ex-builder", other)
+        assert why and "[land-role]" in why and "sends and asks only as itself" in why, other
+    assert no("ex-verifier", "python3 .claude/board/board.py send --role ex-verifier --to ex-builder --text x") is None
     # (2) setting either variable land.py reads (config.session_role: MISHMERET_ROLE, else Claude Code's), in any form
-    for var in ("CLAUDE_CODE_AGENT", "MISHMERET_ROLE"):
+    for var in ("CLAUDE_CODE_AGENT", "MISHMERET_ROLE", "MISHMERET_LANDING"):     # the last, land.py's token (item 5)
         for sets in (f"{var}=ex-operator python3 tools/land.py land ex-operator code", f"export {var}=ex-operator",
                      f"env {var}=ex-operator python3 x.py", f"X=1 {var}=ex-builder python3 tools/land.py land ex-builder code"):
             for role in ("ex-builder", "ex-operator"):
@@ -1871,9 +1889,9 @@ def test_the_main_trees_lock_holds_a_landing_and_a_main_tree_commit_back_and_say
 
     trace = []
 
-    def moved_back(cwd, *a):
+    def moved_back(cwd, *a, **kw):
         trace.append((a[:2], bool(held and held[-1])))
-        run = real(cwd, *a)
+        run = real(cwd, *a, **kw)
         if a[:2] == ("merge", "--ff-only"):
             real(cwd, "update-ref", "refs/heads/main", tip)      # another command moves main back
         return run

@@ -92,8 +92,8 @@ class Red(Exception):
     """A gate that failed: exit 1."""
 
 
-def git(cwd, *args):
-    return subprocess.run(["git", "-C", cwd, *args], capture_output=True, text=True)
+def git(cwd, *args, env=None):
+    return subprocess.run(["git", "-C", cwd, *args], capture_output=True, text=True, env=env)
 
 
 def said(cwd, *args):
@@ -643,7 +643,9 @@ def _landing(role, kind, where, branch, accept=(), plan=None, because=None, copy
     with main_lock(where, f"{role}'s landing of {branch}"):
         if said(where.top, "rev-parse", "HEAD") != head or said(where.main_tree, "rev-parse", where.main_branch) != tip:
             raise Refused(f"HEAD or {where.main_branch} moved while the gate ran: land again")
-        merged = git(where.main_tree, "merge", "--ff-only", branch)
+        # THE TOKEN on this one git process alone (the test audit's item 5): the ref hook lets a role but the operator
+        # move main only as a fast-forward to exactly this sha
+        merged = git(where.main_tree, "merge", "--ff-only", branch, env=dict(os.environ, MISHMERET_LANDING=head))
         holds = merged.returncode == 0 and git(where.main_tree, "merge-base", "--is-ancestor", head,
                                                where.main_branch).returncode == 0
     if merged.returncode != 0:

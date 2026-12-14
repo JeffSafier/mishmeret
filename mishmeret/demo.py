@@ -150,6 +150,12 @@ def landing(main, tree, env):
     land = os.path.join(HERE, "land.py")
     say(f"  main before: {must(['git', '-C', main, 'log', '--oneline', '-1'], env)}")
     for cmd in (["commit", BUILDER, "code", "-F", msg, "app.py", "--tests", "tests/"], ["land", BUILDER, "code"]):
+        if cmd[0] == "land":        # a code landing needs the verifier's READY TO LAND for its head, typed on the Board
+            head = must(["git", "-C", tree, "rev-parse", "HEAD"], env)
+            say("  the verifier (here the operator): " + must(
+                [sys.executable, os.path.join(HERE, "board.py"), "send", "--role", OPERATOR, "--to", BUILDER, "--text",
+                 "checked at its head", "--verdict", "READY TO LAND", "--head", head],
+                dict(env, CLAUDE_CODE_AGENT=OPERATOR)).splitlines()[0])
         rc, out = run([sys.executable, land, *cmd], lenv, tree)
         say(f"  land.py {' '.join(cmd[:3])} ...: rc {rc}\n" + "\n".join("    " + line for line in out.splitlines()))
         if rc:
