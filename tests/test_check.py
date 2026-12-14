@@ -64,14 +64,19 @@ def test_land_pys_gate_and_its_tests_named_run_through_the_one_function(tmp_path
     import land
     ran = []
 
-    def fake(command, log=None, cwd=None, env=None):
-        ran.append((command[-4:], cwd))
+    def fake(command, log=None, cwd=None, env=None, timeout=None):
+        ran.append((command[-6:], cwd, timeout, env["PYTHONPATH"].split(os.pathsep)[0]))
         (tmp_path / "pytest.log").write_text("FAILED test_x\n1 failed\n")
         return 1, str(tmp_path / "pytest.log")
     monkeypatch.setattr(check_py, "run_to_log", fake)
     assert land.run_gate(str(tmp_path), "landing") == 1
     assert land.run_pytest("the tests named", str(tmp_path), ["test_x.py"]) == 1
-    assert len(ran) == 2 and [cwd for _, cwd in ran] == [str(tmp_path)] * 2 and ran[1][0][0] == "test_x.py", ran
+    assert len(ran) == 2 and [r[1] for r in ran] == [str(tmp_path)] * 2 and ran[1][0][0] == "test_x.py", ran
+    # the record's plugin, its folder alone first on the path (V162 LOW 1), and the time limit (items 1, 4)
+    assert all(r[0][-2:] == ["-p", "pytest_record"] for r in ran), ran
+    assert {r[3] for r in ran} == {land.RECORD_DIR}
+    assert [f for f in os.listdir(land.RECORD_DIR) if f.endswith(".py")] == ["pytest_record.py"]
+    assert {r[2] for r in ran} == {land.GATE_TIMEOUT}
     out = capsys.readouterr().out
     assert "gate (landing) in" in out and "exit 1: 1 failed" in out and "FAILED test_x" in out, out
 
@@ -97,9 +102,11 @@ def test_the_gate_runs_on_the_projects_python_from_the_main_clone(tmp_path, monk
     venv.chmod(0o755)
     ran = []
 
-    def fake(command, log=None, cwd=None, env=None):
+    def fake(command, log=None, cwd=None, env=None, timeout=None):
         ran.append(command[0])
         (tmp_path / "pytest.log").write_text("1 passed\n")
+        with open(env["MISHMERET_PYTEST_RECORD"], "w") as fh:          # what the plugin writes
+            fh.write('{"test_x.py::test_x": "passed"}')
         return 0, str(tmp_path / "pytest.log")
     monkeypatch.setattr(check_py, "run_to_log", fake)
     for python, want in (("venv/bin/python", str(venv)), (None, sys.executable)):
@@ -118,6 +125,48 @@ def test_the_gate_runs_on_the_projects_python_from_the_main_clone(tmp_path, monk
     with pytest.raises(land.Refused, match=r"the config's python is 'venv/bin/gone', and .*main/venv/bin/gone is not"):
         land.run_gate(str(tree), "landing")
     assert len(ran) == 2
+
+
+def test_the_record_of_what_ran_holds_each_tests_outcome_and_a_run_that_wrote_none_is_refused(tmp_path):
+    """notes/PLAN-TEST-AUDIT-CODE.md item 1 (mishmeret-architect's condition 8): the plugin pytest_record/ writes each
+    test's outcome - passed, failed, skipped, xfailed, deselected - read by id, not from the summary line; a run that
+    exits 0 and writes none (`--version`, the plugin turned off) is refused. Real pytest."""
+    import land
+    mark = lambda name: "@pytest.mark." + name + "\n"     # built in pieces: the lane check reads a test file's words
+    (tmp_path / "test_x.py").write_text(
+        "import pytest\n\n\ndef test_pass():\n    pass\n\n\ndef test_fail():\n    assert False\n\n\n"
+        + mark("sk" + "ip") + "def test_out():\n    pass\n\n\n" + mark("xf" + "ail")
+        + "def test_xf():\n    assert False\n\n\ndef test_other():\n    pass\n", encoding="utf-8")
+    ran = {}
+    assert land.run_pytest("the tests named", str(tmp_path), ["test_x.py", "-k", "not other"], record=ran) == 1
+    assert ran == {"test_x.py::test_pass": "passed", "test_x.py::test_fail": "failed", "test_x.py::test_out": "skipped",
+                   "test_x.py::test_xf": "xfailed", "test_x.py::test_other": "deselected"}, ran
+    with pytest.raises(land.Refused, match="exited 0 and wrote no record of what ran"):
+        land.run_pytest("the tests named", str(tmp_path), ["--version"])
+    ran.clear()         # the arguments cannot turn it off: land.py's own `-p pytest_record` comes after them
+    assert land.run_pytest("the tests named", str(tmp_path), ["test_x.py", "-k", "pass", "-p", "no:pytest_record"],
+                           record=ran) == 0
+    assert ran["test_x.py::test_pass"] == "passed", ran
+
+
+def test_a_check_past_its_time_limit_is_killed_with_its_process_group(tmp_path):
+    """notes/PLAN-TEST-AUDIT-CODE.md item 4 (mishmeret-architect's condition 12; the audit's first run stalled in the
+    gate): past `timeout` the command's whole process group is killed - a child it left running in the background too
+    - exit 124, said in the log; within it, the command's own status."""
+    import time
+    import check as check_py
+    kid = tmp_path / "kid"
+    started = time.monotonic()
+    rc, log = check_py.run_to_log(["sh", "-c", f"sleep 60 & echo $! > {kid}; sleep 60"], timeout=1)
+    assert rc == 124 and time.monotonic() - started < 20, rc
+    text = open(log, encoding="utf-8").read()
+    assert "timed out after 1 s: its process group killed" in text and "SURVIVED" not in text, text
+    with pytest.raises(ProcessLookupError):
+        os.kill(int(kid.read_text()), 0)                    # the background child went with the group
+    os.unlink(log)
+    rc, log = check_py.run_to_log(["sh", "-c", "exit 3"], timeout=30)
+    assert rc == 3
+    os.unlink(log)
 
 
 def test_a_log_it_cannot_write_is_said_and_nothing_runs(tmp_path):

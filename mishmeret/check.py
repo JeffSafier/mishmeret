@@ -11,20 +11,36 @@ signal's number, as a shell gives it; one that cannot be started, 127 (not found
 `run_to_log` is the one function that runs a command to a log, for this and for land.py's gate and `commit --tests`
 (mishmeret-architect's condition 2, notes/design/check-wrapper-2026-12-03.md)."""
 import collections
+import os
+import signal
 import subprocess
 import sys
 import tempfile
+import time
 
 USAGE = "usage: check.py [LOG] [-n N] -- COMMAND [ARG ...]"
 
 
-def run_to_log(command, log=None, cwd=None, env=None):
-    """Run `command` with its output and errors to the file `log` (a new temporary file when None): (status, path)."""
+def run_to_log(command, log=None, cwd=None, env=None, timeout=None):
+    """Run `command` with its output and errors to the file `log` (a new temporary file when None): (status, path).
+    `timeout` (seconds; notes/PLAN-TEST-AUDIT-CODE.md item 4, mishmeret-architect's condition 12): the command runs in
+    a process group of its own, killed whole on expiry - status 124, as timeout(1) gives - and a process left in it
+    after that is named in the log. Without one, the command stays in the caller's group, so a Ctrl-C reaches it."""
     out = open(log, "wb") if log else tempfile.NamedTemporaryFile(prefix="check-", suffix=".log", delete=False)
     with out:
         try:
-            rc = subprocess.call(command, cwd=cwd, env=env, stdout=out, stderr=subprocess.STDOUT,
-                                 stdin=subprocess.DEVNULL)
+            proc = subprocess.Popen(command, cwd=cwd, env=env, stdout=out, stderr=subprocess.STDOUT,
+                                    stdin=subprocess.DEVNULL, start_new_session=timeout is not None)
+            try:
+                rc = proc.wait(timeout=timeout)
+            except subprocess.TimeoutExpired:
+                rc = 124
+                out.write(f"\ncheck.py: timed out after {timeout} s: its process group killed\n".encode())
+                out.write(_kill_group(proc).encode())
+            except BaseException:       # a Ctrl-C: the child goes with it, as subprocess.call did
+                proc.kill()
+                proc.wait()
+                raise
         except FileNotFoundError as e:
             out.write(f"check.py: {e}\n".encode())
             rc = 127
@@ -32,6 +48,28 @@ def run_to_log(command, log=None, cwd=None, env=None):
             out.write(f"check.py: {e}\n".encode())
             rc = 126
     return (128 - rc if rc < 0 else rc), out.name
+
+
+def _kill_group(proc, grace=5):
+    """SIGTERM to `proc`'s process group, SIGKILL after `grace` seconds if it is still there; then a check that nothing
+    of the group is left (DO NOT MUTATE A TREE YOU ARE EDITING: a survivor would go on writing): what to log."""
+    try:
+        os.killpg(proc.pid, signal.SIGTERM)
+        try:
+            proc.wait(timeout=grace)
+        except subprocess.TimeoutExpired:
+            pass
+        os.killpg(proc.pid, signal.SIGKILL)
+    except ProcessLookupError:
+        pass
+    proc.wait()
+    for _ in range(20):         # the group's last members go a moment after its leader
+        try:
+            os.killpg(proc.pid, 0)
+        except ProcessLookupError:
+            return ""
+        time.sleep(0.1)
+    return f"check.py: a process of group {proc.pid} SURVIVED the kill: find it (ps -g {proc.pid}) before trusting the tree\n"
 
 
 def tail(log, n):

@@ -1,4 +1,15 @@
 [
- ["t1 item 1: exit 0 with no test passed let through", "            if not re.search(r\"\\b[1-9]\\d* passed\\b\", said_last[0]):", "            if False:"],
- ["t2 item 1: the summary not handed back", "        summary.append(lines[-1] if lines else \"\")", "        summary.append(\"1 passed\")"]
+ ["a1 item 2: --tests that passed no test let through", "            if \"passed\" not in ran.values():", "            if False:"],
+ ["a2 item 1: exit 0 with no record let through", "    if rc == 0 and not wrote:", "    if False:"],
+ ["a3 item 1: the plugin's folder not on the path", "               PYTHONPATH=os.pathsep.join(filter(None, (RECORD_DIR, base.get(\"PYTHONPATH\")))))", "               PYTHONPATH=base.get(\"PYTHONPATH\", \"\"))"],
+ ["a4 item 1: a deselected test not recorded", "        _seen[item.nodeid] = \"deselected\"", "        pass", "mishmeret/pytest_record/pytest_record.py"],
+ ["a5 item 1: an xfail recorded as a skip", "        outcome = \"xfailed\" if report.skipped else \"xpassed\"", "        outcome = report.outcome", "mishmeret/pytest_record/pytest_record.py"],
+ ["a6 item 1: a setup's skip not recorded", "    if report.when == \"call\" or outcome != \"passed\":", "    if report.when == \"call\":", "mishmeret/pytest_record/pytest_record.py"],
+ ["a7 item 3: a test passed on main and skipped here not read", "    lost = sorted(i for i in on_main if branch.get(i) in (\"skipped\", \"xfailed\", \"deselected\"))", "    lost = []"],
+ ["a8 item 3: the comparison let through", "    if n >= m and not lost:", "    if True:"],
+ ["a9 item 3: main's record not the one compared", "    n, m, lost = compared(on_main, on_branch)", "    n, m, lost = compared(on_branch, on_branch)"],
+ ["a10 item 3: the reviewer's words not asked", "    if not because:\n        raise Refused(f\"{why}", "    if False:\n        raise Refused(f\"{why}"],
+ ["a11 item 4: the command in the caller's group", "stdin=subprocess.DEVNULL, start_new_session=timeout is not None)", "stdin=subprocess.DEVNULL, start_new_session=False)", "mishmeret/check.py"],
+ ["a12 item 4: the leader alone killed", "                out.write(_kill_group(proc).encode())", "                proc.kill()", "mishmeret/check.py"],
+ ["a13 item 4: a timeout not said by its status", "                rc = 124\n", "                rc = 0\n", "mishmeret/check.py"]
 ]

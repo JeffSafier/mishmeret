@@ -45,8 +45,9 @@ A. THE GATE
    own, that folder alone put first on PYTHONPATH (V162 LOW 1: all of mishmeret/ there would shadow a project's own
    board, check, land), loaded by land.py with `-p pytest_record` for `--tests` and every gate. It writes each
    collected id's outcome (passed, failed, skipped, xfailed, xpassed, error) and each deselected id to the file
-   MISHMERET_PYTEST_RECORD names, at the session's end. No file means refused: `--version`, `--help`, a usage error,
-   `-p no:pytest_record`.
+   MISHMERET_PYTEST_RECORD names, at the session's end. No file at exit 0 means refused: `--version`, `--help`. FOUND
+   AT THE BUILD: a `-p no:pytest_record` in `--tests` or an ini's addopts does not turn it off - land.py's own `-p`
+   comes after them, and pytest holds the later one (tests/test_check.py pins it).
 2. `--tests` PASSES A TEST (finding 4): at least one id passed, read from the record. BUILT AHEAD at 70871f1 on
    pytest's summary line (condition 16's docstrings with it); rebuilt on the record, its tests kept.
 3. THE GATE COMPARES WITH MAIN (finding 3; conditions 9-11), by id, no tolerance, no `-o addopts=`. Refused unless
@@ -61,8 +62,14 @@ A. THE GATE
    which a single sample does not separate. Condition 10's record is dropped for this; the architect is told.
 4. THE TIME LIMIT (condition 12): check.run_to_log gains `timeout`. The command runs in its own process group; on
    expiry the group is killed and survivors are checked. The gate's value is the config's `land.gate_timeout`, with
-   a default of 1,800 s: about 7 times this suite here (V162 NOTE 3). The first project's gate time is read from its
-   records at the build, and the default is set above it. R50's run for the two new keys is due at the build.
+   a default of 1,800 s: about 7 times this suite here (V162 NOTE 3). READ AT THE BUILD: the first project's green
+   landing gates in its Claude Code transcripts, 2,113 distinct durations - median 204 s, 95th percentile 300 s, the
+   longest 1,099 s, 3 over 600 s - so 1,800 s is above every one. R50's run for the new key is due at the build.
+
+A BUILT on builder-audit-fixes (items 1-4): mishmeret/pytest_record/, land.py's run_pytest, compared() and
+_gate_beside_main, check.run_to_log's timeout, config's `land.gate_timeout`; tests in tests/test_check.py and
+tests/test_guard.py (test_land_compares_the_gate_with_mains_test_by_test: the swap and the audit's skip-all conftest,
+real pytest); mutations a1-a13 (notes/test-audit/mutations.json), each RED.
 
 B. WHO MOVES MAIN, AND ON WHOSE WORD
 5. THE TOKEN (finding 1; conditions 1-4). land.py sets MISHMERET_LANDING=<the head> on its one merge's git process

@@ -1,0 +1,36 @@
+"""ONE RECORD OF WHAT RAN (notes/PLAN-TEST-AUDIT-CODE.md item 1; mishmeret-architect's condition 8): a pytest plugin
+land.py loads with `-p pytest_record`, this folder alone on PYTHONPATH (V162 LOW 1: all of mishmeret/ there would
+shadow a project's own board, check, land). At the session's end it writes {test id: outcome} - passed, failed,
+skipped, xfailed, xpassed, error or deselected - as JSON to the file MISHMERET_PYTEST_RECORD names. pytest's summary
+line is a display; junitxml leaves a deselected test out. A run that never reaches the session's end (`--version`,
+`--help`, a usage error) writes nothing, and land.py refuses that. A `-p no:pytest_record` in the arguments or an
+ini's addopts does not turn it off: land.py's own `-p pytest_record` comes after them, and the later one holds.
+It runs inside the process that runs the tests, so a conftest can rewrite what it is told (V162 NOTE 1): the lane
+check's diff and the verifier's read catch that, not this."""
+import json
+import os
+
+_seen = {}
+
+
+def pytest_deselected(items):
+    for item in items:
+        _seen[item.nodeid] = "deselected"
+
+
+def pytest_runtest_logreport(report):
+    if hasattr(report, "wasxfail"):
+        outcome = "xfailed" if report.skipped else "xpassed"
+    elif report.when != "call" and report.failed:
+        outcome = "error"
+    else:
+        outcome = report.outcome
+    if report.when == "call" or outcome != "passed":        # a setup's skip or error; a teardown's error after a pass
+        _seen[report.nodeid] = outcome
+
+
+def pytest_sessionfinish(session):
+    path = os.environ.get("MISHMERET_PYTEST_RECORD")
+    if path:
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(_seen, fh)

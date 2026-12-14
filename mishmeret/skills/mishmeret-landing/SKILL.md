@@ -14,15 +14,18 @@ and refuses a `git commit` in the project's repository, and a landing `git merge
 **The steps:**
 1. COMMIT, in your worktree: `land.py commit ROLE notes|code -F MESSAGE NAME...`. Name every file; the index must be
    empty first. `notes` is for documents only (the lane check's `--doc-only`); `code` runs the tests the change
-   touches (`--tests`), or `none` where no test can, said in the message. In the main tree (the config's `operator`
+   touches (`--tests`, pytest's own arguments; at least one test must pass), or `none` where no test can, said in
+   the message. In the main tree (the config's `operator`
    alone) a code commit runs the landing gate under the hold; if its release fails, `MAIN IS STILL HELD` is said and
    the commit is not made: run `board.py release --role ROLE`, then commit again.
 2. OUTSIDE YOUR LANE: only on the reviewer's words, given with `--because "<their words>"`, which the commit message
    then carries. The lane check reports the paths, and refuses them without it.
 3. LAND, from your worktree, your branch checked out: `land.py land ROLE notes|code`. The role named in the config's
    `land.planned` names its plan with `--plan`. The script takes the hold, rebases as a step of its own, checks the
-   range's lanes, runs the gate, merges with `--ff-only`, then runs the gate again on a frozen copy of the main tree,
-   and releases the hold. A release that fails is said, `MAIN IS STILL HELD`, and land.py exits non-zero though the
+   range's lanes, runs the gate with main's beside it (code), merges with `--ff-only`, then runs the gate again on a
+   frozen copy of the main tree, and releases the hold. A branch that passes fewer tests than main, or skips, xfails
+   or deselects one that passed there, is refused unless `--because` carries the reviewer's words. A release that
+   fails is said, `MAIN IS STILL HELD`, and land.py exits non-zero though the
    branch is LANDED: do not land it again - run `board.py release --role ROLE`.
 4. A STOPPED REBASE: resolve, then `land.py check-conflict FILE...` before `git add` and `git rebase --continue`, each a
    command of its own; then land again.
@@ -36,7 +39,8 @@ and refuses a `git commit` in the project's repository, and a landing `git merge
   holds is waited for. A hold you took by hand before land.py stays yours: land.py neither takes it again nor
   releases it - release it yourself when done.
 - The gate runs pytest under the config's `python` (from the main clone) where it names one, else under the Python
-  that started land.py.
+  that started land.py, with Mishmeret's plugin `pytest_record` recording each test's outcome, and is killed after
+  the config's `land.gate_timeout` seconds (1,800 when absent).
 - A landing goes to the config's `land.verifier` first; its findings are fixed in one round.
 - A landing is a moment of the role's corner (`board.py status`): land.py shows the corner when it was set before the
   landing began - set it again then.

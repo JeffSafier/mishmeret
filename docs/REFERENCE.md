@@ -111,6 +111,7 @@ has the Board or the sessions part.
 | `verifier` | The role a round goes back to |
 | `lane_check` | The project's lane check: a script run with ROLE, `--doc-only`, `--range`, `--because` and `--plan`, read by its exit status |
 | `gate_sets`, `gate_env`, `hand_run` | The gate's test sets, each set's environment, and the test files no gate runs, each with why |
+| `gate_timeout` (optional) | Seconds before a gate's or `--tests`' pytest is killed with its process group (exit 124); 1,800 when absent |
 | `ledger` (optional) | The live rulings file |
 | `server` (optional) | What a review server loads |
 
@@ -248,8 +249,12 @@ check's own status in one step, through the project's shim:
 It runs the command with its output and errors to LOG (a new temporary file when none is named), prints LOG's last N
 lines (20), `rc=<its status>` and LOG's path, and exits with that status. No shell runs the command: a pipeline or a
 redirect is `-- bash -c '...'`. A signal reads 128 + its number; a program not found 127, one the OS cannot start 126.
-`land.py`'s gate and `commit --tests` run pytest through the same function. A LOG that cannot be written is said,
-nothing runs, exit 2. The guard reads `check.py ... -- <check>` as that check, and its piped-check and check-status
+`land.py`'s gate and `commit --tests` run pytest through the same function, with a time limit (`land.gate_timeout`)
+and a plugin of Mishmeret's own (`mishmeret/pytest_record/`) that records each test's outcome. `--tests` must pass a
+test in that record; a run that writes none is refused (`--version`, `--help`). A code landing runs main's gate beside
+the branch's, in parallel on a clone of main's tip, and refuses a branch that passes fewer tests than main or skips,
+xfails or deselects one that passed there, unless `--because` carries the reviewer's words. A LOG that cannot be
+written is said, nothing runs, exit 2. The guard reads `check.py ... -- <check>` as that check, and its piped-check and check-status
 refusals print the refused command up to the check as written (a `cd`, a variable), then the check as the wrapper's
 line - naming the project's shim where it has one, else the `check.py` beside the guard itself. Where that line would
 not parse (`bash -n`: the check inside a `for`, an `if` or a `( )`), the refusal names the check alone as the wrapper's

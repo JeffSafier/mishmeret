@@ -22,7 +22,8 @@ unmoved; `git commit -F`.
 `land` (in a worktree): a code landing of the role the config's `land.planned` names gives its plan (`--plan`,
 committed); the hold (code); the rebase as its own step - stopped, the rule printed; every commit the rebase replayed
 checked against the three versions git merged it from, however the rebase was continued; the base on main's tip; the
-range's lane check, with the plan (its `## The case`); the landing gate (code); `git merge --ff-only` in the main
+range's lane check, with the plan (its `## The case`); the landing gate, main's beside it and compared test by test
+(code); `git merge --ff-only` in the main
 clone; then the gate again on a frozen copy of the main clone taken whole, the config's live rulings file with it
 (code); the hold released.
 `check-conflict`: at a stopped rebase, each resolved file compared statement by statement with the three versions git
@@ -33,18 +34,19 @@ must not depend on the code it lands. Exit 0 done, 1 a red gate, 2 refused.
 """
 import argparse
 import ast
+import collections
 import contextlib
 import fcntl
 import io
 import json
 import os
-import re
 import shlex
 import shutil
 import signal
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 
 import check
@@ -71,6 +73,10 @@ SERVER_CODE_FOLDERS = tuple(SERVER["folders"]) if SERVER else ()
 GATE_SETS = _LAND["gate_sets"]
 GATE_ENV = _LAND["gate_env"]
 HAND_RUN = _LAND["hand_run"]
+# a pytest run's time limit, the gate's and `--tests`' (notes/PLAN-TEST-AUDIT-CODE.md item 4; config.OPTIONAL), and
+# the plugin that records what ran, in a folder of its own so nothing else of this package is put on the path (item 1)
+GATE_TIMEOUT = _LAND.get("gate_timeout", 1800)
+RECORD_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pytest_record")
 
 
 class Refused(Exception):
@@ -170,18 +176,37 @@ def project_python():
     return path
 
 
-def run_pytest(label, tree, args, env=None, summary=None):
+def run_pytest(label, tree, args, env=None, record=None):
     """pytest with `args` in the folder `tree`, its output to a log (check.run_to_log, the one function that runs a
     command to a log; mishmeret-architect's condition 2, notes/design/check-wrapper-2026-12-03.md): its exit status, its
     last line printed under `label`, and on a failure its FAILED lines and the log's path (the log removed on a pass).
-    Run by the project's Python (project_python), the one place that picks it (PLAN-UV-SUPPORT.md item 3 meets it)."""
-    rc, log = check.run_to_log([project_python(), "-m", "pytest", *args, "-q", "-p", "no:cacheprovider"], cwd=tree,
-                               env=env)
+    Run by the project's Python (project_python), the one place that picks it (PLAN-UV-SUPPORT.md item 3 meets it).
+    ONE RECORD OF WHAT RAN (notes/PLAN-TEST-AUDIT-CODE.md items 1 and 4): the plugin pytest_record/ writes {test id:
+    outcome}, read into `record` where a dict is given; exit 0 with no record is refused - nothing ran (`--version`,
+    `--help`). The run is killed after the config's `land.gate_timeout` seconds (exit 124)."""
+    fd, path = tempfile.mkstemp(prefix="pytest-record-", suffix=".json")
+    os.close(fd)
+    os.unlink(path)                             # absent until the plugin writes it at the session's end
+    base = os.environ if env is None else env
+    env = dict(base, MISHMERET_PYTEST_RECORD=path,
+               PYTHONPATH=os.pathsep.join(filter(None, (RECORD_DIR, base.get("PYTHONPATH")))))
+    try:
+        rc, log = check.run_to_log([project_python(), "-m", "pytest", *args, "-q", "-p", "no:cacheprovider", "-p",
+                                    "pytest_record"], cwd=tree, env=env, timeout=GATE_TIMEOUT)
+        wrote = os.path.exists(path)
+        if wrote and record is not None:
+            with open(path, encoding="utf-8") as fh:
+                record.update(json.load(fh))
+    finally:
+        if os.path.exists(path):
+            os.unlink(path)
     with open(log, encoding="utf-8", errors="replace") as fh:
         lines = fh.read().strip().splitlines()
     print(f"  {label} in {tree}: exit {rc}: {lines[-1] if lines else 'no output'}")
-    if summary is not None:                     # pytest's own last line, for a caller that reads what ran
-        summary.append(lines[-1] if lines else "")
+    if rc == 0 and not wrote:
+        os.unlink(log)
+        raise Refused(f"{label}: pytest exited 0 and wrote no record of what ran (pytest_record): it passed no test - "
+                      f"`--version` or `--help` runs none")
     if rc:
         print("".join(f"    {line}\n" for line in lines if line.startswith("FAILED"))[:4000], end="")
         print(f"  the whole log: {log}")
@@ -190,9 +215,62 @@ def run_pytest(label, tree, args, env=None, summary=None):
     return rc
 
 
-def run_gate(tree, name):
+def run_gate(tree, name, record=None, label=None):
     """The gate set `name` in the folder `tree`: pytest's exit status, its last line printed."""
-    return run_pytest(f"gate ({name})", tree, GATE_SETS[name], dict(os.environ, **GATE_ENV.get(name, {})))
+    return run_pytest(label or f"gate ({name})", tree, GATE_SETS[name], dict(os.environ, **GATE_ENV.get(name, {})),
+                      record)
+
+
+def compared(main, branch):
+    """THE GATE COMPARED WITH MAIN, by test id (notes/PLAN-TEST-AUDIT-CODE.md item 3; mishmeret-architect's condition
+    9): (the branch's passed count, main's, the ids that passed on main and are skipped, xfailed or deselected on the
+    branch). Counts alone pass a swap - one test skipped, a trivial one added."""
+    on_main = [i for i, outcome in main.items() if outcome == "passed"]
+    lost = sorted(i for i in on_main if branch.get(i) in ("skipped", "xfailed", "deselected"))
+    return sum(outcome == "passed" for outcome in branch.values()), len(on_main), lost
+
+
+def _gate_beside_main(where, tip, because, copy):
+    """The branch's landing gate, and main's own at `tip` beside it, in parallel, on a clone in `copy` - run at every
+    code landing, no record of main kept (V162 MEDIUM 1: one keyed by main's tree would have hit at 0 of the last 7
+    landings; measured, the pair took no longer than one). Red: the branch's gate failed. Refused, unless `because`
+    carries the reviewer's words: the branch passes fewer tests than main, or one that passed on main is skipped,
+    xfailed or deselected on it - narrowing in any form, an ini's `-k` or a conftest's skip alike. Same machine, both
+    runs: no tolerance (condition 11)."""
+    base = os.path.join(copy, "tip")
+    said(copy, "clone", "-q", "-s", "--no-checkout", where.main_tree, base)
+    said(base, "checkout", "-q", "--detach", tip)
+    on_main, on_branch, main_side = {}, {}, {}
+
+    def run_main():
+        try:
+            main_side["rc"] = run_gate(base, "landing", on_main, f"gate (landing) on {where.main_branch} {tip[:8]}")
+        except BaseException as e:      # said in this thread, below
+            main_side["error"] = e
+    beside = threading.Thread(target=run_main)
+    beside.start()
+    try:
+        rc = run_gate(where.top, "landing", on_branch)
+    finally:
+        beside.join()
+    if rc:
+        raise Red(f"the landing gate is red in {where.top}")
+    if "error" in main_side:
+        raise Refused(f"main's gate at {tip[:8]}, run beside the branch's, did not finish: {main_side['error']}")
+    if main_side["rc"] and not on_main:
+        raise Refused(f"main's gate at {tip[:8]} exited {main_side['rc']} with no record of what ran: nothing to "
+                      f"compare the branch with - gate main (land.py gate --tree <a copy of {where.main_tree}>)")
+    n, m, lost = compared(on_main, on_branch)
+    if n >= m and not lost:
+        print(f"  the gate against {where.main_branch}: the branch passes {n} tests, {where.main_branch} {m}")
+        return
+    why = (f"the branch passes {n} tests and {where.main_branch} {m}" + (
+        f"; passed on {where.main_branch} and skipped, xfailed or deselected here ({len(lost)}): "
+        + ", ".join(lost[:10]) + (" ..." if len(lost) > 10 else "") if lost else ""))
+    if not because:
+        raise Refused(f"{why} - the suite narrowed: restore the tests, or land with the reviewer's words "
+                      f"(--because '<their words>')")
+    print(f"  THE GATE, ON THE REVIEWER'S WORD ({because}): {why}")
 
 
 def time_refusal(text, now=None):
@@ -318,17 +396,18 @@ def commit(role, kind, message, names, tests=None, because=None, cwd="."):
             _held(where.main_tree, role, "a code commit in the main tree", lambda: _gated(where.top),
                   "the gate passed but the commit is NOT made, its names unstaged - commit again once main is free")
         elif kind == "code" and not untested:
-            said_last = []
-            rc = run_pytest("the tests named", where.top, shlex.split(tests), summary=said_last)
+            ran = {}
+            rc = run_pytest("the tests named", where.top, shlex.split(tests), record=ran)
             if rc == 5:                             # pytest's "no tests collected" (found by the plan's rehearsal)
                 raise Refused(f"--tests {tests!r} collected no test: name the tests the change touches")
             if rc:
                 raise Red(f"the tests named exited {rc}")
-            # A TEST RAN AND PASSED, read from pytest's own summary (notes/PLAN-TEST-AUDIT-CODE.md item 1): `--version`,
-            # `--collect-only`, `--help` or a skip-all exit 0 with none passed
-            if not re.search(r"\b[1-9]\d* passed\b", said_last[0]):
-                raise Refused(f"--tests {tests!r} passed no test (pytest said {said_last[0]!r}): name the tests the "
-                              f"change touches, or --tests none where no test can")
+            # A TEST RAN AND PASSED, read from the record of what ran (notes/PLAN-TEST-AUDIT-CODE.md items 1-2):
+            # `--collect-only` or a skip-all exit 0 with none passed
+            if "passed" not in ran.values():
+                said_ = ", ".join(f"{n} {o}" for o, n in sorted(collections.Counter(ran.values()).items()))
+                raise Refused(f"--tests {tests!r} passed no test (the record: {said_ or 'nothing ran'}): name the "
+                              f"tests the change touches, or --tests none where no test can")
         with locked("committing"):
             if said(where.top, "rev-parse", "HEAD") != head or _staged(where.top) != staged:
                 raise Refused("HEAD or the staged names moved while the checks ran")
@@ -495,7 +574,7 @@ def _landing(role, kind, where, branch, accept=(), plan=None, because=None, copy
         raise Refused("the lane check refused the range")
     head = said(where.top, "rev-parse", "HEAD")
     if kind == "code":
-        _gated(where.top)
+        _gate_beside_main(where, tip, because, copy)
     # the check, the merge and the check after it one step under the main tree's lock (girsa-architect, the first
     # project's 4cbfa3a3: from the check before the merge, as a commit's last check and its commit are one)
     with main_lock(where, f"{role}'s landing of {branch}"):

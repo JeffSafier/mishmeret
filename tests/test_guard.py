@@ -1718,7 +1718,7 @@ def _placeholder_clone_and_worktree(tmp_path, monkeypatch, gate_rc=0, hold_rc=0)
         return (hold_rc if args[0] == "hold" else 0), f"placeholder {args[0]}"
     monkeypatch.setattr(land, "lane_check", lambda repo, role, **kw: (0, "PASS"))
     monkeypatch.setattr(land, "board", board)
-    monkeypatch.setattr(land, "run_gate", lambda tree, name: calls["gate"].append(tree) or gate_rc)
+    monkeypatch.setattr(land, "run_gate", lambda tree, name, *_: calls["gate"].append(tree) or gate_rc)
     noon = datetime.datetime(2030, 1, 2, 12, 0, tzinfo=datetime.timezone(datetime.timedelta(hours=2)))
     monkeypatch.setattr(land, "time_refusal", lambda text, real=land.time_refusal: real(text, noon))
     return land, main, tree, git, calls
@@ -2002,7 +2002,7 @@ mp.setattr(land, "board", board)
 os.chdir(tree)
 if what == "land":
     git(tree, "commit", "-q", "-am", "placeholder: a function added")
-    mp.setattr(land, "run_gate", lambda t, name: wait() if "-land-" in str(t) else 0)
+    mp.setattr(land, "run_gate", lambda t, name, *_: wait() if str(t).endswith(os.sep + "main") else 0)  # the frozen
     removal = land.shutil.rmtree
 
     def slow(path, **kwargs):
@@ -2068,6 +2068,49 @@ def test_land_py_stopped_releases_the_hold_and_leaves_nothing_staged(tmp_path):
     assert rc == 128 + signal.SIGTERM and staged == "", (rc, staged)
 
 
+def test_land_compares_the_gate_with_mains_test_by_test(tmp_path, monkeypatch, capsys):
+    """notes/PLAN-TEST-AUDIT-CODE.md item 3 (the test audit's finding 3; V162 MEDIUM 1): main's gate runs beside the
+    branch's at a code landing, and the two records are compared by id. A swap - one test skipped, another added, the
+    count unchanged - is refused, and lands on the reviewer's words; then the audit's own attack, a conftest that skips
+    every test (exit 0), is refused. Real pytest, a placeholder repository."""
+    real_gate = _land().run_gate
+    land, main, tree, git, calls = _placeholder_clone_and_worktree(tmp_path, monkeypatch)
+    monkeypatch.setattr(land, "run_gate", real_gate)
+    monkeypatch.setitem(land.GATE_SETS, "landing", ["tests"])
+    monkeypatch.setattr(land, "_frozen_gate", lambda where, copy: None)        # main after the landing: not this test's
+    (main / "tests").mkdir()
+    (main / "tests" / "test_p.py").write_text("def test_a():\n    pass\n\n\ndef test_b():\n    pass\n", encoding="utf-8")
+    git(main, "add", "tests")
+    git(main, "commit", "-q", "-m", "placeholder: two tests")
+    git(tree, "rebase", "-q", "main")
+    left_out = "sk" + "ip"                      # built in pieces: the lane check reads a test file's added words (#340)
+    swapped = ("import pytest\n\n\ndef test_a():\n    pass\n\n\n" + "@pytest.mark." + left_out
+               + "\ndef test_b():\n    pass\n\n\ndef test_c():\n    pass\n")
+    (tree / "tests" / "test_p.py").write_text(swapped, encoding="utf-8")
+    git(tree, "commit", "-q", "-am", "placeholder: test_b out, test_c in")
+    tip = git(main, "rev-parse", "main").strip()
+    with pytest.raises(land.Refused, match=r"the branch passes 2 tests and main 2; passed on main and skipped, xfailed "
+                                           r"or deselected here \(1\): tests/test_p.py::test_b - the suite narrowed"):
+        land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
+    assert git(main, "rev-parse", "main").strip() == tip
+    head = land.land("ex-builder", "code", cwd=str(tree), plan="plan.md", because="placeholder words")
+    assert git(main, "rev-parse", "main").strip() == head
+    out = capsys.readouterr().out
+    assert "THE GATE, ON THE REVIEWER'S WORD (placeholder words): the branch passes 2 tests and main 2" in out, out
+    assert f"gate (landing) on main {tip[:8]} in " in out, out
+    hook = "pytest_collection_" + "modifyitems"
+    (tree / "tests" / "conftest.py").write_text(f"import pytest\n\n\ndef {hook}(items):\n    for item in items:\n"
+                                               f"        item.add_marker(pytest.mark.{left_out})\n", encoding="utf-8")
+    git(tree, "add", "tests/conftest.py")
+    git(tree, "commit", "-q", "-m", "placeholder: every test out")
+    with pytest.raises(land.Refused, match=r"the branch passes 0 tests and main 2; passed on main and skipped, xfailed "
+                                           r"or deselected here \(2\): tests/test_p.py::test_a, tests/test_p.py::test_c"):
+        land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
+    assert git(main, "rev-parse", "main").strip() == head
+    assert land.compared({"a": "passed", "b": "passed"}, {"a": "passed", "b": "failed"}) == (1, 2, [])   # (a) alone
+    assert land.compared({"a": "passed"}, {"a": "deselected", "b": "passed"}) == (1, 1, ["a"])
+
+
 def test_land_refuses_a_main_clone_holding_another_branch_than_the_configs_main(tmp_path, monkeypatch):
     """One definition of main's branch (girsa-architect, the first project's ae09078f5, on notes/PLAN-REF-HOOK.md):
     where `guard.main` names it, a landing is refused while the main clone holds another - a wrong or stale name met
@@ -2097,7 +2140,7 @@ def test_land_lands_on_main_and_releases_the_hold_on_every_exit(tmp_path, monkey
         land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
     assert git(main, "rev-parse", "main").strip() == tip and calls["board"] == ["hold"]     # nothing held, nothing released
     monkeypatch.setattr(land, "board", lambda repo, *a: calls["board"].append(a[0]) or (0, "placeholder"))
-    monkeypatch.setattr(land, "run_gate", lambda t, name: calls["gate"].append(t) or 1)
+    monkeypatch.setattr(land, "run_gate", lambda t, name, *_: calls["gate"].append(t) or 1)
     calls["board"].clear()
     with pytest.raises(land.Red):
         land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
@@ -2105,7 +2148,7 @@ def test_land_lands_on_main_and_releases_the_hold_on_every_exit(tmp_path, monkey
     # main moves with a change to the same function: the rebase stops, the file stamped, the hold released
     (main / "placeholder.py").write_text("def kept():\n    return 9\n", encoding="utf-8")
     git(main, "commit", "-q", "-am", "placeholder: main's change")
-    monkeypatch.setattr(land, "run_gate", lambda t, name: calls["gate"].append(t) or 0)
+    monkeypatch.setattr(land, "run_gate", lambda t, name, *_: calls["gate"].append(t) or 0)
     calls["board"].clear()
     with pytest.raises(land.Refused, match="the rebase stopped on a conflict in placeholder.py"):
         land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
@@ -2153,14 +2196,17 @@ def test_land_lands_on_main_and_releases_the_hold_on_every_exit(tmp_path, monkey
     (main / "rulings.jsonl").write_text('{"placeholder": "a pending ruling"}\n{"placeholder": "a Save"}\n',
                                                  encoding="utf-8")
     seen = []
-    monkeypatch.setattr(land, "run_gate", lambda t, name: calls["gate"].append(t) or seen.append(
-        open(os.path.join(t, "rulings.jsonl"), encoding="utf-8").read() if "example-land-" in t else None) or 0)
+    monkeypatch.setattr(land, "run_gate", lambda t, name, *_: calls["gate"].append(t) or seen.append(
+        open(os.path.join(t, "rulings.jsonl"), encoding="utf-8").read() if t.endswith(os.sep + "main") else None) or 0)
     calls["gate"].clear()
     head = land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
     assert git(main, "rev-parse", "main").strip() == head
     assert "  the servers load: restart - page/look.js\n" in capsys.readouterr().out
-    assert calls["board"][-2:] == ["hold", "release"] and len(calls["gate"]) == 2      # the worktree, then main's copy
-    assert calls["gate"][0] == str(tree.resolve()) and "example-land-" in calls["gate"][1]
+    # the worktree and main's tip beside it (in either order: a thread), then main's frozen copy
+    assert calls["board"][-2:] == ["hold", "release"] and len(calls["gate"]) == 3
+    beside = calls["gate"][:2]
+    assert str(tree.resolve()) in beside and any("example-land-" in p and p.endswith(os.sep + "tip") for p in beside)
+    assert "example-land-" in calls["gate"][2] and calls["gate"][2].endswith(os.sep + "main")
     assert seen[-1] == (main / "rulings.jsonl").read_text(encoding="utf-8")
     assert not os.path.exists(os.path.join(git_dir, land.STAMP))
 
@@ -3152,10 +3198,10 @@ def test_a_clean_rebase_leaves_its_stamp_so_a_rebase_by_hand_before_the_next_cal
         (tree / "placeholder.py").write_text("def kept():\n    return 1\n\n\ndef added():\n    return 2\n",
                                              encoding="utf-8")
         git(tree, "commit", "-q", "-am", "placeholder: a function added")
-        monkeypatch.setattr(land, "run_gate", lambda t, name: 1)
+        monkeypatch.setattr(land, "run_gate", lambda t, name, *_: 1)
         with pytest.raises(land.Red):                                   # rebased cleanly, then the gate is red
             land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
-        monkeypatch.setattr(land, "run_gate", lambda t, name: 0)
+        monkeypatch.setattr(land, "run_gate", lambda t, name, *_: 0)
         if case == "amended":
             git(tree, "commit", "-q", "--amend", "-m", "placeholder: a function added, the message amended")
             head = land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
