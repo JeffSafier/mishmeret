@@ -3792,7 +3792,8 @@ def test_a_quoted_word_among_a_wrappers_words_hides_nothing(monkeypatch):
             f'no"hup" {P}',
             # item 3a: env's split string (LOW 1)
             f"env -S '{P}'", f'env -S"{P}"', f'env --split-string="{P}"', f"env -u X -S '{P}'", f"env -C /tmp -S '{P}'",
-            f"env -iS '{P}'", f'env "--split-string={P}"', f'env "-S{P}"', "env -S git\\ push\\ origin\\ main"],
+            f"env -iS '{P}'", f'env "--split-string={P}"', f'env "-S{P}"', "env -S git\\ push\\ origin\\ main",
+            f'"env" -S "{P}"'],     # #517 HIGH 1: a quoted wrapper at a statement's start
         "tmux-live": ['env "X=1" tmux kill-server', 'env "X=1" "tmux" kill-server', 'tm"ux" kill-server'],
         "tmux-kill": ['env "X=1" pkill tmux', "pk''ill tmux"],
         "main-tree": [  # V MEDIUM 1, its NIT 1: an option given back whole; item 3b, a wrapper's folder (MEDIUM 3, LOW 1)
@@ -3801,7 +3802,11 @@ def test_a_quoted_word_among_a_wrappers_words_hides_nothing(monkeypatch):
             "env -C /work/book git reset --hard", 'env "-C" /work/book git reset --hard', "env --chdir=/work/book git reset --hard",
             'env "--chdir=/work/book" git reset --hard', "sudo -D /work/book git reset --hard",
             "sudo --chdir=/work/book git reset --hard", "nice -n 5 env -C /work/book git reset --hard",
-            "nohup sudo -u me -D /work/book git reset --hard"],
+            "nohup sudo -u me -D /work/book git reset --hard",
+            # #517 HIGH 1: a quoted wrapper at a statement's start
+            '"env" -C "/work/book" git reset --hard', "'env' -C \"/work/book\" git reset --hard",
+            '"sudo" -D "/work/book" git reset --hard', '"/usr/bin/env" -C "/work/book" git reset --hard',
+            'nohup "env" -C "/work/book" git reset --hard', '"env" -C /work/book "git" reset --hard'],
         "worktree-copy": ['env "X=1" cp -R /work/book-builder /tmp/c'],
         "land-role": [  # item 4a (#453 MEDIUM 1, NOTE 1; V179 NOTE 1)
             f"P={bp}; python3 $P send --role ex-verifier --to ex-builder --text x",
@@ -3817,12 +3822,26 @@ def test_a_quoted_word_among_a_wrappers_words_hides_nothing(monkeypatch):
             'export A "MISHMERET_ROLE=x"', 'declare -x A "MISHMERET_ROLE=x"', '( env "MISHMERET_ROLE=x" python3 x.py )',
             '{ env "MISHMERET_ROLE=x" python3 x.py; }', '! env "MISHMERET_ROLE=x" python3 x.py',
             'for i in 1; do env "MISHMERET_ROLE=x" python3 x.py; done', 'env \\\n "MISHMERET_ROLE=x" python3 x.py',
-            'env -P /usr/bin "MISHMERET_ROLE=x" python3 x.py', "env $'CLAUDE_CODE_AGENT=x' python3 x.py"],
+            'env -P /usr/bin "MISHMERET_ROLE=x" python3 x.py', "env $'CLAUDE_CODE_AGENT=x' python3 x.py",
+            # #517 HIGH 1: a quoted wrapper at a statement's start, or after another wrapper
+            '"env" "MISHMERET_ROLE=ex-operator" python3 x.py', '"env" "MISHMERET_LANDING=1" python3 x.py',
+            "\"env\" 'CLAUDE_CODE_AGENT=x' python3 x.py", "'env' \"MISHMERET_ROLE=x\" python3 x.py",
+            'nohup "env" "MISHMERET_ROLE=x" python3 x.py'],
         "land-board": [  # item 6, condition 1
             f"MISHMERET_BOARD_DIR=/tmp/s python3 {lp} land ex-builder code",
             f"export MISHMERET_BOARD_DIR=/tmp/s; python3 {lp} land ex-builder code",
             f'env "MISHMERET_BOARD_DIR=/tmp/s" python3 {lp} commit ex-builder code -F m x.py',
-            f"MISHMERET_PYTHON=/tmp/py python3 {lp} land ex-builder code"],
+            f"MISHMERET_PYTHON=/tmp/py python3 {lp} land ex-builder code",
+            f'"env" "MISHMERET_BOARD_DIR=/tmp/s" python3 {lp} land ex-builder code',     # #517 HIGH 1
+            # #517 MEDIUM 1: the variable and the call in one command, judged together
+            f"MISHMERET_BOARD_DIR=/tmp/s bash -c 'python3 {lp} land ex-builder code'",
+            f'MISHMERET_BOARD_DIR=/tmp/s sh -c "python3 {lp} land ex-builder code"',
+            f"MISHMERET_BOARD_DIR=/tmp/s eval 'python3 {lp} land ex-builder code'",
+            f"export MISHMERET_BOARD_DIR=/tmp/s; bash -c 'python3 {lp} land ex-builder code'",
+            f"cd /tmp && MISHMERET_BOARD_DIR=/tmp/s env -C {wt} python3 {lp} land ex-builder code",
+            f"cd /tmp && env -C {wt} MISHMERET_BOARD_DIR=/tmp/s python3 {lp} land ex-builder code",
+            # #517 MEDIUM 2: another config file
+            f"MISHMERET_CONFIG=/tmp/c.json python3 {lp} land ex-builder code"],
     }
     monkeypatch.setenv("PLACEHOLDER_MAIN", "/work/book")
     for tag, cmds in rows.items():
@@ -3838,7 +3857,11 @@ def test_a_quoted_word_among_a_wrappers_words_hides_nothing(monkeypatch):
                  # a copy keeps land.py's Board variable; land.py's own role and Board
                  f"cd /tmp/copy && MISHMERET_BOARD_DIR=/tmp/s python3 {lp} land ex-builder code",
                  f"python3 {lp} land ex-builder code", f'python3 {bp} "send" --role ex-builder --to ex-verifier --text x',
-                 f"grep -n '{bp}' notes.md", f"echo {bp} send"):
+                 f"grep -n '{bp}' notes.md", f"echo {bp} send",
+                 # #517: a quoted wrapper's fine forms; the tree's own config named; a gate on another Board
+                 '"env" -C "/work/book" git status', f'"nohup" python3 {lp} land "ex-builder" code',
+                 f"MISHMERET_CONFIG=$PWD/.claude/mishmeret.json python3 {lp} commit ex-builder code -F m x.py",
+                 f"MISHMERET_BOARD_DIR=/tmp/s python3 {lp} gate"):
         assert no(fine) is None, (fine, no(fine))
     # item 1's cost (condition 4): a quoted assignment where the shell runs a command of that name, refused
     assert no(f'"X=1" {P}') and no(f'X=1 "Y=2" {P}')

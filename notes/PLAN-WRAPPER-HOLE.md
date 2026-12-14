@@ -161,6 +161,33 @@ MEASURED:
   board.py's path in a variable (`B=".claude/board/board.py"; python3 $B ask`, `P="python3 <board.py>"; $P ask`) -
   item 4a reads that path, and Q2 keeps that kind refused. Not run: the fixed-role passes (builder, operator).
 
+## The round (mishmeret-verifier's #517: NOT YET at 31f9b3d)
+
+FIXED:
+- HIGH 1, a quoted wrapper at a statement's start: the give-back blanks a word's quotes, LEAD's last `\s*` stepped over
+  the opening one, and shlex read from there with the closing one open. `_segments` (the word reader, now one split
+  that `_statements`, `_wrapped`, `_sets` and `_calls` share) and `_leads` step back over a blanked quote or backslash.
+  And `nohup "env" "MISHMERET_ROLE=x"` (let through on main as well): `_sets` reads env's assignments where PREFIX finds
+  env, after another wrapper too (`_leads`).
+- MEDIUM 1: refusal() passes the LAND_FIELDS a command sets (`_set_words`) into each `bash -c`, `eval` or script it
+  judges (`inherited`); [land-board] reads them with its own. `X=<a Board> env -C <tree> python3 land.py` is judged so.
+- MEDIUM 2: LAND_FIELDS holds MISHMERET_CONFIG; one naming the tree's own config (`$PWD/.claude/mishmeret.json`, the
+  operator's 4 commands on the record) is let through (`_land_moved`).
+- MEDIUM 3: `_calls` reads the command's assignments once (each statement's by bisect, `_expand`'s `assigned`), and
+  expands only a word that ends in the name or in a variable. agents.sh under `bash <script>` as the operator, median
+  of three (.../248617224598/scratchpad/wh/time-*.out): 429 lines main 0.07 s, round 0.17 s; 1,716 lines 0.35 s and
+  1.30 s (31f9b3d: 8.08 s on this machine).
+- NIT 1: one split (`_segments`), cached per command.
+- NOTE 1 (MISHMERET_TREE, MISHMERET_DIR) left: not this piece's.
+
+MEASURED: each form of #517 a row of the test (`"env" -C "/work/book" git status` among the fine ones); the probes on
+the verifier's files (.../248617224598/scratchpad/wh/r-*.out): e1 31 of 37, e2 10 of 11, e3 10 of 12, l1 16 of 20
+refused, each let through fine (the session's own role, a copy, `gate`, `git status`) or NOTE 1's; the earlier files
+as at 31f9b3d. Mutations: m1-m6 added, d3 h5 i1 k4 l15 l17 l22 moved; all 41 role_guard rows RED (40 under `-k
+"quoted_word_among or prefix_readers or role_variable or board or land"`, l7 under the build's selection, whose
+quoted_word_before_git holds its case). Rule 45, as each command's own role, main 3297dfd's decisions against the
+round's, the 12-14 extracts: Mishmeret 18,574 judged - 0 newly refused, 0 let through, 0 faults.
+
 ## Files
 
 - mishmeret/role_guard.py: the give-back, NAMES, SHELL_C, the word reader, `_sets_agent`, PREFIX's comment, item 6.

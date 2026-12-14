@@ -45,8 +45,11 @@ usage:  python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/role_guard.py" [ROLE]   (ROLE
 Exit 2 refuses the command and says why; exit 0 lets it run. Needs only Python's standard library.
 """
 import ast
+import bisect
 import fnmatch
+import functools
 import glob
+import itertools
 import json
 import os
 import re
@@ -192,9 +195,22 @@ HEREDOC = re.compile(r"<<-?\s*(['\"]?)([A-Za-z_]\w*)\1")
 # session but the operator's.
 LAND_AS_ROLE = ("commit", "land")
 # every config field read from the environment over the project's file (config.load: MISHMERET_<FIELD>) - land.py's
-# Board, root and Python among them (mishmeret-architect's condition 1)
-LAND_FIELDS = re.compile(r"(MISHMERET_(?:" + "|".join(n.upper() for n, t in config.FIELDS.items() if t in (str, int))
-                         + r"))\+?=")
+# Board, root and Python among them (mishmeret-architect's condition 1) - and MISHMERET_CONFIG, the file itself, which
+# config.path() reads first (mishmeret-verifier's #517 MEDIUM 2: a copy with its own Board, or "verdict": false)
+LAND_FIELDS = re.compile(r"(MISHMERET_(?:CONFIG|" + "|".join(n.upper() for n, t in config.FIELDS.items()
+                                                            if t in (str, int)) + r"))\+?=")
+
+
+def _land_moved(sets, here):
+    """The first of `sets` - (name, its value, the text before it) - that moves land.py off the project's own config,
+    run in `here`, or None. MISHMERET_CONFIG naming the config of the tree land.py runs in is what config.path() finds
+    there without it (the operator's 4 such commands on the record, `$PWD/.claude/mishmeret.json` in a pin's worktree:
+    $PWD is `here`)."""
+    own = {os.path.realpath(os.path.join(here, p)) for p in (os.path.join(".mishmeret", "config.json"),
+                                                             os.path.join(".claude", "mishmeret.json"))}
+    said = lambda value, before: _expand(re.sub(r"\$\{?PWD\}?(?!\w)", lambda _: here, value), before)
+    return next((name for name, value, before in sets if not (
+        name == "MISHMERET_CONFIG" and os.path.realpath(os.path.join(here, said(value, before))) in own)), None)
 # config.ROLE_VARS, both names; and land.py's token to the ref hook (the test audit's item 5, condition 2)
 ROLE_SET = r"(CLAUDE_CODE_AGENT|MISHMERET_ROLE|MISHMERET_LANDING)\+?="     # V172 LOW 1: +=
 SETS_AGENT = re.compile(r"(?<![\w$])" + ROLE_SET)
@@ -207,15 +223,28 @@ ASSIGNS = re.compile(r"[A-Za-z_]\w*\+?=")
 LEAD = re.compile(r"(?:\s*(?:[({]|!(?=\s)|(?:if|then|else|elif|do|while|until)(?=\s)))*\s*")
 
 
-def _statements(command, masked):
+@functools.lru_cache(maxsize=16)
+def _segments(command, masked):
     """THE WORD READER (notes/PLAN-WRAPPER-HOLE.md, mishmeret-architect's condition 2): each statement of the command
-    text - not a heredoc body's line, a comment or a quote's inside, which the mask blanks - as (its start, its words as
-    the shell gives them): a continuation is a space, its lead's group or keyword is not a word, `$'...'` is decoded.
-    The words are not expanded: a reader expands what it reads (`_expand`, with the command before the start)."""
+    text - not a heredoc body's line, a comment or a quote's inside, which the mask blanks - as (its start, where its
+    first word starts, its end, its words as the shell gives them): a continuation is a space, its lead's group or
+    keyword is not a word, `$'...'` is decoded. Its first word starts BEFORE A QUOTE OR A BACKSLASH THE GIVE-BACK BLANKED
+    (mishmeret-verifier's #517 HIGH 1: `"env" "MISHMERET_ROLE=x"` read from after its opening quote left the closing
+    one open, and every later word kept its quotes). Kept for the command's other readers (#517 MEDIUM 3: five read
+    each statement). The words are not expanded: a reader expands what it reads (`_expand`, with the text before)."""
     text, joined = command.replace("\\\n", "  "), masked.replace("\\\n", "  ")
+    out = []
     for seg in re.finditer(r"[^;&|\n]+", joined):
         at = seg.start() + LEAD.match(seg.group(0)).end()       # a line the mask blanked whole: LEAD's to its end
-        yield seg.start(), _shell_words(text[at:seg.end()], joined[at:seg.end()])
+        while seg.start() < at < seg.end() and joined[at - 1] == " " and text[at - 1] in "\"'\\":
+            at -= 1
+        out.append((seg.start(), at, seg.end(), tuple(_shell_words(text[at:seg.end()], joined[at:seg.end()]))))
+    return tuple(out)
+
+
+def _statements(command, masked):
+    """Each statement as (its start, its words): `_segments`'."""
+    return [(start, words) for start, _, _, words in _segments(command, masked)]
 
 
 def _env_words(words, j):
@@ -291,30 +320,43 @@ class _Sub:
 
 
 def _wrapped(command, masked):
-    """The _Sub of each statement whose wrappers - env's, sudo's - say more than PREFIX reads. Each env or sudo is
-    found in PREFIX's own match of the statement's lead, so a wrapper before it with its options (`nice -n 5 env -C`)
-    is stepped over as every rule steps over it; its words from there by the word reader."""
-    text, joined = command.replace("\\\n", "  "), masked.replace("\\\n", "  ")
-    for seg in re.finditer(r"[^;&|\n]+", joined):
-        at = seg.start() + LEAD.match(seg.group(0)).end()
-        lead = re.match(PREFIX, joined[at:seg.end()]).group(0)
-        chdir, split, rest = [], None, None
-        for w in re.finditer(r"(?<!\S)(?:\S*/)?(env|sudo)(?![^\s;&|()<>])", lead):
-            words = _shell_words(text[at + w.start():seg.end()], joined[at + w.start():seg.end()])
-            if w.group(1) == "env":
-                c, s, j = _env_words(words, 1)
-                split = s if s is not None else split
-            else:
-                c, j = _sudo_words(words, 1)
-            chdir, rest = chdir + c, words[j:]
+    """The _Sub of each statement whose wrappers - env's, sudo's - say more than PREFIX reads. The variables it sets
+    reach it as refusal()'s `inherited` (#517 MEDIUM 1)."""
+    for start, _, chdir, split, rest in _leads(command, masked):
         if split is not None:
             sub = "env " + split + "".join(" " + shlex.quote(x) for x in rest)
         elif chdir and rest:
             sub = shlex.join(rest)
         else:
             continue
-        cds = "".join(f"cd {shlex.quote(_expand(d, command[:seg.start()]))} && " for d in chdir)
-        yield _Sub(seg.start(), cds + sub)
+        cds = "".join(f"cd {shlex.quote(_expand(d, command[:start]))} && " for d in chdir)
+        yield _Sub(start, cds + sub)
+
+
+def _leads(command, masked):
+    """Each statement as (its start, the assignments it and its env's make, the folders env's and sudo's -C/-D go to,
+    env -S's text or None, the words they run or None). Each env or sudo is found in PREFIX's own match of the
+    statement's lead, so a wrapper before it with its options (`nice -n 5 env -C`, `nohup "env" "X=1"`) is stepped over
+    as every rule steps over it; its words from there by the word reader."""
+    text, joined = command.replace("\\\n", "  "), masked.replace("\\\n", "  ")
+    for start, at, end, words in _segments(command, masked):
+        k = at + len(joined[at:end]) - len(joined[at:end].lstrip())
+        lead = re.match(PREFIX, joined[k:end]).group(0)
+        chdir, split, rest = [], None, None
+        sets = [w for w in itertools.takewhile(ASSIGNS.match, words)]
+        for w in re.finditer(r"(?<!\S)(?:\S*/)?(env|sudo)(?![^\s;&|()<>])", lead):
+            i = k + w.start()
+            while i > at and joined[i - 1] == " " and text[i - 1] in "\"'\\":
+                i -= 1
+            said = _shell_words(text[i:end], joined[i:end])
+            if w.group(1) == "env":
+                c, s, j = _env_words(said, 1)
+                split = s if s is not None else split
+                sets += [x for x in said[1:j] if ASSIGNS.match(x)]
+            else:
+                c, j = _sudo_words(said, 1)
+            chdir, rest = chdir + c, said[j:]
+        yield start, sets, chdir, split, rest
 
 
 def _sets(command, masked, word=None):
@@ -325,28 +367,30 @@ def _sets(command, masked, word=None):
     body's (rule 45 on the round: a Python line `env=dict(env0, CLAUDE_CODE_AGENT="...")` in one). Read by the word
     reader (#453 LOW 1): after a group or a keyword, across a continuation, past env's option arguments, and every word
     of export's and its kin's. `word` (SETS_WORD by default) is the name's pattern."""
-    word = word or SETS_WORD
-    for _, words in _statements(command, masked):
+    return next((name for name, _, _ in _set_words(command, masked, word or SETS_WORD)), None)
+
+
+def _set_words(command, masked, word):
+    """Each (name, value, the statement's start) a statement sets whose name `word` matches, read as `_sets` reads."""
+    for start, words in _statements(command, masked):
         i = 0
         while i < len(words):
             w = words[i]
-            if word.match(w):
-                return word.match(w).group(1)
-            if w in DECLARES[1:]:
-                found = next((word.match(x).group(1) for x in words[i + 1:] if word.match(x)), None)
-                if found:
-                    return found
-                break
-            if os.path.basename(w) == "env":
-                j = _env_words(words, i + 1)[2]
-                found = next((word.match(x).group(1) for x in words[i + 1:j] if word.match(x)), None)
-                if found:
-                    return found
+            if os.path.basename(w) == "env" or w in DECLARES[1:]:
+                j = len(words) if w in DECLARES[1:] else _env_words(words, i + 1)[2]    # export's: every word
+                for x in words[i + 1:j]:
+                    if word.match(x):
+                        yield word.match(x).group(1), x[word.match(x).end():], start
                 break
             if not ASSIGNS.match(w):
                 break
+            if word.match(w):
+                yield word.match(w).group(1), w[word.match(w).end():], start
             i += 1
-    return None
+    for start, sets, _, _, _ in _leads(command, masked):      # env's after another wrapper: `nohup env X=1`
+        for x in sets:
+            if word.match(x):
+                yield word.match(x).group(1), x[word.match(x).end():], start
 
 
 def _sets_agent(command, masked):
@@ -357,11 +401,17 @@ def _calls(command, masked, name):
     """Each statement word that is `name` (board.py, land.py) as the shell runs it - quoted, split by quotes, a variable
     the command sets, or with one in it (#453 MEDIUM 1, NOTE 1; V179 NOTE 1) - with its verb, the next word: (the
     statement's start, the verb, the words after it, expanded)."""
+    # the command's assignments read once, each statement's those ending before it (#517 MEDIUM 3: every word of every
+    # statement was expanded, each reading every assignment before it - 7,594 times in one script)
+    found = [(m.end(), m.group(1), m.group(2)) for m in ASSIGN.finditer(command)]
+    ends = [e for e, _, _ in found]
     for at, words in _statements(command, masked):
-        before = command[:at]
+        before = [(n, v) for _, n, v in found[:bisect.bisect_right(ends, at)]]
         for i, w in enumerate(words[:-1]):
-            if os.path.basename(_expand(w, before)) == name:
-                yield at, words[i + 1], [_expand(x, before) for x in words[i + 2:]]
+            # only a word that can end in `name` is expanded: it does, or a variable ends it
+            if (w.endswith(name) or re.search(r"\$(\w+|\{[^}]*\})$", w)) and os.path.basename(
+                    _expand(w, None, before)) == name:
+                yield at, words[i + 1], [_expand(x, None, before) for x in words[i + 2:]]
                 break
 # THE SCRIPT IS THE ONLY WAY IN (the reviewer, 2026-10-26: "add the extra guard"; the landing plan's section 6): in this
 # repository - its main clone or a linked worktree, not a copy and not a corpus root - `git commit` is refused for every
@@ -735,11 +785,12 @@ def _split(s):
         return s.split()
 
 
-def _expand(path, text):
+def _expand(path, text, assigned=None):
     """`path` with ~ and the shell variables the same command sets before it (`S=...; bash $S/x.sh`), then the
     environment's. UNTIL IT STOPS CHANGING (girsa-verifier's MEDIUM 1 on notes/PLAN-KNOWN-GAPS.md): a value naming an
-    earlier variable (`R=<main>; S="$R"; cd "$S"`) had stayed a name, and the cd was let through."""
-    assigned = ASSIGN.findall(text)
+    earlier variable (`R=<main>; S="$R"; cd "$S"`) had stayed a name, and the cd was let through. `assigned`: the
+    assignments of the text before, read already (`_calls`), else read from `text`."""
+    assigned = ASSIGN.findall(text) if assigned is None else assigned
     for _ in range(8):                      # each round follows one more link; a loop of names stops here
         was = path
         for name, value in assigned:
@@ -1391,9 +1442,13 @@ def _ref_refusal(role, verb, command, masked, m, cwd, guarded):
 
 
 def refusal(role, command, cwd, main_tree=is_main_tree, read=_read, depth=0, project_tree=is_project_tree,
-            guarded=in_guarded_repo):
-    """None to let `command` run as `role` from `cwd`, or the reason to refuse it."""
+            guarded=in_guarded_repo, inherited=()):
+    """None to let `command` run as `role` from `cwd`, or the reason to refuse it. `inherited`: the config variables
+    (LAND_FIELDS: name, value) the command around this one set - a `bash -c` or a script runs with them (#517 MEDIUM
+    1: `MISHMERET_BOARD_DIR=<a Board> bash -c 'python3 land.py land ...'` had judged the two apart)."""
     masked = mask(command)
+    land_sets = list(inherited) + [(name, value, command[:at])
+                                   for name, value, at in _set_words(command, masked, LAND_FIELDS)]
     if depth == 0:                          # one level into a script the command runs
         for m in SCRIPT.finditer(masked):
             a, b = m.span(1)
@@ -1401,12 +1456,12 @@ def refusal(role, command, cwd, main_tree=is_main_tree, read=_read, depth=0, pro
             here = _dir_before(command, masked, a, cwd)
             body = _script(here, path, read)
             if body:
-                why = refusal(role, body, here, main_tree, read, depth + 1, project_tree, guarded)
+                why = refusal(role, body, here, main_tree, read, depth + 1, project_tree, guarded, land_sets)
                 if why:
                     return f"{why} (in the script {path})"
     for m in shell_c(command, masked):          # `bash -c "..."`: the quoted argument is a command, read as one
         why = refusal(role, shell_arg(m), _dir_before(command, masked, m.start(), cwd), main_tree, read,
-                      depth, project_tree, guarded)
+                      depth, project_tree, guarded, land_sets)
         if why:
             return why
     no_role = (f" (this session was started without a role: for the main clone start it as {OPERATOR}; a one-off "
@@ -1514,7 +1569,7 @@ def refusal(role, command, cwd, main_tree=is_main_tree, read=_read, depth=0, pro
         # ITS BOARD IS THE LIVE ONE (mishmeret-architect's condition 1, #499): land.py reads the verifier's verdict and
         # takes the hold on the Board config.load names, and a MISHMERET_<FIELD> the command sets is read over every
         # field - a scratch Board holding a typed READY TO LAND row let code land with no verifier's verdict
-        moved = _sets(command, masked, LAND_FIELDS)
+        moved = _land_moved(land_sets, here)
         if moved and project_tree(here):
             return (f"refused by the role guard [land-board]: `land.py {verb}` with {moved} set in the same command would read "
                     "its verdict and its hold from another config than the project's - land with the project's own; a "

@@ -185,8 +185,9 @@ wrapper; `g"it"`, `\nohup`), an assignment, an option with its value, `$'...'` d
 git's push (`role_guard.PREFIX_READERS` names each pattern that reads a wrapper's words this way). The word reader
 reads env's split string (`-S`) as a command, env's `-C` and sudo's `-D` as a cd for the command after them, a role
 variable a statement sets, and board.py's and land.py's calls. land.py's land and commit are refused in the project's
-trees while the command sets a `MISHMERET_<FIELD>` the config reads (its Board's folder among them): land.py would read
-its verdict and take its hold there. A quoted assignment where the shell runs a command of that name (`"X=1" git
+trees while the command sets a `MISHMERET_<FIELD>` the config reads (its Board's folder among them), or
+`MISHMERET_CONFIG` naming another file than the tree's own config: land.py would read its verdict and take its hold
+there. A variable the command sets reaches a `bash -c`, `eval` or script it runs. A quoted assignment where the shell runs a command of that name (`"X=1" git
 push`) is refused too: the mask reads a word's shape, not its place.
 
 An in-place shell edit - sed or gsed with -i, -I or --in-place, perl or ruby with -i, gawk with `-i inplace` - of a file

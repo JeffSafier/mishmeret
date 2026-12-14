@@ -3,6 +3,15 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
+M64. **[2026-12-14, the wrapper hole (notes/PLAN-WRAPPER-HOLE.md; Board #64 A; #499, #501, #504, #517)]**
+    * Built at 31f9b3d; mishmeret-verifier's #517 NOT YET: HIGH 1, a quoted wrapper at a statement's start hid the
+      statement (`"env" "MISHMERET_ROLE=x"`) - a regression the build's own give-back made: LEAD stepped over the
+      blanked opening quote; MEDIUM 1-3 (land-board across `bash -c`, MISHMERET_CONFIG, a 1,700-line script past the
+      hook's timeout). The round: the plan's "## The round".
+    * FOUND in the round: `nohup "env" "MISHMERET_ROLE=x"` let through on main as on the build - env's assignments
+      were read only where env was a statement's first word.
+    * A mutation sweep's baseline failed under the system python3 (no pytest): mrun/run.py runs under the venv's.
+
 M63. **[2026-12-14, the test audit's B and C LANDED (notes/PLAN-TEST-AUDIT-CODE.md; V172, #442, #453, V179)]**
     * LANDED d927c822..c952da3, 16 builder commits from cd56911; both gates 381 passed. Pinned by the operator (3297dfd).
     * Two rounds past V172: #442 (a quoted or escaped --role, a quoted assignment, a heredoc body's line read as a

@@ -4,25 +4,29 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## Built, on main (main 3297dfd)
 
-- M01-M63, LANDED (ranges in the log). Open from them: V47 NIT 1, NOTE 2, NOTE 3; Board #25's NOTE 1; V55 NOTE
-  3's wrappers; time-corners' NOTE 1 and item 7's week-after measure (about 2026-12-14); #79 wezterm unmeasured
-  live; M53's two history-link clicks and girsa-ui-steward's shots; M58's R50 at the listing.
-- The test audit (notes/PLAN-TEST-AUDIT-CODE.md), A, B and C: LANDED (M62, M63; c952da3), pinned. R50 not run.
+- M01-M63, LANDED (ranges in the log; the test audit c952da3, pinned). Open from them: V47 NIT 1, NOTES 2-3; Board
+  #25's NOTE 1; time-corners' NOTE 1 and item 7's week-after measure; #79 wezterm live; M53's history-link clicks;
+  R50 (M58, the audit) not run.
 
 ## In flight
 
-- The wrapper hole (Board #64 A, #448): `builder-wrapper-hole` from 3297dfd, this state and M63 only. Plan next:
-  a quoted word in a wrapper's part stops PREFIX (`env "X=1" git push` passes); with it M63's MOVED forms (the
-  shell's reading of a statement's words, V179 NOTES 1-2, #453 LOW 1).
-- A tmux server per project, #424, #426: notes/PLAN-TMUX-SERVERS.md on `builder-tmux-servers`, revised at d4c6d87
-  on #446 (the architect's conditions 1-14); rebase on main before its build; its order against #64 and #422 the
-  reviewer's (#446 NOTE 1).
-- `builder-no-tmux` (3b522c3): HELD by the reviewer; drop its M36 and lesson (on main) at its rebase.
+- The wrapper hole (Board #64 A): `builder-wrapper-hole`, notes/PLAN-WRAPPER-HOLE.md; the build 31f9b3d NOT YET
+  (#517); its round (## The round) back to mishmeret-verifier once, then land with `--plan`.
+- The demo's showcase (the reviewer's request; order: after #64, before #480): notes/PLAN-DEMO-SHOWCASE.md on
+  `builder-demo-showcase` (17e0b7e); Board #69 A - a demo-only `board_server.py --demo` showing each role's
+  reported state; the plan revised with it, then to mishmeret-verifier.
+- #515 (the first project's second sessions not rung, not URGENT-reachable; shape #516): Board #70 A, next after
+  the wrapper hole, before #480 (#522, #523); the shape at the architect. Against the showcase: ask the operator.
+- A tmux server per project, #424, #426: notes/PLAN-TMUX-SERVERS.md on `builder-tmux-servers` (d4c6d87, the
+  architect's conditions 1-14); rebase before its build; after job slots.
+- `builder-no-tmux` (3b522c3): HELD; drop its M36, lesson at its rebase.
 
 ## Next, in order (the operator's #105, #109, on the reviewer's word)
 
-0. #480: land.py's main-tree commit refuses while another role holds main (board.held()); at the reviewer as
-   Board #66. After the wrapper hole unless the reviewer says sooner.
+0. #480: land.py's main-tree commit refuses while another role holds main (board.held()); Board #66 A: after the
+   wrapper hole (and the showcase). Then #510: setup_project.py's agent file start line lacks LINK (#511). Then
+   job slots (#520; Board #68 A; notes/design/job-slots-2026-12-14.md, conditions 1-7), before the tmux servers.
+   Small, turn not set: #521 - land.py:573's "uncommitted changes" refusal names no file: print its lines.
 - A plan only, turn the reviewer's (#445): notes/PLAN-ACTION-JOURNAL.md, history first.
 1. The timeout manager (notes/design/timeout-manager-2026-12-07.md, conditions 1-14; #244). V122 (#249, #251 kept
    open): a killed call must give non-zero and its own line.
@@ -46,9 +50,7 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 - `.../453337444349/scratchpad/`: KEPT a12/, aud/r45/ (the 12-14 extracts), mut/run.py, run_docs.py.
   `.../248617224598/scratchpad/`: r45/decide.py (the whole guard on a record), mrun/run.py (mutation rows).
-- The lane check (#478): an added line naming a pytest hook or the run method, in any .py, wants the reviewer's
-  words; a test spells such a name in pieces (tests/test_own_project.py).
-- .pins was pruned to 9 (#109): an old pin is made in a copy, never in .pins.
+- The lane check (#478): a pytest hook's name added in a .py wants the reviewer's words; a test spells it in pieces.
 
 ## Open
 
@@ -64,11 +66,10 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
   one's; a check's taught line keeps a retry loop's `while`/`until`/`{` (9 of 5,205). [worktree-copy] reads no
   `bash -c` (V148 NOTE 1).
 - The ref hook: an operator's subagent has its rights; Linux, Windows and reftable unmeasured.
-- One live reader's search test misses `"$CLAUDE" agents`, an f-string, a variable.
+- A live reader's search test misses `"$CLAUDE" agents`, an f-string, a variable.
 - Under launchd the night run's layout start exits 1 (#3810 NOTE 1).
-- The page's list times are 12-hour with seconds; a list unreadable at the first read shows no states. The Board's
-  `--waiting-for` takes this config's roles alone. link_skills.py: a crash leaves `.<skill>.<pid>.tmp`. At the next
-  touch: mishmeret-landing's SKILL.md line 8 and its `--plan`; role_usage.py :3, :28, role_sessions.py :9.
+- The page's list times are 12-hour with seconds. `--waiting-for` takes this config's roles alone. link_skills.py:
+  a crash leaves a `.tmp`. At the next touch: mishmeret-landing's line 8; role_usage.py :3, :28, role_sessions.py :9.
 - The guard-measure skill is the operator's lane (rules.py only on the reviewer's words: #45 A, #54 A).
   setup_project.py writes no finish parts. A project set up before the check wrapper has no `.claude/check.py`
   (V44's NOTE 2).
