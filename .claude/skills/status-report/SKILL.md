@@ -26,24 +26,33 @@ nothing and proposes nothing new.
    for role, r in last.items(): print(role, r["ts"][:16], r.get("state"), "waits for", r.get("waiting_for"), "|", r.get("now", ""))
    '
    ```
-4. EACH PROJECT THAT PINS MISHMERET - each repository in the config's `guard.foreign` that has a
-   `.claude/mishmeret.json` (the list holds others too: a project's book repositories), read only: the commit it names
-   (`mishmeret_commit`) in its main tree and each worktree, against Mishmeret's main, and the open items on its Board
-   (its config's `board_dir`) that ask about Mishmeret - the reviewer answers those there, not here:
+4. EACH PROJECT THAT PINS MISHMERET - each tree under `~/work` whose config (`.mishmeret/config.json`, else its old
+   home `.claude/mishmeret.json`, the order config.py reads them) names a `mishmeret_commit`, Mishmeret's own trees
+   left out; `guard.foreign` is not the list (it misses a project that names none, and holds repositories that pin
+   nothing). Read only: the commit each tree names, main trees and worktrees alike, against Mishmeret's main, and the
+   open items on each project's Board (its config's `board_dir`, once) that ask about Mishmeret - the reviewer answers
+   those there, not here:
    ```
    python3 -c '
-   import json, os, sys
-   cfg = json.load(open(os.path.join(os.path.expanduser(sys.argv[1]), ".claude", "mishmeret.json"), encoding="utf-8"))
-   print("pins", cfg["mishmeret_commit"][:7])
-   rows, closed = {}, set()
-   for line in open(os.path.join(os.path.expanduser(cfg["board_dir"]), "board.jsonl"), encoding="utf-8"):
-       r = json.loads(line)
-       if r.get("type") == "item": rows[r["id"]] = r
-       elif r.get("type") in ("answer", "withdraw"): closed.add(r.get("id"))
-   for i, r in sorted(rows.items()):
-       if i not in closed and "mishmeret" in (r.get("title", "") + r.get("body", "")).lower():
-           print("#%s" % i, r["ts"][:16], r["role"], "|", r["title"])
-   ' <the project's tree>
+   import glob, json, os
+   boards = {}
+   for tree in sorted(glob.glob(os.path.expanduser("~/work/*/"))):
+       paths = [os.path.join(tree, ".mishmeret", "config.json"), os.path.join(tree, ".claude", "mishmeret.json")]
+       path = next((p for p in paths if os.path.isfile(p)), None)
+       cfg = json.load(open(path, encoding="utf-8")) if path else {}
+       if "mishmeret_commit" not in cfg or os.path.isdir(os.path.join(tree, "mishmeret")): continue  # not pinning, or Mishmeret
+       print(tree, "pins", cfg["mishmeret_commit"][:7])
+       if cfg.get("board_dir"): boards.setdefault(os.path.expanduser(cfg["board_dir"]), tree)
+   for board, tree in boards.items():
+       rows, closed = {}, set()
+       for line in open(os.path.join(board, "board.jsonl"), encoding="utf-8"):
+           r = json.loads(line)
+           if r.get("type") == "item": rows[r["id"]] = r
+           elif r.get("type") in ("answer", "withdraw"): closed.add(r.get("id"))
+       for i, r in sorted(rows.items()):
+           if i not in closed and "mishmeret" in (r.get("title", "") + r.get("body", "")).lower():
+               print(tree, "#%s" % i, r["ts"][:16], r["role"], "|", r["title"])
+   '
    ```
 5. The counts, run then: `git log --oneline -1 main`; `git rev-list --count origin/main..main` (said "not fetched"
    unless fetched in that turn); `git branch --no-merged main` and the merged `builder-*` branches; each worktree
