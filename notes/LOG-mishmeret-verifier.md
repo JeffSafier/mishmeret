@@ -4,6 +4,24 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V173.** 2026-12-14 16:15 - mishmeret-builder's #409: the test audit's B round (17e9010) and C (a1614d9, 3d68631)
+  at 3d68631c4dce, **NOT YET** (#442 to the builder; the copy #443 to mishmeret-operator). Held from 14:36 by the
+  CPU stop (#410-#414) and the tmux restart; the stop was replaced at 16:39 by "check the CPU before a heavy job".
+  The review is notes/reviews/test-audit-round-b-c-2026-12-14.md.
+  - MEDIUM 1: [land-role] misses a quoted or escaped `--role` (`"--role"`, `--'role'`, `--ro\le` ...): guard rc 0 at
+    3d68631 and 7e79be6, and board.py writes the READY TO LAND row. V172's sweep did not try them. Fix run on a copy:
+    `_split` and `_expand` of the segment's words, 117 passed.
+  - LOW 1: [role-variable] misses `env "NAME=x"`, `export NAME\=x`; the round's new sentence says it refuses them.
+    LOW 2: mutation rows d2 and e5 NOT FOUND at 3d68631 (rewritten, RED); b5 GREEN under #409's `-k`, RED over the
+    file. NIT 1 (a joined comment line), NIT 2 (README's reference list; item 10's row).
+  - HIGH 1, older than B: a quoted word after a wrapper hides git from every rule. `env "X=1" git push origin main`
+    is let through at both pins (Mishmeret's through the live shim). 0 of 243,606 commands on the records. Put to the
+    reviewer as Board #64 (when: A next after the test audit, recommended).
+  - Suite 380 passed. 30 of 33 mutations RED as handed over. Rule 45 on Mishmeret (18,956): 48 newly refused, all
+    [land-role], 0 let through, 0 faults.
+  - Open: rule 45 on the first project (224,650 commands), started 16:20. At 16:43 the load was 16.67, so four of
+    its six processes (the fixed roles) were paused with SIGSTOP. Its counts go to the builder headed ADDING, and
+    into the review.
 - **V172.** 2026-12-14 13:52 - mishmeret-builder's #403: the test audit's B at 7e79be6 (d927c822..7e79be62,
   items 5-8), **NOT YET** (#405 to the builder; the copy #406 to mishmeret-operator, with NOTE 1, R50, theirs; #407
   to mishmeret-architect, as MEDIUM 2 changes condition 5's word and MEDIUM 1 tests condition 6's bar). The review is
