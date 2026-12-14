@@ -4,7 +4,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V164 are on main. It lands them itself, with `land.py land mishmeret-verifier
+- This role's notes through V165 are on main. It lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The hold of 2026-12-03 is lifted: message #48, the reviewer's "Both review now" (the pi and uv plans), relayed by
   mishmeret-operator. The order, the reviewer's (#49): the check wrapper's round, the one live reader, pi, then uv.
@@ -29,8 +29,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 0b. The test audit plan: READY TO BUILD at 98cca77 (V162, V164). Next: A's build (the gate), then B's and C's,
    each checked once at its final commit, with 70871f1 and 589c0fd in A. Q6 (the verdict words) is the reviewer's,
    on Board #60.
-0c. #358's 5ad0801 landed as 6d67023, matched (V163). #361's 836257a with its round 0d06e30 and e85e3b9: READY TO
-   LAND (V161, V163), not yet landed. Match each commit by `git patch-id` when it lands.
+0c. #358's 5ad0801 (6d67023, V163) and #361's 836257a with its round (b277817, daca49d, 5580303; V165): landed and
+   matched.
 1. pi piece 2's idle-limit step is read at the architect's first start after a means run (V51). Everything through
    V157 is landed and matched (the log has each). A12's NOTE 2 is in the builder's Open. V131 LOW 1's code half is
    the builder's, with no turn set.
@@ -66,4 +66,4 @@ piece 1 (V40-V43, 9fe9ef9).
   V138): a message or note naming them goes as a file (`--text-file`, `-F`).
 - A pin folder is read by absolute paths, never `cd` (V137, V158: a `cd` that succeeds there keeps the shell there).
 
-Not ready to clear: the test audit's build A is awaited, and 836257a's landing is still to be matched.
+Not ready to clear: the test audit's build A is awaited.
