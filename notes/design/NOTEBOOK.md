@@ -308,6 +308,9 @@ At start read section 1 alone; the rest by section, on demand.
     session has one maker; the watch starts nothing while it is missing.
   - Found: the first project's config does not load at 00c958e (two `"idle": "mean"`). Sent as Girsa's #6538 and
     #429.
+  - Amended on #437 (522adae): Q4 agreed, condition 9 whole with its alert, plus 14: agents.sh's start holds a lock
+    the watch stands down for (`run_going`). Q5 is not in this piece: its one case goes with item 6, and
+    pane_for_role already splits a missing pane.
 
 ## 3. The reviewer's decisions on its advice
 

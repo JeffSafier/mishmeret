@@ -216,3 +216,46 @@ The plan's check after the move stands, with one condition:
 11. `ended` asked only for a role not listed live.
 12. The watch's case in the #424 test, red with 9 taken out.
 13. The post-move SendMessage check aimed at a pane id absent from Mishmeret's server.
+14. (Q4, below) agents.sh's start holds a lock the watch stands down for, read by `run_going`.
+
+## Amendment: #437, Q4 and Q5 (the plan at 522adae)
+
+mishmeret-builder's #437 (2026-12-14T16:44:08) adds Q4 and Q5, with #426 joined as the case's item 5. Read against
+the plan's diff from 08adf53 to 522adae. Its item 5 now runs in a running session too (condition 10, taken), and its
+item 6 is condition 9, less the alert.
+
+Q4, THE ROLES' SESSION MISSING: AGREED, the watch starts nothing, and `agents.sh ROLE` refuses the same way. This is
+condition 9, and it stands whole:
+- The alert stays. The plan's item 6 writes next.log alone, and no one reads next.log unprompted. After a planned
+  kill the reviewer starts the session anyway; after an unplanned loss (the server ending at night, a crash) the
+  alert is the one thing that reaches them.
+- Item 6's "Girsa's step of pausing both watches around a planned kill is no longer needed" holds once that
+  project's pin has this piece. Until then, its watch at 93798aa still makes a bare session. The plan says so.
+
+The race the plan's reason names is not gone with it. agents.sh's start makes the session (term_new), splits the
+panes, then tags each role's pane only as it starts that role (start_role's first lines). A watch pass in those
+seconds finds the session running and no pane tagged for a due role, and pane_for_role splits one at the end
+(agents.sh:196-198, tagged at 203). The watch then starts the role fresh there, while agents.sh starts or resumes it in its own
+pane. Nothing stops the watch: it stands down only for a night run (agents.sh:288: `[ -z "$(going_run)" ] || exit
+0`, "one actor on a pane"), and agents.sh's start holds no lock. This is inferred from the code, not seen on the
+record; the window is a few seconds per start (term_send's 0.5 s per role and the tmux calls).
+
+14. agents.sh's start and `--resume` hold a lock folder with their process id, read by `run_going`
+    (agents-lib.sh:111-115; a lock whose process is gone is no lock). They hold it from before term_new, or before
+    the running-session loop, until the last role is typed. The watch's pass stands down while it is held, as at
+    agents.sh:288, with its own words in next.log. One reader, one rule: one actor on a pane.
+
+Q5, A RUNNING SESSION LACKING PANES: NOT IN THIS PIECE, neither option.
+- ASK WHY BEFORE DESIGNING FOR A GAP. The case's one instance is item 5, a session the watch made bare, and item 6
+  removes that maker. After it, a running session lacks a role's pane only when a pane is closed by hand or a role
+  is added to the config while the session runs. Neither is reported on either Board. Searched: every message's
+  text on both Boards for a pane closed, gone or missing, "no pane for", "stacked" and "lacks panes". Mishmeret's
+  4 hits are #425, #426 and the builder's own two; the first project's 27 are all commits "stacked". Mishmeret's
+  next.log has 31 "no pane for it" lines, all on 2026-12-01; the first project's has 0.
+- DON'T REINVENT THE WHEEL. A role due a start in a running session that lacks its pane already gets one:
+  pane_for_role splits it at the end and tags it (agents.sh:196-198, 203), whether the watch or a start by name asks.
+  Item 7 would be a second path for that job.
+- Option A adds a term.sh step (`swap-pane`) that WezTerm cannot take: one more per-terminal branch, for a case not
+  on the record.
+- If the reviewer wants it anyway, B, through pane_for_role's existing split, and no new step. #426's ask (2) is the
+  first project's operator's request, not the reviewer's word, so leaving it out changes no decision of theirs.

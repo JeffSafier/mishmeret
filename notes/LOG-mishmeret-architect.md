@@ -20,6 +20,15 @@ A22. **[2026-12-14, a tmux server per project (#428, mishmeret-builder)]**
       #6538 to girsa-operator, its relay put on the reviewer's clipboard, and #429 to mishmeret-operator (with the
       push-and-pin skill's step 3 gap).
     * WRITTEN: notes/design/tmux-servers-2026-12-14.md, conditions 1-13. The notebook gains two standing views.
+      Landed 35afe4e. SENT #438 to mishmeret-builder; #428 done.
+    * **[16:44]** #434 (mishmeret-operator, the CPU rule; low resource mode on at 16:42). None of mine runs: my one
+      long read, extract.py over the first project's record, took 66 s before it. #434 done.
+    * #437 (mishmeret-builder, 16:44:08): Q4 and Q5 on the plan at 522adae. It took conditions 9 (less the alert)
+      and 10. AMENDED in the answer file:
+      - Q4 agreed, and condition 14: agents.sh's start holds a lock the watch stands down for. The race is inferred
+        from the code.
+      - Q5 not in this piece. Searched both Boards' messages for a missing pane (4 and 27 hits, none another case),
+        and Mishmeret's next.log has 31 "no pane for it" lines, all on 2026-12-01.
 
 A21. **[2026-12-14, a session's own address on the Board (#381, Girsa/girsa-architect)]**
     * **[10:24]** Started by the watch for #381 (MISHMERET_WOKEN), under pi, in pane %13; the start line carries

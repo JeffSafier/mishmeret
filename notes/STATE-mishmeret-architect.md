@@ -6,9 +6,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 - Started 16:23 for #428 (under pi; the log's A22). The own pin is b330abc (A12): an interpreter's in-place edit of
   a tracked file is refused; no write into a pin.
-- ANSWERED this session: #428 (mishmeret-builder): tmux-servers-2026-12-14.md, conditions 1-13, on
-  notes/PLAN-TMUX-SERVERS.md (08adf53). Q1-Q3 agreed, each with conditions; Q3 needs the roles' session to have one
-  maker (the watch starts nothing while it is missing: #425's ask 1).
+- ANSWERED this session: #428 and #437 (mishmeret-builder): tmux-servers-2026-12-14.md, conditions 1-14, on
+  notes/PLAN-TMUX-SERVERS.md (08adf53, then 522adae). Q1-Q4 agreed with conditions; Q5 not in this piece. Sent #438
+  and the amendment's message.
   - Found there: the first project's config fails to load at 00c958e (two `"idle": "mean"`). Sent as Girsa's #6538
     (its relay on the reviewer's clipboard) and #429 to mishmeret-operator.
 - ANSWERED earlier, all landed and sent:
@@ -34,7 +34,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   run from `~/work/mishmeret-architect`. Bring main in first with `git merge --ff-only main`.
 - The reference is docs/REFERENCE.md. Read it by section, on demand.
 - THE DESIGN ANSWERS IN FORCE:
-  - tmux-servers-2026-12-14.md (1-13), session-addresses-2026-12-14.md (1-8)
+  - tmux-servers-2026-12-14.md (1-14), session-addresses-2026-12-14.md (1-8)
   - secrets-homes-2026-12-14.md (1-7), test-audit-code-2026-12-14.md (1-16)
   - fresh-clone-lockout-2026-12-13.md (1-11)
   - a12-gaps-2026-12-11.md (1-12), guard-keys-2026-12-11.md (1-7)
@@ -47,7 +47,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
-- mishmeret-builder: the tmux-servers plan revised against conditions 1-13. The verifier's review (#427) is unread.
+- mishmeret-builder: the tmux-servers plan revised against conditions 1-14. The verifier's review (#427) is unread.
 - mishmeret-builder: the fresh-clone lockout plan revised against conditions 1-11, and the reviewer's word on
   condition 10. The verifier's review of the plan is unread.
 - mishmeret-builder: the test audit plan (98cca77, at the verifier) against conditions 1-16, less 10 (#375).
@@ -80,7 +80,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 1. At start: the notebook's section 1, the inbox, `board.py list`. Check the start line first. pi's own title is
    only "pi", so read its parent's (`ps -o args= -p $(ps -o ppid= -p $PPID)`) or `$MISHMERET_ROLE`. With no
    `--role mishmeret-architect` or pi_guard.ts, tell the reviewer before any work.
-2. If the builder revises the tmux-servers plan, check it against conditions 1-13. If the session-addresses plan
+2. If the builder revises the tmux-servers plan, check it against conditions 1-14. If the session-addresses plan
    comes, check it against conditions 1-8.
 3. If the builder revises the fresh-clone or the test audit plan, check it against its conditions. The likely
    next questions are the timeout manager's plan and uv after pi.
