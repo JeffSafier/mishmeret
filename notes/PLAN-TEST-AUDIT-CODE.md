@@ -48,8 +48,8 @@ an incident. No escape is recorded here (no escapes file - finding 5).
    timeout manager (Q3).
 3. A VERDICT TO LAND CODE (finding 2). A code landing is refused unless the verifier (`land.verifier`) has said VERIFIED
    (or LANDED-READY) for the branch's head before the rebase - read from the Board's record, a message from the
-   verifier to the role naming that head's short sha and the verdict word (Q2). A notes landing unchanged. The operator's
-   main-tree code commit: Q2.
+   verifier to the role naming that head's short sha and the verdict word (Q2). A notes landing unchanged. The
+   operator's main-tree code commit: Q2.
 4. THE FAST-FORWARD (finding 1): Q1 - the audit's token, or a named cost.
 5. Docstrings (finding 7): role_guard.py :13 and land.py :3-20 say what the code does. The git version: Q5.
 6. Escapes (finding 5) and the method in one document (finding 6): the architect's to place (#333 items 5-6).
@@ -65,8 +65,8 @@ an incident. No escape is recorded here (no escapes file - finding 5).
   a session sending as another role - a mistaken `--role`, not a chosen one (`env -u CLAUDE_CODE_AGENT` passes, its
   own comment :1178; the guard's refusal() lets `send --role <verifier>` from a builder through, probed). So the
   record stops a mistake, as Q1's token would. Every verdict this project has sent names the head it read (#344: "at
-  09583da ... VERIFIED, LANDED-READY"); reading it there needs no new format in the reviews. Is the Board the record, the review file, or
-  both? Is the word VERIFIED enough, or LANDED-READY alone? The operator's main-tree code commits: exempt, or a verdict
+  09583da ... VERIFIED, LANDED-READY"); reading it there needs no new format in the reviews. Is the Board the record,
+  the review file, or both? Is the word VERIFIED enough, or LANDED-READY alone? The operator's main-tree code commits: exempt, or a verdict
   too?
 - Q3. MAIN'S COUNTS. Keep the last landing's frozen-copy counts by main's sha (no extra run; a notes landing or the
   operator's commit moves main - then a run), or run main each time (about 4 minutes more per landing)? The time limit:
