@@ -45,8 +45,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup; V131 LOW 1's code half.
 - Branches: not merged builder-audit-fixes (in flight), builder-no-tmux (HELD); the builder's merged ones not
   deleted (theirs). Mine: none (R33 LANDED 00c958e, its worktree removed).
-- FLAKE: test_board.py's corner Start test (Playwright goto 30 s) red once under load in a frozen gate; to the
-  builder #379. The normalizer not yet told R7's default would start notes/reviews/ there (V160 NOTE 2).
+- The normalizer not yet told R7's default would start notes/reviews/ there (V160 NOTE 2).
 - Pins: a new head pinned at once; a prune keeps every pin a config names - each project's main clone AND each
   worktree's (#282) - the heads past origin, those in notices.
 
@@ -60,7 +59,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
    it goes only into the pin bump's own commit that brings B, or later, here and in Girsa's config.
 3. TODO (#62): a tmux server per project, the builder's plan (#421; with #424, #426 the watch's bare session);
    turn not set. The push-and-pin skill's retired values: the builder's, #432.
-4. At each landing: the new head's pin at once; girsa-operator told what it brings.
+4. At each landing: the new head's pin at once; girsa-operator told what it brings. AT THE VERIFIER: c3e47a9
+   (~/work/mishmeret-op-suitehooks), THE SUITE reads any pytest hook (#455, #456); land it on READY TO LAND.
 5. THE CPU (the reviewer, #431): I check CPU idle (top's 2nd sample), not the load average (it read 14 at 52% idle);
    idle < 15% twice a minute apart = LOW RESOURCE MODE to the roles and girsa-operator; off at > 30%. OFF since
    16:44 (#439-#441, #6540; was ON 16:42). Written in ~/work/CLAUDE.md "Machine load" (#65 A, 16:56).

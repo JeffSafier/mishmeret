@@ -120,6 +120,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   said the ref hook did not cover Girsa; Girsa's repository has it - the sentence dropped before sending).
 - #65 A (16:54), and "append now" (16:56): the CPU rule appended to ~/work/CLAUDE.md as "Machine load", with the
   idle measure and the freeze's lesson (shown first, on the clipboard). The memory note corrected to point there.
+- #455 (17:45, girsa-verifier): THE SUITE's NARROWS named three collection hooks; a conftest's pytest_pyfunc_call
+  returning True passes an assert False at exit 0. Probed first (throwaway repo: "1 passed", lane check PASS). Fixed
+  in ~/work/mishmeret-op-suitehooks (branch operator-suite-hooks): any added hook def, hookimpl, pytest_plugins,
+  pytest11. 0 history lines in main's 21 suite files; each form out alone fails its own case (11-14) - my first
+  mutation left the paren in a comment and failed for a syntax error (THE MUTATION RED FOR ANOTHER REASON), redone.
+  c3e47a9; to the verifier #456; girsa-verifier answered #6569 and its session. CPU at the time 11-17% idle, once each.
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 
