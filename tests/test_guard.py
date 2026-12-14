@@ -1343,15 +1343,15 @@ def test_a_sensitive_path_is_closed_to_every_session_by_the_file_whatever_its_sp
     home, w = os.path.join(root, "home"), os.path.join(root, "w")
     for d in (f"{home}/.config/girsa", f"{home}/.config/other", w):
         os.makedirs(d)
-    for f in (f"{home}/.claude.json", f"{home}/.config/girsa/spaceship.json", f"{home}/.config/other/x.json"):
+    for f in (f"{home}/.claude.json", f"{home}/.config/girsa/placeholder-secret.json", f"{home}/.config/other/x.json"):
         open(f, "w").close()
     os.symlink(f"{home}/.claude.json", f"{w}/link")
     monkeypatch.setenv("HOME", home)
-    listed = (f"{home}/.claude.json", f"{home}/.config/girsa/spaceship.json", f"{home}/.absent.json")
+    listed = (f"{home}/.claude.json", f"{home}/.config/girsa/placeholder-secret.json", f"{home}/.absent.json")
     refused = ["cat ~/.ABSENT.json", "bash -c 'grep -r Bearer ~/.config'",   # an absent file by its name, case-folded
                "cat ~/.claude.json", "cat ~/.CLAUDE.JSON","cat $HOME/.claude.json", "cat ${HOME}/.claude.json",
                f"cat {home}/.claude.json", f"cat {w}/link", "cat ~/.config/girsa/*.json", "echo x > ~/.claude.json",
-               "cd ~/.config/girsa && cat spaceship.json", "bash -c 'cat ~/.claude.json'",
+               "cd ~/.config/girsa && cat placeholder-secret.json", "bash -c 'cat ~/.claude.json'",
                "python3 -c \"import json,os; d=json.load(open(os.path.expanduser('~/.claude.json')))\"",
                "python3 - <<'EOF'\nimport json\nd = json.load(open('" + home + "/.claude.json'))\nEOF",
                "grep -r Bearer ~/.config", "grep -rn Bearer ~/.config/girsa", "rg Bearer ~/.config", "cd ~ && rg Bearer",
@@ -1360,7 +1360,7 @@ def test_a_sensitive_path_is_closed_to_every_session_by_the_file_whatever_its_sp
                "git commit -m 'reads ~/.claude.json'"]          # a mention too (condition 3: counted at rule 45)
     refused += ["cd ~ && cat .[!.]*", "cd ~ && head .c*"]     # the shell's own glob, in the home folder
     refused += ["(grep -r Bearer ~/.config)", "x=$(grep -r Bearer ~/.config)", "echo $(rg Bearer ~/.config)",  # V134
-                "cat \"$HOME\"/.claude.json", "cat \"${HOME}\"/.config/girsa/spaceship.json",  # MEDIUM 1; LOW 1, one
+                "cat \"$HOME\"/.claude.json", "cat \"${HOME}\"/.config/girsa/placeholder-secret.json",  # MEDIUM 1; LOW 1, one
                 "cat ~/\".claude.json\"", "find ~/.config -type f | xargs cat",                # word; LOW 4, xargs
                 "find ~ -maxdepth 3 -name '*.json' | xargs -0 grep -l Bearer"]
     refused += ["find ~/.config -type f 2>/dev/null | xargs cat", "find ~/.config -type f -print | sort | xargs cat",
@@ -1388,7 +1388,7 @@ def test_a_sensitive_path_is_closed_to_every_session_by_the_file_whatever_its_sp
     # the file tools, Grep and Glob (Q3): Grep by a folder holding one, Glob by a pattern naming one
     t = rg.sensitive_tool_refusal
     for tool, args in (("Read", {"file_path": f"{home}/.claude.json"}), ("Read", {"file_path": "~/.CLAUDE.JSON"}),
-                       ("Read", {"file_path": f"{w}/link"}), ("Write", {"file_path": "~/.config/girsa/spaceship.json"}),
+                       ("Read", {"file_path": f"{w}/link"}), ("Write", {"file_path": "~/.config/girsa/placeholder-secret.json"}),
                        ("Edit", {"file_path": "~/.claude.json"}), ("NotebookEdit", {"notebook_path": "~/.claude.json"}),
                        ("Grep", {"pattern": "Bearer", "path": "~/.config"}), ("Grep", {"pattern": "x", "path": home}),
                        ("Glob", {"pattern": ".config/girsa/*.json", "path": home}), ("Glob", {"pattern": "**/*.json", "path": home}),

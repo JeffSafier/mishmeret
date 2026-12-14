@@ -13,7 +13,7 @@ THE CASE is the first project's: its spaceship-cli-plan.md (its repository, 44e4
 and demo operator reach the hosting server through an MCP server Claude Code runs (pi gained MCP in 1.9.0; the
 plan's reasons are its own: a small allowlisted script, one boundary for both runners). The plan swaps the server
 for a small script, tools/spaceship_cli.py, with an allowlist of calls, and moves the server's token from
-~/.claude.json into ~/.config/girsa/spaceship.json (mode 600). Two guard rules keep the old trust boundary (that
+~/.claude.json into a file in that project's config folder, ~/.config/girsa/ (mode 600). Two guard rules keep the old trust boundary (that
 project's Board #96: the token can write files, run commands and set cron jobs): no role reads the token's file or
 ~/.claude.json, and only the two operators run the script. The project's `guard.tools` still grants
 `mcp__spaceship-shared-hosting-server59__*` today; the swap waits for these keys.
@@ -31,7 +31,7 @@ project's Claude Code transcripts for the file tools):
 - tools/spaceship_cli.py does not exist yet: 1 row names it (a verifier's read of the plan).
 
 THE BUILD'S RUN OF RULE 45 (main 58779b7 against the build, each project's config copy listing ~/.claude.json and
-~/.config/girsa/spaceship.json, the first project's also giving tools/spaceship_cli.py to its two operators; the
+a file in that project's config folder, the first project's also giving tools/spaceship_cli.py to its two operators; the
 scripts and decisions in the builder's scratch, gk/): newly let through 0, faults 0 in every run. Newly refused:
 - Mishmeret, 13,838 judged: 8 as a builder, as the operator, and as the role that ran each (`each`). All 8 read
   ~/.claude.json: 6 through Python (builder 4, verifier 2), 2 a builder's test of expiring.py's jwt reader (THE COST).
