@@ -304,7 +304,13 @@ def test_a_skip_a_narrowed_collection_or_a_test_fewer_needs_the_reviewers_words(
             ("tests/conftest.py", f"def {p}_pyfunc" + "_call(pyfuncitem):\n    return True\n"),
             ("tests/conftest.py", f"import {p}\n@{p}.hook" + f"impl(tryfirst=True)\ndef f(item):\n    pass\n"),
             ("tests/conftest.py", f"{p}_plu" + "gins = ['x']\n"),
-            ("pyproject.toml", "[project.entry-points." + p + "11]\nx = 'y'\n"))):
+            ("pyproject.toml", "[project.entry-points." + p + "11]\nx = 'y'\n"),
+            # a hook by its name, or pytest's insides, in any .py (V on c3e47a9, #462: F1-F3, F5, F6 each forged a pass)
+            ("mishmeret/qa.py", f"def {p}_pyfunc" + "_call(pyfuncitem):\n    return True\n"),
+            ("tests/conftest.py", f"from mishmeret.qa import {p}_pyfunc" + "_call\n"),
+            ("tests/conftest.py", f"{p}_pyfunc" + "_call = lambda pyfuncitem: True\n"),
+            ("tests/conftest.py", f"import _{p}" + ".python\n"),
+            ("tests/test_i.py", f"import _{p}" + ".python\n_" + p + ".python.Function.runtest = lambda self: None\n"))):
         stage(path, text)
         rc, out = check("mishmeret-builder")
         assert rc == 1 and f"THE SUITE: {path}: " in out and "what pytest collects" in out, (i, out)
@@ -314,6 +320,9 @@ def test_a_skip_a_narrowed_collection_or_a_test_fewer_needs_the_reviewers_words(
     stage("notes/x.md", p + ".mark." + "skip is a word in a note\n")    # outside a test file: words, not a skip
     assert check("mishmeret-builder")[0] == 0
     git("rm", "-q", "--cached", "notes/x.md")
+    stage("mishmeret/y.py", f"def {p}_found(x):\n    return x\n")       # a name that is no hook (demo.py's)
+    assert check("mishmeret-builder")[0] == 0
+    git("rm", "-q", "--cached", "mishmeret/y.py")
     stage("tests/conftest.py", "STUB = 'import sys; sys." + "exit(1)'\n")    # an exit that fails is no skip (41857d1)
     assert check("mishmeret-builder")[0] == 0
     git("reset", "-q", "--hard")
@@ -329,6 +338,20 @@ def test_a_skip_a_narrowed_collection_or_a_test_fewer_needs_the_reviewers_words(
     git("commit", "-qm", "gone")
     rc, out = check("mishmeret-builder", "--range", "HEAD^..HEAD")       # a landing's range, read the same
     assert rc == 1 and "2 test functions fewer" in out, out
+
+
+def test_the_lane_checks_hook_names_are_the_installed_pytests():
+    """THE SUITE reads pytest's hook names written out (the verifier on c3e47a9, #462); a pytest that adds or drops a
+    hook makes this red, so the list is rewritten from it (THE SECOND COPY OF THE TRUTH)."""
+    import importlib
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("lane_check", os.path.join(ROOT, ".claude", "lane_check.py"))
+    lane = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(lane)
+    hookspec = importlib.import_module("_py" + "test.hookspec")      # in pieces: whole, the name is THE SUITE's
+    p = "pytest_"
+    installed = sorted(n[len(p):] for n in dir(hookspec) if n.startswith(p) and callable(getattr(hookspec, n)))
+    assert sorted(lane.PYTEST_HOOKS) == installed
 
 
 def test_the_commit_message_is_scanned_as_the_added_lines_are(staged, monkeypatch, tmp_path_factory):

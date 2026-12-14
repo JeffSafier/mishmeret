@@ -11,15 +11,15 @@ is not `## The case` (the builder's brief). Each role lands its own work (notes/
 
 Fails (exit 1) on a path outside ROLE's lane in `.claude/lanes.txt` - reported, not failed, under `--because`,
 the reviewer's words the commit message then carries; on THE SUITE weakened - an added line of a test file or a pytest
-config file that skips a test, narrows what pytest collects or adds a pytest hook or plugin, or fewer test functions
-than before - reported, not failed, under `--because` too; on a path not a `.md` under `--doc-only`; and, on every
-commit, whatever its paths (this repository is PUBLIC), on an added line holding a personal address, a name or
-address from the local roster (the display name joined, or any of its words of three letters or more alone), or this
-machine's home folder - counted by file, the text never shown - and on a line of the commit's message so holding one,
-the file land.py names in MISHMERET_COMMIT_MESSAGE (notes/PLAN-AUDIT-FIXES.md, item 2; unset, no message is read).
-The roster is `.claude/roster.local.json` in the MAIN clone, untracked ({"reviewers": {id: {"display", "email"}}},
-a Girsa roster's shape); without it the names go unchecked and the report says so. An option with no value is refused
-(exit 2)."""
+config file that skips a test, narrows what pytest collects or adds a pytest hook or plugin, or of any .py that names
+a pytest hook or pytest's private module, or fewer test functions than before - reported, not failed, under
+`--because` too; on a path not a `.md` under `--doc-only`; and, on every commit, whatever its paths (this repository
+is PUBLIC), on an added line holding a personal address, a name or address from the local roster (the display name
+joined, or any of its words of three letters or more alone), or this machine's home folder - counted by file, the
+text never shown - and on a line of the commit's message so holding one, the file land.py names in
+MISHMERET_COMMIT_MESSAGE (notes/PLAN-AUDIT-FIXES.md, item 2; unset, no message is read). The roster is
+`.claude/roster.local.json` in the MAIN clone, untracked ({"reviewers": {id: {"display", "email"}}}, a Girsa roster's
+shape); without it the names go unchecked and the report says so. An option with no value is refused (exit 2)."""
 import fnmatch
 import json
 import os
@@ -43,8 +43,23 @@ NARROWS = re.compile(r"pytest\.(?:mark\.)?(?:skip|skipif|xfail)\b|\bimportorskip
                      r"|(?<![\w.])mark\.(?:skip|skipif|xfail)\b"
                      r"|\bfrom\s+pytest\s+import\b.*\b(?:skip|xfail)\b"
                      # ANY HOOK OR PLUGIN, not the three above alone (girsa-verifier, Mishmeret's #455): a conftest's
-                     # `pytest_pyfunc_call` returning True reports a test asserting False as passed, exit 0
+                     # pyfunc_call hook returning True reports a test asserting False as passed, exit 0
                      r"|\bdef\s+pytest_\w+\s*\(|\bhookimpl\b|\bpytest_plugins\b|\bpytest11\b")
+# A HOOK BY ITS NAME, OR PYTEST'S INSIDES, IN ANY .py (the verifier's MEDIUM 1 on c3e47a9, #462): defined in a module
+# a conftest imports, assigned a lambda, or pytest's private runtest patched, each forged a pass outside NARROWS's
+# reach. pytest's own hook names (pytest 9.2.0's hookspec module, 52; a test compares them with the installed pytest's),
+# kept without their prefix so this file does not name them. shortcut: a name built at run time (`globals()[...]`)
+# is not read - the verifier's read is behind it (the verifier's NOTE 1); a plugin's own new hook names neither
+PYTEST_HOOKS = (
+    "addhooks addoption assertion_pass assertrepr_compare cmdline_main cmdline_parse collect_directory collect_file "
+    "collection collection_finish collection_modifyitems collectreport collectstart configure deselected enter_pdb "
+    "exception_interact fixture_post_finalizer fixture_setup generate_tests ignore_collect internalerror itemcollected "
+    "keyboard_interrupt leave_pdb load_initial_conftests make_collect_report make_parametrize_id markeval_namespace "
+    "plugin_registered pycollect_makeitem pycollect_makemodule pyfunc_call report_collectionfinish "
+    "report_from_serializable report_header report_teststatus report_to_serializable runtest_call runtest_logfinish "
+    "runtest_logreport runtest_logstart runtest_makereport runtest_protocol runtest_setup runtest_teardown runtestloop "
+    "sessionfinish sessionstart terminal_summary unconfigure warning_recorded").split()
+HOOKED = re.compile(r"\bpytest_(?:" + "|".join(PYTEST_HOOKS) + r")\b|\b_pytest\b")
 TEST_DEF = re.compile(r"^[+-]\s*(?:async\s+)?def\s+test\w*\s*\(")
 PYTEST_CONFIG = {"conftest.py", "pytest.ini", "tox.ini", "setup.cfg", "pyproject.toml"}
 
@@ -135,11 +150,12 @@ def main(argv):
         elif hunk and line[:1] in "+-" and path:
             if line[0] == "+" and carries(line):
                 added[path] = added.get(path, 0) + 1
-            if suite_file(path):
-                if line[0] == "+" and NARROWS.search(line):
-                    narrowed[path] = narrowed.get(path, 0) + 1
-                if TEST_DEF.match(line):
-                    tests[line[0]] += 1
+            suite = suite_file(path)
+            if line[0] == "+" and (suite and NARROWS.search(line) or (suite or path.endswith(".py"))
+                                   and HOOKED.search(line)):
+                narrowed[path] = narrowed.get(path, 0) + 1
+            if suite and TEST_DEF.match(line):
+                tests[line[0]] += 1
     said = f", ON THE REVIEWER'S WORD ({because})" if because else ""
     for p, n in sorted(narrowed.items()):
         out.append(f"  THE SUITE{said}: {p}: {n} added line{'s' * (n != 1)} skip{'s' * (n == 1)} a test, narrow"
