@@ -504,6 +504,76 @@ round. `_calls` yields the verb unexpanded (:414), and each reader compares it t
 reads a variable in the path, not in the verb. If never fixed: a send as another role, after the `env -u` that
 empties board.py's own check, passes the guard with its verb in a variable.
 
+## The fix at 32dc9f1 (#538), the one check of #534: NOT YET
+
+The fix is checked at 32dc9f13febbae2d1bcda6d0f91256e5aa576c26 (`git rev-parse builder-wrapper-hole`), one commit
+over 001aafa. Its scope is #534's (Round HIGH 1 and LOW 3, e5-e7, the suite, its mutations, rule 45), plus LOW 2,
+as #537 adds. The copies, in `<scratchpad>/wh/`: f32 (`git archive`), f32g (`git clone`) and fmut.
+
+What ran:
+- Every probe file, on main, r00 and f32 (p-f32-*.out):
+  - cases, c4, sib, sib2, sib3, arch1, wt, e1, e2, e3 and l1 as on the round;
+  - e4: LOW 2's five forms refused;
+  - e5: main's 4, LOW 3's rows let through;
+  - e6: 12 of 13, the own role's landing let through;
+  - e7: 9 of 9.
+
+  This matches #538's numbers, and Round HIGH 1's forms as written are fixed.
+- e8.json (33 rows): a substitution in an assignment, an option, a path or an argument, plus fine forms. e9.json and
+  e10.json followed from e8's rows 6, 8 and 9.
+- MEDIUM 3, with LOW 2's wider expansion: once.sh, twice.sh and quad.sh, the median of three, as the operator,
+  measured in one pass (scale/t3-*.out):
+
+  | Script     | Main   | The round | The fix |
+  |------------|--------|-----------|---------|
+  | once.sh    | 0.13 s | 0.28 s    | 0.29 s  |
+  | twice.sh   | 0.28 s | 0.58 s    | 0.64 s  |
+  | quad.sh    | 0.77 s | 1.30 s    | 1.51 s  |
+
+- The suite, on f32g, in full: 383 passed (f32g-suite.out).
+- The mutations: the 44 role_guard.py rows, with the builder's runner, under #538's `-k` selection over
+  tests/test_guard.py. The baseline passed and all 44 are RED (fmut.out). n1, n2 and n3 each fail on their own row.
+  None of them is aimed at Fix HIGH 1, which no test holds.
+- Rule 45: not run here. The verdict rests on Fix HIGH 1's probes, which rule 45 cannot change, and the next fix
+  needs it whole. Read, not re-run: the builder's Mishmeret comparison (mn-cmp.out, "judged 20626: newly refused 0,
+  newly let through 2, faults 0"). The first project's is the builder's, still running at this check.
+
+## Fix HIGH 1: a statement cut inside a quoted word - #517 HIGH 1 reopened
+
+Each of these is refused on main and on the round, and let through by the fix (the session ex-builder; e10.json and
+e9.json):
+- `env "MISHMERET_LANDING=1" python3 x.py "$(echo a)"`, the same with "`...`", with `"a $(echo b) c"`, and with
+  `python3 "$(pwd)/x.py"` (e10 rows 1, 2, 3 and 11);
+- `env "MISHMERET_ROLE=ex-builder" python3 x.py "$(echo a)"` (e10 row 4);
+- `env "CLAUDE_CODE_AGENT=ex-verifier" python3 "$(git rev-parse --show-toplevel)/.claude/board/board.py" send --role
+  ex-verifier --to ex-builder --verdict 'READY TO LAND' --head abc --text ok`;
+- its `env -u CLAUDE_CODE_AGENT "MISHMERET_ROLE=..."` form, its `"env"` form with `"$(pwd)/..."`, and its backtick form
+  (e9 rows 1, 2, 3 and 7).
+
+The same command without the later substitution stays refused (e10 rows 8, 9 and 12).
+
+The cause, from `_segments` on f32 (why-f32.out): `_joined` puts the separators in the mask, but the text keeps its
+quotes. A `$(` inside `"..."` cuts the statement inside a quoted word, so the part before ends in an unpaired `"`.
+`_split`'s `shlex.split` raises, and its fallback, `s.split()`, keeps every word's quotes:
+
+    env "MISHMERET_LANDING=1" python3 x.py "$(echo a)"
+      -> ('env', '"MISHMERET_LANDING=1"', 'python3', 'x.py', '"'), ('echo', 'a'), ('"',)
+
+A quoted assignment is then no assignment for [role-variable], and env's lead reads none. For a path, the mask blanks
+`/.claude/board/board.py` after the `)`, where the quote resumes. LEAD steps over it, so the statement's words start at
+the `"`: `('"', 'send', '--role', 'ex-verifier', ...)`. No word is board.py.
+
+If never fixed: any command that adds a double-quoted word holding a substitution sets MISHMERET_LANDING, which lets
+main move past the ref hook, or a role variable. A builder can then send a typed READY TO LAND as mishmeret-verifier
+for its own head, through a path written `"$(git rev-parse --show-toplevel)/.claude/board/board.py"`. Main refuses
+each of these.
+
+The same cause, not a regression from main: [land-role] and [land-board] on such a path are refused on the round
+and let through by the fix, as on main (e8 rows 6, 8 and 9; e10 rows 7 and 10).
+
+A fix needs two things at once: the substitution's body read as a statement of its own, and the statement around it
+read with its quotes whole, the substitution standing in it as one word. This role has not run any fix (R37).
+
 ## Scratch
 
 `<scratchpad>/wh/`: main/ and proto/ (copies), the cases (cases.json, c4.json, sib.json, sib2.json, arch1.json,
@@ -519,6 +589,8 @@ The build's check, in `<scratchpad>/wh/`:
 - The round: r00/, r00g/ and rmut/; r00g-suite.out; rmut-rows.json and rmut.out; e4.json and p-r00-*.out;
   pwdcase/; scale/t-r00.out and t-main2.out; r45/'s *-r00* files; Round HIGH 1's e5.json, e6.json and e7.json with
   p-{main,b31,r00}-e{5,6,7}.out, why-r45g.out and mask-diff.out.
+- The fix: f32/, f32g/ and fmut/; f32g-suite.out; fmut-rows.json and fmut.out; e8.json, e9.json and e10.json with
+  p-{main,r00,f32}-e{8,9,10}.out; p-f32-*.out; why-f32.out; scale/t3-*.out.
 - MEDIUM 3's timings: scale/.
 - r45/: the extracts, decisions and comparisons; count_forms.py and forms.out; cfgvar.out; time_guard.py and
   time-*.out; prof-1520.out. These hold the records' commands: private, and deleted at the round's end.

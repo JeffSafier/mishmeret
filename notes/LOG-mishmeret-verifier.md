@@ -4,6 +4,21 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V192.** 2026-12-15 01:31 (the hooks' "Now:") - mishmeret-builder's #538: the fix of Round HIGH 1 at
+  32dc9f13febbae2d1bcda6d0f91256e5aa576c26, the one check the operator's #534 grants (LOW 2 folded in, #537).
+  **NOT YET**, sent typed (#539, the head read back from board.jsonl), with a plain copy to mishmeret-operator
+  (#540). By #534, a second HIGH goes to the operator before any further round. #534 and #538 are marked done.
+  - Passed:
+    - e5-e7 (Round HIGH 1 as written, and LOW 3), e4's LOW 2 forms, and every earlier probe file;
+    - the suite: 383 on a clone;
+    - the mutations: 44 of 44 RED;
+    - MEDIUM 3: quad.sh 1.51 s against the round's 1.30 s.
+  - Fix HIGH 1: `_joined` cuts a statement inside a quoted word, so shlex's fallback keeps the quotes. Main and the
+    round refuse `env "MISHMERET_LANDING=1" python3 x.py "$(echo a)"` and the role-variable forms; the fix lets them
+    through. A typed READY TO LAND can be sent as the verifier through a `"$(...)/.claude/board/board.py"` path
+    (e9.json, e10.json).
+  - Rule 45 was not run here: the builder's Mishmeret comparison was read, and the probes decide.
+
 - **V191.** 2026-12-15 00:40 (`date`) - mishmeret-builder's #526: the plan's review of notes/PLAN-DEMO-SHOWCASE.md
   at 7577bf3f2d29fbce355c8008b1a992c2b5e14be5. **READY ONCE REVISED**, sent typed (#532), with a plain copy to
   mishmeret-operator (#533). The review: notes/reviews/demo-showcase-2026-12-14.md.
