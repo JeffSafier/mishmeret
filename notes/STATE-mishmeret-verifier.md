@@ -4,7 +4,12 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V166 are on main. It lands them itself, with `land.py land mishmeret-verifier
+- This role's notes through V166 are on main.
+- #385, bd53b24 (R33): READY TO LAND (10:29; notes/reviews/r33-scratch-board-2026-12-14.md); match it when it lands.
+- OPEN, stopped at the usage limit: #388, the test audit's A at 5e3f7b7: read only (land.py, check.py, the plugin).
+  To probe first:
+  run_pytest always passes a timeout, so the gate starts its own session, and a Ctrl-C or SIGTERM kills the pytest
+  leader alone (`proc.kill()`, not `_kill_group`). `_gate_beside_main` then joins main's gate before the hold goes. It lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The hold of 2026-12-03 is lifted: message #48, the reviewer's "Both review now" (the pi and uv plans), relayed by
   mishmeret-operator. The order, the reviewer's (#49): the check wrapper's round, the one live reader, pi, then uv.
@@ -27,8 +32,9 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    reviewer's #19 A; the plan goes against #20 A and #21 A and is to be written again on them. Its rewrite is read
    here once.
 0b. The test audit plan: READY TO BUILD at 98cca77 (V162, V164). Next: A's build (the gate), then B's and C's,
-   each checked once at its final commit, with 70871f1 and 589c0fd in A. Q6 (the verdict words) is the reviewer's,
-   on Board #60.
+   each checked once at its final commit, with 70871f1 and 589c0fd in A. Q6 is answered (Board #60 B, #387). A plan
+   gets READY, READY ONCE REVISED or NOT READY; a build or a check before a landing gets READY TO LAND or NOT YET.
+   They go typed once board.py has the set and the operator has written them into the brief.
 0c. #358's 5ad0801 (6d67023, V163) and #361's 836257a with its round (b277817, daca49d, 5580303; V165): landed and
    matched.
 1. pi piece 2's idle-limit step is read at the architect's first start after a means run (V51). Everything through
