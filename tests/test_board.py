@@ -8,6 +8,11 @@ import pytest
 
 from conftest import PKG, REPO  # noqa: F401  (REPO: the placeholder project's root, written by the fixture)
 
+# A PAGE'S LOAD UNDER A LOADED MACHINE (#379: the frozen gate's run, other suites beside it, timed out at playwright's
+# 30 s on the scratch Board's "load"; alone, about 1 s): a wider limit, not a lighter event - the corner tests measure
+# the laid-out page, so they wait for its whole load. The landing's two gates in parallel add to that load.
+PAGE_LOAD_MS = 120_000
+
 
 def test_the_board_takes_a_roles_question_and_hands_back_the_reviewers_answer(tmp_path, monkeypatch):
     """The reviewer, 2026-10-09: "we need a special screen where each agent can supply answers to my questions and present
@@ -616,7 +621,7 @@ def test_a_corners_name_and_state_stay_whole_beside_two_pills(tmp_path, monkeypa
         with sync_api.sync_playwright() as p:
             browser = p.chromium.launch()
             page = browser.new_page(viewport={"width": 1229, "height": 673}, device_scale_factor=2)
-            page.goto(f"http://127.0.0.1:{server.server_address[1]}/")
+            page.goto(f"http://127.0.0.1:{server.server_address[1]}/", timeout=PAGE_LOAD_MS)
             corner = page.locator(".corner", has=page.locator(".rname", has_text="ex-architect"))
             corner.locator(".stall").nth(1).wait_for()
             got = corner.evaluate("""c => { const r = c.querySelector(".rname"), b = c.querySelector(".badge");
@@ -685,7 +690,7 @@ def test_a_pill_of_open_messages_lists_each_one(tmp_path, monkeypatch, size):
         with sync_api.sync_playwright() as p:
             browser = p.chromium.launch()
             page = browser.new_page(viewport={"width": size[0], "height": size[1]})
-            page.goto(f"http://127.0.0.1:{server.server_address[1]}/")
+            page.goto(f"http://127.0.0.1:{server.server_address[1]}/", timeout=PAGE_LOAD_MS)
             pill = page.locator(".corner", has=page.locator(".rname", has_text="ex-architect")).locator("button.stall")
             pill.wait_for()
             first = page.evaluate(LIST)
@@ -778,7 +783,7 @@ def test_a_corners_start_keeps_its_head_one_line_at_the_smaller_window(tmp_path,
         with sync_api.sync_playwright() as p:
             browser = p.chromium.launch()
             page = browser.new_page(viewport={"width": 1229, "height": 673})
-            page.goto(f"http://127.0.0.1:{server.server_address[1]}/")
+            page.goto(f"http://127.0.0.1:{server.server_address[1]}/", timeout=PAGE_LOAD_MS)
             page.locator("button[data-start]").first.wait_for()
             got = page.evaluate(START_FITS)
             browser.close()
@@ -821,7 +826,7 @@ def test_a_finished_session_reads_finished_on_the_page_at_both_window_sizes(tmp_
         with sync_api.sync_playwright() as p:
             browser = p.chromium.launch()
             page = browser.new_page(viewport={"width": size[0], "height": size[1]})
-            page.goto(f"http://127.0.0.1:{server.server_address[1]}/")
+            page.goto(f"http://127.0.0.1:{server.server_address[1]}/", timeout=PAGE_LOAD_MS)
             page.locator("#landtoggle").wait_for()
             first = page.evaluate(WORDS)
             page.click("#landtoggle")
@@ -870,7 +875,7 @@ def test_text_selected_on_the_board_is_copied_with_no_keystroke(tmp_path, monkey
             ctx = browser.new_context(viewport={"width": 1229, "height": 673},
                                       permissions=["clipboard-read", "clipboard-write"])
             page = ctx.new_page()
-            page.goto(f"http://127.0.0.1:{server.server_address[1]}/")
+            page.goto(f"http://127.0.0.1:{server.server_address[1]}/", timeout=PAGE_LOAD_MS)
             page.locator(".card .title").wait_for()
             clip = lambda: page.evaluate("navigator.clipboard.readText()")       # noqa: E731
             page.evaluate("navigator.clipboard.writeText('brought to paste')")
@@ -2176,7 +2181,7 @@ def test_a_corner_older_than_two_hours_reads_as_old_on_the_page(tmp_path, monkey
             page = browser.new_page()
             errors = []
             page.on("pageerror", lambda e: errors.append(str(e)))
-            page.goto(f"http://127.0.0.1:{server.server_address[1]}/")
+            page.goto(f"http://127.0.0.1:{server.server_address[1]}/", timeout=PAGE_LOAD_MS)
             page.locator(".corner .age").first.wait_for()
             assert not errors, errors
             ages = page.evaluate("""() => Object.fromEntries([...document.querySelectorAll('.corner')].map(c =>
