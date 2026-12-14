@@ -165,6 +165,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   - set false in the bump's commit until Girsa's verifiers type verdicts; do not reinstall the ref hook from it until
   Girsa's tools/land.py passes MISHMERET_LANDING (condition 3; tools/land.py not read by me); [land-role].
   FOR MISHMERET'S OWN PIN MOVE to c952da3+: the same default - the verifier types verdicts once 34a51ec lands.
+- #484 (19:05) READY TO LAND at 34a51ec, to land AFTER the own pin carries c952da3 (LOW 1: its typed send exited 2
+  through the live shim - b330abc's board.py has no --verdict). My log's "PINNED c952da3" read as the own pin
+  moved; it meant the .pins/ folder. NITs 1-2 into the brief only (1c1fcde; brief 6,029 bytes). #66 A ("after the
+  wrapper hole") to the builder #485. Our config loads under c952da3's config.py (land.verdict absent = on). The own
+  pin move put as Board #67 (A now, recommended; B after #64). Answered #486.
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 

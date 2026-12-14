@@ -47,10 +47,10 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 ## Next
 
 1. First: the start reads; `git rev-list --count origin/main..main`; the inbox.
-2. AT THE VERIFIER: the verdict words, 34a51ec (~/work/mishmeret-op-verdict, operator-verdict-words; #483). Land on
-   READY TO LAND, pin, remove. B LANDED c952da3 (pinned; Girsa #6649): land.verdict DEFAULTS ON - our own pin move
-   past it needs the verifier typing verdicts (this piece) and the ref hook reinstalled (condition 3); a config's
-   `land.verdict` key only in that move's commit (older pins refuse it). The move is the reviewer's to time.
+2. WAITS ON THE REVIEWER, #67: our own pin b330abc -> c952da3 (A now). On A: the move's commit in a worktree,
+   --tools, land, ref hook --install, Board server restart, girsa-operator told. THEN the verdict words
+   (~/work/mishmeret-op-verdict, head 1c1fcde; V READY TO LAND at 34a51ec, #484): ask the verifier's TYPED verdict
+   for the head, land, pin, remove. land.verdict defaults on from that move (code landings need it typed).
    Before each main-tree commit: board.held() - wait while another role holds (#479).
 3. TODO (#62): a tmux server per project, the builder's plan (#421; with #424, #426 the watch's bare session);
    turn not set. The push-and-pin skill's retired values: the builder's, #432.
