@@ -4,30 +4,28 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## Built, on main (main 0e5047e)
 
-- To 2026-12-07: the log's M01-M50 (pi pieces 1-2, the push hole, the time and corners, #79, #81, #86, #83). Open
-  from them: pi piece 1's V47 NIT 1, NOTE 2, NOTE 3; Board #25's NOTE 1; V55 NOTE 3's wrappers; time-corners' NOTE 1
-  and item 7's week-after measure (about 2026-12-14); #79 wezterm unmeasured live.
-- M51-M57 (#96, #66, the watch faults, #160, #102, #170, #199): LANDED and pinned; the log holds their ranges.
-  Open from M53: the two history-link clicks; girsa-ui-steward's shots.
-- #245 the guard keys `guard.sensitive_paths`, `guard.scripts`: LANDED d506d0e8..03df5cf7 (V129, V134 and its round;
-  M58). Pinned at 03df5cf (#295, #296); Girsa's notice #6101. Due: R50 at the listing.
-- The fresh-clone lockout (the shim, Board #52 A): LANDED 9678bd77..4b1de9f6 (V142, V143; M59); pinned 4b1de9f
-  (f2d1e02); #318.
-- The session faults (Board #53 B): LANDED 54515d5b..4e7f251f (V144, V146; M60); #322 to the operator.
-- The A12 guard gaps (#43 A, #51 B, #54 A): LANDED e6fee634..b330abc6 (V130, V149, V150, V154; M61); pinned by
-  the operator (e4723c1), Girsa's notice #6291; its item 3 cost sent to the operator to check in that notice.
+- M01-M61, LANDED (ranges in the log). Open from them: V47 NIT 1, NOTE 2, NOTE 3; Board #25's NOTE 1; V55 NOTE
+  3's wrappers; time-corners' NOTE 1 and item 7's week-after measure (about 2026-12-14); #79 wezterm unmeasured
+  live; M53's two history-link clicks and girsa-ui-steward's shots; M58's R50 at the listing.
 - The test audit's A, the gate (notes/PLAN-TEST-AUDIT-CODE.md items 1-4): LANDED 2a6d809e..0e5047e2 (V162, V164,
   V167, V170; M62); #400 to the operator for the pin. R50 not run by anyone.
 
 ## In flight
 
+- The test audit's B and C: `builder-audit-c` at 3d68631 (range d927c822..3d68631c, 7 commits; B's four, its V172
+  round 17e9010, C a1614d9, C's Limits 3d68631; `builder-audit-b` at 17e9010 is B alone). With mishmeret-verifier,
+  #409 (#411: my first-project rule 45 was stopped). Its check waits on its own first-project rule 45, stopped by the
+  reviewer's CPU stop (#412, #413: no new python job until the reviewer says). Then: land from builder-audit-c
+  (`land.py land mishmeret-builder code --plan notes/PLAN-TEST-AUDIT-CODE.md`; the pinned land.py, so no verdict
+  needed for this landing); tell mishmeret-operator (#402: it rebases the verifier's brief and R54 on B's board.py);
+  the log's M63; this state. Mutations: notes/test-audit/mutations.json, 52 rows, by scratchpad/mut/run.py (.claude
+  whole), run_docs.py for g1-g2 (docs/). Full suite at 3d68631's tree: 380 passed.
 - `builder-no-tmux` (3b522c3): HELD by the reviewer; drop its M36 and lesson (on main) at its rebase.
 
 ## Next, in order (the operator's #105, #109, on the reviewer's word)
 
 0. The test audit's code findings (#348, the reviewer's "audit code fixes now", before all else):
-   notes/PLAN-TEST-AUDIT-CODE.md: A LANDED; B building on `builder-audit-b` (token, the five verdict words of
-   #386 in board.py - its commit to the operator, [land-role] on send/ask, git's probe); then C (docs).
+   notes/PLAN-TEST-AUDIT-CODE.md: A LANDED; B and C built, In flight above.
 1. The timeout manager (notes/design/timeout-manager-2026-12-07.md, conditions 1-14). Its case: the watch stalled
    16 h on one `tmux send-keys` (12-10 21:14, #244); V122 (#249, #251 kept open): a start cut off mid-way logs "started"
    (agents.sh:309 on rc 0) - a killed call must give non-zero and its own line.
@@ -47,8 +45,8 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## The scratch
 
-- The 12-13 session's (`.../453337444349/scratchpad/`): KEPT a12/ (A12's extracts, rule 45, gm/).
-- The 12-01 session's (`.../69619e2c-.../scratchpad/`): KEPT se/, gaps/, probe/, mut7/, r45s5/, bg/.
+- The 12-13 session's (`.../453337444349/scratchpad/`): KEPT a12/ (A12's extracts, rule 45, gm/); aud/r45/ (B's
+  extracts of 12-14, rule 45 before the round in round1/, tags.py), aud/mut*.json, mut/run.py and run_docs.py.
 - .pins was pruned to 9 (#109): an old pin is made in a copy, never in .pins.
 
 ## Open
@@ -60,7 +58,7 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
   The time check reads no `git commit --file=` nor an attached `-F<f>` (V89 NOTE 3; none on the record). The
   hand-over rule reads no unzip -o, tar -x, ditto. ASSIGN cuts a `$(...)` value at its first space (M61). A listed
   sensitive file rewritten by rename between two stats matches neither (V150 NOTE 2; fails open, rare).
-  guard-measure's mutate.py copies no `.claude/` (M59). The demo with no `claude` CLI unmeasured. `--tools` reads no
+  guard-measure's mutate.py copies no `.claude/` nor docs/ (M59; V172 NOTE 2). The demo with no `claude` CLI unmeasured. `--tools` reads no
   user-scope agent file; a GIT_INDEX_FILE from a variable is taken as temporary; a branch checked out nowhere is no
   one's; a check's taught line keeps a retry loop's `while`/`until`/`{` (9 of 5,205). [worktree-copy] reads no
   `bash -c` (V148 NOTE 1).
