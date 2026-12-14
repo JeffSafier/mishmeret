@@ -138,6 +138,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   At its landing: tell the builder a change to mishmeret/pytest_record/ now needs the reviewer's words.
 - MODE OFF 18:07 (the loop: over 30% twice, the last 51.26% at 18:07:05; a reading after, 20.40%). #464-#466;
   Girsa had called its own off at 18:01. The loop for under 15% runs again.
+- MODE ON AGAIN 18:10 (11.23% at 18:10:34, 11.54% after): builder #468, verifier #467, Girsa #6600 - not the
+  architect: each message starts its pi, and it runs no heavy job. SLIP: the copy into girsa-operator's session
+  said #6589, a number I had not read; corrected at once. Three calls in 15 minutes: the marks may need a longer
+  window - for the reviewer.
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 

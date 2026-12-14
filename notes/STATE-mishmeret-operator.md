@@ -62,7 +62,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
    (~/work/mishmeret-op-suitehooks), THE SUITE reads pytest's hooks in any .py (#455, #462, #463); land on READY TO
    LAND, then tell the builder: pytest_record/ changes need the reviewer's words.
 5. THE CPU (the reviewer, #431): I check CPU idle (top's 2nd sample), not the load average (it read 14 at 52% idle);
-   idle < 15% twice a minute apart = LOW RESOURCE MODE to the roles and girsa-operator; off at > 30%. OFF since
-   18:07 (#464-#466; on 17:55-18:07). Written in ~/work/CLAUDE.md "Machine load" (#65 A, 16:56).
+   idle < 15% twice a minute apart = LOW RESOURCE MODE to the roles and girsa-operator; off at > 30%. ON since
+   18:10 (#467, #468, #6600; not to the architect). Written in ~/work/CLAUDE.md "Machine load" (#65 A, 16:56).
 
 The session is ready to clear and exit.
