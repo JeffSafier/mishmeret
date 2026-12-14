@@ -13,29 +13,28 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   2a82c88, b96e896, 22d16d5, mine, nothing shipped: Girsa not told; 4e7f251 told, its #6164); notes-only heads are not.
 - THE TMUX SERVER (Girsa's agents.sh started it) holds Girsa's MISHMERET_CONFIG, _BY_SHIM, MISHMERET_AS globally;
   removed for the mishmeret session's new panes (12-13 18:22); older panes keep them.
-- origin main b999d13 ("yes push", this pane, 12-13 22:55; 35 commits, scan PASS, 30 paths; read back after a
-  fetch). Before writing that a push makes something public, grep origin for it (#48's false line, O13).
+- origin main e75143f ("push", this pane, 12-14 03:01; 26 commits, scan PASS, 21 paths; read back after a fetch). Before writing that a push makes something public, grep origin for it (#48's false line, O13).
 - Messages go by `board.py send` alone; SendMessage only for an URGENT: pointer, or to another project's role (a
   send there says to copy it to the session; Girsa's pin does not ring ours).
-- Girsa pins 93798aa (all seven trees); its move waits for its rc22 cut (Girsa #378). Told: the idle-exit rule's
-  pin notice (#6094: 167da29 or later, and the three items its pin commit must carry); the guard keys' pin notice
-  (#6101: 03df5cf or later, the two files and the script to list in the pin-move commit, the costs). Girsa's own Board command is `.mishmeret/board.py`.
+- Girsa pins 93798aa (all seven trees); its move waits for its rc22 cut (Girsa #378). Pin notices on its Board:
+  #6094 (167da29), #6101 (03df5cf, the guard keys), #6164 (4e7f251), #6291 (b330abc). Its Board: `.mishmeret/board.py`.
 - The citation normalizer (~/work/sefaria-citation-normalizer) pins eafb678; its Board (~/work/norm-board, 8452)
   is board.py only.
-- MISHMERET-ARCHITECT RUNS UNDER PI, on call: Board messages only; on its cut start line until started again.
+- MISHMERET-ARCHITECT RUNS UNDER PI, on call: Board messages only. It runs from my scratch start-architect.sh (pi a
+  grandchild of %13's shell), so the watch never rang #329-#341; after the own pin lands: /quit it, the watch starts it.
 - The state and the log change through the Edit tool alone (the guard refuses sed -i on them).
 
 ## The builder's queue (the reviewer's turns)
 
 1. LANDED: the guard keys, 03df5cf (Board #45 A let the builder commit guard-measure's rules.py); the own pin on it.
 2. LANDED: A12, b330abc (V154 VERIFIED), pinned; Girsa told, its #6291 (the in-place cost, 5,711; [pin]). Our own pin
-   is still 03df5cf: its move to b330abc asked of the reviewer.
+   is still 03df5cf: "move" (12-14 03:01): 9efbbb5 on operator-own-pin-b330abc at the verifier, #349.
 - THE TEST METHODOLOGY AUDIT (the reviewer's ~/Downloads, "validate findings then act on them", 12-14 01:00):
   validated, notes/AUDIT-TEST-METHOD-2026-12-13.md (5280583). Mine LANDED b96e896 (V152; the lane check fails a
   skip, a narrowed collection or fewer tests without --because; the verifier's brief and review skill out of the
   builder's lane); its LOW 1 round LANDED 2a82c88 (V153), pinned. Builder told, #340. The
   code findings (the fast-forward bypass, a verdict to land, a gate that counts, --tests, escapes, the method's
-  document) to the architect, #333; their turn against A12 asked of the reviewer. Girsa's note: clipboard.
+  document) to the architect, #333. NOW the builder's ("audit code fixes now", 03:01; #348). Girsa's note: clipboard.
 3. The timeout manager (notes/design/timeout-manager-2026-12-07.md); with it the watch's tmux calls' missing time
    limit (#251: one send-keys hung 16 h 26 min, 12-10 21:14 to 12-11 13:40) and a cut-off start read as done (#250).
 4. UV after pi; the push rules (#31); the #item-N links (#14); #10 open -t; the dangerous-open rule. no-tmux: HELD.
