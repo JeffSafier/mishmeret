@@ -244,6 +244,13 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   hourly run committed 26eaa0d, no error log.
 - #70 "A - Next" (the Board, 22:44:24): Girsa's second sessions after the wrapper hole, before the hold fix. To the
   builder #522; corrected #523 (I wrote "before the showcase #69" - #70 never named it).
+- THE REVIEWER (23:30): Norm's clipboard again, updated (its pin b330abc has 4e7f251; its record repository done;
+  left: the sessions part, the agents.sh shim, the watch). Norm cannot start with agents.sh yet.
+- THE REVIEWER, in my pane (23:58): "push". Fetched; 0ffcb95..3ba5945, 20 commits, notes and README.md only; scan
+  PASS (11 paths); the secret file's name 0/0/0; test_readme_counts and test_own_project 17 passed (the whole suite
+  not run: no code since 9d35233's gate). Pushed by the full sha; ls-remote 3ba5945. Girsa not told: nothing in it
+  changes Girsa. UNTRACKED in the main clone: build/mishmeret/ (81 files, 22:45:37) - a Python package build, not
+  mine, not pushed; asked the builder whose (#527).
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 
