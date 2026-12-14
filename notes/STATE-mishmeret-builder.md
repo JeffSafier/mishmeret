@@ -32,7 +32,7 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 - Session addresses (#422, Board #61 A; notes/design/session-addresses-2026-12-14.md, conditions 1-8): a plan
   after the test audit and the secrets piece, before the first project's pin move to the watch's doorbell.
 - To-do, turn the reviewer's (#421, Board #62): a tmux server per project; a plan to the verifier first (#421 lists
-  what follows from it). Not before the restart.
+  what follows from it). Joined, #424: `agents.sh --resume` leaves an on-call role at the shell.
 - To-do, turn not set: #107 + #111 - setup_project.py's starter brief and state per role kind, and a kept guard hook
   narrower than `*` said, never "as it is"; #123 joined (the reviewer's "y"): setup_project.py offers the board
   part and copies the board stand-ins. girsa-architect's audit findings 2, 4, 5 (M31). The secrets piece
