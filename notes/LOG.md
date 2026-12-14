@@ -14,8 +14,13 @@ M62. **[2026-12-14, the test audit's code findings (notes/PLAN-TEST-AUDIT-CODE.m
       landing gates, 2,113 durations: median 204 s, longest 1,099 s (the 1,800 s default kept). Mutations a1-a13 RED.
     * Also: README's lessons count, red on main since b36f2ae (9ee9c7a); #359's secret name out of my test and plan
       (589c0fd; my printf typed it once into a scratch file); the shipped status-report skill's config home (c235199).
+    * V167 NOT YET (#392): HIGH 1, the real gate refused on 373 passed - the plugin read its path at the session's end,
+      after Mishmeret's own conftest cleared MISHMERET_* (my tests ran in placeholder folders without that conftest);
+      MEDIUM 1, a stop missed the gates' own groups and kept the hold; MEDIUM 2, an id no longer collected not counted.
+      All three fixed (5334965), MEDIUM 1 past the verifier's fix (a group started after the stop); a14-a19 RED.
     * OPEN: R50's run for `land.gate_timeout` (the verifier's at A's check); the push-and-pin skill's stale-skill
-      warning (link_skills.py, role_guard.py newer) - B edits that skill.
+      warning (link_skills.py, role_guard.py newer) - B edits that skill. MEDIUM 2's fix agreed by the architect (#395; the design's Amendments, afeb896,
+      condition 10 DROPPED).
 
 M61. **[2026-12-13, the A12 guard gaps (notes/PLAN-A12-GAPS.md; #105, #142, #308 item 1, Board #43 A, #51 B, #54 A)]**
     * Item 7 revised on V148 (#324: the words end early, ARGS's words the fix); sent for its one read (#326). rules.py
