@@ -59,6 +59,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   (pushed, pinned; faadd0d is notes-only, no pin); A12 closes its heredoc gap (replay b330abc before the move); #126
   is effe427 in 03df5cf; a replay's refusal rows avoided by MISHMERET_BOARD_DIR (read at eafb678, not probed there);
   only the page's refusal counts read them (no page there). Its 96 replay rows: the reviewer's call.
+- #406 (14:15), the verifier's copy of #405: B NOT YET at 7e79be6 (MEDIUM 1 `--rol` abbreviation, MEDIUM 2 patch-id
+  ignores whitespace). Its NOTE 1 is mine: a config with `land.verdict` fails every pin before B (ConfigError), so the
+  key rides only in B's pin bump commit or later, ours and Girsa's. Kept in the state; nothing to do until B lands.
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 

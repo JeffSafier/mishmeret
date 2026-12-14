@@ -58,7 +58,9 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 1. First: the start reads; `git rev-list --count origin/main..main`; the inbox.
 2. HELD, UNCOMMITTED: the verdict words in the verifier's brief and R54 (~/work/mishmeret-op-verdict, branch
    operator-verdict-words); test_shipped_skills refuses `--verdict`/`--head` until B's board.py (dd635b6) lands.
-   On B's landing: rebase, run tests/test_shipped_skills.py, commit code, to the verifier (#402).
+   On B's landing: rebase, run tests/test_shipped_skills.py, commit code, to the verifier (#402). B was NOT YET
+   at 7e79be6 (#405/#406). V NOTE 1: `land.verdict` in a config breaks every older pin's config.py (ConfigError);
+   it goes only into the pin bump's own commit that brings B, or later, here and in Girsa's config.
 3. #60 B (the verifier's words: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET)
    to the builder #386 and verifier #387. Nothing waits on the reviewer now.
 4. At each landing: the new head's pin at once; girsa-operator told what it brings.
