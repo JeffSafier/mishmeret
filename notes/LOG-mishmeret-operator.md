@@ -251,6 +251,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   not run: no code since 9d35233's gate). Pushed by the full sha; ls-remote 3ba5945. Girsa not told: nothing in it
   changes Girsa. UNTRACKED in the main clone: build/mishmeret/ (81 files, 22:45:37) - a Python package build, not
   mine, not pushed; asked the builder whose (#527).
+- #528 the builder: build/ its own, by mistake (a timing step's `rm -rf build; mkdir build; cp -R` run with the shell
+  in the main clone; nothing else written; the clone was clean before). No file under it tracked; removed. The main
+  clone is clean.
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 
