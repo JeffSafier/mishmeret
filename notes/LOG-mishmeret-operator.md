@@ -17,6 +17,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   operator-escapes-default (~/work/mishmeret-op-escapes), --tests none; to the verifier #358. Condition 5's verdict
   words in the verifier's brief and the review skill wait on the builder's board.py change. Condition 3: I reinstall
   the ref hook at the own pin move that brings the token; girsa-operator told of its tools/land.py at that notice.
+- FOUND, not acted on: `pgrep -fl` (and so `ps`) shows a running pi's whole environment, API keys and tokens
+  included, in its command column (both pi processes, 21881 and an older one outside tmux). Any session listing
+  processes reads them; the guard's sensitive paths do not cover it. Told the reviewer in my pane; no value copied.
+- ASKED THE REVIEWER: #55 the push of 89f1b97 (scan PASS; 4 secret-name lines in the range, all removed), #56 the
+  secrets design's condition 7, #57 the /quit in %13. Waiting on each.
 
 ## O13. The thirteenth session, 2026-12-13 from 17:32 (the hooks' "Now:")
 
