@@ -112,6 +112,7 @@ has the Board or the sessions part.
 | `lane_check` | The project's lane check: a script run with ROLE, `--doc-only`, `--range`, `--because` and `--plan`, read by its exit status |
 | `gate_sets`, `gate_env`, `hand_run` | The gate's test sets, each set's environment, and the test files no gate runs, each with why |
 | `gate_timeout` (optional) | Seconds before a gate's or `--tests`' pytest is killed with its process group (exit 124); 1,800 when absent |
+| `verdict` (optional) | A code landing needs the verifier's READY TO LAND typed on the Board (`board.py send --verdict --head`) for the branch's head, or a commit under it with only documents after it; the verifier's own code landing and a main-tree code commit take the reviewer's words. On when absent; `false` turns it off |
 | `ledger` (optional) | The live rulings file |
 | `server` (optional) | What a review server loads |
 

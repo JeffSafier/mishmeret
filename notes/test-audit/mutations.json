@@ -22,5 +22,14 @@
  ["b2 item 6: a short head", "    if head is not None and not re.fullmatch(r\"[0-9a-f]{40}|[0-9a-f]{64}\", head):", "    if False:", "mishmeret/board.py"],
  ["b3 item 6: a verdict with no head", "    if (verdict is None) != (head is None):", "    if False:", "mishmeret/board.py"],
  ["b4 item 6: the fields not on the row", "\"role\": role, \"to\": to, \"text\": text.strip(), **typed})", "\"role\": role, \"to\": to, \"text\": text.strip()})", "mishmeret/board.py"],
- ["b5 item 6: a verdict to another project", "    if typed and \"/\" in to:", "    if False:", "mishmeret/board.py"]
+ ["b5 item 6: a verdict to another project", "    if typed and \"/\" in to:", "    if False:", "mishmeret/board.py"],
+ ["c1 item 6: the patch-id never matches", "        if pid and pid in ids.values():", "        if False:", "mishmeret/land.py"],
+ ["c2 item 6: a code commit after the verdict passes", "            if not past:\n                return None", "            if True:\n                return None", "mishmeret/land.py"],
+ ["c3 item 6: the verifier verifies itself", "    if role == VERIFIER:\n        return None if because", "    if False:\n        return None if because", "mishmeret/land.py"],
+ ["c4 item 6: any role's word counts", "if m.get(\"role\") == VERIFIER and m.get(\"to\") == role", "if m.get(\"to\") == role", "mishmeret/land.py"],
+ ["c5 item 6: a word to another role counts", "m.get(\"role\") == VERIFIER and m.get(\"to\") == role and ", "m.get(\"role\") == VERIFIER and ", "mishmeret/land.py"],
+ ["c6 item 6: any verdict word lands", "m.get(\"verdict\") == board_py.LANDS]", "m.get(\"verdict\")]", "mishmeret/land.py"],
+ ["c7 item 6: a main-tree code commit with no words", "    if kind == \"code\" and where.in_main and LAND_VERDICT and not because:", "    if False:", "mishmeret/land.py"],
+ ["c8 item 6: the switch not read", "    if not LAND_VERDICT:\n        return None\n    if role", "    if False:\n        return None\n    if role", "mishmeret/land.py"],
+ ["c9 item 6: the landing does not ask", "        refusal = verdict_refusal(where, role, because)", "        refusal = None", "mishmeret/land.py"]
 ]

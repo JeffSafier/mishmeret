@@ -2117,6 +2117,67 @@ def test_land_compares_the_gate_with_mains_test_by_test(tmp_path, monkeypatch, c
     assert land.compared({"t_a": "passed", "q::t_d": "passed"}, renamed) == (2, 2, ["q::t_d"])
 
 
+def test_a_code_landing_needs_the_verifiers_typed_ready_to_land_on_its_head(tmp_path, monkeypatch):
+    """notes/PLAN-TEST-AUDIT-CODE.md item 6 (the test audit's finding 2; mishmeret-architect's conditions 5 and 7; V162
+    MEDIUM 2): a code landing is refused with no READY TO LAND typed by the verifier to the role - NOT YET, or the word
+    from another role, does not count; it matches the head by sha, a later doc-only commit passes and a later code
+    commit does not; a clean hand rebase keeps it (patch-id); the verifier's own landing and a main-tree code commit
+    take the reviewer's words; the switch off, no check. Placeholder repository and Board."""
+    import board
+    land, main, tree, git, calls = _placeholder_clone_and_worktree(tmp_path, monkeypatch)
+    monkeypatch.setattr(land, "LAND_VERDICT", True)
+
+    def lanes(repo, role, doc_only=False, rng=None, **kw):     # the doc-only test as the lane check's: .md alone
+        paths = git(tree, "diff", "--name-only", *rng.split("..")).split() if doc_only and rng else []
+        return (1 if any(not p.endswith(".md") for p in paths) else 0), "PASS"
+    monkeypatch.setattr(land, "lane_check", lanes)
+    where = land.Where(str(tree))
+    (tree / "placeholder.py").write_text("def kept():\n    return 2\n", encoding="utf-8")
+    git(tree, "commit", "-q", "-am", "placeholder: a code change")
+    head = git(tree, "rev-parse", "HEAD").strip()
+    with pytest.raises(land.Refused, match="no READY TO LAND from ex-verifier names this branch's head"):
+        land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
+    board.send("ex-verifier", "ex-builder", "placeholder findings", "NOT YET", head)
+    board.send("ex-operator", "ex-builder", "placeholder, not the verifier", "READY TO LAND", head)
+    board.send("ex-verifier", "ex-operator", "placeholder, to another role", "READY TO LAND", head)
+    assert "no READY TO LAND" in land.verdict_refusal(where, "ex-builder", None)
+    board.send("ex-verifier", "ex-builder", "placeholder verdict", "READY TO LAND", head)
+    assert land.verdict_refusal(where, "ex-builder", None) is None
+    (tree / "notes.md").write_text("placeholder state\n", encoding="utf-8")        # a state commit after the verdict
+    git(tree, "add", "notes.md")
+    git(tree, "commit", "-q", "-m", "placeholder: the state")
+    assert land.verdict_refusal(where, "ex-builder", None) is None
+    (tree / "placeholder.py").write_text("def kept():\n    return 3\n", encoding="utf-8")    # a code NIT after it
+    git(tree, "commit", "-q", "-am", "placeholder: a NIT")
+    nit = git(tree, "rev-parse", "--short=8", "HEAD").strip()
+    assert f"names {head[:8]}, and {nit} after it change(s) more than documents" in land.verdict_refusal(
+        where, "ex-builder", None)
+    git(tree, "reset", "-q", "--hard", "HEAD~1")
+    # a clean rebase by hand onto a main that moved: every sha new, the range's patch-id the verdict's
+    (main / "elsewhere.txt").write_text("placeholder\n", encoding="utf-8")
+    git(main, "add", "elsewhere.txt")
+    git(main, "commit", "-q", "-m", "placeholder: another landing")
+    git(tree, "rebase", "-q", "main")
+    assert head not in git(tree, "rev-list", "main..HEAD").split()
+    assert land.verdict_refusal(where, "ex-builder", None) is None
+    # no role verifies itself; the switch off
+    assert "verifies the others' code, not its own" in land.verdict_refusal(where, "ex-verifier", None)
+    assert land.verdict_refusal(where, "ex-verifier", "placeholder words") is None
+    monkeypatch.setattr(land, "LAND_VERDICT", False)
+    assert land.verdict_refusal(where, "ex-builder", None) is None and land.verdict_refusal(
+        where, "ex-verifier", None) is None
+    monkeypatch.setattr(land, "LAND_VERDICT", True)
+    landed = land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
+    assert git(main, "rev-parse", "main").strip() == landed
+    # a code commit in the main tree: the reviewer's words
+    monkeypatch.setenv("CLAUDE_CODE_AGENT", "ex-operator")
+    message = tmp_path / "message.txt"
+    message.write_text("Placeholder change in main\n", encoding="utf-8")
+    (main / "placeholder.py").write_text("def kept():\n    return 4\n", encoding="utf-8")
+    with pytest.raises(land.Refused, match="a code commit in the main tree has no head for ex-verifier's verdict"):
+        land.commit("ex-operator", "code", str(message), ["placeholder.py"], cwd=str(main))
+
+
 def test_a_stop_in_the_branchs_gate_ends_mains_gate_beside_it(tmp_path, monkeypatch):
     """V167 MEDIUM 1: each gate's pytest runs in a group of its own (its time limit), out of reach of a stop's SIGTERM
     to land.py's group; a stop met in the branch's gate (the SystemExit land.py's handler raises) kills main's gate too

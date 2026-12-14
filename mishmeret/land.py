@@ -16,11 +16,13 @@ exit - a stop's SIGTERM, or SIGHUP, included (M07 item 6; notes/PLAN-LAND-SIGNAL
 
 `commit`: the index empty first; the NAMEs staged and compared; the lane check (`--doc-only` for notes), the message
 handed to it; on a branch, a code commit's tests, `--tests` (required: `none` runs none and the message says so; any
-other must pass a test, read from pytest's own summary); in the main tree (the config's operator alone) the landing
-gate under the Board's hold, `--tests` not read; the message's times checked by the role guard's own function; HEAD
+other must pass a test, read from the record of what ran, pytest_record/); in the main tree (the config's operator
+alone) a code commit takes the reviewer's words (`land.verdict`) and runs the landing gate under the Board's hold,
+`--tests` not read; the message's times checked by the role guard's own function; HEAD
 unmoved; `git commit -F`.
 `land` (in a worktree): a code landing of the role the config's `land.planned` names gives its plan (`--plan`,
-committed); the hold (code); the rebase as its own step - stopped, the rule printed; every commit the rebase replayed
+committed); a code landing, the verifier's READY TO LAND typed on the Board for its head (`land.verdict`); the hold
+(code); the rebase as its own step - stopped, the rule printed; every commit the rebase replayed
 checked against the three versions git merged it from, however the rebase was continued; the base on main's tip; the
 range's lane check, with the plan (its `## The case`); the landing gate, main's beside it and compared test by test
 (code); `git merge --ff-only` in the main
@@ -76,6 +78,9 @@ HAND_RUN = _LAND["hand_run"]
 # a pytest run's time limit, the gate's and `--tests`' (notes/PLAN-TEST-AUDIT-CODE.md item 4; config.OPTIONAL), and
 # the plugin that records what ran, in a folder of its own so nothing else of this package is put on the path (item 1)
 GATE_TIMEOUT = _LAND.get("gate_timeout", 1800)
+# a code landing needs the verifier's typed READY TO LAND (item 6; config.OPTIONAL, on when absent: the operator times
+# the pin move that brings it, once the verifier sends verdicts typed)
+LAND_VERDICT = _LAND.get("verdict", True)
 RECORD_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pytest_record")
 
 
@@ -363,6 +368,11 @@ def commit(role, kind, message, names, tests=None, because=None, cwd="."):
     # A CODE COMMIT ON A BRANCH NAMES ITS TESTS (notes/PLAN-AUDIT-FIXES.md, item 5: none ran without --tests, and where no
     # landing follows - this repository - no gate did either). `none` where no test can name the change
     # (girsa-architect, the first project's f6f25c9c), said in the message. In the main tree the gate runs instead.
+    # A CODE COMMIT IN THE MAIN TREE has no head a verdict could name before it is made: the reviewer's words instead
+    # (notes/PLAN-TEST-AUDIT-CODE.md item 6; mishmeret-architect's condition 7)
+    if kind == "code" and where.in_main and LAND_VERDICT and not because:
+        raise Refused(f"a code commit in the main tree has no head for {VERIFIER}'s verdict to name: commit it with "
+                      f"the reviewer's words (--because '<their words>'), or land it from a branch with the verdict")
     untested = kind == "code" and not where.in_main and tests == "none"
     if kind == "code" and not where.in_main and not tests:
         raise Refused('a code commit on a branch names the tests its change touches: --tests "tests/..." - or '
@@ -492,6 +502,51 @@ def named_plan(where, cwd, plan):
     return rel
 
 
+def _patch_id(top, base, head):
+    """`git diff BASE HEAD | git patch-id --stable`'s id, or None where git cannot give one."""
+    diff = git(top, "diff", base, head)
+    if diff.returncode != 0 or not diff.stdout:
+        return None
+    pid = subprocess.run(["git", "-C", top, "patch-id", "--stable"], input=diff.stdout, capture_output=True, text=True)
+    return pid.stdout.split()[0] if pid.returncode == 0 and pid.stdout.strip() else None
+
+
+def verdict_refusal(where, role, because):
+    """A CODE LANDING NEEDS THE VERIFIER'S WORD (notes/PLAN-TEST-AUDIT-CODE.md item 6; mishmeret-architect's conditions
+    5 and 7): the Board's READY TO LAND (board.LANDS) from `land.verifier` to ROLE, typed with its head. It matches the
+    newest commit C of the branch it can, by `git patch-id --stable` of the range from main up to it - the verified
+    head itself, or the same change after a clean hand rebase - and every commit after C passes the lane check's
+    doc-only test (V162 MEDIUM 2: a state or
+    log commit after the verdict passes; a code fix goes back). The verifier's own code landing takes the reviewer's
+    words instead: no role verifies itself. `land.verdict` false: no check. None, or the refusal."""
+    if not LAND_VERDICT:
+        return None
+    if role == VERIFIER:
+        return None if because else (f"{role} verifies the others' code, not its own: land it with the reviewer's "
+                                     f"words (--because '<their words>')")
+    import board as board_py
+    heads = [m["head"] for _, m in sorted(board_py.messages().items(), reverse=True)
+             if m.get("role") == VERIFIER and m.get("to") == role and m.get("verdict") == board_py.LANDS]
+    base = said(where.top, "merge-base", "HEAD", where.main_branch)
+    commits = said(where.top, "rev-list", f"{base}..HEAD").split()          # newest first
+    ids = {}
+    for at, c in enumerate(commits):
+        pid = _patch_id(where.top, base, c)         # the verdict's own head has the same: one rule, no sha shortcut
+        for h in heads:
+            if h not in ids:
+                known = git(where.top, "merge-base", h, where.main_branch)
+                ids[h] = _patch_id(where.top, known.stdout.strip(), h) if known.returncode == 0 else None
+        if pid and pid in ids.values():
+            past = [x[:8] for x in commits[:at] if lane_check(where.top, role, doc_only=True, rng=f"{x}^..{x}")[0]]
+            if not past:
+                return None
+            return (f"{VERIFIER}'s READY TO LAND names {c[:8]}, and {', '.join(past)} after it change(s) more than "
+                    f"documents: send {VERIFIER} the new head for its verdict")
+    return (f"no READY TO LAND from {VERIFIER} names this branch's head or a commit under it: a code landing needs "
+            f"it - {VERIFIER} sends it typed: board.py send --role {VERIFIER} --to {role} --text-file F --verdict "
+            f"'READY TO LAND' --head $(git rev-parse HEAD)")
+
+
 def land(role, kind, cwd=".", accept=(), plan=None, because=None):
     where = Where(cwd)
     refusal = session_refusal(role, where, "land")
@@ -515,6 +570,9 @@ def land(role, kind, cwd=".", accept=(), plan=None, because=None):
     if said(where.top, "status", "--porcelain", "--untracked-files=no"):
         raise Refused("the worktree has uncommitted changes: commit them (land.py commit) or set them aside in a patch")
     if kind == "code":
+        refusal = verdict_refusal(where, role, because)
+        if refusal:
+            raise Refused(refusal)
         subject = said(where.top, "log", "-1", "--format=%s")[:120]
         named = f" (plan {plan})" if plan else ""            # the plan where every role reads it (girsa-verifier's LOW 1)
         copy = tempfile.mkdtemp(prefix=f"{_CFG['project'].lower()}-land-")      # for the frozen gate

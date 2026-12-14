@@ -73,7 +73,7 @@ GUARD = {"homes": str, "fallback_roots": list, "trees": list, "foreign": list, "
          "precommit": str, "refs": dict, "main": str, "tools": dict, "handover": list, "sensitive_paths": list,
          "scripts": dict}
 LAND = {"planned": str, "verifier": str, "lane_check": str, "ledger": str, "server": dict, "gate_sets": dict,
-        "gate_env": dict, "hand_run": dict, "gate_timeout": int}
+        "gate_env": dict, "hand_run": dict, "gate_timeout": int, "verdict": bool}
 SERVER = {"entry": str, "folders": list, "page": str}
 # WHAT ONLY SOME PROJECTS HAVE - a Python for the tmux roles, drafts, a list of corpus homes, a pre-commit hook, a live
 # ledger, a review server (girsa-architect, MISHMERET-OWN-CLAUDE-ARCHITECT.md in Girsa, 3: a required field only one
@@ -92,7 +92,7 @@ PARTS = {"board": ("board_dir", "board_port", "page_order", "budget"),
 PART_OF = {f: part for part, fields in PARTS.items() for f in fields}
 DRAWN = ("short", "colour", "page_light", "page_dark", "corner", "tmux")
 OPTIONAL = {"python", "drafts", "guard.homes", "guard.precommit", "guard.foreign", "land.ledger", "land.server",
-            "land.gate_timeout", "night.finish_command", "night.finish_exit_command", "night.finish_pause", "expiring", "roles.runner", "guard.refs",
+            "land.gate_timeout", "land.verdict", "night.finish_command", "night.finish_exit_command", "night.finish_pause", "expiring", "roles.runner", "guard.refs",
             "roles.worktrees", "roles.on_call", "guard.main", "guard.tools", "claude_projects", "guard.fallback_roots",
             "guard.trees", "projects", "favicon", "guard.handover", "guard.sensitive_paths", "guard.scripts",
             "guard.retired_remotes", "guard.checks", "terminal", *(f for fields in PARTS.values() for f in fields),
