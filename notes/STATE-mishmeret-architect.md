@@ -43,6 +43,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
+- mishmeret-builder: the job-slots plan (Board #68 A, after #480) against conditions 1-7 (#520).
 - mishmeret-builder: the wrapper hole's plan against conditions 1-4; whether condition 1 joins it or goes to the
   reviewer. The verifier's review of the plan is unread.
 - mishmeret-builder: the tmux-servers plan takes 1-14 at d4c6d87 (checked, #452); its build waits on the test audit
@@ -54,7 +55,6 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## The reviewer's
 
-- Board #68: job slots (job-slots-2026-12-14.md, 1-7; 1 amended: N in config). On A or B, send the builder 1-7.
 - The fresh-clone lockout's condition 10: whether to depart from the reviewer's pasted report (no-role allow,
   repair). The builder asks; it blocks that build.
 - mishmeret-builder: whether the visitor plan took conditions 1-10 (#85). Not yet read.

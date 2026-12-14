@@ -379,6 +379,9 @@ At start read section 1 alone; the rest by section, on demand.
 - Board #56 (secrets-homes-2026-12-14.md, condition 7): A, "Fixed list in the code" (2026-12-14T10:17:23). My
   reading of "Mishmeret's level" stands: the runners' login files, in the pinned code, for every project. Told by
   mishmeret-operator as #382 and copied to mishmeret-builder; the piece's turn is not set.
+- Board #68 (job-slots-2026-12-14.md): A, "After the hold fix" - the slots piece planned by mishmeret-builder after
+  the wrapper hole and #480, before the tmux servers. Before it, the reviewer's 21:40 word made the slot count a
+  config key (condition 1 amended). Conditions 1-7 sent as #520.
 
 Taken by the role that asked, not decided by the reviewer, kept here beside the advice:
 - #27 (review-skill-2026-12-03.md): mishmeret-builder took conditions 1-4 and 6; 5 was not needed. Plan efe3b4d went

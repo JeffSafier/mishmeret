@@ -15,6 +15,8 @@ A24. **[2026-12-14, slots for heavy jobs (the reviewer, in this pane)]**
       test_own_project's size check went red on main. Fixed by 841255d (5,979); the test passes on main.
     * **[21:40]** The reviewer: "# of slots is config setting - depends on # cores avail". Condition 1 AMENDED in the
       answer file: a `slots` key, absent = cores less 4. Two projects' values may differ, and `run` says so.
+    * **[22:43]** Board #68 answered A, "After the hold fix". SENT #520 to mishmeret-builder: the piece, conditions
+      1-7 with 1 amended. The ~/work/CLAUDE.md line is named as the reviewer's to make or assign.
 
 A23. **[2026-12-14, the wrapper hole (#498, mishmeret-builder)]**
     * **[20:14]** #498: Q1-Q3 on notes/PLAN-WRAPPER-HOLE.md at 0afb361.
