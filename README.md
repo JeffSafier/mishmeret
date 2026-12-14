@@ -185,7 +185,8 @@ project's `guard.sensitive_paths` closes stops a mistaken read, not a determined
 it passes, and only the projects that list it close it. A model session a role starts runs without the guard unless
 it loads it: `claude` outside the project's trees or with `--setting-sources` that leaves out `project`; `pi` without
 Mishmeret's extension, anywhere. A role's name, and land.py's landing token (`MISHMERET_LANDING`, by which the ref
-hook lets main move), are refused in a command's words but not in a script's: `python -c` that sets either forges it.
+hook lets main move), are refused in a command's words (`=`, `+=`) but not in a script's, or by `printf -v` or `read`:
+`python -c` that sets either forges it.
 The gate's record of what ran is written inside pytest, so a conftest hookwrapper that rewrites a failing test's
 report as passed forges that. What catches both is the lane check's diff and the verifier's read
 ([How a change is checked](docs/REFERENCE.md#how-a-change-is-checked)). The session

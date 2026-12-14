@@ -616,8 +616,8 @@ The audit's own attacks are tests every gate runs: a conftest that skips every t
 (`test_land_commit_names_its_tests_and_hands_the_lane_check_its_message`), and a script's fast-forward of main
 (`test_the_ref_hook_lets_each_roles_work_through_and_refuses_each_protected_move`).
 
-The named costs, in the README's Limits: a script, such as `python -c`, that sets `MISHMERET_LANDING` or a role's
-variable is not read by the guard (`test_a_scripts_token_passes_and_an_older_hook_keeps_its_rule`); and a conftest
+The named costs, in the README's Limits: a script, such as `python -c`, or bash's `printf -v` or `read`, that sets
+`MISHMERET_LANDING` or a role's variable is not read by the guard (`test_a_scripts_token_passes_and_an_older_hook_keeps_its_rule`); and a conftest
 hookwrapper that rewrites a failing test's report as passed changes the record from inside pytest. What catches either
 is the lane check's diff and the verifier's read.
 
