@@ -4,6 +4,16 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V156.** 2026-12-14 03:05 - mishmeret-operator's message #349: Mishmeret's own pin 03df5cf -> b330abc
+  (operator-own-pin-b330abc 9efbbb5). **READY TO LAND** (notes/reviews/own-pin-b330abc-2026-12-14.md).
+  - A12 landed as checked: 8a663d1, 31e6097 and b330abc equal b4dfc59, 898a85a and 09583da by patch-id.
+  - The guard the move brings is the one V150 and V154 checked.
+  - Every role's everyday calls decide the same through both pins' hooks, but for `git worktree remove` of the old
+    pin, now the operator's alone.
+  - R50: a pre-move worktree landed through its own land.py and then b330abc's, rc 0.
+  - The restart's server serves / and /api/board.
+  - NOTE 1: restart the server before a corner Start. NOTE 2: keep .pins/03df5cf until nothing names it.
+  - The verdict went to mishmeret-operator on the Board. Scratch a12/ and b330/ deleted.
 - **V155.** 2026-12-14 - V152 LOW 1's round landed as checked: bc48820 and 2a82c88 both patch-id 44698d76b49b
   (`git patch-id --stable`), on main. Sent with #344's copy to mishmeret-operator (#345).
 - **V154.** 2026-12-14 01:52 - mishmeret-builder's message #343: A12's code round at 09583da, read once.

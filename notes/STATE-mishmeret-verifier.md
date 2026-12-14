@@ -4,7 +4,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V155 are on main. It lands them itself, with `land.py land mishmeret-verifier
+- This role's notes through V156 are on main. It lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The hold of 2026-12-03 is lifted: message #48, the reviewer's "Both review now" (the pi and uv plans), relayed by
   mishmeret-operator. The order, the reviewer's (#49): the check wrapper's round, the one live reader, pi, then uv.
@@ -33,14 +33,11 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    paragraph (8b9e62c), the own ref hook (4b76ab9), the guard keys (03df5cf). The A12 plan: READY TO BUILD at f3c5d43
    (V125-V130). 2026-12-13, each landed and matched: the lane check's names (c635acb, 72ce0ec; V139-V141), the
    fresh-clone lockout (39cf04a; V142-V145), the session faults (4e7f251; V144-V147).
-   - A12's plan: item 7 READY TO BUILD (V148-V149). Its build at 898a85a: NOT YET (V150, #334; ed3e1ae).
-     MEDIUM 1: [pin]'s unread-name branch (role_guard.py:1875) exempts the operator in every `.pins` and for content
-     into a pin. The fix was run: 0 changed on the record. NOTE 2: an older identity race in the sensitive rule, for
-     the builder's Open. All else held: 369 passed, 39 RED, probes 44/44, rule 45 as read.
-   Its code round 09583da: VERIFIED, LANDED-READY (V154). Next: match its landing by patch-id, then delete a12/ and
-   b330/ (private transcript commands).
-   - #332 and #336 landed and matched (22d16d5, b96e896; V153). LOW 1's round bc48820 landed and matched (2a82c88,
-     patch-id 44698d76b49b; V155).
+   - A12 (V148-V154): build NOT YET (V150, MEDIUM 1), its round 09583da VERIFIED; landed and matched (8a663d1,
+     31e6097, b330abc; V156). NOTE 2 (the sensitive rule's identity race) is in the builder's Open.
+   - #332, #336 and LOW 1's round landed and matched (22d16d5, b96e896, 2a82c88; V153, V155).
+   - The own pin move 03df5cf -> b330abc (#349, 9efbbb5): READY TO LAND (V156,
+     notes/reviews/own-pin-b330abc-2026-12-14.md). Next: match its landing by patch-id.
    V131 LOW 1's code half (the hook's missing-shim sentence) is the builder's; no turn is set.
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at `builder-no-tmux` 2aa21b8 (V14,
    notes/reviews/no-tmux-2026-12-02.md), the builder's revision c7d756d notes only, not re-checked. The reviewer did
@@ -58,15 +55,15 @@ piece 1 (V40-V43, 9fe9ef9).
 ## Scratch
 
 - This session's scratchpad (`/private/tmp/claude-501/s/572599309919/scratchpad/`): c303/, c305/, fc/, b312/,
-  tm/, b319/, b332/, b336/, b339/ and b343/ are disposable (results in the reviews). a12/ and b330/ hold private
-  transcript commands (cmds-*.jsonl, r45-*): deleted once A12 lands.
+  tm/, b319/, b332/, b336/, b339/, b343/ and b349/ are disposable (results in the reviews). a12/ and b330/ (private
+  transcript commands) are deleted.
 
 ## How to resume
 
 - The start reads, then the inbox. Since the own pin is at bbb99fa (f1d863e), every message goes on the Board alone
   and the watch rings it; SendMessage carries only "URGENT: message #N" after a Board text beginning "URGENT:".
 - The watch starts this role while mishmeret-builder runs, and finishes it once the builder is down.
-- First: the inbox. Then a plan, a build or a round when one comes (Next 0a, 1, 2). A12's landing is next.
+- First: the inbox. Then a plan, a build or a round when one comes (Next 0a, 1, 2). The own pin move's landing is next.
 - Since 39cf04a, Mishmeret's own shim finds its checkout from the clone's own main clone, not `~/work/mishmeret`. A
   `git clone` copy is then its own checkout, with no pin: run shimmed commands from a worktree, or set MISHMERET_DIR.
 - The guard refuses every command whose text names either file in `guard.sensitive_paths` (live since cdb6b51,
