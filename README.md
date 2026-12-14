@@ -185,9 +185,13 @@ project's `guard.sensitive_paths` closes stops a mistaken read, not a determined
 it passes, and only the projects that list it close it. A model session a role starts runs without the guard unless
 it loads it: `claude` outside the project's trees or with `--setting-sources` that leaves out `project`; `pi` without
 Mishmeret's extension, anywhere. A role's name, and land.py's landing token (`MISHMERET_LANDING`, by which the ref
-hook lets main move), are refused in a command's words (`=`, `+=`, quoted or escaped) but not in a script's, by
-`printf -v` or `read`, after a wrapper (`nohup env ...`) or in a `$'...'` word, which the guard does not read - nor
-board.py's `$'--role'`: `python -c` that sets either forges it.
+hook lets main move), are refused in a command's words (`=`, `+=`), quoted or escaped only among a statement's first
+words (its assignments, and env's, export's or declare's options and assignments, up to the first other word); not
+in a script's, by `printf -v` or `read`, after a wrapper (`nohup env ...`), a group
+or a keyword (`( `, `{ `, `!`, `do`), env's own option arguments (`env -P DIR`), a continuation or a `$'...'` word.
+Nor are board.py's and land.py's path held in a variable, a quoted verb, a name split by quotes (`boa""rd.py`), or
+board.py's `$'--role'` - each a form the shell's own reading closes, a piece of its own (Board #64): `python -c` that
+sets a role or the token forges it.
 The gate's record of what ran is written inside pytest, so a conftest hookwrapper that rewrites a failing test's
 report as passed forges that. What catches both is the lane check's diff and the verifier's read
 ([How a change is checked](docs/REFERENCE.md#how-a-change-is-checked)). The session

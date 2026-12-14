@@ -161,6 +161,20 @@ THE ROUND ON #442 (NOT YET at 3d68631; ~/work/mishmeret-verifier/notes/reviews/t
      replay not run - the CPU rule): on the extracts of 12-14 12:24. Mishmeret's 18,574 commands: the first new
      reader refused one, a heredoc's Python line (`env=dict(env0, CLAUDE_CODE_AGENT=...)`), which the blank-line skip
      (i3) now passes; then 0 changed in either rule. The first project's 223,365 (its config of 12:23): 0 changed.
+
+THE ROUND ON #453 (NOT YET at 191fb9b; the same review, section "The round (#450)"):
+   - MEDIUM 1, board.py's path quoted or in a variable past [land-role]: "board.py" joins NAMES, so the mask gives a
+     quoted path back (the verifier's fix, run on its copy). The variable path needs the path read from the shell's
+     words after `_expand` - Board #64's reading, so it goes to that piece, the next; README's Limits names it.
+   - LOW 1, `_sets_agent` reads a statement's first words only (a group, a keyword, a continuation, env's own option
+     arguments, a word after a declare's name): to Board #64's piece, which reads a statement's words as the shell
+     does; README's sentence now says exactly what is read, each form named checked to pass.
+   - LOW 2, three branches untested: rows `env -i "T=x"`, `declare -x "T=x"`, `env A=1 "T=x"` and `--role \<newline>
+     own`. Mutations k1 (the NAMES entry), k2-k4 (j1, j2, j5) added; d2-k4 RED under the same selection.
+   - NOTE 1 (a quoted verb, a split name, land.py's path in a variable): to Board #64's piece.
+   - RULE 45, gated to the commands holding board.py (NAMES changes the mask every rule reads), the whole guard as
+     each command's own role, 191fb9b against the round: Mishmeret 3,934 - 0 changed, 0 faults; the first project
+     38,325 - 0 changed, 0 faults (the extracts of 12-14 12:24; .../248617224598/scratchpad/r45/decide.py).
    - NIT 1, BOARD_AS's comment line restored. NIT 2: README's reference list gains "The project's secrets and its
      gated scripts" and "How a change is checked"; item 10 says the paragraph under the table, as the docs do.
 

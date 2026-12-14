@@ -98,7 +98,7 @@ BOUNDARY = r"(?:" + BASE_BOUNDARY + "|" + CASE_ARM + "|" + FUNC + ")" + KEYWORD 
 # the names the guard reads in command position: `mask` gives each back written `\name`, `"name"` or `'name'` (a
 # path inside the quotes too), as the shell runs it
 NAMES = ("git", "tmux", "wezterm", "pkill", "killall", "taskkill", "cp", "cd", "bash", "sh", "zsh", "dash", "ksh", "env",
-         "time", "command", "exec", "nice", "sudo", "xargs", "land.py")
+         "time", "command", "exec", "nice", "sudo", "xargs", "land.py", "board.py")    # board.py: #453 MEDIUM 1
 _NAME = "(?:" + "|".join(NAMES) + ")"
 NAME_WORD = re.compile(r"""(?<![\w"'\\])(?:\\""" + _NAME + r"""|(["'])(?:[\w.~/-]*/)?""" + _NAME + r"""\1)(?![\w"'-])""")
 SHELL = r"""(?:\\|["'])?(?:\S*/)?(?:bash|sh|zsh|dash|ksh)["']?"""     # for the patterns that read the original text

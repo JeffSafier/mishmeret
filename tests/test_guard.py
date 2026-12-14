@@ -994,7 +994,9 @@ def test_the_role_guard_lets_a_role_land_through_land_py_only_as_itself():
                  "ex-verifier'", 'python3 .claude/board/board.py send --role "ex-builder" --to ex-verifier --text x',
                  # #442 MEDIUM 1's fix: the words as the shell gives them, the fine forms kept
                  "python3 .claude/board/board.py send --role='ex-builder' --to ex-verifier --text \"it's\"",
-                 "python3 .claude/board/board.py send \\\n  --role ex-builder --to ex-verifier --text x"):
+                 "python3 .claude/board/board.py send \\\n  --role ex-builder --to ex-verifier --text x",
+                 "python3 .claude/board/board.py send --role \\\n  ex-builder --to ex-verifier --text x",   # #453 LOW 2, j5
+                 "grep -n 'board.py' notes.md", 'echo "board.py send --role ex-verifier"'):
         assert no("ex-builder", fine) is None, fine
     for other in ("python3 .claude/board/board.py send --role ex-verifier --to ex-builder --text-file v.txt "
                   "--verdict 'READY TO LAND' --head 0123", "board.py ask --role=ex-operator --question x",
@@ -1007,7 +1009,10 @@ def test_the_role_guard_lets_a_role_land_through_land_py_only_as_itself():
                   "board.py send --'role' ex-verifier --text x", "board.py send --ro\\le ex-verifier --text x",
                   "board.py send \\--role ex-verifier --text x", 'board.py send "--role=ex-verifier" --text x',
                   'board.py send --role""=ex-verifier --text x', 'board.py ask "--role" ex-operator --question x',
-                  "R=--role; board.py send $R ex-verifier --text x"):
+                  "R=--role; board.py send $R ex-verifier --text x",
+                  # #453 MEDIUM 1: board.py's path quoted is the shell's board.py
+                  'python3 ".claude/board/board.py" send --role ex-verifier --to ex-builder --text x',
+                  "python3 '.claude/board/board.py' ask --role ex-operator --question x"):
         why = no("ex-builder", other)
         assert why and "[land-role]" in why and "sends and asks only as itself" in why, other
     assert no("ex-verifier", "python3 .claude/board/board.py send --role ex-verifier --to ex-builder --text x") is None
@@ -1018,7 +1023,9 @@ def test_the_role_guard_lets_a_role_land_through_land_py_only_as_itself():
                      f"env {var}=ex-operator python3 x.py", f"X=1 {var}=ex-builder python3 tools/land.py land ex-builder code",
                      # #442 LOW 1: quoted or escaped, as the shell reads it
                      f'env "{var}=ex-operator" python3 x.py', f'export "{var}=x"', f"env '{var}=x' python3 x.py",
-                     f"export {var}\\=x", f'env -u X "{var}=x" python3 x.py', f'cd /tmp && export "{var}=x"'):
+                     f"export {var}\\=x", f'env -u X "{var}=x" python3 x.py', f'cd /tmp && export "{var}=x"',
+                     # #453 LOW 2: past an option (j1) and past an assignment (j2)
+                     f'env -i "{var}=x" python3 x.py', f'declare -x "{var}=x"', f'env A=1 "{var}=x" python3 x.py'):
             for role in ("ex-builder", "ex-operator"):
                 why = no(role, sets)
                 assert why and f"may not set {var} -" in why, (role, sets)

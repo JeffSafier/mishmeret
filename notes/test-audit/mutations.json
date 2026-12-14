@@ -53,5 +53,9 @@
  ["g2 item 9: tests not read from the section", "set(re.findall(r\"`(test_\\w+)`\", section))", "set()", "tests/test_readme_counts.py"],
  ["i1 #442 MEDIUM 1: a quoted or escaped --role not read", "words = [_expand(w, command[:m.start()]) for w in _split(command[m.start(2):m.end(2)].replace(\"\\\\\\n\", \" \"))]", "words = [_expand(w, command[:m.start()]) for w in masked[m.start(2):m.end(2)].split()]", "mishmeret/role_guard.py"],
  ["i2 #442 LOW 1: a quoted or escaped assignment not read", "    sets = sets.group(1) if sets else _sets_agent(command, masked)", "    sets = sets.group(1) if sets else None", "mishmeret/role_guard.py"],
- ["i3 #442 LOW 1: a heredoc body's line read as a statement", "        if not seg.group(0).strip():\n            continue\n", "", "mishmeret/role_guard.py"]
+ ["i3 #442 LOW 1: a heredoc body's line read as a statement", "        if not seg.group(0).strip():\n            continue\n", "", "mishmeret/role_guard.py"],
+ ["k1 #453 MEDIUM 1: a quoted board.py path not read", "\"land.py\", \"board.py\")", "\"land.py\")", "mishmeret/role_guard.py"],
+ ["k2 #453 LOW 2 (j1): an option before the assignment stops the read", "w in DECLARES or w.startswith(\"-\") or re.match", "w in DECLARES or re.match", "mishmeret/role_guard.py"],
+ ["k3 #453 LOW 2 (j2): an assignment before it stops the read", " or re.match(r\"[A-Za-z_]\\w*\\+?=\", w)):", "):", "mishmeret/role_guard.py"],
+ ["k4 #453 LOW 2 (j5): a continuation in board.py's words not a space", "_split(command[m.start(2):m.end(2)].replace(\"\\\\\\n\", \" \"))]", "_split(command[m.start(2):m.end(2)])]", "mishmeret/role_guard.py"]
 ]
