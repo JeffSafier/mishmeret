@@ -8,7 +8,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   a tracked file is refused; no write into a pin.
 - ANSWERED this session: #428 and #437 (mishmeret-builder): tmux-servers-2026-12-14.md, conditions 1-14, on
   notes/PLAN-TMUX-SERVERS.md (08adf53, then 522adae). Q1-Q4 agreed with conditions; Q5 not in this piece. Sent #438
-  and the amendment's message.
+  and #444.
   - Found there: the first project's config fails to load at 00c958e (two `"idle": "mean"`). Sent as Girsa's #6538
     (its relay on the reviewer's clipboard) and #429 to mishmeret-operator.
 - ANSWERED earlier, all landed and sent:

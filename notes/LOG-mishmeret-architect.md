@@ -29,6 +29,8 @@ A22. **[2026-12-14, a tmux server per project (#428, mishmeret-builder)]**
         from the code.
       - Q5 not in this piece. Searched both Boards' messages for a missing pane (4 and 27 hits, none another case),
         and Mishmeret's next.log has 31 "no pane for it" lines, all on 2026-12-01.
+      Landed c27b1f0. SENT #444 to mishmeret-builder; #437 done. #440 (the operator: low resource mode off; CPU idle
+      from `top` is the measure now) done.
 
 A21. **[2026-12-14, a session's own address on the Board (#381, Girsa/girsa-architect)]**
     * **[10:24]** Started by the watch for #381 (MISHMERET_WOKEN), under pi, in pane %13; the start line carries
