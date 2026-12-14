@@ -12,13 +12,10 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## In flight
 
-- The test audit's B and C: `builder-audit-c` at 3d68631 (range d927c822..3d68631c, 7 commits; B's four, its V172
-  round 17e9010, C a1614d9, C's Limits 3d68631; `builder-audit-b` at 17e9010 is B alone). With mishmeret-verifier,
-  #409 (#411: my first-project rule 45 was stopped). Its check waits on its own first-project rule 45, stopped by the
-  reviewer's CPU stop (#412, #413: no new python job until the reviewer says). Then: land from builder-audit-c
-  (`land.py land mishmeret-builder code --plan notes/PLAN-TEST-AUDIT-CODE.md`; the pinned land.py, so no verdict
-  needed for this landing); tell mishmeret-operator (#402: it rebases the verifier's brief and R54 on B's board.py);
-  the log's M63; this state. Mutations: 52 rows, run as #409 says. Suite at 3d68631: 380 passed.
+- The test audit's B and C: `builder-audit-c` at 3d68631 (from d927c822; B's round 17e9010, C a1614d9, 3d68631),
+  with mishmeret-verifier (#409, #411). Its check waits on its first-project rule 45, held by the reviewer's CPU stop
+  (#412, #413). Then: `land.py land mishmeret-builder code --plan notes/PLAN-TEST-AUDIT-CODE.md` from
+  builder-audit-c; tell mishmeret-operator (#402); M63; this state. Suite at 3d68631: 380 passed.
 - `builder-no-tmux` (3b522c3): HELD by the reviewer; drop its M36 and lesson (on main) at its rebase.
 
 ## Next, in order (the operator's #105, #109, on the reviewer's word)
@@ -32,6 +29,8 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
      main clone's shim is missing, before the refs/ filter: a revert or checkout to before the shim locks every ref.
 2. UV after pi (review 93b5829 NOT READY, MEDIUM 1-3; #21 A; its item 3 meets #102 at project_python()). Then the
    push skills (#31), the `#item-N` links (#14), #10 open -t, the dangerous-open rule.
+- Session addresses (#422, Board #61 A; notes/design/session-addresses-2026-12-14.md, conditions 1-8): a plan
+  after the test audit and the secrets piece, before the first project's pin move to the watch's doorbell.
 - To-do, turn the reviewer's (#421, Board #62): a tmux server per project; a plan to the verifier first (#421 lists
   what follows from it). Not before the restart.
 - To-do, turn not set: #107 + #111 - setup_project.py's starter brief and state per role kind, and a kept guard hook
@@ -63,8 +62,8 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
   user-scope agent file; a GIT_INDEX_FILE from a variable is taken as temporary; a branch checked out nowhere is no
   one's; a check's taught line keeps a retry loop's `while`/`until`/`{` (9 of 5,205). [worktree-copy] reads no
   `bash -c` (V148 NOTE 1).
-- One live reader's search test misses `"$CLAUDE" agents`, an f-string, a variable.
 - The ref hook: an operator's subagent has its rights; Linux, Windows and reftable unmeasured.
+- One live reader's search test misses `"$CLAUDE" agents`, an f-string, a variable.
 - Under launchd the night run's layout start exits 1 (#3810 NOTE 1).
 - The page's list times are 12-hour with seconds; a list unreadable at the first read shows no states. The Board's
   `--waiting-for` takes this config's roles alone. link_skills.py: a crash leaves `.<skill>.<pid>.tmp`. At the next
