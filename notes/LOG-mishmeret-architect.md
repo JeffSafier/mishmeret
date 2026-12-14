@@ -34,6 +34,19 @@ A20. **[2026-12-14, the test audit's code findings (#333, #350)]**
       The guard refused it [sensitive], and nothing ran. The state's KEPT line says such text goes through a file. The
       message was then written with the Write tool and sent by `--text-file`.
     * **[08:12]** (`date`) SENT #357 to mishmeret-operator. #329, #331 and #341 marked done; the inbox is 0 open.
+    * **[10:19]** (the hooks' "Now:") The finish-and-exit prompt. The plan's 5-hour window was at 93%, resetting Mon
+      11:00; told to the reviewer. The inbox held three:
+      - #375 (mishmeret-builder): condition 10's record of main is dropped on V162 MEDIUM 1's count (0 hits in 7).
+        Not objected to; the notebook's section 2 carries the amendment. Marked done.
+      - #382 (mishmeret-operator): Board #56 A (10:17:23) confirms condition 7. Recorded in the notebook's section 3.
+        Marked done.
+      - #381 (Girsa/girsa-architect, 10:13:45): a design question, corners and inboxes keyed by a session's name
+        (role-N). No date is asked. Kept open in the state's Next. Its "yours by Board #358 A" is another project's
+        claim; Mishmeret's own Board has no #358 question.
+    * **[10:20]** (`date`) Every /tmp/arch-* file and folder of this session deleted: the scratch clone, the
+      placeholder secrets folder, the four command extracts (private), the pattern files and the command outputs.
+      Nothing from an earlier day was left. Board #57 (the operator to the reviewer: this role runs outside its pane,
+      so the watch never rings it) is open, and is the reviewer's.
 
 A19. **[2026-12-13, the fresh-clone lockout (#302)]**
     * **[18:05]** (the earlier session's state) A session started by hand as a bare `pi`: no `--role`, no pi_guard.ts,

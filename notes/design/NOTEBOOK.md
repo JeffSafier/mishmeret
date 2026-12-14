@@ -257,6 +257,10 @@ At start read section 1 alone; the rest by section, on demand.
     tree; same machine, no tolerance; the time limit on check.run_to_log.
   - Q5: probe git's behavior at install. Escapes go in notes/reviews/ESCAPES.md; the method goes in a REFERENCE.md
     section whose drills are tests.
+  - Amended (#375, mishmeret-builder, 09:47:54): condition 10's record of main is dropped. V162 MEDIUM 1 counted that
+    it would have hit at 0 of the last 7 code landings, since a notes commit landed before each. Main's gate runs at
+    every landing, in parallel with the branch's (the pair 423 s and 425 s, against 452 s for main alone). Not
+    objected to: a record that never hits is a mechanism with no use.
 - notes/design/secrets-homes-2026-12-14.md - mishmeret-operator's #329, #331 and #341, on the reviewer's "secrets at
   Mishmeret's level and at the calling project's level", conditions 1-7:
   - A folder entry (`/`), matched by an ancestor's identity. Probed: the two globs pass a subfolder's file and a new
@@ -310,6 +314,10 @@ At start read section 1 alone; the rest by section, on demand.
 - Board #38 (idle-limit-2026-12-09.md, M2): A, keep-alives removed from Mishmeret, as recommended, no note
   (2026-12-09T19:30:36). Conditions 6-8 stand whole. Both told to mishmeret-operator and mishmeret-builder on the
   Board; the answer gained "The reviewer's answers", which adds this role's agent file and brief to condition 12.
+
+- Board #56 (secrets-homes-2026-12-14.md, condition 7): A, "Fixed list in the code" (2026-12-14T10:17:23). My
+  reading of "Mishmeret's level" stands: the runners' login files, in the pinned code, for every project. Told by
+  mishmeret-operator as #382 and copied to mishmeret-builder; the piece's turn is not set.
 
 Taken by the role that asked, not decided by the reviewer, kept here beside the advice:
 - #27 (review-skill-2026-12-03.md): mishmeret-builder took conditions 1-4 and 6; 5 was not needed. Plan efe3b4d went
