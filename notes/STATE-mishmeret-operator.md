@@ -43,8 +43,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - SECRETS (the reviewer, 12-13): a project's secrets in its own repo; a note names a secret by its folder (LESSONS.md,
   A SECRET IS NAMED BY ITS FOLDER). Ours: the folder's two globs, LANDED 22d16d5 (V151; NOTE 1: a subfolder's file
   not covered). Girsa lists them with its pin move past 51bd82b. ANSWERED #357, notes/design/secrets-homes-2026-12-14.md
-  (e736403): a folder entry; each guard adds the lists of its `projects`; condition 7 (runner credentials in the
-  pinned code) to the reviewer. Its FOUND file names: mine removed (O14), the builder's #359, the verifier's #358.
+  (e736403): a folder entry; each guard adds the lists of its `projects`; condition 7, the runners' login files
+  in the pinned code: the reviewer's A (#56, 12-14), to the architect #382 and the builder #383; turn not set. Its FOUND file names: mine removed (O14), the builder's #359, the verifier's #358.
 - Turn not set: guard-measure's mutate.py copies no .claude/ (the builder's #312, #318; my lane); #107 with #111 and
   #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup; V131 LOW 1's code half.
 - Branches: not merged builder-audit-fixes (in flight), builder-no-tmux (HELD); the builder's merged ones not
@@ -59,7 +59,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 1. First: the start reads; `git rev-list --count origin/main..main`; the inbox.
 2. Nothing at the verifier.
 3. WAITING ON THE REVIEWER (Board items, O14): #58 the push of faadd0d (suite 370 passed; main is past it now -
-   ask again for the newer head on its answer if wanted); #56 condition 7; #57 the /quit in %13; #60 the verdict
+   ask again for the newer head on its answer if wanted); #57 the /quit in %13 (the architect's #382 waits unrung till then); #60 the verdict
    words - then I write them into the verifier's brief and the review skill once the builder's board.py set exists.
 4. At each landing: the new head's pin at once; girsa-operator told what it brings.
 5. Nothing named disposable from an earlier day; the scratchpad's message files are all on the Board.
