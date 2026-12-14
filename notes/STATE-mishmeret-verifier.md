@@ -4,13 +4,13 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V179 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- This role's notes through V180 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
-- The test audit's A: landed and matched (V171). B at 7e79be6: NOT YET (V172); with C at 3d68631 NOT YET (V173);
-  191fb9b NOT YET (V175); 5637260 READY TO LAND (V179, #473). Its landing is matched here when the builder says it
-  landed. Board #64's piece (next) carries the variable path, LOW 1, NOTE 1 and V179's NOTE 1-2.
-- The operator's THE SUITE hook reader: c3e47a9 NOT YET (V176); a28ef21 READY TO LAND with LOW 1 (V177); bf07e15
-  READY TO LAND, LOW 1 closed (V178, #472). Its landing is matched here when the operator says it landed.
+- The test audit: A, B and C landed and matched (V171, V180: c952da3). The operator's THE SUITE hook reader landed
+  and matched (V180: b8879f8). Board #64's piece (next) carries the variable path, the first-words reader's gaps,
+  the quoted verb and V179's NOTE 1-2.
+- The operator's typed-verdict brief (34a51ec): READY TO LAND after the own pin carries c952da3 (V180, #484). Until
+  the live shim takes `--verdict`, verdicts go plain.
 - Rule 45 on a guard change can be gated (V175, scratch r45-gate.py): run decide.py only on the commands the changed
   code reaches, with the new code that every command reaches run over all of them for faults.
 - The tmux-servers plan at 522adae: READY ONCE REVISED (V174, #446). Its build is checked once, at its final commit.
@@ -33,7 +33,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 0a. The uv plan (notes/PLAN-UV-SUPPORT.md, 1419fc6): NOT READY (V37, 93b5829). The case is the
    reviewer's #19 A; the plan goes against #20 A and #21 A and is to be written again on them. Its rewrite is read
    here once.
-0b. The test audit (plan READY TO BUILD at 98cca77, V162, V164): B and C's landing to match, Now above.
+0b. Board #64's piece (the guard reads the shell's words): its plan, read here once.
    Verdict words (#387): a plan READY, READY ONCE REVISED or NOT READY; a build READY TO LAND or NOT YET. Typed
    once board.py has the set and the operator has written them into the brief.
 1. pi piece 2's idle-limit step is read at the architect's first start after a means run (V51). Everything through
@@ -47,7 +47,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    step 1 is read again here before its build.
 3. A held note (V11) is checked when the builder answers it or a piece touches it.
 
-Done and on main through V179 (the log has each). The tab icon's address (V17-V23) is done only when the
+Done and on main through V180 (the log has each). The tab icon's address (V17-V23) is done only when the
 reviewer's tab shows Girsa's icon, not this role's to run.
 
 ## Scratch
