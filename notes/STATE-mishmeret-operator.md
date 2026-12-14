@@ -4,7 +4,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 ## Now (2026-12-14, O14)
 
-- MISHMERET'S OWN PIN is b330abc, A12 (838c7a5, V156); the Board's server runs it (pid 58474). The main clone's
+- MISHMERET'S OWN PIN is b330abc, A12 (838c7a5, V156); the Board's server runs it (pid 8650, 12-14 16:12). The main clone's
   config binds every role's guard at once; a worktree's config governs its land.py alone. A command whose text names
   a listed file is refused, mine too. Keep .pins/03df5cf while a branch or server names it (V156 NOTE 2).
 - THE REF HOOK runs in this repository (Board #42 A; LANDED 4b76ab9, V131; installed 12-11 16:21). Its risks and the
@@ -14,11 +14,9 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   its landings change - main's gate beside the branch's, gate_timeout; not measured on Girsa).
 - origin main faadd0d (pushed on the reviewer's #58 A, 12-14 10:21; suite 370 passed, scan PASS; read back). Main
   18 past it then (two code landings, notes), not pushed. Before writing that a push makes something public, grep origin for it.
-- THE TMUX SERVER (Girsa's agents.sh started it) holds Girsa's MISHMERET_CONFIG, _BY_SHIM, MISHMERET_AS globally;
-  removed for the mishmeret session's new panes (12-13 18:22); older panes keep them.
-- Messages go by `board.py send` alone; SendMessage only for an URGENT: pointer, or to another project's role (a send
-  there says to copy it to the session).
-- Girsa pins 93798aa (all seven trees); its move waits for its rc22 cut. Pin notices on its Board: #6094 (167da29),
+- THE TMUX SERVER, new since #62 A (16:07; Girsa's start first), holds Girsa's MISHMERET_CONFIG, _BY_SHIM, _AS
+  globally; session mishmeret removes them (4e7f251). --resume skips on-call roles (#424).
+- Girsa pins 93798aa; its move to 00c958e under way (its #402 4A; "mean" values change in it, #6538). Pin notices on its Board: #6094 (167da29),
   #6101 (03df5cf), #6164 (4e7f251), #6291 (b330abc, A12's in-place cost 5,711); the audit's note #6341.
 - The citation normalizer (~/work/sefaria-citation-normalizer) pins eafb678; its Board (~/work/norm-board, 8452).
 - MISHMERET-ARCHITECT RUNS UNDER PI, on call, Board messages only; since the reviewer's /quit (#57) the watch
@@ -60,10 +58,10 @@ Rewritten in place when it changes and at the end of a session; the log is `note
    On B's landing: rebase, run tests/test_shipped_skills.py, commit code, to the verifier (#402). B was NOT YET
    at 7e79be6 (#405/#406). V NOTE 1: `land.verdict` in a config breaks every older pin's config.py (ConfigError);
    it goes only into the pin bump's own commit that brings B, or later, here and in Girsa's config.
-3. #62 A done 16:07-16:11 (Girsa started first; the server's global env holds Girsa's config, session mishmeret
-   removes it). The Board server restarted after it (pid 8650). --resume skips on-call roles: finding #424 to the
-   builder; the watch started it 16:13, the verifier 16:14. TODO (#62): a tmux server per project, the builder's plan (#421, with
-   #426: the watch's bare session); turn not set.
+3. TODO (#62): a tmux server per project, the builder's plan (#421; with #424, #426 the watch's bare session);
+   turn not set. The push-and-pin skill's retired values: the builder's, #432.
 4. At each landing: the new head's pin at once; girsa-operator told what it brings.
+5. THE CPU (the reviewer, #431): I check the load; 1- and 5-min >= 10 (10 cores) = LOW RESOURCE MODE to the roles
+   and girsa-operator; off at 5-min < 8. ON since 16:42 (#433-#435, #6539). Where the rule is written: #65.
 
 The session is ready to clear and exit.

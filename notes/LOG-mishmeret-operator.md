@@ -91,6 +91,15 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   it to two roles, and its pin move to 00c958e is under way. Carried #6538 into girsa-operator's session (pi has no
   SendMessage). The push-and-pin skill's step 3 says nothing of a value a pin retires: the builder's lane, #432.
   Girsa's #430 (to the architect): the values change in the bump's own commit, loaded by 00c958e's config first.
+  #430 itself (girsa-operator's thanks, addressed to the architect) not forwarded: it asks nothing, and a Board
+  message would start the architect's pi for it.
+- #431 (16:42, the builder relaying the reviewer's 16:39 words): the CPU rule replaces the python stop. Mine: a
+  periodic check, LOW RESOURCE MODE when high, the rule to the roles and files. Thresholds mine: HIGH = 1- and
+  5-minute load both >= 10 (10 cores, 4P+6E); off at 5-minute < 8. ON at 16:42 (14.79 / 13.50 / 10.65; r45-decide.sh
+  pid 17908, six workers, owner not confirmed). To the verifier #433, architect #434, builder #435; Girsa #6539 and
+  its session. The check: a background loop in this session (vm.loadavg each 60 s). Where the rule is written: #65
+  (A ~/work/CLAUDE.md, recommended; B the briefs; C the shipped skill and LESSONS). The freeze: iTerm2's, not tmux's
+  (the builder's notes/GAP-FREEZE-2026-12-14.md, aa4d6a5 on builder-tmux-servers).
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 
