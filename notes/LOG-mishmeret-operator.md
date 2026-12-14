@@ -28,6 +28,16 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   red on main until the builder's 9ee9c7a (a notes commit runs no test). #55 asked to push 89f1b97, red; withdrawn
   and asked again as #58 for faadd0d (the whole suite 370 passed there; scan PASS, 15 paths). The builder's Q6, the
   verdict words, to the reviewer as #59; the brief and the skill are mine to write to the chosen words (#364).
+- #371: the verifier's view on the words (V162 NOTE 2) - #59 withdrawn, asked again as #60 with it as B (recommended).
+- R7 LANDED 9d93c34..6d67023 (#365 READY TO LAND, V160), pinned. Its frozen gate RED, 1 of 370:
+  test_board.py's corner Start test, Page.goto Timeout 30000ms (the run 8m28s against 4m19s, other suites beside it).
+  Alone on 0c23c44 3 of 3 passed; the whole suite there 370 passed (7m09s). A load flake: to the builder #379.
+- The status report's step 4 (#372 READY TO LAND, V163) LANDED 0c23c441..5580303a, both gates 370 passed, pinned.
+  Its branch deleted with -D before I checked it (rebased, so not an ancestor; its three commits are on main as
+  b277817, daca49d, 5580303). The verifier told for its patch-id match (#378).
+- PIN NOTICE to girsa-operator: Girsa's #6395 (6d67023, 5580303: text only), with a SendMessage copy.
+- The citation normalizer links mishmeret-review and keeps no notes/reviews/ (V160 NOTE 2): R7's default would start
+  that folder there; not told yet.
 
 ## O13. The thirteenth session, 2026-12-13 from 17:32 (the hooks' "Now:")
 

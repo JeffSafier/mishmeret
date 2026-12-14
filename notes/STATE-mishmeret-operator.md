@@ -9,8 +9,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   a listed file is refused, mine too. Keep .pins/03df5cf while a branch or server names it (V156 NOTE 2).
 - THE REF HOOK runs in this repository (Board #42 A; LANDED 4b76ab9, V131; installed 12-11 16:21). Its risks and the
   recovery line are in the brief (THE REF HOOK). guard.main is "main".
-- Pins by the full sha (the shim's lookup), 196 in .pins; every code landing pinned (newest 838c7a5, b330abc A12,
-  2a82c88, b96e896, 22d16d5); notes-only heads are not.
+- Pins by the full sha (the shim's lookup); every code landing pinned (newest 5580303, 6d67023, 838c7a5, b330abc
+  A12); notes-only heads are not. Girsa told of 6d67023 and 5580303 (#6395, text only).
 - origin main e75143f (pushed on "push", this pane, 12-14 03:01; scan PASS; read back). Main 7 past it at the O13
   finish (the own pin 838c7a5, notes), more since (the architect's answers, notes), not pushed. Before writing that a push makes something public, grep origin for it.
 - THE TMUX SERVER (Girsa's agents.sh started it) holds Girsa's MISHMERET_CONFIG, _BY_SHIM, MISHMERET_AS globally;
@@ -33,8 +33,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
    notes/AUDIT-TEST-METHOD-2026-12-13.md. Mine LANDED b96e896, 2a82c88 (the lane check's THE SUITE; the verifier's
    brief and review skill out of the builder's lane). The builder's plan drafted on builder-audit-fixes (803bf56),
    Q1-Q5 to the architect (#350) with my #333: ANSWERED #355, notes/design/test-audit-code-2026-12-14.md (99812b1),
-   conditions 1-16. Mine: condition 14 (R7 names notes/reviews/ESCAPES.md) 5ad0801 on operator-escapes-default, at
-   the verifier #358; condition 5's verdict words in the verifier's brief and skill after the builder's board.py;
+   conditions 1-16; the builder's plan READY TO BUILD (V164, 98cca77), A first. Mine: condition 14 LANDED 6d67023;
+   condition 5's verdict words in the verifier's brief and skill after the builder's board.py;
    condition 3, reinstall the ref hook at the own pin move bringing the token, and tell girsa-operator of its
    tools/land.py.
 3. The timeout manager (notes/design/timeout-manager-2026-12-07.md); with it the watch's tmux calls' missing time
@@ -48,18 +48,19 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - Turn not set: guard-measure's mutate.py copies no .claude/ (the builder's #312, #318; my lane); #107 with #111 and
   #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup; V131 LOW 1's code half.
 - Branches: not merged builder-audit-fixes (in flight), builder-no-tmux (HELD); the builder's merged ones not
-  deleted (theirs). Mine, at the verifier: operator-escapes-default (~/work/mishmeret-op-escapes, #358);
-  operator-status-report-configs (~/work/mishmeret-op-status, 836257a, #361: step 4 finds pinning projects by config).
+  deleted (theirs). Mine: none (both landed today, their worktrees removed).
+- FLAKE: test_board.py's corner Start test (Playwright goto 30 s) red once under load in a frozen gate; to the
+  builder #379. The normalizer not yet told R7's default would start notes/reviews/ there (V160 NOTE 2).
 - Pins: a new head pinned at once; a prune keeps every pin a config names - each project's main clone AND each
   worktree's (#282) - the heads past origin, those in notices.
 
 ## Next
 
 1. First: the start reads; `git rev-list --count origin/main..main`; the inbox.
-2. WAITING ON THE VERIFIER: #358 (5ad0801), #361 (836257a); on READY TO LAND, land each as code from its worktree, pin.
-3. WAITING ON THE REVIEWER (Board items, O14): #58 the push of faadd0d (suite 370 passed); #56 condition 7; #57 the
-   /quit in %13; #59 the verdict words - then I write them into the verifier's brief and the review skill once the
-   builder's board.py set exists.
+2. Nothing at the verifier.
+3. WAITING ON THE REVIEWER (Board items, O14): #58 the push of faadd0d (suite 370 passed; main is past it now -
+   ask again for the newer head on its answer if wanted); #56 condition 7; #57 the /quit in %13; #60 the verdict
+   words - then I write them into the verifier's brief and the review skill once the builder's board.py set exists.
 4. At each landing: the new head's pin at once; girsa-operator told what it brings.
 5. Nothing named disposable from an earlier day; the scratchpad's message files are all on the Board.
 
