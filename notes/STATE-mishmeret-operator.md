@@ -56,10 +56,11 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 ## Next
 
 1. First: the start reads; `git rev-list --count origin/main..main`; the inbox.
-2. Nothing at the verifier. The builder's A LANDED 0e5047e2 (#400); B (the verdict words) next, its commit to me.
+2. HELD, UNCOMMITTED: the verdict words in the verifier's brief and R54 (~/work/mishmeret-op-verdict, branch
+   operator-verdict-words); test_shipped_skills refuses `--verdict`/`--head` until B's board.py (dd635b6) lands.
+   On B's landing: rebase, run tests/test_shipped_skills.py, commit code, to the verifier (#402).
 3. #60 B (the verifier's words: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET)
-   to the builder #386 and verifier #387. NEXT FOR ME: on the builder's board.py commit holding that set, write
-   the words into the verifier's brief and the review skill. Nothing waits on the reviewer now.
+   to the builder #386 and verifier #387. Nothing waits on the reviewer now.
 4. At each landing: the new head's pin at once; girsa-operator told what it brings.
 5. Nothing named disposable from an earlier day; the scratchpad's message files are all on the Board.
 

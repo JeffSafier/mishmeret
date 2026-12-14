@@ -52,6 +52,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #400: the test audit's A LANDED 2a6d809e..0e5047e2 (V170; gates 375, 375), pinned. Girsa's notice #6420 with a
   SendMessage copy: its landings change (the record plugin; main's gate beside the branch's; gate_timeout 1,800);
   the pair not measured on Girsa (V167 NOTE 7). The normalizer (pins eafb678) not told; its own operator moves it.
+- #401: board.py's VERDICTS at dd635b6 (builder-audit-b, not landed). The brief and R54 written to them in
+  ~/work/mishmeret-op-verdict, held uncommitted: test_shipped_skills' misnamed check (1 failed, 20 passed) refuses
+  `board.py --verdict`/`--head` until B lands - right, the verifier must not be told a flag main lacks. #402.
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 
