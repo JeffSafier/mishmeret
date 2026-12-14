@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V186.** 2026-12-14 19:40 (`date -u` 17:40) - mishmeret-operator's #496, a note: V185's notes landing (fb20cb2,
+  5ecda15) moved main inside the operator's hold of operator-verdict-words. Its gate (381 passed, twice) was then
+  refused "HEAD or main moved while the gate ran". Cause: c952da3's mishmeret/land.py:575-588 takes the Board's hold
+  for a code landing only; a notes landing neither takes it nor waits for it. This is the gap of #479/#480, Board #66 A
+  (the builder's). Until that fix lands, this role reads `board.held()` before a notes landing and waits while
+  another role holds main. #496 marked done; this entry landed after the hold was free.
 - **V185.** 2026-12-14 19:32 (`date`) - mishmeret-operator's #494: V180's READY TO LAND on operator-verdict-words
   (34a51ec), sent typed as #495, for 34a51ec's full sha. The Board row carries the verdict and the head (read from
   board.jsonl). #494's claims were each run here first:

@@ -4,7 +4,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V185 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- This role's notes through V186 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The test audit: A, B and C landed and matched (V171, V180: c952da3). The operator's THE SUITE hook reader landed
   and matched (V180: b8879f8).
@@ -45,7 +45,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    step 1 is read again here before its build.
 3. A held note (V11) is checked when the builder answers it or a piece touches it.
 
-Done and on main through V185 (the log has each). The tab icon's address (V17-V23) is done only when the
+Done and on main through V186 (the log has each). The tab icon's address (V17-V23) is done only when the
 reviewer's tab shows Girsa's icon, not this role's to run.
 
 ## Scratch
@@ -64,8 +64,8 @@ reviewer's tab shows Girsa's icon, not this role's to run.
 - The watch starts this role while mishmeret-builder runs, and finishes it once the builder is down.
 - First: the inbox. Then Board #64's plan (Next 0b), and any other plan, build or round as it comes.
 - Waiting on the reviewer: the no-tmux route (Next 2), the lessons' suggestions.
-- The ref hook is reinstalled from c952da3 (V184); this worktree's first landing since was refused once (V182 LOW 1)
-  and passed the second time (V185). A landing refused "it moves only forward" has already rebased: land again.
+- Before a notes landing: `board.held()` read, and wait while another role holds main (V186; a notes landing takes
+  no hold, Board #66). A landing refused "it moves only forward" has already rebased: land again (V182 LOW 1).
 - Since 39cf04a, Mishmeret's own shim finds its checkout from the clone's own main clone, not `~/work/mishmeret`. A
   `git clone` copy is then its own checkout, with no pin: run shimmed commands from a worktree, or set MISHMERET_DIR.
 - The guard refuses every command whose text names either file in `guard.sensitive_paths` (live since cdb6b51,
