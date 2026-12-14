@@ -108,7 +108,8 @@ other rule holds in any project.
 - (R32) A probe that reads a build's source anchors on what a line decides (its prefix), never on the whole line.
 - (R33) A probe that counts a branch names which of the branch's conditions reached it. A probe of the guard's forms
   calls every rule `role_guard.py`'s `main()` runs for that tool, read from its `main()` at the pinned commit, never
-  `refusal` alone.
+  `refusal` alone - with `MISHMERET_BOARD_DIR` set to a scratch folder, since `main()` keeps each refusal on the
+  config's Board and a probe's rows would count there as real.
 - (R34) A name a change assigns inside a function is read at every use of that name in the function.
 
 ## Mutations
