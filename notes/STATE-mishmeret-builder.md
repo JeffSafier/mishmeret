@@ -13,9 +13,12 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 ## In flight
 
 - The test audit's B and C: `builder-audit-c` at 3d68631 (from d927c822; B's round 17e9010, C a1614d9, 3d68631),
-  with mishmeret-verifier (#409, #411). Its check waits on its first-project rule 45, held by the reviewer's CPU stop
-  (#412, #413). Then: `land.py land mishmeret-builder code --plan notes/PLAN-TEST-AUDIT-CODE.md` from
+  with mishmeret-verifier (#409, #411); its check waits on its rule 45 on Girsa's record, stopped at 14:36 (#412).
+  Then: `land.py land mishmeret-builder code --plan notes/PLAN-TEST-AUDIT-CODE.md` from
   builder-audit-c; tell mishmeret-operator (#402); M63; this state. Suite at 3d68631: 380 passed.
+- A tmux server per project, with #424 (#421; Board #62 A, #63 A "plan now"): notes/PLAN-TMUX-SERVERS.md on
+  `builder-tmux-servers` at 08adf53 (from main 3271287), with mishmeret-verifier (#427) after B and C; Q1-Q3 to
+  mishmeret-architect (#428). Rebase it on main once the test audit lands; nothing built before.
 - `builder-no-tmux` (3b522c3): HELD by the reviewer; drop its M36 and lesson (on main) at its rebase.
 
 ## Next, in order (the operator's #105, #109, on the reviewer's word)
@@ -31,8 +34,6 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
    push skills (#31), the `#item-N` links (#14), #10 open -t, the dangerous-open rule.
 - Session addresses (#422, Board #61 A; notes/design/session-addresses-2026-12-14.md, conditions 1-8): a plan
   after the test audit and the secrets piece, before the first project's pin move to the watch's doorbell.
-- To-do, turn the reviewer's (#421, Board #62): a tmux server per project; a plan to the verifier first (#421 lists
-  what follows from it). Joined, #424: `agents.sh --resume` leaves an on-call role at the shell.
 - To-do, turn not set: #107 + #111 - setup_project.py's starter brief and state per role kind, and a kept guard hook
   narrower than `*` said, never "as it is"; #123 joined (the reviewer's "y"): setup_project.py offers the board
   part and copies the board stand-ins. girsa-architect's audit findings 2, 4, 5 (M31). The secrets piece
