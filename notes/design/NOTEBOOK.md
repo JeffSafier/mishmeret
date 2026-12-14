@@ -329,6 +329,8 @@ At start read section 1 alone; the rest by section, on demand.
   worker, a bounded wait that names the holders, the shipped procedures' heavy steps through it. Conditions 1-7.
   The case: 6 low resource calls on the first project's Board after 16:39, and #434's holder not known. Board #68
   (A after #480, B after the queue, C not now; A recommended).
+  - Amended on the reviewer's 21:40 word: N is a config key, `slots`, from the machine's cores (absent: cores less
+    4). Two projects' values may differ; `run` says so, read raw through `other_project`.
 
 ## 3. The reviewer's decisions on its advice
 

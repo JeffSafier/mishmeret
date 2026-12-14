@@ -11,6 +11,10 @@ A24. **[2026-12-14, slots for heavy jobs (the reviewer, in this pane)]**
       10 cores (4 + 6).
     * WRITTEN: notes/design/job-slots-2026-12-14.md, conditions 1-7. The notebook gains a standing view. ASKED Board
       #68 (A after #480, B after the queue, C not now; A recommended).
+    * SLIP: 54a105e landed the state at 6,009 bytes (`wc -c` run in the same batch as the commit, not read first), and
+      test_own_project's size check went red on main. Fixed by 841255d (5,979); the test passes on main.
+    * **[21:40]** The reviewer: "# of slots is config setting - depends on # cores avail". Condition 1 AMENDED in the
+      answer file: a `slots` key, absent = cores less 4. Two projects' values may differ, and `run` says so.
 
 A23. **[2026-12-14, the wrapper hole (#498, mishmeret-builder)]**
     * **[20:14]** #498: Q1-Q3 on notes/PLAN-WRAPPER-HOLE.md at 0afb361.
