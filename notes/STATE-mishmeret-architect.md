@@ -7,9 +7,10 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - ON CALL since 2026-12-13 18:18, under pi 1.10.0 (`--role`, pi_guard.ts). The own pin is now b330abc (A12, #354):
   an interpreter's in-place edit of a tracked file is refused; no write into a pin.
 - 2026-12-14: #333 and #350 ANSWERED in notes/design/test-audit-code-2026-12-14.md, conditions 1-16 (the token;
-  a typed verdict on the Board; a record of what ran, compared by id; escapes; the method).
-- OPEN, next: #329, #331 and #341 (mishmeret-operator): where each project's secrets are listed - a machine-local
-  list, a folder entry, the subfolder gap (V151 NOTE 1).
+  a typed verdict on the Board; a record of what ran, compared by id; escapes; the method); sent as #355, #356.
+- 2026-12-14: #329, #331 and #341 ANSWERED in notes/design/secrets-homes-2026-12-14.md, conditions 1-7 (a folder
+  entry; other projects' lists through `projects`; Mishmeret's level the runners' credentials in code; condition 7
+  is the reviewer's).
 - #302 ANSWERED 2026-12-13 (fresh-clone-lockout-2026-12-13.md, conditions 1-11; sent as #307).
 - KEPT: the config's guard.sensitive_paths (now a file and two globs over the first project's config folder) are
   never read, written or named in a command's text; a secret is named by its folder (LESSONS.md); text naming one
@@ -35,7 +36,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   run from `~/work/mishmeret-architect`. Bring main in first with `git merge --ff-only main`.
 - The reference is docs/REFERENCE.md. Read it by section, on demand.
 - THE DESIGN ANSWERS IN FORCE:
-  - test-audit-code-2026-12-14.md (1-16), fresh-clone-lockout-2026-12-13.md (1-11)
+  - secrets-homes-2026-12-14.md (1-7), test-audit-code-2026-12-14.md (1-16)
+  - fresh-clone-lockout-2026-12-13.md (1-11)
   - a12-gaps-2026-12-11.md (1-12), guard-keys-2026-12-11.md (1-7)
   - idle-limit-2026-12-09.md (1-12) with idle-limit-m4-2026-12-10.md (13), built
   - pi-package-2026-12-09.md (1-4; the reviewer closed #152 and #170: a paragraph in the reference, no package)
@@ -49,6 +51,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - mishmeret-builder: the fresh-clone lockout plan revised against conditions 1-11, and the reviewer's word on
   condition 10. The verifier's review of the plan is unread.
 - mishmeret-builder: the test audit plan revised against conditions 1-16 (#350).
+- mishmeret-operator: the reviewer's word on secrets-homes condition 7 and the test audit's turn.
 - mishmeret-builder: whether the visitor plan took conditions 1-10 (#85). Not yet read.
 
 ## Open, not the reviewer's
@@ -74,8 +77,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 1. At start: the notebook's section 1, the inbox, `board.py list`. Check the start line first. pi's own title is
    only "pi", so read its parent's (`ps -o args= -p $(ps -o ppid= -p $PPID)`) or `$MISHMERET_ROLE`. With no
    `--role mishmeret-architect` or pi_guard.ts, tell the reviewer before any work.
-2. Answer #329, #331 and #341 (the secrets' homes), then mark them done.
-3. If the builder revises the fresh-clone or the test audit plan, check it against its conditions. The likely
+2. If the builder revises the fresh-clone or the test audit plan, check it against its conditions. The likely
    next questions are the timeout manager's plan and uv after pi.
 
 The session is ready to clear and exit.

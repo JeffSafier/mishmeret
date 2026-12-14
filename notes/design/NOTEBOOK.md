@@ -257,6 +257,15 @@ At start read section 1 alone; the rest by section, on demand.
     tree; same machine, no tolerance; the time limit on check.run_to_log.
   - Q5: probe git's behavior at install. Escapes go in notes/reviews/ESCAPES.md; the method goes in a REFERENCE.md
     section whose drills are tests.
+- notes/design/secrets-homes-2026-12-14.md - mishmeret-operator's #329, #331 and #341, on the reviewer's "secrets at
+  Mishmeret's level and at the calling project's level", conditions 1-7:
+  - A folder entry (`/`), matched by an ancestor's identity. Probed: the two globs pass a subfolder's file and a new
+    file (Write, `cat >`).
+  - Other projects' lists come through `projects` (config.other_project's raw read), not a machine-local list.
+  - Mishmeret's level is the runners' credentials in the pinned code; pi's auth file is listed nowhere and was opened
+    once.
+  - A whole path is refused at commit; bare names go to the push scan.
+  - Found: the first project's file name in five tracked files of other roles; mine removed.
 
 ## 3. The reviewer's decisions on its advice
 

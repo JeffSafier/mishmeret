@@ -72,7 +72,7 @@ absolute spellings. A parent folder counts only for a reader that reads the cont
    - `${HOME}`;
    - a glob word that matches a listed path (`cat ~/.config/girsa/*.json`, the word expanded or fnmatched against
      the list);
-   - a relative name read against the folder the command runs in (`cd ~/.config/girsa && cat spaceship.json`),
+   - a relative name read against the folder the command runs in (`cd <the folder> && cat <its file>`),
      through `_dir_before`, as [in-place] reads its names.
 
    A name the guard cannot read whole (a variable set elsewhere) passes, as a named cost.
@@ -104,7 +104,7 @@ project's to name. The guard cannot know one, so this is the one rule whose list
 Its cost is smaller than the plan's head says, because of two things the first project's plan already does:
 - The expiry already has a reader that prints dates alone: expiring.py's `jwt` reader (expiring.py:68-85). It opens
   the file inside its own process and returns only `exp`. Its output is "N days" or "EXPIRED ... since". The first
-  project's plan points the `expiring` entry at `~/.config/girsa/spaceship.json` (its line 53). From then on, an
+  project's plan points the `expiring` entry at a file in that project's config folder (its line 53). From then on, an
   operator reads the expiry with `python3 .claude/board/expiring.py`, whose words name no path (DON'T REINVENT THE
   WHEEL). The plan says this in its cost, so that rule 45's refused expiry reads are read as having a reader.
 - The MCP settings reads go with the server's block, removed from `~/.claude.json` by that plan's step 3.

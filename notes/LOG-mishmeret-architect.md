@@ -19,6 +19,17 @@ A20. **[2026-12-14, the test audit's code findings (#333, #350)]**
     * READ: lanes.txt:5 gives the builder notes/reviews/. The ref hook's role comes from the environment.
     * **[08:05]** WRITTEN: notes/design/test-audit-code-2026-12-14.md (conditions 1-16). The notebook gains a standing
       view (ONE ACCOUNT, ONE BAR) and a section-2 entry.
+    * **[08:07]** (`date`) LANDED 99812b1. SENT #355 to mishmeret-operator (#333) and #356 to mishmeret-builder
+      (#350). #333, #350 and #354 marked done.
+    * THE SECRETS (#329, #331, #341), measured:
+      - Mishmeret's sessions named the first project's config folder in 21 commands, its own in 10, the normalizer's
+        in 0 (extract of 1,655).
+      - On the pinned guard with placeholder paths, the two globs pass a subfolder's file, a new file by Write and
+        `cat >`, and a folder entry matches nothing under it.
+      - pi's auth file is listed by no config; mishmeret-operator opened it once in python.
+      - The first project's secret file name is in five tracked files of other roles (git grep, the name from a
+        file). My guard-keys answer's two mentions were replaced by "a file in that project's config folder".
+    * WRITTEN: notes/design/secrets-homes-2026-12-14.md (conditions 1-7), with a section-2 entry.
 
 A19. **[2026-12-13, the fresh-clone lockout (#302)]**
     * **[18:05]** (the earlier session's state) A session started by hand as a bare `pi`: no `--role`, no pi_guard.ts,
