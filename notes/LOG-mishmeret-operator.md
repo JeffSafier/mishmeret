@@ -136,6 +136,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   fix in kind built: a28ef21 - the 52 hook names (no prefix in the file) and the private module, whole words, in any
   .py. Mutations red on their own cases; history 4 lines (the record plugin's 3, my comment). To the verifier #463.
   At its landing: tell the builder a change to mishmeret/pytest_record/ now needs the reviewer's words.
+- MODE OFF 18:07 (the loop: over 30% twice, the last 51.26% at 18:07:05; a reading after, 20.40%). #464-#466;
+  Girsa had called its own off at 18:01. The loop for under 15% runs again.
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 
