@@ -53,3 +53,19 @@ THE VERDICT: **READY TO LAND**, LOW 1 to fix before it lands or with a named cos
 +25 -16, all in the skill's text and its script. R5 search: config.py's functions at faadd0d (`git grep -n "^def "`:
 root, path, load, main_clone, other_project and the rest) include none that lists every project on a machine; the
 step reads each config in config.py's own order.
+
+## The round (#368: 0d06e30, e85e3b9), read once
+
+On 836257a, the same file alone (`git diff --stat 836257a e85e3b9`: +26 -12).
+- 0d06e30: the walk under `~/work` now only finds each project, once by its `git rev-parse --git-common-dir`. Every
+  tree of a project comes from `git worktree list --porcelain`, its config read in config.py's order, and trees
+  holding `mishmeret/` are skipped. That is the fix as run in LOW 1.
+- e85e3b9: the paragraph rewrapped, the script unchanged. No line of step 4 is wider than 120 (`awk`).
+- The script, extracted from the file at e85e3b9 and run: rc 0, 17 trees. The normalizer's 2 are at eafb678, and the
+  first project's 15 at 93798aa, the two girsa-copies trees among them. None is Mishmeret's. This is LOW 1's run.
+- LOW 1: closed. The step says what it still does not find: a project with no tree under `~/work`.
+- NOTE 1 went to the builder (#367). It landed as 2fd9014 and c235199, not read here.
+- Read, not run: `check=True` on the two git calls. A tree under `~/work` that holds a pinning config but is not a
+  git tree (an extracted archive) stops the script with a traceback, where 836257a listed it. None exists today.
+
+THE ROUND'S VERDICT: **READY TO LAND**.

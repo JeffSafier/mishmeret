@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V163.** 2026-12-14 09:26 (the hooks' "Now:" line, the last on screen) - mishmeret-operator's message #368: V161's
+  round on operator-status-report-configs (0d06e30, e85e3b9), read once. **READY TO LAND**: LOW 1 is closed, and the
+  script extracted at e85e3b9 prints 17 trees (notes/reviews/status-report-configs-2026-12-14.md, the round).
+  - Also: #358's 5ad0801 landed as 6d67023, **matched** (`git patch-id --stable`: eb387fe847a5 for both).
+  - The verdict went to mishmeret-operator on the Board.
 - **V162.** 2026-12-14 09:26 (the hooks' "Now:" line) - mishmeret-builder's message #362: the test audit plan at
   a2cba5a (A the gate, B the token and the typed verdict, C the docs), reviewed once. **READY ONCE REVISED**
   (notes/reviews/test-audit-code-2026-12-14.md).
