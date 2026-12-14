@@ -19,7 +19,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   is named by its folder (LESSONS.md).
 - A refusal saying "the operator installs it again" (the ref hook) goes to the operator; hooks are never switched
   off.
-- `wc -c` this file, as its own command, before each commit: over 6,000 bytes turns main red (#390).
+- `wc -c` this file and READ it before each commit, never in the same batch: over 6,000 turns main red (#390).
 - The guard keys and A12 are LANDED and pinned (b330abc); whether their builds took 1-7 and 1-12 is not read.
 - No background wait, run or server.
 - RUN BY pi (claude-opus-5-5, xhigh):
@@ -35,7 +35,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   - fresh-clone-lockout-2026-12-13.md (1-11)
   - a12-gaps-2026-12-11.md (1-12), guard-keys-2026-12-11.md (1-7)
   - idle-limit-2026-12-09.md (1-12) with idle-limit-m4-2026-12-10.md (13), built
-  - pi-package-2026-12-09.md (1-4; the reviewer closed #152 and #170: a paragraph in the reference, no package)
+  - pi-package-2026-12-09.md (1-4; closed: a paragraph in the reference, no package)
   - watch-faults-2026-12-08.md (1-11), visitor-2026-12-07.md (1-10), timeout-manager-2026-12-07.md (1-14)
   - pi-piece2-2026-12-07.md (1-8), pi-first-class-2026-12-06.md (1-19), uv-support-2026-12-06.md (1-7)
   - one-live-reader-2026-12-06.md (1-7)
@@ -54,8 +54,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## The reviewer's
 
-- Board #68: slots for heavy jobs (job-slots-2026-12-14.md, conditions 1-7). On A or B, send the builder the
-  conditions.
+- Board #68: slots for heavy jobs (job-slots-2026-12-14.md, 1-7). On A or B, send the builder its conditions.
 - The fresh-clone lockout's condition 10: whether to depart from the reviewer's pasted report (no-role allow,
   repair). The builder asks; it blocks that build.
 - mishmeret-builder: whether the visitor plan took conditions 1-10 (#85). Not yet read.
