@@ -11,6 +11,9 @@ import json
 import os
 
 _seen = {}
+# read as the plugin loads, before any conftest: a project's conftest may clear MISHMERET_* (Mishmeret's own does,
+# tests/conftest.py; V167 HIGH 1 - the real gate was refused on 373 passed)
+_PATH = os.environ.get("MISHMERET_PYTEST_RECORD")
 
 
 def pytest_deselected(items):
@@ -30,7 +33,6 @@ def pytest_runtest_logreport(report):
 
 
 def pytest_sessionfinish(session):
-    path = os.environ.get("MISHMERET_PYTEST_RECORD")
-    if path:
-        with open(path, "w", encoding="utf-8") as fh:
+    if _PATH:
+        with open(_PATH, "w", encoding="utf-8") as fh:
             json.dump(_seen, fh)

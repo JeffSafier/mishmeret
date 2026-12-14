@@ -2072,7 +2072,8 @@ def test_land_compares_the_gate_with_mains_test_by_test(tmp_path, monkeypatch, c
     """notes/PLAN-TEST-AUDIT-CODE.md item 3 (the test audit's finding 3; V162 MEDIUM 1): main's gate runs beside the
     branch's at a code landing, and the two records are compared by id. A swap - one test skipped, another added, the
     count unchanged - is refused, and lands on the reviewer's words; then the audit's own attack, a conftest that skips
-    every test (exit 0), is refused. Real pytest, a placeholder repository."""
+    every test (exit 0), is refused; and an id main passed that the branch does not collect (V167 MEDIUM 2) is lost.
+    Real pytest, a placeholder repository."""
     real_gate = _land().run_gate
     land, main, tree, git, calls = _placeholder_clone_and_worktree(tmp_path, monkeypatch)
     monkeypatch.setattr(land, "run_gate", real_gate)
@@ -2089,8 +2090,9 @@ def test_land_compares_the_gate_with_mains_test_by_test(tmp_path, monkeypatch, c
     (tree / "tests" / "test_p.py").write_text(swapped, encoding="utf-8")
     git(tree, "commit", "-q", "-am", "placeholder: test_b out, test_c in")
     tip = git(main, "rev-parse", "main").strip()
-    with pytest.raises(land.Refused, match=r"the branch passes 2 tests and main 2; passed on main and skipped, xfailed "
-                                           r"or deselected here \(1\): tests/test_p.py::test_b - the suite narrowed"):
+    with pytest.raises(land.Refused, match=r"the branch passes 2 tests and main 2; passed on main and skipped, "
+                                           r"xfailed, deselected or not collected here \(1\): tests/test_p.py::test_b "
+                                           r"- the suite narrowed"):
         land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
     assert git(main, "rev-parse", "main").strip() == tip
     head = land.land("ex-builder", "code", cwd=str(tree), plan="plan.md", because="placeholder words")
@@ -2103,12 +2105,45 @@ def test_land_compares_the_gate_with_mains_test_by_test(tmp_path, monkeypatch, c
                                                f"        item.add_marker(pytest.mark.{left_out})\n", encoding="utf-8")
     git(tree, "add", "tests/conftest.py")
     git(tree, "commit", "-q", "-m", "placeholder: every test out")
-    with pytest.raises(land.Refused, match=r"the branch passes 0 tests and main 2; passed on main and skipped, xfailed "
-                                           r"or deselected here \(2\): tests/test_p.py::test_a, tests/test_p.py::test_c"):
+    with pytest.raises(land.Refused, match=r"the branch passes 0 tests and main 2; passed on main and skipped, "
+                                           r"xfailed, deselected or not collected here \(2\): tests/test_p.py::test_a, "
+                                           r"tests/test_p.py::test_c"):
         land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
     assert git(main, "rev-parse", "main").strip() == head
     assert land.compared({"a": "passed", "b": "passed"}, {"a": "passed", "b": "failed"}) == (1, 2, [])   # (a) alone
     assert land.compared({"a": "passed"}, {"a": "deselected", "b": "passed"}) == (1, 1, ["a"])
+    # V167 MEDIUM 2: a file renamed out of pytest's pattern, a trivial test added - its ids not collected at all
+    renamed = {"t_a": "passed", "t_c": "passed"}
+    assert land.compared({"t_a": "passed", "q::t_d": "passed"}, renamed) == (2, 2, ["q::t_d"])
+
+
+def test_a_stop_in_the_branchs_gate_ends_mains_gate_beside_it(tmp_path, monkeypatch):
+    """V167 MEDIUM 1: each gate's pytest runs in a group of its own (its time limit), out of reach of a stop's SIGTERM
+    to land.py's group; a stop met in the branch's gate (the SystemExit land.py's handler raises) kills main's gate too
+    before the join, so the landing is out well within a stop's ~1.5 s grace. Placeholder repository."""
+    import threading
+    import time
+    import check as check_py
+    land, main, tree, git, calls = _placeholder_clone_and_worktree(tmp_path, monkeypatch)
+    monkeypatch.setattr(check_py, "STOPPING", [])
+    seen = []
+
+    def gate(t, name, record=None, label=None):
+        if t.endswith(os.sep + "tip"):          # main's: a long run in a group of its own
+            seen.append(threading.current_thread().name)
+            return check_py.run_to_log(["sleep", "60"], timeout=600)[0]
+        for _ in range(200):                    # the branch's: the stop comes once main's gate is running
+            if check_py.LIVE:
+                break
+            time.sleep(0.05)
+        raise SystemExit(128 + 15)
+    monkeypatch.setattr(land, "run_gate", gate)
+    copy = tmp_path / "copy"
+    copy.mkdir()
+    started = time.monotonic()
+    with pytest.raises(SystemExit):
+        land._gate_beside_main(land.Where(str(tree)), git(main, "rev-parse", "main").strip(), None, str(copy))
+    assert time.monotonic() - started < 10 and seen and check_py.LIVE == set(), (seen, check_py.LIVE)
 
 
 def test_land_refuses_a_main_clone_holding_another_branch_than_the_configs_main(tmp_path, monkeypatch):

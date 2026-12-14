@@ -23,8 +23,9 @@ and refuses a `git commit` in the project's repository, and a landing `git merge
 3. LAND, from your worktree, your branch checked out: `land.py land ROLE notes|code`. The role named in the config's
    `land.planned` names its plan with `--plan`. The script takes the hold, rebases as a step of its own, checks the
    range's lanes, runs the gate with main's beside it (code), merges with `--ff-only`, then runs the gate again on a
-   frozen copy of the main tree, and releases the hold. A branch that passes fewer tests than main, or skips, xfails
-   or deselects one that passed there, is refused unless `--because` carries the reviewer's words. A release that
+   frozen copy of the main tree, and releases the hold. A branch that passes fewer tests than main, or skips, xfails,
+   deselects or no longer collects one that passed there (a test removed or renamed included), is refused unless
+   `--because` carries the reviewer's words. A release that
    fails is said, `MAIN IS STILL HELD`, and land.py exits non-zero though the
    branch is LANDED: do not land it again - run `board.py release --role ROLE`.
 4. A STOPPED REBASE: resolve, then `land.py check-conflict FILE...` before `git add` and `git rebase --continue`, each a

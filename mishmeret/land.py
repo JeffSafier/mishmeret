@@ -223,10 +223,11 @@ def run_gate(tree, name, record=None, label=None):
 
 def compared(main, branch):
     """THE GATE COMPARED WITH MAIN, by test id (notes/PLAN-TEST-AUDIT-CODE.md item 3; mishmeret-architect's condition
-    9): (the branch's passed count, main's, the ids that passed on main and are skipped, xfailed or deselected on the
-    branch). Counts alone pass a swap - one test skipped, a trivial one added."""
+    9): (the branch's passed count, main's, the ids that passed on main and are skipped, xfailed, deselected or not
+    collected at all on the branch). Counts alone pass a swap - one test skipped, a trivial one added; or a test file
+    renamed out of pytest's pattern, trivial ones added (V167 MEDIUM 2: the lane check's diff counts that even)."""
     on_main = [i for i, outcome in main.items() if outcome == "passed"]
-    lost = sorted(i for i in on_main if branch.get(i) in ("skipped", "xfailed", "deselected"))
+    lost = sorted(i for i in on_main if branch.get(i, "absent") in ("skipped", "xfailed", "deselected", "absent"))
     return sum(outcome == "passed" for outcome in branch.values()), len(on_main), lost
 
 
@@ -235,7 +236,8 @@ def _gate_beside_main(where, tip, because, copy):
     code landing, no record of main kept (V162 MEDIUM 1: one keyed by main's tree would have hit at 0 of the last 7
     landings; measured, the pair took no longer than one). Red: the branch's gate failed. Refused, unless `because`
     carries the reviewer's words: the branch passes fewer tests than main, or one that passed on main is skipped,
-    xfailed or deselected on it - narrowing in any form, an ini's `-k` or a conftest's skip alike. Same machine, both
+    xfailed, deselected or not collected on it - narrowing in any form, an ini's `-k`, a conftest's skip, a file
+    renamed out of pytest's pattern alike. A stop in this gate kills main's too (check.stop_all). Same machine, both
     runs: no tolerance (condition 11)."""
     base = os.path.join(copy, "tip")
     said(copy, "clone", "-q", "-s", "--no-checkout", where.main_tree, base)
@@ -251,6 +253,9 @@ def _gate_beside_main(where, tip, because, copy):
     beside.start()
     try:
         rc = run_gate(where.top, "landing", on_branch)
+    except BaseException:
+        check.stop_all()        # main's gate too, before the join waits on it (V167 MEDIUM 1)
+        raise
     finally:
         beside.join()
     if rc:
@@ -265,7 +270,7 @@ def _gate_beside_main(where, tip, because, copy):
         print(f"  the gate against {where.main_branch}: the branch passes {n} tests, {where.main_branch} {m}")
         return
     why = (f"the branch passes {n} tests and {where.main_branch} {m}" + (
-        f"; passed on {where.main_branch} and skipped, xfailed or deselected here ({len(lost)}): "
+        f"; passed on {where.main_branch} and skipped, xfailed, deselected or not collected here ({len(lost)}): "
         + ", ".join(lost[:10]) + (" ..." if len(lost) > 10 else "") if lost else ""))
     if not because:
         raise Refused(f"{why} - the suite narrowed: restore the tests, or land with the reviewer's words "

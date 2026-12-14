@@ -253,7 +253,8 @@ redirect is `-- bash -c '...'`. A signal reads 128 + its number; a program not f
 and a plugin of Mishmeret's own (`mishmeret/pytest_record/`) that records each test's outcome. `--tests` must pass a
 test in that record; a run that writes none is refused (`--version`, `--help`). A code landing runs main's gate beside
 the branch's, in parallel on a clone of main's tip, and refuses a branch that passes fewer tests than main or skips,
-xfails or deselects one that passed there, unless `--because` carries the reviewer's words. A LOG that cannot be
+xfails, deselects or no longer collects one that passed there (a test removed or renamed included), unless `--because`
+carries the reviewer's words. A LOG that cannot be
 written is said, nothing runs, exit 2. The guard reads `check.py ... -- <check>` as that check, and its piped-check and check-status
 refusals print the refused command up to the check as written (a `cd`, a variable), then the check as the wrapper's
 line - naming the project's shim where it has one, else the `check.py` beside the guard itself. Where that line would

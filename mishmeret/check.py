@@ -25,22 +25,31 @@ def run_to_log(command, log=None, cwd=None, env=None, timeout=None):
     """Run `command` with its output and errors to the file `log` (a new temporary file when None): (status, path).
     `timeout` (seconds; notes/PLAN-TEST-AUDIT-CODE.md item 4, mishmeret-architect's condition 12): the command runs in
     a process group of its own, killed whole on expiry - status 124, as timeout(1) gives - and a process left in it
-    after that is named in the log. Without one, the command stays in the caller's group, so a Ctrl-C reaches it."""
+    after that is named in the log. Without one, the command stays in the caller's group, so a Ctrl-C reaches it.
+    A STOP (V167 MEDIUM 1): a group of its own is out of reach of a stop's SIGTERM to the caller's group, so each is
+    kept in LIVE while it runs, and killed whole by the exception the stop raises here, or by `stop_all()` from the
+    caller's other thread - one started after that is killed as it starts."""
     out = open(log, "wb") if log else tempfile.NamedTemporaryFile(prefix="check-", suffix=".log", delete=False)
     with out:
         try:
             proc = subprocess.Popen(command, cwd=cwd, env=env, stdout=out, stderr=subprocess.STDOUT,
                                     stdin=subprocess.DEVNULL, start_new_session=timeout is not None)
+            if timeout is not None:
+                LIVE.add(proc.pid)
+                if STOPPING:            # stop_all() ran before this group was in LIVE (after: it is killed there)
+                    _kill_now(proc.pid)
             try:
                 rc = proc.wait(timeout=timeout)
             except subprocess.TimeoutExpired:
                 rc = 124
                 out.write(f"\ncheck.py: timed out after {timeout} s: its process group killed\n".encode())
                 out.write(_kill_group(proc).encode())
-            except BaseException:       # a Ctrl-C: the child goes with it, as subprocess.call did
-                proc.kill()
+            except BaseException:       # a Ctrl-C or a stop: the child goes with it, its group too where it has one
+                _kill_now(proc.pid) if timeout is not None else proc.kill()
                 proc.wait()
                 raise
+            finally:
+                LIVE.discard(proc.pid)
         except FileNotFoundError as e:
             out.write(f"check.py: {e}\n".encode())
             rc = 127
@@ -48,6 +57,25 @@ def run_to_log(command, log=None, cwd=None, env=None, timeout=None):
             out.write(f"check.py: {e}\n".encode())
             rc = 126
     return (128 - rc if rc < 0 else rc), out.name
+
+
+LIVE = set()            # the process groups of their own run_to_log waits on
+STOPPING = []           # non-empty once stop_all() ran: a group started after it is killed as it starts
+
+
+def _kill_now(pgid):
+    try:
+        os.killpg(pgid, signal.SIGKILL)
+    except ProcessLookupError:
+        pass
+
+
+def stop_all():
+    """A stop in a caller with more than one run_to_log in flight (land.py's two gates): every live group killed now,
+    and any started after it (a stop's grace is ~1.5 s: notes/PLAN-LAND-SIGNAL.md)."""
+    STOPPING.append(True)
+    for pgid in list(LIVE):
+        _kill_now(pgid)
 
 
 def _kill_group(proc, grace=5):

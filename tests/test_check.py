@@ -137,6 +137,9 @@ def test_the_record_of_what_ran_holds_each_tests_outcome_and_a_run_that_wrote_no
         "import pytest\n\n\ndef test_pass():\n    pass\n\n\ndef test_fail():\n    assert False\n\n\n"
         + mark("sk" + "ip") + "def test_out():\n    pass\n\n\n" + mark("xf" + "ail")
         + "def test_xf():\n    assert False\n\n\ndef test_other():\n    pass\n", encoding="utf-8")
+    # V167 HIGH 1: a conftest that clears MISHMERET_* at import, as Mishmeret's own does; the plugin read its path first
+    (tmp_path / "conftest.py").write_text("import os\n\nfor k in [k for k in os.environ if k.startswith('MISHMERET_')]:"
+                                          "\n    del os.environ[k]\n", encoding="utf-8")
     ran = {}
     assert land.run_pytest("the tests named", str(tmp_path), ["test_x.py", "-k", "not other"], record=ran) == 1
     assert ran == {"test_x.py::test_pass": "passed", "test_x.py::test_fail": "failed", "test_x.py::test_out": "skipped",
@@ -167,6 +170,51 @@ def test_a_check_past_its_time_limit_is_killed_with_its_process_group(tmp_path):
     rc, log = check_py.run_to_log(["sh", "-c", "exit 3"], timeout=30)
     assert rc == 3
     os.unlink(log)
+
+
+def test_a_stop_kills_every_group_of_its_own_in_flight_and_any_started_after_it(tmp_path, monkeypatch):
+    """V167 MEDIUM 1: a group of its own is out of reach of a stop's SIGTERM to land.py's group. check.stop_all(), from
+    another thread, kills each group run_to_log waits on - a child left in the background too - and one that starts
+    after it is killed as it starts (the gap the verifier's own fix left: a stop before main's gate had begun)."""
+    import threading
+    import time
+    import check as check_py
+    monkeypatch.setattr(check_py, "STOPPING", [])
+    kid, done = tmp_path / "kid", {}
+    run = lambda: done.setdefault("rc", check_py.run_to_log(["sh", "-c", f"sleep 60 & echo $! > {kid}; sleep 60"],
+                                                             timeout=600)[0])
+    beside = threading.Thread(target=run)
+    beside.start()
+    for _ in range(100):
+        if kid.exists() and kid.read_text().strip():
+            break
+        time.sleep(0.05)
+    started = time.monotonic()
+    check_py.stop_all()
+    beside.join(timeout=20)
+    assert not beside.is_alive() and time.monotonic() - started < 5 and done["rc"] == 128 + 9, done
+    with pytest.raises(ProcessLookupError):
+        os.kill(int(kid.read_text()), 0)
+    assert check_py.LIVE == set()
+    started = time.monotonic()                  # after the stop: killed as it starts
+    rc, log = check_py.run_to_log(["sleep", "60"], timeout=600)
+    assert rc == 128 + 9 and time.monotonic() - started < 5, rc
+    os.unlink(log)
+    # the stop raised in run_to_log's own thread (land.py's handler raises SystemExit): the whole group, not its leader
+    import signal
+    monkeypatch.setattr(check_py, "STOPPING", [])
+    kid.unlink()
+    old = signal.signal(signal.SIGALRM, lambda *a: (_ for _ in ()).throw(SystemExit(128 + 15)))
+    try:
+        signal.setitimer(signal.ITIMER_REAL, 1.5)
+        with pytest.raises(SystemExit):
+            check_py.run_to_log(["sh", "-c", f"sleep 60 & echo $! > {kid}; sleep 60"], timeout=600)
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, old)
+    time.sleep(0.3)
+    with pytest.raises(ProcessLookupError):
+        os.kill(int(kid.read_text()), 0)
 
 
 def test_a_log_it_cannot_write_is_said_and_nothing_runs(tmp_path):
