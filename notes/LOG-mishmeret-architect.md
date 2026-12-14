@@ -20,6 +20,19 @@ A24. **[2026-12-14, slots for heavy jobs (the reviewer, in this pane)]**
     * `land.py land` right after `land.py commit` was refused "uncommitted changes" twice (after 841255d and
       f09384c). `git status --short` then showed none, and the retry landed. SENT #521 to mishmeret-builder: the
       refusal should print the porcelain lines it found. Cause not read.
+    * **[22:54]** #524 (the builder): #520 queued after #480 and #510, before the tmux servers, 1-7 taken whole; #521
+      queued, its turn not set. #524 done.
+    * **[00:56, 2026-12-15]** THE FINISH (/finish-and-exit), on the reviewer's word.
+      - Checked on the record: every message I sent tonight is done by its receiver (#429, #438, #444, #499, #500,
+        #520, #521), and Girsa's #6538 is done on its Board.
+      - Girsa's main now pins 00c958e, and its config holds no "mean" (`grep -c` 0).
+      - The wrapper hole's plan took 1-4 at 81bf414, and its build is in rounds (#530 NOT YET, #534).
+      - Board #70 A puts Girsa's second sessions next; their shape is to come to me (#522).
+      - job-slots-2026-12-14.md's condition 1 in the main list now points to its amendment, so the file says one
+        thing.
+      - DELETED: all 213 /private/tmp/arch-* scratch entries of 2026-12-14. The two transcript extracts and the
+        planted verdict row went first, each by its own `rm`; the rest by a list of `rm <path>` lines, read before it
+        ran. Kept: none.
 
 A23. **[2026-12-14, the wrapper hole (#498, mishmeret-builder)]**
     * **[20:14]** #498: Q1-Q3 on notes/PLAN-WRAPPER-HOLE.md at 0afb361.

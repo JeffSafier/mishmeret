@@ -4,13 +4,15 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- Started 16:23 for #428 (under pi; the log's A22). The own pin is c952da3 (#493): a code landing needs the
-  verifier's typed READY TO LAND; notes-only passes. No write into a pin.
-- ANSWERED this session: #498 (mishmeret-builder): wrapper-hole-2026-12-14.md, conditions 1-4 on
-  notes/PLAN-WRAPPER-HOLE.md (0afb361). Found: land.py's verdict follows MISHMERET_BOARD_DIR (condition 1).
-  Sent #499, a copy to the verifier #500.
-- #428 and #437: tmux-servers-2026-12-14.md, 1-14 (#438, #444); taken whole at d4c6d87. Found there: the first
-  project's config fails to load at 00c958e (Girsa's #6538, #429).
+- FINISHED 2026-12-15 (/finish-and-exit, begun 00:56); the session ran from 2026-12-14 16:23, under pi (the
+  log's A22-A24). The own pin is c952da3 (#493): a code landing needs the verifier's READY TO LAND.
+- ANSWERED last session, all landed and sent:
+  - #498: wrapper-hole-2026-12-14.md, 1-4 (#499, copy #500). Found: land.py's verdict follows
+    MISHMERET_BOARD_DIR. The plan took 1-4 at 81bf414 (item 6), READY (#504).
+  - #428/#437: tmux-servers-2026-12-14.md, 1-14 (#438, #444); taken whole at d4c6d87 (#452).
+  - The reviewer's 21:34 and 21:40 words: job-slots-2026-12-14.md, 1-7 (1 amended: N a config key). Board #68 A;
+    sent as #520; the builder takes 1-7 whole (#524).
+  - Found: Girsa's config failed to load at 00c958e; Girsa's #6538 done, its pin now 00c958e with no "mean".
 - ANSWERED earlier, all landed and sent: #381 (session addresses, 1-8; Board #61 A; #422), #302 (fresh-clone
   lockout, 1-11), #333/#350 (test-audit code, 1-16; amended on #375, #393, #407), #329/#331/#341 (secrets homes, 1-7;
   7 by Board #56 A).
@@ -21,7 +23,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   off.
 - `wc -c` this file and READ it before each commit, never in the same batch: over 6,000 turns main red (#390).
 - The guard keys and A12 are LANDED and pinned (b330abc); whether their builds took 1-7 and 1-12 is not read.
-- No background wait, run or server.
+- No background wait, run or server. Deleted at the finish: all 213 /private/tmp/arch-* scratch entries of
+  2026-12-14 (with both records' command extracts and the planted verdict row). Kept: none.
 - RUN BY pi (claude-opus-5-5, xhigh):
   - The role's name is `$MISHMERET_ROLE`. There is no ListAgents or SendMessage; send by `board.py send` alone.
   - Each turn is billed per token, so keep turns to what is asked.
@@ -29,28 +32,20 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - Commits: `~/work/sefer-digitization-pipeline/venv/bin/python .claude/land.py commit|land mishmeret-architect notes`,
   run from `~/work/mishmeret-architect`. Bring main in first with `git merge --ff-only main`.
 - The reference is docs/REFERENCE.md. Read it by section, on demand.
-- THE DESIGN ANSWERS IN FORCE:
-  - wrapper-hole-2026-12-14.md (1-4), tmux-servers-2026-12-14.md (1-14), session-addresses (1-8)
-  - secrets-homes-2026-12-14.md (1-7), test-audit-code-2026-12-14.md (1-16)
-  - fresh-clone-lockout-2026-12-13.md (1-11)
-  - a12-gaps-2026-12-11.md (1-12), guard-keys-2026-12-11.md (1-7)
-  - idle-limit-2026-12-09.md (1-12) with idle-limit-m4-2026-12-10.md (13), built
-  - pi-package-2026-12-09.md (1-4; closed: a paragraph in the reference, no package)
-  - watch-faults-2026-12-08.md (1-11), visitor-2026-12-07.md (1-10), timeout-manager-2026-12-07.md (1-14)
-  - pi-piece2-2026-12-07.md (1-8), pi-first-class-2026-12-06.md (1-19), uv-support-2026-12-06.md (1-7)
-  - one-live-reader-2026-12-06.md (1-7)
-  - also the check wrapper, the review skill, the shipped skills' reach, guard-open and Board #10.
+- THE DESIGN ANSWERS IN FORCE (notes/design/, the notebook's section 2): job slots, wrapper hole, tmux servers,
+  session addresses, secrets homes, test-audit code, fresh-clone lockout, A12 gaps, guard keys, idle limit (+ m4),
+  pi package, watch faults, visitor, timeout manager, pi piece 2, pi first-class, uv, one live reader, and older.
 
 ## Waiting on others
 
-- mishmeret-builder: the job-slots plan (Board #68 A, after #480) against conditions 1-7 (#520).
-- mishmeret-builder: the wrapper hole's plan against conditions 1-4; whether condition 1 joins it or goes to the
-  reviewer. The verifier's review of the plan is unread.
+- mishmeret-builder: the job-slots plan (Board #68 A, after #480 and #510) against conditions 1-7 (#520).
+- mishmeret-builder: the wrapper hole's build in rounds (NOT YET #530; one more round, #534). Its review unread.
+- mishmeret-builder: Girsa's second sessions' shape (Board #70 A, #522: "goes to the architect"), not yet asked.
 - mishmeret-builder: the tmux-servers plan takes 1-14 at d4c6d87 (checked, #452); its build waits on the test audit
   and the wrapper hole (Board #64 A). The verifier's review (#446) is unread.
 - mishmeret-builder: the fresh-clone lockout plan revised against conditions 1-11, and the reviewer's word on
   condition 10. The verifier's review of the plan is unread.
-- mishmeret-builder: the test audit plan (98cca77, at the verifier) against conditions 1-16, less 10 (#375).
+- The test audit's B and C landed (c952da3); whether they took 1-16 (less 10) is not read.
 - mishmeret-builder: the secrets piece (conditions 1-6; its turn not set).
 
 ## The reviewer's
@@ -80,8 +75,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 1. At start: the notebook's section 1, the inbox, `board.py list`. Check the start line first. pi's own title is
    only "pi", so read its parent's (`ps -o args= -p $(ps -o ppid= -p $PPID)`) or `$MISHMERET_ROLE`. With no
    `--role mishmeret-architect` or pi_guard.ts, tell the reviewer before any work.
-2. At the tmux-servers build, check it against conditions 1-14. If the session-addresses plan
-   comes, check it against conditions 1-8.
+2. When the second-sessions shape comes (#522), check it against session-addresses 1-8. At the tmux-servers or
+   job-slots build, check it against 1-14 or 1-7.
 3. If the builder revises the fresh-clone or the test audit plan, check it against its conditions. The likely
    next questions are the timeout manager's plan and uv after pi.
 
