@@ -254,6 +254,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #528 the builder: build/ its own, by mistake (a timing step's `rm -rf build; mkdir build; cp -R` run with the shell
   in the main clone; nothing else written; the clone was clean before). No file under it tracked; removed. The main
   clone is clean.
+- #531 (my copy; typed #530): the wrapper hole's round 001aafa NOT YET - ROUND HIGH 1, a regression: a board.py or
+  land.py call inside "$(...)" or backticks unread, [land-role] reopened, a verdict forgeable; LOW 3 the same cause.
+  The verifier left a check past the brief's one round to me: ALLOWED ONCE, scope as it named (#534, #535); another
+  HIGH comes to me first. LOW 1-2, NOTE 1 to the builder's queue.
+- #533 (copy): the showcase plan READY ONCE REVISED (MEDIUM 1: a stub `claude` on the demo's PATH, no server flag).
+  Its order against Girsa's second sessions never asked (NOTE 2): Board #71 (A second sessions first, recommended).
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 
