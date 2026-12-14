@@ -4,6 +4,9 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V157.** 2026-12-14 03:22 (the hooks' "Now:" line) - the own pin move's landing **matched**: `git patch-id
+  --stable` of 838c7a5 equals 9efbbb5's (f86afb4b9c85), on main; the main clone's config names b330abc; the Board
+  server listening on 8451 started 03:22:04 (`ps`). Message #353 read. Nothing sent.
 - **V156.** 2026-12-14 03:05 - mishmeret-operator's message #349: Mishmeret's own pin 03df5cf -> b330abc
   (operator-own-pin-b330abc 9efbbb5). **READY TO LAND** (notes/reviews/own-pin-b330abc-2026-12-14.md).
   - A12 landed as checked: 8a663d1, 31e6097 and b330abc equal b4dfc59, 898a85a and 09583da by patch-id.
