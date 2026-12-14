@@ -4,9 +4,10 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 ## Now (2026-12-14, O14)
 
-- MISHMERET'S OWN PIN is b330abc, A12 (838c7a5, V156); the Board's server runs it (pid 8650, 12-14 16:12). The main clone's
-  config binds every role's guard at once; a worktree's config governs its land.py alone. A command whose text names
-  a listed file is refused, mine too. Keep .pins/03df5cf while a branch or server names it (V156 NOTE 2).
+- MISHMERET'S OWN PIN is c952da3, the test audit's B and C (b9dcf53, V182-V183); the Board's server runs it (pid 21466,
+  12-14 19:30:05). The main clone's config binds every role's guard at once; a worktree's config governs its land.py
+  (and its shim's board.py) - a pin move's own landing already runs the new land.py. Keep .pins/b330abc while a
+  branch or server names it.
 - THE REF HOOK runs in this repository (Board #42 A; LANDED 4b76ab9, V131; installed 12-11 16:21). Its risks and the
   recovery line are in the brief (THE REF HOOK). guard.main is "main".
 - Pins by the full sha (the shim's lookup); every code landing pinned (newest c952da3 B+C, b8879f8, 0e5047e
@@ -47,10 +48,10 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 ## Next
 
 1. First: the start reads; `git rev-list --count origin/main..main`; the inbox.
-2. WAITS ON THE REVIEWER, #67: our own pin b330abc -> c952da3 (A now). On A: the move's commit in a worktree,
-   --tools, land, ref hook --install, Board server restart, girsa-operator told. THEN the verdict words
-   (~/work/mishmeret-op-verdict, head 1c1fcde; V READY TO LAND at 34a51ec, #484): ask the verifier's TYPED verdict
-   for the head, land, pin, remove. land.verdict defaults on from that move (code landings need it typed).
+2. OWN PIN ON c952da3 (#67 A; landed b9dcf53, pinned; hook v2 reinstalled; server pid 21466; roles #491-#493,
+   Girsa #6655). Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
+   NOW: the verdict words (~/work/mishmeret-op-verdict, head 847ad5d on b9dcf53): typed verdict asked #494; then
+   land, pin, remove.
    Before each main-tree commit: board.held() - wait while another role holds (#479).
 3. TODO (#62): a tmux server per project, the builder's plan (#421; with #424, #426 the watch's bare session);
    turn not set. The push-and-pin skill's retired values: the builder's, #432.

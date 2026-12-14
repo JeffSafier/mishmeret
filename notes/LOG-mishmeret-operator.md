@@ -170,6 +170,20 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   moved; it meant the .pins/ folder. NITs 1-2 into the brief only (1c1fcde; brief 6,029 bytes). #66 A ("after the
   wrapper hole") to the builder #485. Our config loads under c952da3's config.py (land.verdict absent = on). The own
   pin move put as Board #67 (A now, recommended; B after #64). Answered #486.
+- #67 "A" (the reviewer, in my pane, 19:08): THE OWN PIN b330abc -> c952da3, 08dd3fd on operator-ownpin-c952da3
+  (~/work/mishmeret-ownpin-c952da3): mishmeret_commit alone, no new key (gate_timeout 1800, verdict on by default),
+  no hook file changed; --tools rc 0 with c952da3's guard; config loads; test_own_project 11 passed. To the verifier
+  #487. After landing: ref hook --install, Board server restart, roles and girsa-operator told, the verdict words.
+- #488 V READY TO LAND (plain, as I asked) with LOW 1 (after the hook's reinstall, a branch made before the move is
+  refused once "moves only forward", already rebased: land again). THE LANDING REFUSED: "no READY TO LAND ... names
+  this branch's head". MY ERROR in #487: the landing runs the worktree's own pin, which the move itself sets to
+  c952da3, so the new land.py read for a typed verdict. Nothing moved. Asked typed through a c952da3 tree (#489).
+- #490 typed READY TO LAND for 08dd3fd. THE OWN PIN LANDED 96fbf9fd..b9dcf53 (gates: branch, main, landing - 381
+  passed each); PINNED b9dcf53fb25f06eb9251ba96f2aef6a4eda5ab12. Ref hook reinstalled from c952da3 (version 2:
+  passes MISHMERET_LANDING; the installed text's other change, PATH, is this session's). Board server 8650 stopped,
+  started detached pid 21466 (page and /api/board 200); pid 72478, another project's server, left alone. Roles told
+  #491-#493 (with LOW 1's "land again"); Girsa #6655 and its session. Worktree and branch removed.
+  The verdict words rebased on b9dcf53 (1db4a6b, 847ad5d); the typed verdict asked, #494.
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 
