@@ -21,10 +21,12 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   is named by its folder (LESSONS.md).
 - A refusal saying "the operator installs it again" (the ref hook) goes to the operator; hooks are never switched
   off.
+- `wc -c` this file, as its own command, before each commit of it: over 6,000 bytes turns main red
+  (tests/test_own_project.py; #390, a5fd3fd's 6,254 bytes).
 - The guard keys and A12 are LANDED and pinned (b330abc). NOT READ: whether their builds took conditions 1-7 and
   1-12; the verifier's reviews of them.
 - No background wait, run or server.
-- Files: this session's /tmp/arch-* files are scratch (inbox, counts, the probe, the message); all disposable.
+- Files: this session's /tmp/arch-* files are scratch, all disposable.
 - RUN BY pi (claude-opus-5-5, xhigh):
   - The role's name is `$MISHMERET_ROLE`. There is no ListAgents or SendMessage; send by `board.py send` alone.
   - Each turn is billed per token, so keep turns to what is asked.

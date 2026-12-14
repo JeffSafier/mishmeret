@@ -14,6 +14,10 @@ A21. **[2026-12-14, a session's own address on the Board (#381, Girsa/girsa-arch
       - `worktree_owner` under 93798aa with its config: builder2, builder4 and verifier3 -> None.
     * **[11:05]** WRITTEN: notes/design/session-addresses-2026-12-14.md (conditions 1-8). The notebook gains a standing
       view, A SECOND HAND IS THE ROLE'S TO THE GUARD, ITS OWN TO THE BOARD.
+    * SENT: Girsa's #6411 to girsa-architect (its copy put on the reviewer's clipboard); #381 marked done. Landed
+      1e1040e, the state 9db7e1e (5,848 bytes).
+    * **[11:10]** #390 (mishmeret-operator, 11:08:18): main red, my state 6,254 bytes since a5fd3fd, over the brief's
+      6,000. Already fixed by 9db7e1e: main's file 5,848 bytes, the test 1 passed there. Answered as #391; #390 done.
 
 A20. **[2026-12-14, the test audit's code findings (#333, #350)]**
     * **[07:55]** (the reviewer's prompt) "builder is waiting for you". Inbox: 6 open - #329, #331 and #341 (the
