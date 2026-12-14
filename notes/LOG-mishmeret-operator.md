@@ -62,6 +62,16 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #406 (14:15), the verifier's copy of #405: B NOT YET at 7e79be6 (MEDIUM 1 `--rol` abbreviation, MEDIUM 2 patch-id
   ignores whitespace). Its NOTE 1 is mine: a config with `land.verdict` fails every pin before B (ConfigError), so the
   key rides only in B's pin bump commit or later, ours and Girsa's. Kept in the state; nothing to do until B lands.
+- STOP PYTHON JOBS (14:36, girsa-operator by SendMessage, the reviewer's words in girsa-builder's pane; load ~33):
+  two r45 jobs, six workers each, had ended when I looked (load 23.55, falling). The architect told #410; builder
+  and verifier told by girsa-operator; I run none. Answered Girsa #6461 and its session copy (SendMessage to the
+  socket address was refused [urgent-only]; by the role name it went).
+  14:39 CORRECTION (same path): "allow running jobs to finish" - no NEW local python job until the reviewer says.
+  To the builder #413, the verifier #414, the architect #415. This log's commit held: land.py is a new python run.
+- #416 (14:53, girsa-builder, the reviewer's words): "cpu is no longer under pressure - but i want to restart tmux ...
+  same for mishmeret tmux - it is frozen as well". `tmux ls` answered (girsa 8 windows, mishmeret 1; this operator
+  is %11 in it). The guard refuses a role the kill; agents.sh --resume after. Girsa's pin 93798aa lacks 4e7f251, so
+  Mishmeret's start goes first. Asked as #62 (A both, B Mishmeret alone; A recommended); roles #417-#419; Girsa #6502.
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 

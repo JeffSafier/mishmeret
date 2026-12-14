@@ -61,9 +61,9 @@ Rewritten in place when it changes and at the end of a session; the log is `note
    On B's landing: rebase, run tests/test_shipped_skills.py, commit code, to the verifier (#402). B was NOT YET
    at 7e79be6 (#405/#406). V NOTE 1: `land.verdict` in a config breaks every older pin's config.py (ConfigError);
    it goes only into the pin bump's own commit that brings B, or later, here and in Girsa's config.
-3. #60 B (the verifier's words: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET)
-   to the builder #386 and verifier #387. Nothing waits on the reviewer now.
+3. WAITS ON THE REVIEWER: #62, the tmux restart (#416; one server holds girsa and mishmeret; the kill is theirs;
+   Mishmeret's `agents.sh --resume` first - Girsa's 93798aa lacks 4e7f251). Roles told to save state #417-#419;
+   Girsa #6502. Then: no pane holds Girsa's config; the watch rings.
 4. At each landing: the new head's pin at once; girsa-operator told what it brings.
-5. Nothing named disposable from an earlier day; the scratchpad's message files are all on the Board.
 
 The session is ready to clear and exit.
