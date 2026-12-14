@@ -111,9 +111,10 @@ same machine with no tolerance (item 3); Q5 git's behavior probed (item 8).
 - Q6, FOR THE REVIEWER, THROUGH THE OPERATOR: the verdict's words go in the verifier's brief and the review skill
   (condition 5), which left my lane on #340. The closed set I proposed: READY TO BUILD, READY TO LAND, FINDINGS; the
   verifier's view (V162 NOTE 2): the brief's own words (READY, READY ONCE REVISED, NOT READY, VERIFIED, NOT YET) with
-  READY TO LAND. Only READY TO LAND lets a head land either way. On the Board for the reviewer as #60; the operator
-  writes the brief and skill to the chosen set once board.py's exists. B's refusal would stop every code landing
-  until the verifier sends typed verdicts, so it waits on the config's `land.verdict` (default on), and the pin
+  READY TO LAND. Only READY TO LAND lets a head land either way. ANSWERED, Board #60 B (#386): five words - a plan
+  READY, READY ONCE REVISED, NOT READY; a build READY TO LAND (for VERIFIED), NOT YET. The operator writes the
+  brief and skill to the chosen set once board.py's exists. B's refusal would stop every code landing until the
+  verifier sends typed verdicts, so it waits on the config's `land.verdict` (default on), and the pin
   move that brings it is the operator's to time; girsa-operator's for the first project, whose tools/land.py runs
   Mishmeret's land.py (V162 NOTE 5), so the token, the reinstall and `--verdict` reach it with its pin.
 - 70871f1 (items 1 and 5 built ahead) and 589c0fd (#359's placeholder names) ride with A, checked at A's final commit

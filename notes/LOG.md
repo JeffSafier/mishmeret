@@ -3,6 +3,20 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
+M62. **[2026-12-14, the test audit's code findings (notes/PLAN-TEST-AUDIT-CODE.md; #348, #350, #356, V162, V164)]**
+    * Planned on the architect's #356 (conditions 1-16) as A (the gate), B (the token, the typed verdict, [land-role] on
+      board.py), C (the docs). V162 READY ONCE REVISED: MEDIUM 1, main's record keyed by tree would have hit at 0 of 7
+      landings - measured instead: main's suite alone 452 s, main and the branch together 423 s and 425 s, so main's
+      gate runs beside the branch's every time, no record; MEDIUM 2, a doc-only commit past the verdict passes. V164
+      READY TO BUILD, A first. Q6 (the verdict words) at the reviewer as Board #60.
+    * A BUILT (e5d65f7): the record plugin, --tests on it, the comparison by id, the time limit. FOUND: land.py's own
+      `-p pytest_record` comes after the arguments, so no `-p no:` can turn it off (pinned). The first project's green
+      landing gates, 2,113 durations: median 204 s, longest 1,099 s (the 1,800 s default kept). Mutations a1-a13 RED.
+    * Also: README's lessons count, red on main since b36f2ae (9ee9c7a); #359's secret name out of my test and plan
+      (589c0fd; my printf typed it once into a scratch file); the shipped status-report skill's config home (c235199).
+    * OPEN: R50's run for `land.gate_timeout` (the verifier's at A's check); the push-and-pin skill's stale-skill
+      warning (link_skills.py, role_guard.py newer) - B edits that skill.
+
 M61. **[2026-12-13, the A12 guard gaps (notes/PLAN-A12-GAPS.md; #105, #142, #308 item 1, Board #43 A, #51 B, #54 A)]**
     * Item 7 revised on V148 (#324: the words end early, ARGS's words the fix); sent for its one read (#326). rules.py
       is the operator's: asked on Board #54, answered A ("Yes"), carried as --because.

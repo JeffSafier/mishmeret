@@ -9,8 +9,7 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
   and item 7's week-after measure (about 2026-12-14); #79 wezterm unmeasured live.
 - #96 (M51), #66 ~/Downloads (M52), the watch faults (M53), #160 (M54), #102 (M55), #170 (M56): LANDED and
   pinned; the log holds their ranges. Open from M53: the two history-link clicks; girsa-ui-steward's shots.
-- #199 Girsa's idle-exit rule (the waits' percentile, keep-alives removed, `with` once): LANDED b19a786a..167da297
-  (V115, V116, V119; M57). Pin notice #235: the architect's "percentile": 95 in our pin's commit; Girsa's three.
+- #199 Girsa's idle-exit rule: LANDED b19a786a..167da297 (M57). Pin notice #235.
 - #245 the guard keys `guard.sensitive_paths`, `guard.scripts`: LANDED d506d0e8..03df5cf7 (V129, V134 and its round;
   Board #45 A for rules.py; M58). Pinned at 03df5cf (#295, #296); Girsa's notice #6101. Due: R50 at the listing.
 - The fresh-clone lockout (the shim, Board #52 A): LANDED 9678bd77..4b1de9f6 (V142, V143; M59); pinned 4b1de9f
@@ -26,8 +25,8 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 ## Next, in order (the operator's #105, #109, on the reviewer's word)
 
 0. The test audit's code findings (#348, the reviewer's "audit code fixes now", before all else):
-   notes/PLAN-TEST-AUDIT-CODE.md on `builder-audit-fixes`, on the architect's #356 (A gate, B token and verdict,
-   C docs); at the verifier for plan review. Items 1, 5 built ahead (70871f1), item 1 to move onto the record.
+   notes/PLAN-TEST-AUDIT-CODE.md on `builder-audit-fixes` (V164 READY TO BUILD; M62). A built (e5d65f7), at the
+   verifier for its check; then B (token, typed verdict on Q6 = Board #60, [land-role]), then C (docs).
 1. The timeout manager (notes/design/timeout-manager-2026-12-07.md, conditions 1-14). Its case: the watch stalled
    16 h on one `tmux send-keys` (12-10 21:14, #244); V122 (#249, #251 kept open): a start cut off mid-way logs "started"
    (agents.sh:309 on rc 0) - a killed call must give non-zero and its own line.
@@ -37,7 +36,8 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
    push skills (#31), the `#item-N` links (#14), #10 open -t, the dangerous-open rule.
 - To-do, turn not set: #107 + #111 - setup_project.py's starter brief and state per role kind, and a kept guard hook
   narrower than `*` said, never "as it is"; #123 joined (the reviewer's "y"): setup_project.py offers the board
-  part and copies the board stand-ins. girsa-architect's audit findings 2, 4, 5 (M31).
+  part and copies the board stand-ins. girsa-architect's audit findings 2, 4, 5 (M31). The secrets piece
+  (notes/design/secrets-homes-2026-12-14.md whole; Board #56 A; #383), after A.
 
 ## Waiting on the reviewer's own word
 
