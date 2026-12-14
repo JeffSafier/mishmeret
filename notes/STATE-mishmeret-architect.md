@@ -8,6 +8,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   verifier's typed READY TO LAND; notes-only passes. No write into a pin.
 - ANSWERED this session: #498 (mishmeret-builder): wrapper-hole-2026-12-14.md, conditions 1-4 on
   notes/PLAN-WRAPPER-HOLE.md (0afb361). Found: land.py's verdict follows MISHMERET_BOARD_DIR (condition 1).
+  Sent #499, a copy to the verifier #500.
 - #428 and #437: tmux-servers-2026-12-14.md, 1-14 (#438, #444); taken whole at d4c6d87. Found there: the first
   project's config fails to load at 00c958e (Girsa's #6538, #429).
 - ANSWERED earlier, all landed and sent: #381 (session addresses, 1-8; Board #61 A; #422), #302 (fresh-clone
@@ -42,6 +43,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
+- mishmeret-builder: the wrapper hole's plan against conditions 1-4; whether condition 1 joins it or goes to the
+  reviewer. The verifier's review of the plan is unread.
 - mishmeret-builder: the tmux-servers plan takes 1-14 at d4c6d87 (checked, #452); its build waits on the test audit
   and the wrapper hole (Board #64 A). The verifier's review (#446) is unread.
 - mishmeret-builder: the fresh-clone lockout plan revised against conditions 1-11, and the reviewer's word on

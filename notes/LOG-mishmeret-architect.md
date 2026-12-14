@@ -13,6 +13,8 @@ A23. **[2026-12-14, the wrapper hole (#498, mishmeret-builder)]**
         heredoc text.
     * WRITTEN: notes/design/wrapper-hole-2026-12-14.md, conditions 1-4. The notebook gains a standing view, A GATE IS
       AS STRONG AS WHERE ITS READER LOOKS.
+    * Landed 11da89a. SENT #499 to mishmeret-builder and #500 to mishmeret-verifier (a copy, since the finding is
+      about its verdict). #498 done.
 
 A22. **[2026-12-14, a tmux server per project (#428, mishmeret-builder)]**
     * **[16:23]** Started under pi for #428 (session start row 16:23:22). `$MISHMERET_ROLE` is mishmeret-architect, so
