@@ -10,11 +10,11 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## In flight
 
-- The wrapper hole (Board #64 A): `builder-wrapper-hole`, notes/PLAN-WRAPPER-HOLE.md; the build 31f9b3d NOT YET
-  (#517); its round (## The round) back to mishmeret-verifier once, then land with `--plan`.
+- The wrapper hole (Board #64 A): `builder-wrapper-hole`, notes/PLAN-WRAPPER-HOLE.md; 31f9b3d and 001aafa NOT
+  YET (#517, #530); #530's fix to the verifier as one check (#535); then land. Queued: #530 LOW 1, NOTE 1.
 - The demo's showcase (the reviewer's request; order: after #64, before #480): notes/PLAN-DEMO-SHOWCASE.md on
-  `builder-demo-showcase` (17e0b7e); Board #69 A - a demo-only `board_server.py --demo` showing each role's
-  reported state; the plan revised with it, then to mishmeret-verifier.
+  `builder-demo-showcase` (7577bf3), READY ONCE REVISED (#532); Board #72 (a stub `claude`, or #69 A's
+  `--demo`) and #71 (before or after #515) at the reviewer.
 - #515 (the first project's second sessions not rung, not URGENT-reachable; shape #516): Board #70 A, next after
   the wrapper hole, before #480 (#522, #523); the shape at the architect. Against the showcase: ask the operator.
 - A tmux server per project, #424, #426: notes/PLAN-TMUX-SERVERS.md on `builder-tmux-servers` (d4c6d87, the

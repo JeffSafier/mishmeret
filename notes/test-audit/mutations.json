@@ -56,7 +56,7 @@
  ["i3 #442 LOW 1: a heredoc body's line read as a statement", "(?:if|then|else|elif|do|while|until)(?=\\s)))*\\s*\")", "(?:if|then|else|elif|do|while|until)(?=\\s)))*\")", "mishmeret/role_guard.py"],
  ["k2 #453 LOW 2 (j1): an option before the assignment stops the read", "        elif a.startswith(\"-\") and len(a) > 1:\n            for k, c in enumerate(a[1:], 1):\n                if c in \"uCPSa\":", "        elif False:\n            for k, c in enumerate(a[1:], 1):\n                if c in \"uCPSa\":", "mishmeret/role_guard.py"],
  ["k3 #453 LOW 2 (j2): an assignment before it stops the read", "elif not (a == \"-\" or ASSIGNS.match(a)):", "elif not a == \"-\":", "mishmeret/role_guard.py"],
- ["k4 #453 LOW 2 (j5): a continuation in board.py's words not a space", "text, joined = command.replace(\"\\\\\\n\", \"  \"), masked.replace(\"\\\\\\n\", \"  \")\n    out = []", "text, joined = command, masked\n    out = []", "mishmeret/role_guard.py"],
+ ["k4 #453 LOW 2 (j5): a continuation in board.py's words not a space", "text, joined = command.replace(\"\\\\\\n\", \"  \"), list(masked.replace(\"\\\\\\n\", \"  \"))", "text, joined = command, list(masked)", "mishmeret/role_guard.py"],
  ["l1 PLAN-WRAPPER-HOLE item 1: the mask gives nothing back", "    return _give_back(text, \"\".join(out))", "    return \"\".join(out)", "mishmeret/role_guard.py"],
  ["l2 item 1: a name split by quotes not given back", "if not (os.path.basename(v) in RUN_NAMES and", "if not (False and", "mishmeret/role_guard.py"],
  ["l3 item 1: an assignment not given back", "or re.match(r\"[A-Za-z_]\\w*\\+?=|-\", v)):", "or re.match(r\"-\", v)):", "mishmeret/role_guard.py"],
@@ -84,5 +84,8 @@
  ["m3 #517 MEDIUM 1: a bash -c inherits no variable", "                      depth, project_tree, guarded, land_sets)", "                      depth, project_tree, guarded)", "mishmeret/role_guard.py"],
  ["m4 #517 MEDIUM 2: MISHMERET_CONFIG not a land field", "(MISHMERET_(?:CONFIG|", "(MISHMERET_(?:", "mishmeret/role_guard.py"],
  ["m5 #517 MEDIUM 2: the tree's own config refused", "        name == \"MISHMERET_CONFIG\" and os.path.realpath(", "        False and os.path.realpath(", "mishmeret/role_guard.py"],
- ["m6 #517 HIGH 1: env's assignments after another wrapper not read", "    for start, sets, _, _, _ in _leads(command, masked):", "    for start, sets, _, _, _ in []:", "mishmeret/role_guard.py"]
+ ["m6 #517 HIGH 1: env's assignments after another wrapper not read", "    for start, sets, _, _, _ in _leads(command, masked):", "    for start, sets, _, _, _ in []:", "mishmeret/role_guard.py"],
+ ["n1 #530 HIGH 1: a $(...) body not a statement of its own", "        if c == \"$\" and joined[i + 1:i + 2] == [\"(\"]", "        if False and joined[i + 1:i + 2] == [\"(\"]", "mishmeret/role_guard.py"],
+ ["n2 #530 HIGH 1: a backtick body not a statement of its own", "        elif c == \"`\":\n            joined[i] = \";\"", "        elif False:\n            joined[i] = \";\"", "mishmeret/role_guard.py"],
+ ["n3 #530 LOW 2: a variable in the name's part not expanded", "w.endswith(name) or \"$\" in w.rsplit(\"/\", 1)[-1]", "w.endswith(name)", "mishmeret/role_guard.py"]
 ]

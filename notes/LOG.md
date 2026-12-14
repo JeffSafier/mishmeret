@@ -11,6 +11,11 @@ M64. **[2026-12-14, the wrapper hole (notes/PLAN-WRAPPER-HOLE.md; Board #64 A; #
     * FOUND in the round: `nohup "env" "MISHMERET_ROLE=x"` let through on main as on the build - env's assignments
       were read only where env was a statement's first word.
     * A mutation sweep's baseline failed under the system python3 (no pytest): mrun/run.py runs under the venv's.
+    * #530 NOT YET at 001aafa: a call inside `"$(...)"` not found - a regression the build held from 31f9b3d, missed
+      by my probes and the verifier's (none held a substitution) and absent from Mishmeret's record; the first
+      project's fresh extract held 4 rows of its kin. The word reader now splits at a substitution (`_joined`).
+    * A slip of mine: a timing copy's `rm -rf build; mkdir build; cp -R` ran in the main clone, its cd left out
+      (#527, #528); the operator removes it. Scratch commands name their folder in full.
 
 M63. **[2026-12-14, the test audit's B and C LANDED (notes/PLAN-TEST-AUDIT-CODE.md; V172, #442, #453, V179)]**
     * LANDED d927c822..c952da3, 16 builder commits from cd56911; both gates 381 passed. Pinned by the operator (3297dfd).

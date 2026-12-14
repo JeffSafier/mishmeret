@@ -188,6 +188,26 @@ as at 31f9b3d. Mutations: m1-m6 added, d3 h5 i1 k4 l15 l17 l22 moved; all 41 rol
 quoted_word_before_git holds its case). Rule 45, as each command's own role, main 3297dfd's decisions against the
 round's, the 12-14 extracts: Mishmeret 18,574 judged - 0 newly refused, 0 let through, 0 faults.
 
+## Past the round (mishmeret-verifier's #530: NOT YET at 001aafa; the second check the operator's to weigh, #536)
+
+- HIGH 1, a regression the build already held: a board.py or land.py call inside `"$(...)"` or backticks was not
+  found - shlex read `"$(` to the next quote as one word - so [land-role] and [role-variable] missed a verdict sent as
+  another role there (main found it by LAND over the mask, which shows such a body as commands). `_joined`: a `$(`,
+  its `)` and a backtick seen in the mask are separators for the word reader, so a substitution's body is a statement
+  of its own; `$((` is arithmetic. [land-board] reaches inside one too (not on main).
+- LOW 3, the same cause: a quoted argument inside `"$(...)"` read as a command (4 rows of girsa-verifier's probe
+  scripts): now one word, let through as on main.
+- LOW 2: `$B.py`, `${N}.py` expanded again (`_calls`' filter: a variable in the word's last part).
+- LOW 1 left: .mishmeret/config.json is config.path()'s first choice (config.py:187-188), so it stays the tree's own;
+  $PWD read as land.py's folder, where bash reads it at the assignment - a `cd` between is not followed.
+- NOTE 1 left (a verb in a variable): older than the piece.
+
+MEASURED: the verifier's e5-e7 (.../248617224598/scratchpad/wh/r-e5..e7.out) against its main decisions: every
+command main refuses is refused; e6's land-board forms inside a substitution newly refused; e5's probe-script rows
+let through as on main. Rows in the test by tag (land-role, role-variable, land-board, the fine). Mutations n1-n3
+added, k4 moved: all 44 role_guard rows RED under one selection. Rule 45 on the verifier's extracts and its main
+decisions, as each role: Mishmeret 20,626 - 0 newly refused, 2 let through (its V187 probes), 0 faults.
+
 ## Files
 
 - mishmeret/role_guard.py: the give-back, NAMES, SHELL_C, the word reader, `_sets_agent`, PREFIX's comment, item 6.
