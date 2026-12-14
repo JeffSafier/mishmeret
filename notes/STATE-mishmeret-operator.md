@@ -57,7 +57,9 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 1. First: the start reads; `git rev-list --count origin/main..main`; the inbox.
 2. WAITING ON THE VERIFIER: #358 (5ad0801), #361 (836257a); on READY TO LAND, land each as code from its worktree, pin.
-3. WAITING ON THE REVIEWER (Board items, O14): the push of main past e75143f; condition 7; the /quit in %13.
+3. WAITING ON THE REVIEWER (Board items, O14): #58 the push of faadd0d (suite 370 passed); #56 condition 7; #57 the
+   /quit in %13; #59 the verdict words - then I write them into the verifier's brief and the review skill once the
+   builder's board.py set exists.
 4. At each landing: the new head's pin at once; girsa-operator told what it brings.
 5. Nothing named disposable from an earlier day; the scratchpad's message files are all on the Board.
 

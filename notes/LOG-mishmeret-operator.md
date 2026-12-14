@@ -22,6 +22,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   processes reads them; the guard's sensitive paths do not cover it. Told the reviewer in my pane; no value copied.
 - ASKED THE REVIEWER: #55 the push of 89f1b97 (scan PASS; 4 secret-name lines in the range, all removed), #56 the
   secrets design's condition 7, #57 the /quit in %13. Waiting on each.
+- #360 (the verifier): the status report's step 4 found no pinning project (old config home; guard.foreign as the
+  list) - fixed 836257a on operator-status-report-configs, run as written (2 + 13 trees), to the verifier #361.
+- #363 (the builder): MY SLIP - b36f2ae added two lessons and left README's count, so tests/test_readme_counts.py was
+  red on main until the builder's 9ee9c7a (a notes commit runs no test). #55 asked to push 89f1b97, red; withdrawn
+  and asked again as #58 for faadd0d (the whole suite 370 passed there; scan PASS, 15 paths). The builder's Q6, the
+  verdict words, to the reviewer as #59; the brief and the skill are mine to write to the chosen words (#364).
 
 ## O13. The thirteenth session, 2026-12-13 from 17:32 (the hooks' "Now:")
 
