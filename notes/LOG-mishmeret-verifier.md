@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V171.** 2026-12-14 12:09 - mishmeret-builder's #399: the test audit's A landed 2a6d809e..0e5047e2, **matched**
+  by `git patch-id --stable`, 12 of 12 commits of 0ab0251..3c5727b, none landed unchecked. On main by
+  `git merge-base --is-ancestor`. The code: ec2344c = f756eda, be3a33c = 248cc7f, e5d65f7 = 42021d8,
+  f0b1d84 = 9b65652, 5334965 = 87eb579. The notes: da08a3c, c8c54d8, 2ee6d66, d70ee4e, 686bb47, 5e3f7b7 and 3c5727b
+  = 6088264, 0c00298, 3faa3fd, ed67840, 359b6f9, 0c311d3 and 0e5047e. It ran the pinned land.py; A's gate runs from
+  the pin move that brings it.
 - **V170.** 2026-12-14 11:53 - #397, A's round on V167 (5334965, notes 3c5727b): READY TO LAND through 3c5727b
   (notes/reviews/test-audit-build-a-2026-12-14.md, "The round").
   - 3c5727b's own gate on the full suite: 375 passed, rc 0.
