@@ -50,8 +50,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 1. First: the start reads; `git rev-list --count origin/main..main`; the inbox.
 2. OWN PIN ON c952da3 (#67 A; landed b9dcf53, pinned; hook v2 reinstalled; server pid 21466; roles #491-#493,
    Girsa #6655). Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
-   NOW: the verdict words (~/work/mishmeret-op-verdict, head 847ad5d on b9dcf53): typed verdict asked #494; then
-   land, pin, remove.
+   The verdict words LANDED 9d35233 (pinned). A pane answer: withdraw its Board item at once (#67's slip).
    Before each main-tree commit: board.held() - wait while another role holds (#479).
 3. TODO (#62): a tmux server per project, the builder's plan (#421; with #424, #426 the watch's bare session);
    turn not set. The push-and-pin skill's retired values: the builder's, #432.

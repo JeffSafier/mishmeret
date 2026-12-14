@@ -184,6 +184,15 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   started detached pid 21466 (page and /api/board 200); pid 72478, another project's server, left alone. Roles told
   #491-#493 (with LOW 1's "land again"); Girsa #6655 and its session. Worktree and branch removed.
   The verdict words rebased on b9dcf53 (1db4a6b, 847ad5d); the typed verdict asked, #494.
+- #495 typed READY TO LAND at 34a51ec (patch-id matched to 1db4a6b; 847ad5d notes only). FIRST LAND REFUSED "HEAD or
+  main moved": the verifier's notes fb20cb2 (19:33:02), 5ecda15 (19:33:15) in my hold - #479's gap from the other
+  side (#66 A). Both gates had passed 381. The verifier told the interim practice (#496). Landing again.
+- THE VERDICT WORDS LANDED 5ecda15f..9d35233e (three gates, 381 passed each); PINNED 9d35233e7fa96cca0e3260f4c99fb5ee1ff107dd.
+  Worktree and branch removed. Girsa: told with the push (the verifier's brief and the review skill's R54 only).
+- SLIP: #67, answered "A" in my pane at 19:08, left open on the Board; the reviewer answered it there again at
+  19:40:50 and asked why the Board was not cleared. The practice (#15, #16: withdraw, --why naming the pane answer)
+  was missed. Now in my memory notes.
+- THE REVIEWER, in my pane (19:46): "push".
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 
