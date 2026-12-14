@@ -18,8 +18,7 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
   reviewer's CPU stop (#412, #413: no new python job until the reviewer says). Then: land from builder-audit-c
   (`land.py land mishmeret-builder code --plan notes/PLAN-TEST-AUDIT-CODE.md`; the pinned land.py, so no verdict
   needed for this landing); tell mishmeret-operator (#402: it rebases the verifier's brief and R54 on B's board.py);
-  the log's M63; this state. Mutations: notes/test-audit/mutations.json, 52 rows, by scratchpad/mut/run.py (.claude
-  whole), run_docs.py for g1-g2 (docs/). Full suite at 3d68631's tree: 380 passed.
+  the log's M63; this state. Mutations: 52 rows, run as #409 says. Suite at 3d68631: 380 passed.
 - `builder-no-tmux` (3b522c3): HELD by the reviewer; drop its M36 and lesson (on main) at its rebase.
 
 ## Next, in order (the operator's #105, #109, on the reviewer's word)
@@ -33,6 +32,8 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
      main clone's shim is missing, before the refs/ filter: a revert or checkout to before the shim locks every ref.
 2. UV after pi (review 93b5829 NOT READY, MEDIUM 1-3; #21 A; its item 3 meets #102 at project_python()). Then the
    push skills (#31), the `#item-N` links (#14), #10 open -t, the dangerous-open rule.
+- To-do, turn the reviewer's (#421, Board #62): a tmux server per project; a plan to the verifier first (#421 lists
+  what follows from it). Not before the restart.
 - To-do, turn not set: #107 + #111 - setup_project.py's starter brief and state per role kind, and a kept guard hook
   narrower than `*` said, never "as it is"; #123 joined (the reviewer's "y"): setup_project.py offers the board
   part and copies the board stand-ins. girsa-architect's audit findings 2, 4, 5 (M31). The secrets piece
