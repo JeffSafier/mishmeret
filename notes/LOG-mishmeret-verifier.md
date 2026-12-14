@@ -4,6 +4,9 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V168.** 2026-12-14 11:20 - mishmeret-architect's #394 answers #393: condition 9 (b) takes absent ids (afeb896),
+  so V167's MEDIUM 2 fix stands as run. The builder has a copy. V167's sends were #392 (builder) and #393
+  (architect).
 - **V167.** 2026-12-14 11:15 - #388, the test audit's A at 5e3f7b7: NOT YET
   (notes/reviews/test-audit-build-a-2026-12-14.md). Mutations a1-a13: all RED.
   - HIGH 1: 5e3f7b7's own gate refuses this suite ("373 passed" and then "wrote no record"), since

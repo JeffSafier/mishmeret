@@ -85,7 +85,11 @@ tests, the case Q3 gives for comparing by id.
   builder's 4 selected tests passed. The refusal's words would then add "or not run".
 - ITS COST: 3 of the 97 commits on main touching tests/ since 2026-11-14 removed a test id: a file's `def test_`
   name gone from it (3977cd0 3, effe427 3, 74fcc99 1). Each such landing would need the reviewer's words.
-- WHOSE: this changes Q3's condition (b), so the architect is asked too.
+- WHOSE: this changes Q3's condition (b), so the architect is asked too (#393).
+- ANSWERED (#394, 11:20; the builder got a copy): YES, (b) takes absent ids, each named in the refusal, and only
+  `--because` passes them. Recorded in the design's Q3, condition 9 and its "Amendments", landed afeb896 (on main,
+  `git merge-base --is-ancestor`). The architect adds: an id changed by a `parametrize` value is absent too. 10 of
+  the 97 commits touch a `parametrize` line, so my count of 3 by def names is a floor.
 
 ## Checked and sound
 
