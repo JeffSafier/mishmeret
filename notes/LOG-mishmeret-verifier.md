@@ -4,6 +4,16 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V167.** 2026-12-14 11:15 - #388, the test audit's A at 5e3f7b7: NOT YET
+  (notes/reviews/test-audit-build-a-2026-12-14.md). Mutations a1-a13: all RED.
+  - HIGH 1: 5e3f7b7's own gate refuses this suite ("373 passed" and then "wrote no record"), since
+    tests/conftest.py:100 drops MISHMERET_PYTEST_RECORD. Fix run: read at the plugin's load, 373 passed, rc 0.
+  - MEDIUM 1: a stop in a code landing's gates keeps the hold for 20.4 s and leaves the gates' children (main
+    c38e982: 0.002 s, none left). Fix run: 0.02 s.
+  - MEDIUM 2: a test file renamed out of collection, with trivial tests added, passes the comparison and the lane
+    check. Fix run: count an absent id as lost.
+  - #385's bd53b24 was READY TO LAND at 10:29 (#389 to mishmeret-operator); #387 is recorded in the state.
+  - Sent: the verdict to mishmeret-builder; MEDIUM 2, which changes Q3's (b), to mishmeret-architect.
 - **V166.** 2026-12-14 10:14 (the hooks' "Now:" line) - Girsa/girsa-architect's message #380, a FINDING, checked and
   true. This role's guard probes wrote false "refusal" rows into the live Boards.
   - THE CAUSE: role_guard.py's refuse() keeps each refusal on the Board of the config the probe names

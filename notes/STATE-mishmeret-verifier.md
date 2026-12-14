@@ -4,13 +4,11 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V166 are on main.
+- This role's notes through V167 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+  its worktree `~/work/mishmeret-verifier`, on its own branch.
 - #385, bd53b24 (R33): READY TO LAND (10:29; notes/reviews/r33-scratch-board-2026-12-14.md); match it when it lands.
-- OPEN, stopped at the usage limit: #388, the test audit's A at 5e3f7b7: read only (land.py, check.py, the plugin).
-  To probe first:
-  run_pytest always passes a timeout, so the gate starts its own session, and a Ctrl-C or SIGTERM kills the pytest
-  leader alone (`proc.kill()`, not `_kill_group`). `_gate_beside_main` then joins main's gate before the hold goes. It lands them itself, with `land.py land mishmeret-verifier
-  notes` from its worktree `~/work/mishmeret-verifier`, on its own branch.
+- #388, the test audit's A at 5e3f7b7: NOT YET (V167; HIGH 1, MEDIUM 1, MEDIUM 2, each with its fix run). Next: the
+  round, checked once at its final commit, and the architect's answer on MEDIUM 2.
 - The hold of 2026-12-03 is lifted: message #48, the reviewer's "Both review now" (the pi and uv plans), relayed by
   mishmeret-operator. The order, the reviewer's (#49): the check wrapper's round, the one live reader, pi, then uv.
 - Board #23 answered A (V39): mishmeret-architect runs under pi first; each pi piece's case is run on it. Board #27
@@ -31,8 +29,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 0a. The uv plan (notes/PLAN-UV-SUPPORT.md, 1419fc6): NOT READY (V37, 93b5829). The case is the
    reviewer's #19 A; the plan goes against #20 A and #21 A and is to be written again on them. Its rewrite is read
    here once.
-0b. The test audit plan: READY TO BUILD at 98cca77 (V162, V164). Next: A's build (the gate), then B's and C's,
-   each checked once at its final commit, with 70871f1 and 589c0fd in A. Q6 is answered (Board #60 B, #387). A plan
+0b. The test audit plan: READY TO BUILD at 98cca77 (V162, V164). A: NOT YET (V167). Then B's and C's, each checked
+   once at its final commit. Q6 is answered (Board #60 B, #387). A plan
    gets READY, READY ONCE REVISED or NOT READY; a build or a check before a landing gets READY TO LAND or NOT YET.
    They go typed once board.py has the set and the operator has written them into the brief.
 0c. #358's 5ad0801 (6d67023, V163) and #361's 836257a with its round (b277817, daca49d, 5580303; V165): landed and
@@ -56,7 +54,7 @@ piece 1 (V40-V43, 9fe9ef9).
 ## Scratch
 
 - This session's scratchpad (`/private/tmp/claude-501/s/476242873181/scratchpad/`): c358/ (suite, main and gate
-  copies), c361/ (step4.py), c362/ (main, probe, forge, junit) and c380/ (the board-dir probe) are disposable, with
+  copies), c361/, c362/, c380/, c385/ and c388*/ are disposable (c388p holds V167's probes and fixes), with
   every result in the reviews or the log. The secret-name scratch files are deleted. The 12-13 session's folder kept
   nothing.
 
