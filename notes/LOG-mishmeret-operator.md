@@ -49,6 +49,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   at 11:07, main red - the architect's state 6,254 bytes since its finish a5fd3fd (a notes commit runs no test);
   asked #390, fixed 9db7e1e. LANDED befb3e37..00c958e5 at the second try, both gates 370 passed, pinned; the
   verifier #396; Girsa #6417 with a SendMessage copy.
+- #400: the test audit's A LANDED 2a6d809e..0e5047e2 (V170; gates 375, 375), pinned. Girsa's notice #6420 with a
+  SendMessage copy: its landings change (the record plugin; main's gate beside the branch's; gate_timeout 1,800);
+  the pair not measured on Girsa (V167 NOTE 7). The normalizer (pins eafb678) not told; its own operator moves it.
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 

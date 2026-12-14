@@ -9,8 +9,9 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   a listed file is refused, mine too. Keep .pins/03df5cf while a branch or server names it (V156 NOTE 2).
 - THE REF HOOK runs in this repository (Board #42 A; LANDED 4b76ab9, V131; installed 12-11 16:21). Its risks and the
   recovery line are in the brief (THE REF HOOK). guard.main is "main".
-- Pins by the full sha (the shim's lookup); every code landing pinned (newest 00c958e, 5580303, 6d67023, b330abc
-  A12); notes-only heads are not. Girsa told of all three (#6395, #6417; text only).
+- Pins by the full sha (the shim's lookup); every code landing pinned (newest 0e5047e the audit's A, 00c958e,
+  5580303, 6d67023, b330abc A12); notes-only heads are not. Girsa told of each (#6395, #6417; #6420 the audit's A:
+  its landings change - main's gate beside the branch's, gate_timeout; not measured on Girsa).
 - origin main faadd0d (pushed on the reviewer's #58 A, 12-14 10:21; suite 370 passed, scan PASS; read back). Main
   18 past it then (two code landings, notes), not pushed. Before writing that a push makes something public, grep origin for it.
 - THE TMUX SERVER (Girsa's agents.sh started it) holds Girsa's MISHMERET_CONFIG, _BY_SHIM, MISHMERET_AS globally;
@@ -55,7 +56,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 ## Next
 
 1. First: the start reads; `git rev-list --count origin/main..main`; the inbox.
-2. Nothing at the verifier. The builder's A (#388) in flight.
+2. Nothing at the verifier. The builder's A LANDED 0e5047e2 (#400); B (the verdict words) next, its commit to me.
 3. #60 B (the verifier's words: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET)
    to the builder #386 and verifier #387. NEXT FOR ME: on the builder's board.py commit holding that set, write
    the words into the verifier's brief and the review skill. Nothing waits on the reviewer now.
