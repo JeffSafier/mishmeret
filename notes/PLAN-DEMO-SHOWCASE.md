@@ -27,7 +27,8 @@ Without `--showcase`, demo.py behaves exactly as now: same roles, same steps, sa
      <head>"), the verifier's answer to it, one message marked `done` by its receiver, one left open.
    - `ask`, three open items, each with two or three options and a recommendation: the architect's "Land the greeting
      refactor before or after the locale fix?"; the architect's design choice "Translations: one file, or one per
-     language?"; the operator's "Push main to origin now, or after the locale fix?".
+     language?"; the architect's "Push main to origin now, or after the locale fix?" (all three the architect's: a role
+     with an open item reads "Waiting for the Reviewer", and the operator is to read Idle).
    - One more item, the builder's "Name the option --locale or --lang?", answered with `answer` (recorded as relayed
      by command), so a decided item stands beside the open ones.
    - `status`, last, so each corner is the day's end: the builder working on a named piece; the verifier working,
@@ -48,6 +49,17 @@ builder's refused calls. And a role with an open item shows "Waiting for the Rev
 are all the architect's for the operator to read idle. Put to the reviewer: Board #69 (A, a demo-only
 `board_server.py --demo` taking each role as an idle session; B, no change; C, drop the showcase).
 
+6. THE SERVER'S `--demo` (Board #69 A, the reviewer, 22:43): `board_server.py --demo` takes each config role as a
+   running session, read from its own corner - busy where it reported `working`, idle otherwise (board.shown_state
+   shows an idle session's reported wait, and only a busy one as Working); no last prompt, no session id. No
+   `claude agents` call is made. The flag is the demo's alone: demo.py passes it with `--showcase`, the live Board
+   never; without it the server is unchanged. Its cost: a page under `--demo` shows no role as Not running and
+   offers no Start, which is what a screenshot wants. Measured on the prototype's Board through board.shown_state
+   with those sessions: builder Working, verifier Working, architect "Waiting for the Reviewer - #1, #2 below", the
+   operator waiting on its own push question (#3) - hence item 3's three asks all the architect's. Its test: a Board with two corners (working, waiting on the
+   reviewer) read through the server's own corner builder under `--demo` shows Working and Waiting for the
+   Reviewer; without it, Not running.
+
 ## Measure
 
 - A prototype first, in a scratch folder: the demo's project and Board built, the day's commands run, the page's API
@@ -61,6 +73,7 @@ are all the architect's for the operator to read idle. Put to the reviewer: Boar
 ## Files
 
 - mishmeret/demo.py: `--showcase`, the four roles' config, the day.
-- tests/test_visitor.py: the showcase's test.
+- mishmeret/board_server.py: `--demo` (item 6). docs/REFERENCE.md: its line.
+- tests/test_visitor.py: the showcase's test; tests/ beside the server's: `--demo`'s.
 - README.md or TUTORIAL.md where the demo's command is named: the showcase's line.
 - notes/PLAN-DEMO-SHOWCASE.md (this), notes/LOG.md, notes/STATE-mishmeret-builder.md.
