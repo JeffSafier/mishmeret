@@ -39,8 +39,8 @@ other rule holds in any project.
   carries its query and each member's id. A probe that found a fault becomes a test in the fix's commit (asked of its
   owner); one that found nothing stays in the scratchpad unless a verdict cites it.
 - (R7) A fault that escaped every check - found by the reviewer, a user or an audit - is recorded when its fix lands:
-  the stage that should have caught it, the test that now catches the class, the fix's commit (the project's own skill
-  names the file).
+  the fault, the stage that should have caught it, the test that now catches the class, the fix's commit - in the file
+  the project's own skill names, else `notes/reviews/ESCAPES.md`.
 
 ## Claims and records
 
