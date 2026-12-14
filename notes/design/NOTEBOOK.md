@@ -101,6 +101,9 @@ At start read section 1 alone; the rest by section, on demand.
   verdict), ask whether the gate's reader can be pointed elsewhere. land.py reads the verdict from whatever Board
   MISHMERET_BOARD_DIR names, so a refused forged send is beside an open door: a `printf` into a scratch Board
   (wrapper-hole-2026-12-14.md).
+- A CHECK THEN A START IS A RACE; A SHARED RESOURCE IS TAKEN, NOT LOOKED AT. Where two actors may both pass a
+  check, the fix is a lock taken in one step by the kernel, released by any exit, naming its holder. A better check
+  does not close the gap (job-slots-2026-12-14.md).
 
 ## 2. Questions and answers
 
@@ -321,6 +324,11 @@ At start read section 1 alone; the rest by section, on demand.
     (a planted row is read). Condition 1 refuses it in the project's own trees; copies keep it.
   - Q1: item 4 here, as one word reader. Q2: keep refusing (the exemption adds a way to the forged verdict, and
     reaches the first project only through its shim's names). Q3: the cost (0 on rule 45; one reader kept).
+- notes/design/job-slots-2026-12-14.md - the reviewer's 21:34 words in this pane: a lock with a fixed number of
+  slots beside the idle check. Build it, as land.py's main lock with N slots: one folder for the Mac, slots per
+  worker, a bounded wait that names the holders, the shipped procedures' heavy steps through it. Conditions 1-7.
+  The case: 6 low resource calls on the first project's Board after 16:39, and #434's holder not known. Board #68
+  (A after #480, B after the queue, C not now; A recommended).
 
 ## 3. The reviewer's decisions on its advice
 

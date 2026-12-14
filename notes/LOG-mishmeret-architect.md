@@ -3,6 +3,15 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A24. **[2026-12-14, slots for heavy jobs (the reviewer, in this pane)]**
+    * **[21:34]** The reviewer: an idle check looks only at a job's start; a lock with a fixed number of slots closes
+      the gap beside the rule (~/work/CLAUDE.md, "Machine load").
+    * MEASURED: the low resource notices on both Boards since 2026-12-14; the first project's "one python job at a
+      time" messages (8, 14:39-17:28); land.py's main lock (328-360) as the one-slot form; `flock` not installed;
+      10 cores (4 + 6).
+    * WRITTEN: notes/design/job-slots-2026-12-14.md, conditions 1-7. The notebook gains a standing view. ASKED Board
+      #68 (A after #480, B after the queue, C not now; A recommended).
+
 A23. **[2026-12-14, the wrapper hole (#498, mishmeret-builder)]**
     * **[20:14]** #498: Q1-Q3 on notes/PLAN-WRAPPER-HOLE.md at 0afb361.
     * MEASURED:

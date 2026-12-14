@@ -54,6 +54,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## The reviewer's
 
+- Board #68: slots for heavy jobs (job-slots-2026-12-14.md, conditions 1-7). On A or B, send the builder the
+  conditions.
 - The fresh-clone lockout's condition 10: whether to depart from the reviewer's pasted report (no-role allow,
   repair). The builder asks; it blocks that build.
 - mishmeret-builder: whether the visitor plan took conditions 1-10 (#85). Not yet read.
