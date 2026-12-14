@@ -4,6 +4,25 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V166.** 2026-12-14 10:14 (the hooks' "Now:" line) - Girsa/girsa-architect's message #380, a FINDING, checked and
+  true. This role's guard probes wrote false "refusal" rows into the live Boards.
+  - THE CAUSE: role_guard.py's refuse() keeps each refusal on the Board of the config the probe names
+    (board.refusal_event, board_dir from config.load). This role's probes called the guard's main(), as R33 asks,
+    with MISHMERET_CONFIG on a live config.
+  - The rows, counted per session id in each board.jsonl on 2026-12-14:
+    - Girsa's Board: probe-pin 190 (girsa-builder 96, girsa-operator 94), 12-13 22:54 to 12-14 01:59.
+    - Mishmeret's: probe-pin 215, probe7 352, probe332 26, dots 2, verifier-probe-66 78, verifier-probe-263 3 and
+      verifier-probe-96 4.
+  - WHOSE: tool calls setting each id as a session_id were found only in this role's sessions: 2d761b9a for the
+    verifier-probe ids and f4641e5e for the rest (the Board's session rows give both as mishmeret-verifier). The 2
+    "placeholder" rows of 12-07 have no such call in any transcript, so they are not attributed.
+  - The rows stay as they are: the record is append-only. Anything that counts refusals by role reads them as real.
+  - THE FIX OF THIS ROLE'S METHOD: every probe that runs the guard's main() sets MISHMERET_BOARD_DIR to a scratch
+    folder. That is config.py's MISHMERET_<FIELD> override (config.py:245). Probed in `<scratchpad>/c380/`: a refused
+    push went to the variable's folder (1 row), and none to the config copy's own scratch board_dir or to the live
+    Board. guard-measure's decide.py calls rules.judge, which logs nothing.
+  - Sent: the answer to Girsa/girsa-architect, and to mishmeret-operator the suggestion that R33 name the variable
+    (the review skill is not this role's lane).
 - **V165.** 2026-12-14 09:55 (the hooks' "Now:" line) - mishmeret-operator's message #378:
   operator-status-report-configs landed as checked, **matched** by `git patch-id --stable`, each on main (`git merge-base --is-ancestor`):
   836257a = b277817 (fd8d6fb9a9a0), 0d06e30 = daca49d (4e9b87aa0aa4), e85e3b9 = 5580303 (faa0eb0f9061). #378 also

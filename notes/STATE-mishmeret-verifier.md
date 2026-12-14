@@ -4,7 +4,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V165 are on main. It lands them itself, with `land.py land mishmeret-verifier
+- This role's notes through V166 are on main. It lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The hold of 2026-12-03 is lifted: message #48, the reviewer's "Both review now" (the pi and uv plans), relayed by
   mishmeret-operator. The order, the reviewer's (#49): the check wrapper's round, the one live reader, pi, then uv.
@@ -64,6 +64,8 @@ piece 1 (V40-V43, 9fe9ef9).
   `git clone` copy is then its own checkout, with no pin: run shimmed commands from a worktree, or set MISHMERET_DIR.
 - The guard refuses every command whose text names either file in `guard.sensitive_paths` (live since cdb6b51,
   V138): a message or note naming them goes as a file (`--text-file`, `-F`).
+- A probe that runs the guard's main() sets MISHMERET_BOARD_DIR to a scratch folder: the guard keeps each refusal on
+  the config's Board (V166: 190 false rows on Girsa's Board, about 680 on Mishmeret's).
 - A pin folder is read by absolute paths, never `cd` (V137, V158: a `cd` that succeeds there keeps the shell there).
 
 Not ready to clear: the test audit's build A is awaited.
