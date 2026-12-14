@@ -72,6 +72,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   same for mishmeret tmux - it is frozen as well". `tmux ls` answered (girsa 8 windows, mishmeret 1; this operator
   is %11 in it). The guard refuses a role the kill; agents.sh --resume after. Girsa's pin 93798aa lacks 4e7f251, so
   Mishmeret's start goes first. Asked as #62 (A both, B Mishmeret alone; A recommended); roles #417-#419; Girsa #6502.
+- #62 ANSWERED (seen 15:12): "yes let's do A - but add a todo and start planning a move to sep tmux servers for each
+  project". Builder (14:58) and verifier (14:57) marked saved; the architect held, waiting for the python stop's lift
+  (its pane) - sent it the reviewer's 14:53 words, #420. The plan to the builder, #421; Girsa told #6516.
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 

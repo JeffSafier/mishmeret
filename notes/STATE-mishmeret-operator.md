@@ -23,7 +23,6 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - The citation normalizer (~/work/sefaria-citation-normalizer) pins eafb678; its Board (~/work/norm-board, 8452).
 - MISHMERET-ARCHITECT RUNS UNDER PI, on call, Board messages only; since the reviewer's /quit (#57) the watch
   starts it in %13 itself (next.log 12-14 10:24:18, message #381; pi the pane shell's child).
-- The state and the log change through the Edit tool alone; .claude/ changes in a worktree (the brief).
 
 ## The builder's queue (the reviewer's turns)
 
@@ -61,9 +60,9 @@ Rewritten in place when it changes and at the end of a session; the log is `note
    On B's landing: rebase, run tests/test_shipped_skills.py, commit code, to the verifier (#402). B was NOT YET
    at 7e79be6 (#405/#406). V NOTE 1: `land.verdict` in a config breaks every older pin's config.py (ConfigError);
    it goes only into the pin bump's own commit that brings B, or later, here and in Girsa's config.
-3. WAITS ON THE REVIEWER: #62, the tmux restart (#416; one server holds girsa and mishmeret; the kill is theirs;
-   Mishmeret's `agents.sh --resume` first - Girsa's 93798aa lacks 4e7f251). Roles told to save state #417-#419;
-   Girsa #6502. Then: no pane holds Girsa's config; the watch rings.
+3. #62 A (the tmux restart: one kill-server, theirs; Mishmeret's `agents.sh --resume` first - Girsa's 93798aa lacks
+   4e7f251). Saved: builder #417, verifier #418; architect #419/#420. Girsa #6516. Then: no pane holds Girsa's
+   config; the watch rings. TODO (#62): a tmux server per project, the builder's plan (#421); turn not set.
 4. At each landing: the new head's pin at once; girsa-operator told what it brings.
 
 The session is ready to clear and exit.
