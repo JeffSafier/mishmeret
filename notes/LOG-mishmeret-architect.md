@@ -3,6 +3,18 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A21. **[2026-12-14, a session's own address on the Board (#381, Girsa/girsa-architect)]**
+    * **[10:24]** Started by the watch for #381 (MISHMERET_WOKEN), under pi, in pane %13; the start line carries
+      `--role mishmeret-architect` and pi_guard.ts. The plan's 5-hour window stood at 98%, resetting 11:00. No
+      question of this project waited, so #381 was taken (the state's Next 2).
+    * MEASURED, on the first project's record and trees:
+      - Since 2026-12-13T22:35, 79 of 110 messages to girsa-builder or girsa-verifier name an instance in free text.
+      - Corner rows since 12-13: builder 12, verifier 70. The instances are absent from them; two rows join verifier-2's
+        words by hand. #207's stale corner is the first session's own (21:16, 03:16 state alone, 08:41).
+      - `worktree_owner` under 93798aa with its config: builder2, builder4 and verifier3 -> None.
+    * **[11:05]** WRITTEN: notes/design/session-addresses-2026-12-14.md (conditions 1-8). The notebook gains a standing
+      view, A SECOND HAND IS THE ROLE'S TO THE GUARD, ITS OWN TO THE BOARD.
+
 A20. **[2026-12-14, the test audit's code findings (#333, #350)]**
     * **[07:55]** (the reviewer's prompt) "builder is waiting for you". Inbox: 6 open - #329, #331 and #341 (the
       operator: where each project's secrets are listed), #333 (the operator: the audit's code findings), #350 (the

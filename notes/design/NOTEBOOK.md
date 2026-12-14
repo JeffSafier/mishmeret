@@ -86,6 +86,10 @@ At start read section 1 alone; the rest by section, on demand.
   interpreter's write to a record: the ref hook's role is an environment variable. A rule is not refused for being
   forgeable at that bar. A rule that sits below it (main's fast-forward, which no forgery was needed for) is raised to
   it, and the way around is made the rule (test-audit-code-2026-12-14.md).
+- A SECOND HAND IS THE ROLE'S TO THE GUARD, ITS OWN TO THE BOARD. A second session of a role keeps the role's lane,
+  worktree ownership and gate, and has an address of its own for its messages, corner and ring, read by one function
+  from what the runner reports. Its worktree is listed under its role, or the guard gives it to no role
+  (session-addresses-2026-12-14.md).
 
 ## 2. Questions and answers
 
@@ -270,6 +274,15 @@ At start read section 1 alone; the rest by section, on demand.
     once.
   - A whole path is refused at commit; bare names go to the push scan.
   - Found: the first project's file name in five tracked files of other roles; mine removed.
+- notes/design/session-addresses-2026-12-14.md - Girsa/girsa-architect's #381 (another project's request): should a
+  corner and the inbox's addressing be keyed by the session's name (`<role>-N`)? Conditions 1-8:
+  - Yes, as one address read by one function; the role stays the key for lanes, the guard, the gate and land.py.
+  - The case: 79 of 110 messages to the two roles since 2026-12-13T22:35 are addressed in free text. The instances
+    are absent from the corners rather than overwriting them; #207's stale corner is the first session's own.
+  - One owner per message; the ring goes to its address or `send` says none reaches it; nothing changes with no
+    instance.
+  - Found: the six instance worktrees are no role's to the guard (`worktree_owner` -> None under 93798aa). The fix is
+    the first project's config, `roles[].worktrees`, with no Mishmeret code.
 
 ## 3. The reviewer's decisions on its advice
 
