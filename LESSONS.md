@@ -285,3 +285,18 @@ example from no project in particular: what the rule is there to avoid, and what
     weigh it without knowing what pins the reader, and answers "explain better".
   - *Do:* say what a pin is, what the landing does in order, the step where it breaks, what is
     left broken and for whom, then the fix and its cost.
+- **A SECRET IS NAMED BY ITS FOLDER** - each project lists its own secrets in its own repository;
+  a public note names a secret by the folder it sits in, never by its file name; before a push,
+  search the range and the remote for each secret's file name.
+  - *Avoid:* a public note records that a credentials file sits in another project's config
+    folder, unguarded, by its file name - and every commit after it carries the name, so the
+    push cannot leave it out.
+  - *Do:* the note says "a file in that project's config folder", the project guards the whole
+    folder in its own config, and the scan before the push looks for the name.
+- **START A ROLE BY ITS OWN START** - a role is started only by the project's own start, in the
+  pane made for it; a saved copy of its start line run from elsewhere puts the role one process
+  away from where the watch looks, and nothing rings it or finishes it.
+  - *Avoid:* a start line cut short is worked around by saving it in a scratch script and running
+    that; the role works, but its messages are never rung into it, and nobody notices for hours.
+  - *Do:* fix the start itself, and until it lands start the role by the project's start line,
+    then check that the watch rings it.

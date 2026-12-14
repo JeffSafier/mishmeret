@@ -5,6 +5,26 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 
 ## O13. The thirteenth session, 2026-12-13 from 17:32 (the hooks' "Now:")
 
+- THE FINISH (the watch typed it, idle 120 min; the hooks' "Now:" 06:00). Removed, each clean and merged: my five
+  landed worktrees and branches (operator-lane-surname, -girsa-globs, -suite-check, -suite-low1,
+  -own-pin-b330abc). The Girsa audit note, on the reviewer's clipboard since 01:12 and not confirmed relayed, sent on
+  Girsa's Board #6341 with a SendMessage pointer. LESSONS.md: A SECRET IS NAMED BY ITS FOLDER, START A ROLE BY ITS OWN
+  START; the brief: a .claude/ change made in a worktree. Main 6 past origin e75143f before this commit, not pushed.
+- "MOVE. PUSH. AUDIT CODE FIXES NOW." (this pane, 03:01). Pushed b999d13..e75143f (26 commits, scan PASS 21 paths,
+  read back). The own pin 03df5cf -> b330abc: 9efbbb5, V156 READY TO LAND (#351; NOTE 1 the server before the
+  architect, NOTE 2 keep .pins/03df5cf), LANDED 838c7a5, pinned; the Board server stopped (pid 27801) and started
+  detached (pid 58474), page and /api/board 200; roles told #352-#354. The builder's turn #348; its plan drafted
+  (803bf56 on builder-audit-fixes), Q1-Q5 to the architect #350.
+- THE ARCHITECT NEVER RUNG since 12-13 20:34: its pi was started from my scratch start-architect.sh (the cut-line
+  workaround), a grandchild of %13's shell, so the watch's pane lookup fails ("runs outside the pane agents.sh gave
+  it") and #329, #331, #333, #341, #350, #354 sit unread. The cure: /quit in %13 (the reviewer's hands: my tmux
+  send-keys to another pane was refused earlier), then the watch starts it by b330abc's agents.sh. Not done.
+- A12 LANDED e6fee63..b330abc (the builder; V154), pinned at once (a background wait on main); Girsa's notice #6291
+  (with a SendMessage pointer); the builder asked (#346) that the notice name item 3's cost - it does (#347).
+- V152 LOW 1 round: bc48820 (the verifier's NARROWS addition as given; 2 mutations red), V153 READY, LANDED 2a82c88,
+  pinned. #332 LANDED 22d16d5 (V151; NOTE 1, a subfolder's file not covered, to the architect #341); #336 LANDED
+  b96e896 (V152). Builder told of THE SUITE and the lanes, #340.
+
 - THE TEST METHODOLOGY AUDIT (the reviewer, this pane, 12-14 01:01: "validate findings then act on them"; the file in
   ~/Downloads, not committed - it reads a private repository). Validated at 12f5b52: notes/AUDIT-TEST-METHOD-2026-12-13.md
   (5280583). Acted, my lane: 135c3e8 on operator-suite-check - first edited in the MAIN clone by mistake (its lane
