@@ -7,24 +7,24 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 - This role's notes through V180 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The test audit: A, B and C landed and matched (V171, V180: c952da3). The operator's THE SUITE hook reader landed
-  and matched (V180: b8879f8). Board #64's piece (next) carries the variable path, the first-words reader's gaps,
-  the quoted verb and V179's NOTE 1-2.
-- The operator's typed-verdict brief (34a51ec): READY TO LAND after the own pin carries c952da3 (V180, #484). Until
-  the live shim takes `--verdict`, verdicts go plain.
-- Rule 45 on a guard change can be gated (V175, scratch r45-gate.py): run decide.py only on the commands the changed
-  code reaches, with the new code that every command reaches run over all of them for faults.
-- The tmux-servers plan at 522adae: READY ONCE REVISED (V174, #446). Its build is checked once, at its final commit.
-- Board #64 answered A (V173, #448): HIGH 1 (`env "X=1" git push` passes every rule, both pins) is its own piece,
-  next after the test audit. Its plan is reviewed here when it comes.
-- The hold of 2026-12-03 is lifted: message #48, the reviewer's "Both review now" (the pi and uv plans), relayed by
-  mishmeret-operator. The order, the reviewer's (#49): the check wrapper's round, the one live reader, pi, then uv.
+  and matched (V180: b8879f8).
+- Board #64 answered A (V173): HIGH 1 (`env "X=1" git push` passes every rule) is the next piece. It also carries
+  board.py's variable path, the first-words reader's gaps, the quoted verb (V175, V179) and the heredoc false refusal.
+- Mishmeret's own pin is still b330abc: the live shim refuses `--verdict`, so verdicts go plain. Board #67 (open, the
+  reviewer's): move it to c952da3. The operator's operator-verdict-words (34a51ec, then 1c1fcde notes): READY TO LAND
+  after that move (V180, #484); the operator then asks for the typed verdict on its head (#486).
+- The tmux-servers plan: READY ONCE REVISED at 522adae (V174), revised at d4c6d87 (#451). Its build is checked once.
+- Rule 45 on a guard change can be gated (V175): decide.py only on the commands the changed code reaches, and the new
+  code every command reaches run over all of them for faults. The method is in the round review, "Rule 45 on the
+  round, by a gate".
+- The lessons of 12-13 and 12-14 (notes/reviews/lessons-2026-12-13-14.md, the reviewer's ask): suggestions for the
+  reviewer and each owner to take or leave.
+- The reviewer's order (#49; the hold of 12-03 lifted, #48): the check wrapper's round, the one live reader, pi, uv.
 - Board #23 answered A (V39): mishmeret-architect runs under pi first; each pi piece's case is run on it. Board #27
   answered A (V48): the senders' line is in this role's brief. http://127.0.0.1:8451/
 - The brief points to mishmeret-review as the procedure of each check (V28).
-- Held from girsa-verifier (Girsa's #358 A; V11 lists them): nine open notes on Mishmeret's code, each already sent
-  to mishmeret-builder, none a HIGH or a MEDIUM, not re-checked at main here. Girsa's numbers: #3810, #3447, #3231,
-  #3676, #3780, #3798; and three unnumbered (the terminal adapter's LOW 1, the landing skill's `.claude/land.py`, the
-  LOW on 075f49a).
+- Held from girsa-verifier (Girsa's #358 A; V11 lists them with their numbers): nine open notes on Mishmeret's code,
+  each sent to mishmeret-builder, none a HIGH or a MEDIUM, not re-checked at main here.
 
 ## Next
 
@@ -33,9 +33,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 0a. The uv plan (notes/PLAN-UV-SUPPORT.md, 1419fc6): NOT READY (V37, 93b5829). The case is the
    reviewer's #19 A; the plan goes against #20 A and #21 A and is to be written again on them. Its rewrite is read
    here once.
-0b. Board #64's piece (the guard reads the shell's words): its plan, read here once.
-   Verdict words (#387): a plan READY, READY ONCE REVISED or NOT READY; a build READY TO LAND or NOT YET. Typed
-   once board.py has the set and the operator has written them into the brief.
+0b. Board #64's piece (the guard reads the shell's words): its plan, read here once; then the tmux-servers build.
+   Once Board #67 moves the pin: the typed verdict on operator-verdict-words' head, when the operator asks.
 1. pi piece 2's idle-limit step is read at the architect's first start after a means run (V51). Everything through
    V157 is landed and matched (the log has each). A12's NOTE 2 is in the builder's Open. V131 LOW 1's code half is
    the builder's, with no turn set.
@@ -52,19 +51,21 @@ reviewer's tab shows Girsa's icon, not this role's to run.
 
 ## Scratch
 
-- This session's scratchpad (`/private/tmp/claude-501/s/631450453226/scratchpad/`): c450/ c450m/ c450p/ c450f/ at
-  191fb9b (suite, mutations, probes p450.py and p409_judge.py, the NAMES fix), the 3d68631 clones c409*, mut409/ (the
-  builder's runners); r45/ the rule 45 runs (decide_girsa.py holds the first project's retired "mean" as 7200).
-- The 12-14 morning session's (`/private/tmp/claude-501/s/476242873181/scratchpad/`) is disposable; c403b/ (main's
-  guard) and c403p/ (B) were read by V173's probes.
+- Deleted at the 12-14 evening finish, each a command of its own: this session's r45/ (the records' extracts,
+  decisions and comparisons; the counts are in the reviews), c450-count.out, c450-count2.out and c409-count.txt
+  (transcript commands quoted), and the 12-14 morning session's whole scratchpad.
+- Kept, disposable: the rest of `/private/tmp/claude-501/s/631450453226/scratchpad/`, clones of this public repo and
+  probe scripts (p409_judge.py runs one command through a tree's guard main(); r45-gate.py the gate). Nothing there
+  is unsaved.
 
 ## How to resume
 
 - The start reads, then the inbox. Since the own pin is at bbb99fa (f1d863e), every message goes on the Board alone
   and the watch rings it; SendMessage carries only "URGENT: message #N" after a Board text beginning "URGENT:".
 - The watch starts this role while mishmeret-builder runs, and finishes it once the builder is down.
-- First: the inbox. Then the test audit's revised plan or build (Next 0b), and any other plan, build or round as it
-  comes.
+- First: the inbox. Then Board #64's plan (Next 0b), and any other plan, build or round as it comes.
+- Waiting on the reviewer: Board #67 (the pin move; it blocks typed verdicts and B's guard rules going live), the
+  no-tmux route (Next 2), the lessons' suggestions.
 - Since 39cf04a, Mishmeret's own shim finds its checkout from the clone's own main clone, not `~/work/mishmeret`. A
   `git clone` copy is then its own checkout, with no pin: run shimmed commands from a worktree, or set MISHMERET_DIR.
 - The guard refuses every command whose text names either file in `guard.sensitive_paths` (live since cdb6b51,

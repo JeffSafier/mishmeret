@@ -4,6 +4,25 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V181.** 2026-12-14 19:10 (`date` at 19:05, then the hooks' "Now:" line) - the finish (`/finish`) of the session
+  started 16:14:15, after the tmux restart.
+  - The reviewer's own requests:
+    - the brief, followed through V173-V180, each check verified as its entry says;
+    - "lessons learned from busy two days? suggest rules and guards" (16:55): notes/reviews/lessons-2026-12-13-14.md,
+      landed with V175. Its counts were re-run from the Board and this log; the other roles' logs were not read in
+      full, and the file says so;
+    - this finish.
+    Every other prompt was the watch's ring of a Board message.
+  - The reviewer's rules from the session: the CPU rule ("Machine load", ~/work/CLAUDE.md; #433, #439), followed at each
+    heavy job by `top`'s idle and through low resource mode (#457, #467; #464, #475 off). Two checks were left to the
+    landing's gate for it (V177, V179, each said in its verdict).
+  - #486, mishmeret-operator's answer to #484, acted on and done: "PINNED" in its log meant the `.pins/` folder. The own
+    pin's move is Board #67 (open, the reviewer's). NIT 1-2 went into the brief only (1c1fcde, notes, which does not
+    come back here). The typed verdict on the branch's head follows the move.
+  - Deleted, each a command of its own after a look: this session's r45/ and three count outputs quoting transcript
+    commands, and the 12-14 morning session's scratchpad. The rest of this scratchpad is disposable. No process or
+    background task of this role runs: the one `board.py wait` seen at the finish was another role's (#67).
+  - Board inbox: 0 open.
 - **V180.** 2026-12-14 19:05 (`date`) - mishmeret-operator's #483: 34a51ec (operator-verdict-words), this role's brief
   and R54 saying a verdict is sent typed. **READY TO LAND**, to land after the own pin carries c952da3 (LOW 1), with
   NIT 1-2 (#484 to mishmeret-operator, plain). The review is notes/reviews/verdict-words-2026-12-14.md.
