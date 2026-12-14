@@ -3,6 +3,21 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
+M63. **[2026-12-14, the test audit's B and C LANDED (notes/PLAN-TEST-AUDIT-CODE.md; V172, #442, #453, V179)]**
+    * LANDED d927c822..c952da3, 16 builder commits from cd56911; both gates 381 passed. Pinned by the operator (3297dfd).
+    * Two rounds past V172: #442 (a quoted or escaped --role, a quoted assignment, a heredoc body's line read as a
+      statement - rule 45 found that false refusal on Mishmeret's record, fixed), then #453 (board.py's path quoted:
+      "board.py" joins NAMES; three untested branches). 59 mutation rows; the round's 12 RED.
+    * MOVED to the wrapper hole (Board #64 A): board.py's or land.py's path in a variable or with one in it (V179 NOTE
+      1), a quoted verb, a split name, a group or keyword before an assignment, env's option arguments, a word after a
+      declare's name; the first project's heredoc'd script whose board.py usage text reads as an ask (1 of 224,650,
+      fails closed; V179 NOTE 2). README's Limits names each.
+    * FOUND at the landing: the operator's notes commit (c643869) reached main inside my hold, so land.py refused
+      after a green gate and I landed again. land.py's main-tree commit takes the tree's lock, not the Board's hold
+      (#480): asked of the reviewer by the operator (Board #66); mine to build, after the wrapper hole.
+    * The CPU rule (the reviewer, 16:39; ~/work/CLAUDE.md "Machine load"): low resource mode held the round's suite
+      and the landing twice (#458, #468); the freeze note is aa4d6a5 on builder-tmux-servers.
+
 M62. **[2026-12-14, the test audit's code findings (notes/PLAN-TEST-AUDIT-CODE.md; #348, #350, #356, V162, V164)]**
     * Planned on the architect's #356 (conditions 1-16) as A (the gate), B (the token, the typed verdict, [land-role] on
       board.py), C (the docs). V162 READY ONCE REVISED: MEDIUM 1, main's record keyed by tree would have hit at 0 of 7

@@ -2,30 +2,27 @@
 
 Rewritten in place when a piece lands and at the end of a session; the log is `notes/LOG.md`, by item.
 
-## Built, on main (main 0e5047e)
+## Built, on main (main 3297dfd)
 
-- M01-M61, LANDED (ranges in the log). Open from them: V47 NIT 1, NOTE 2, NOTE 3; Board #25's NOTE 1; V55 NOTE
+- M01-M63, LANDED (ranges in the log). Open from them: V47 NIT 1, NOTE 2, NOTE 3; Board #25's NOTE 1; V55 NOTE
   3's wrappers; time-corners' NOTE 1 and item 7's week-after measure (about 2026-12-14); #79 wezterm unmeasured
   live; M53's two history-link clicks and girsa-ui-steward's shots; M58's R50 at the listing.
-- The test audit's A, the gate (notes/PLAN-TEST-AUDIT-CODE.md items 1-4): LANDED 2a6d809e..0e5047e2 (V162, V164,
-  V167, V170; M62); #400 to the operator for the pin. R50 not run by anyone.
+- The test audit (notes/PLAN-TEST-AUDIT-CODE.md), A, B and C: LANDED (M62, M63; c952da3), pinned. R50 not run.
 
 ## In flight
 
-- The test audit's B and C: `builder-audit-c` (from d927c822); #442's round 7f750f7 (suite 380 passed), with
-  mishmeret-verifier for its one check. Then: `land.py land mishmeret-builder code --plan
-  notes/PLAN-TEST-AUDIT-CODE.md` from builder-audit-c; tell mishmeret-operator (#402); M63; this state.
-- A tmux server per project, #424, #426: notes/PLAN-TMUX-SERVERS.md on `builder-tmux-servers` at 522adae (aa4d6a5
-  the freeze note). READY ONCE REVISED (#446): take the architect's conditions 1-14 (#438, #444), drop item 7,
-  LOW 1, NOTE 1-3, NIT 1. Revise, then rebase on main after the audit lands.
+- The wrapper hole (Board #64 A, #448): `builder-wrapper-hole` from 3297dfd, this state and M63 only. Plan next:
+  a quoted word in a wrapper's part stops PREFIX (`env "X=1" git push` passes); with it M63's MOVED forms (the
+  shell's reading of a statement's words, V179 NOTES 1-2, #453 LOW 1).
+- A tmux server per project, #424, #426: notes/PLAN-TMUX-SERVERS.md on `builder-tmux-servers`, revised at d4c6d87
+  on #446 (the architect's conditions 1-14); rebase on main before its build; its order against #64 and #422 the
+  reviewer's (#446 NOTE 1).
 - `builder-no-tmux` (3b522c3): HELD by the reviewer; drop its M36 and lesson (on main) at its rebase.
 
 ## Next, in order (the operator's #105, #109, on the reviewer's word)
 
-0. The test audit's code findings (#348, the reviewer's "audit code fixes now", before all else):
-   notes/PLAN-TEST-AUDIT-CODE.md: A LANDED; B and C built, In flight above.
-0b. The wrapper hole (Board #64 A, #448): a quoted word in a wrapper's part stops PREFIX, so `env "X=1" git push`
-   passes. Its own piece, next after the audit lands; its order against the tmux plan not set (#446 NOTE 1).
+0. #480: land.py's main-tree commit refuses while another role holds main (board.held()); at the reviewer as
+   Board #66. After the wrapper hole unless the reviewer says sooner.
 - A plan only, turn the reviewer's (#445): notes/PLAN-ACTION-JOURNAL.md, history first.
 1. The timeout manager (notes/design/timeout-manager-2026-12-07.md, conditions 1-14; #244). V122 (#249, #251 kept
    open): a killed call must give non-zero and its own line.
@@ -48,7 +45,9 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 ## The scratch
 
 - `.../453337444349/scratchpad/`: KEPT a12/, aud/r45/ (the 12-14 extracts), mut/run.py, run_docs.py.
-  `.../248617224598/scratchpad/`: r45/round.py (#442's readers on the extracts), mrun/ (its mutation rows).
+  `.../248617224598/scratchpad/`: r45/decide.py (the whole guard on a record), mrun/run.py (mutation rows).
+- The lane check (#478): an added line naming a pytest hook or the run method, in any .py, wants the reviewer's
+  words; a test spells such a name in pieces (tests/test_own_project.py).
 - .pins was pruned to 9 (#109): an old pin is made in a copy, never in .pins.
 
 ## Open
