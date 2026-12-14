@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V178.** 2026-12-14 18:16 (`date`) - mishmeret-operator's #470: bf07e15, V177's LOW 1 built before landing
+  (`runtest` in HOOKED, COMPILED `.pyc`/`.pyo`, the comment naming F4 and F10). **READY TO LAND** at bf07e15 (#472 to
+  mishmeret-operator); LOW 1 closed. F0-F3 and F5-F9 refused, F4 named; n1-n3 RED; test_own_project.py 11 passed; the
+  range passes its own check. NIT 1: a deleted `.pyc` would be reported (none in history). NOT RUN: the whole suite
+  (low resource mode, #467 done; the gate runs it).
 - **V177.** 2026-12-14 18:12 (`date`) - mishmeret-operator's #463: the round on V176 at a28ef21 (HOOKED: pytest's 52
   hook names and `_pytest`, in any added `.py`). **READY TO LAND** at a28ef21, with LOW 1 (#469 to
   mishmeret-operator). The review is notes/reviews/suite-hooks-2026-12-14.md, "The round (#463)".

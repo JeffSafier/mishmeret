@@ -107,3 +107,22 @@ Python that replaces a test's run or its function object has no closure by a lin
 door of many. So the fix asked is the comment's claim: name the class, "Python that replaces a test's run, its function
 or its report without naming a hook or `_pytest`", with the verifier's read behind it. Whether to add any of the
 readings above is the operator's call, now or in a later round. A commit that changes code comes back here once.
+
+# LOW 1's round (#470) at bf07e15 - checked once
+
+bf07e15 adds two readings: `runtest` as a whole word to HOOKED, and COMPILED (`.pyc`, `.pyo`), a path in the diff
+reported on its own line. The comment names the class not read, with F4 and F10. The conftest-wide reading is not
+taken. Every run is on clones at bf07e15 (c463, c470m).
+
+VERDICT: READY TO LAND at bf07e15. LOW 1 is closed.
+
+- Every form re-run (p463.py, against bf07e15): F0-F3 and F5-F9 are refused, F7 on its own line ("compiled Python,
+  which a hook or patch can hide in with no line shown"). F4 passes, and the comment names it, as it names F10. The 52
+  names still equal pytest 9.2.0's.
+- This role's mutations on c470m, each taken out alone, under the two tests the round touches: the run method's word
+  out is RED at 20, the compiled report not failing the check is RED, and `.pyc` dropped from COMPILED is RED.
+- tests/test_own_project.py: 11 passed. 84f3bc6..bf07e15 passes its own lane check as mishmeret-operator.
+- The readings' cost on main's history was measured at a28ef21: `runtest` 0 lines, `.pyc`/`.pyo` 0.
+- NIT 1: `names` is `--name-only`, which lists a deleted path too, so a deleted `.pyc` would be reported as compiled
+  Python. Main's history never held one.
+- NOT RUN: the whole suite. Low resource mode has been on since 18:10 (#467); the landing's gate runs it.
