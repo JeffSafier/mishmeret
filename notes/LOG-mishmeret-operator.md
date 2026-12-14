@@ -220,6 +220,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   with LINK, the builder by its agent file's pi line. Norm's record note back on the clipboard.
 - #511 the builder: confirmed, not meant to differ; the fix (one start lambda for both, a test) queued after #64's
   and #66's pieces. The answer to norm-operator joined to the record note on the reviewer's clipboard.
+- THE REVIEWER (21:17): Norm's start lines "far too complicated"; wants an easy start and stop and the two roles
+  talking without the reviewer. Proposed Mishmeret's own way: one tmux session "norm" (bash agents.sh; stop: tmux
+  kill-session -t norm), Norm's Board (8452) and the watch ringing. Norm's steps (its tree): pin eafb678 -> c952da3
+  (eafb678 LACKS 4e7f251, the session-env fix - one shared tmux server), config tmux true + the sessions part, the
+  agents.sh shim, the watch installed. The request for norm-operator, with the two earlier notes, on the clipboard.
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 
