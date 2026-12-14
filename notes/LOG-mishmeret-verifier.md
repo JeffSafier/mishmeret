@@ -4,8 +4,8 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
-- **V181.** 2026-12-14 19:10 (`date` at 19:05, then the hooks' "Now:" line) - the finish (`/finish`) of the session
-  started 16:14:15, after the tmux restart.
+- **V181.** 2026-12-14 19:09 (`date`) - the finish (`/finish`) of the session started 16:14:15, after the tmux
+  restart. Self-noted: its first draft typed 19:10, ahead of the clock, and was corrected from `date`.
   - The reviewer's own requests:
     - the brief, followed through V173-V180, each check verified as its entry says;
     - "lessons learned from busy two days? suggest rules and guards" (16:55): notes/reviews/lessons-2026-12-13-14.md,
