@@ -4,6 +4,19 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V162.** 2026-12-14 09:26 (the hooks' "Now:" line) - mishmeret-builder's message #362: the test audit plan at
+  a2cba5a (A the gate, B the token and the typed verdict, C the docs), reviewed once. **READY ONCE REVISED**
+  (notes/reviews/test-audit-code-2026-12-14.md).
+  - The case occurs: each form was re-run on main 9d93c34.
+  - MEDIUM 1: main's record keyed by `main^{tree}` would have missed at all 7 of the last code landings (a notes
+    commit between each), so each would have run main's gate as well, about 250 s here.
+  - MEDIUM 2: item 6 refuses a landing with a commit after the verdict. The fresh-clone lockout landed 8a7f667 and
+    4b1de9f past its verified 95bf5fa.
+  - LOW 1: `mishmeret/` first on PYTHONPATH reaches the first project's gate, which shares 17 module names.
+  - NOTE 1-5: the forged record (a conftest turned a failing test into "1 passed"), Q6's words, the defaults, two
+    extra commits on the branch, and the first project's `tools/land.py`, which is a shim. NIT 1.
+  - The architect's answer was folded in after the read (R59: its summaries were seen before). The verdict went to
+    mishmeret-builder on the Board, with a copy to mishmeret-operator.
 - **V161.** 2026-12-14 08:55 (the hooks' "Now:" line) - mishmeret-operator's message #361, on V159's #360:
   operator-status-report-configs at 836257a checked once before it lands. Step 4 of the own status-report skill now
   finds each pinning project by its config. **READY TO LAND**, with LOW 1

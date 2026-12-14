@@ -4,7 +4,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V161 are on main. It lands them itself, with `land.py land mishmeret-verifier
+- This role's notes through V162 are on main. It lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The hold of 2026-12-03 is lifted: message #48, the reviewer's "Both review now" (the pi and uv plans), relayed by
   mishmeret-operator. The order, the reviewer's (#49): the check wrapper's round, the one live reader, pi, then uv.
@@ -26,9 +26,9 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 0a. The uv plan (notes/PLAN-UV-SUPPORT.md, 1419fc6): NOT READY (V37, 93b5829). The case is the
    reviewer's #19 A; the plan goes against #20 A and #21 A and is to be written again on them. Its rewrite is read
    here once.
-0b. NOW (2026-12-14): #362, the test audit plan (notes/PLAN-TEST-AUDIT-CODE.md at `builder-audit-fixes` a2cba5a;
-   three landings A, B and C; 70871f1 built ahead). One review (R3): my read first, then the architect's
-   test-audit-code-2026-12-14.md (#356, conditions 1-16) folded in. Q6 is the reviewer's, through the operator.
+0b. The test audit plan (#362, a2cba5a): READY ONCE REVISED (V162; MEDIUM 1-2, LOW 1). A revision that changes
+   item 3 or item 6 is read once more before A or B is built. Then A's build, then B's and C's, each checked at its
+   final commit (70871f1 and 589c0fd go with A). Q6 (the verdict words) is the reviewer's, through the operator.
 0c. READY TO LAND, not yet landed: #358's 5ad0801 (V160) and #361's 836257a (V161, LOW 1). When the operator lands
    each, match it by `git patch-id`. 836257a's round, if it fixes LOW 1, comes back here once.
 1. pi piece 2's idle-limit step is read at the architect's first start after a means run (V51). Everything through
@@ -50,7 +50,7 @@ piece 1 (V40-V43, 9fe9ef9).
 ## Scratch
 
 - This session's scratchpad (`/private/tmp/claude-501/s/476242873181/scratchpad/`): c358/ (suite, main and gate
-  copies) and c361/ (step4.py) are disposable, with every result in the reviews. names.txt, n1.txt and n2.txt hold
+  copies), c361/ (step4.py) and c362/ (main, probe, forge, junit) are disposable, with every result in the reviews. names.txt, n1.txt and n2.txt hold
   listed secrets' base names, so delete them at the finish. The 12-13 session's folder kept nothing.
 
 ## How to resume
@@ -58,11 +58,12 @@ piece 1 (V40-V43, 9fe9ef9).
 - The start reads, then the inbox. Since the own pin is at bbb99fa (f1d863e), every message goes on the Board alone
   and the watch rings it; SendMessage carries only "URGENT: message #N" after a Board text beginning "URGENT:".
 - The watch starts this role while mishmeret-builder runs, and finishes it once the builder is down.
-- First: the inbox. Then Next 0b (#362), then a plan, build or round as each comes.
+- First: the inbox. Then the test audit's revised plan or build (Next 0b), and any other plan, build or round as it
+  comes.
 - Since 39cf04a, Mishmeret's own shim finds its checkout from the clone's own main clone, not `~/work/mishmeret`. A
   `git clone` copy is then its own checkout, with no pin: run shimmed commands from a worktree, or set MISHMERET_DIR.
 - The guard refuses every command whose text names either file in `guard.sensitive_paths` (live since cdb6b51,
   V138): a message or note naming them goes as a file (`--text-file`, `-F`).
 - A pin folder is read by absolute paths, never `cd` (V137, V158: a `cd` that succeeds there keeps the shell there).
 
-Not ready to clear: #362's plan review is next.
+Not ready to clear: the test audit plan's revision is awaited; 5ad0801 and 836257a await their landing match.
