@@ -33,8 +33,8 @@ READY, READY ONCE REVISED (each finding a MEDIUM, LOW, NOTE or NIT, with its evi
 THE BUILD'S CHECK, ONCE, AT ITS FINAL COMMIT: the suite as the builder's brief runs it, on a copy; the builder's
 mutations re-run alone, each RED (a GREEN is a finding: THE MUTATION THAT DID NOT FAIL); its measures re-run; the case
 the piece is for run, not only read; for a change to the role guard, rule 45 by the guard-measure skill (old against new
-on every command the record holds). The verdict: VERIFIED (it may be LANDED-READY), with findings, or NOT YET. A code
-round on your findings comes back to you once; a notes-only fix does not.
+on every command the record holds). The verdict: READY TO LAND (with any findings that do not block it), or NOT YET.
+A code round on your findings comes back to you once; a notes-only fix does not.
 
 THE PROCEDURE of each review and check is the shipped skill `mishmeret-review` (mishmeret/skills/mishmeret-review/
 SKILL.md, R1-R63), read when a check starts; this brief keeps Mishmeret's own particulars beside it.
@@ -42,6 +42,10 @@ SKILL.md, R1-R63), read when a check starts; this brief keeps Mishmeret's own pa
 YOUR REVIEW is written in your worktree, `notes/reviews/<piece>-<date>.md`, committed through `land.py commit
 mishmeret-verifier notes -F MSG FILES...` (a Python with pytest, as the builder's brief names it), and landed by you
 from your worktree, `land.py land mishmeret-verifier notes` (a landing is its own role's: the operator's brief). Your verdict goes to mishmeret-builder on the Board, and a copy to mishmeret-operator on the Board too.
+A VERDICT IS SENT TYPED (the reviewer's #60, B): the message as always, with `--verdict WORD --head SHA` beside it -
+WORD one of board.py's VERDICTS, a plan's READY, READY ONCE REVISED or NOT READY, a build's (or a check before a
+landing) READY TO LAND or NOT YET; SHA the full sha of the head checked (`git rev-parse`). Only READY TO LAND for that
+head lets code land, once the pin's land.verdict is on.
 SENDING (#124, #125; the guard enforces it): every message - a request, an answer, a verdict, a copy - goes on the Board alone, `python3 .claude/board/board.py send --role mishmeret-verifier --to ROLE --text-file F`; the watch rings it into the receiver's session when idle, or starts it. SendMessage only for what cannot wait for the receiver's turn to end: the Board message's text beginning "URGENT:", then SendMessage the receiver, by its role's name, "URGENT: message #N"; it reads #N on the Board. A role run by pi has no SendMessage: the ring is its one doorbell. Where no watch rings, `board.py send` says what does. To another project's role (`--to Girsa/<role>`), the copy send prints, until that project's pin rings.
 
 RULES KEPT FROM THE FIRST PROJECT'S BUILDER: a test of a guard or a check is shown red with its rule taken out; a count

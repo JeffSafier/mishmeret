@@ -165,7 +165,10 @@ Board's server too; a change that touches none skips this section.
 ## Landings and messages
 
 - (R54) A verdict on a build ends with its net code lines and the project's helpers the search of R5 tried, with what
-  each search found.
+  each search found. Every verdict is sent with its word typed, `board.py send ... --verdict WORD --head SHA`: WORD
+  from board.py's VERDICTS (a plan READY, READY ONCE REVISED or NOT READY; a build READY TO LAND or NOT YET), SHA the
+  full sha of the head checked. Where the config's `land.verdict` is on, only READY TO LAND for that head lets code
+  land.
 - (R55) Each finding sent says in one sentence what is seen if it is never fixed - a claim too, probed before it is
   sent.
 - (R56) A file is edited through the Edit tool, an append too, never by a heredoc; a whole-block move made by a script
