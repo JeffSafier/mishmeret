@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V182.** 2026-12-14 19:15 (`date`) - mishmeret-operator's #487, arrived during V181's finish: the own pin move
+  08dd3fd (b330abc -> c952da3, the reviewer's Board #67 A at 19:08). **READY TO LAND**, plain (#488): LOW 1 is a step
+  for the operator's notice; NOTE 1 is the builder's. The review is notes/reviews/own-pin-c952da3-2026-12-14.md.
+  - The pin folder equals c952da3's archive. No hook file changes. Every brought code commit was checked here.
+  - On the moved clone: `--tools` rc 0, test_own_project 11 passed, a typed send rc 0.
+  - LOW 1, run: after the ref hook's reinstall, a role's landing by b330abc's land.py is refused once (no
+    MISHMERET_LANDING). The landing has already rebased the branch, and the next one passes. The old body passes it.
+  - #487 marked done after #488 went (V180's slip not repeated).
 - **V181.** 2026-12-14 19:09 (`date`) - the finish (`/finish`) of the session started 16:14:15, after the tmux
   restart. Self-noted: its first draft typed 19:10, ahead of the clock, and was corrected from `date`.
   - The reviewer's own requests:
