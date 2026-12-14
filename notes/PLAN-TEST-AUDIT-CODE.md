@@ -94,6 +94,28 @@ B. WHO MOVES MAIN, AND ON WHOSE WORD
 8. GIT'S BEHAVIOR (condition 13): `--install` runs `git symbolic-ref` on a scratch repository with a recording hook
    and says plainly when the hook did not see it; the install goes on.
 
+B BUILT on builder-audit-b (items 5-8): board.py's `--verdict`/`--head` (VERDICTS, LANDS); land.verdict_refusal
+(matched by the range's patch-id alone - the verdict's own head has it too, so a sha match first was a rule no test
+could see), `land.verdict` on when absent; land.py's token on its merge; ref_hook.VERSION 2 and the hook text passing
+MISHMERET_LANDING and the version; SETS_AGENT naming the token; [land-role] on board.py's send and ask;
+ref_hook.symbolic_ref_seen at the install; the pin skill's step 7. Tests in tests/test_board.py, tests/test_guard.py
+and tests/test_ref_hook.py; mutations b1-b5, c1-c9, d1-d4, e1-e6 and f1-f2 (notes/test-audit/mutations.json), each
+RED. A builder's bare `update-ref` fast-forward of main, until now in test_ref_hook.py's let-through rows, is the
+audit's attack and is now a refused row. The token set by a script passes, pinned by a test (the named cost, for C's
+Limits). THE BUILD'S RUN OF RULE 45 (items 5 and 7; main at 697a42a against the branch; the guard-measure scripts):
+   - Mishmeret, 18,574 commands. As each command's own role: 45 newly refused, 0 newly let through, 0 faults - all
+     [land-role] on board.py. 31 are pi sessions sending as mishmeret-architect, judged as no role because pi's record
+     keeps none; pi_guard.ts gives the role, so they pass in a real session. 12 rows (6 commands, each on the record
+     twice) are a Claude Code session with no recorded role sending as mishmeret-operator: refused by intent, and the
+     rule's cost - a session with no role no longer sends as a role. 2 are probes in copies (the verifier as
+     girsa-builder on a scratch Board, the operator's dry run as norm-operator). As a fixed role: 489 (the builder)
+     and 348 (the operator), other roles' sends judged as that role's.
+   - The first project, 223,365 commands. As each command's own role: 4 newly refused, 0 newly let through, 0 faults.
+     3 are probes on a scratch Board (GIRSA_BOARD_DIR set to scratch: girsa-operator asking as girsa-ui-steward twice,
+     girsa-ui-steward as girsa-builder); 1 is a Claude Code session with no recorded role asking as girsa-operator,
+     the cost above. As a fixed role: 6,384 (girsa-builder), 6,571 (girsa-operator).
+   - The token's [role-variable]: no newly refused command names MISHMERET_LANDING on either record.
+
 C. THE DOCS
 9. "How a change is checked" in docs/REFERENCE.md (condition 15): the architect's threat table, with a test that every
    function and test it names exists. The audit's attacks (a skip-all conftest, a `-k` in an ini file, `--tests
