@@ -227,6 +227,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   agents.sh shim, the watch installed. The request for norm-operator, with the two earlier notes, on the clipboard.
 - #512 Girsa: its pin 93798aa -> 00c958e, landed 02d539ce8 (girsa-verifier #6704); 00c958e has 4e7f251. #6649 and
   #6655 kept for its next move.
+- #514 Girsa: its six second sessions (girsa-builder-2..-4, girsa-verifier-2..-4) unreachable since 00c958e - rings()
+  skips a name not a config role (board.py:822); the guard refuses an URGENT pointer to them. To the builder #515;
+  the turn put as Board #70 (A next after the wrapper hole, recommended). Girsa #6746; CORRECTED #6747: I wrote the
+  move only showed the gap - wrong, 93798aa had no message rule, so direct messages reached them before.
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 
