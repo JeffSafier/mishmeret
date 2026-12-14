@@ -4,7 +4,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V163 are on main. It lands them itself, with `land.py land mishmeret-verifier
+- This role's notes through V164 are on main. It lands them itself, with `land.py land mishmeret-verifier
   notes` from its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The hold of 2026-12-03 is lifted: message #48, the reviewer's "Both review now" (the pi and uv plans), relayed by
   mishmeret-operator. The order, the reviewer's (#49): the check wrapper's round, the one live reader, pi, then uv.
@@ -26,9 +26,9 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 0a. The uv plan (notes/PLAN-UV-SUPPORT.md, 1419fc6): NOT READY (V37, 93b5829). The case is the
    reviewer's #19 A; the plan goes against #20 A and #21 A and is to be written again on them. Its rewrite is read
    here once.
-0b. The test audit plan (#362, a2cba5a): READY ONCE REVISED (V162; MEDIUM 1-2, LOW 1). A revision that changes
-   item 3 or item 6 is read once more before A or B is built. Then A's build, then B's and C's, each checked at its
-   final commit (70871f1 and 589c0fd go with A). Q6 (the verdict words) is the reviewer's, through the operator.
+0b. The test audit plan: READY TO BUILD at 98cca77 (V162, V164). Next: A's build (the gate), then B's and C's,
+   each checked once at its final commit, with 70871f1 and 589c0fd in A. Q6 (the verdict words) is the reviewer's,
+   on Board #60.
 0c. #358's 5ad0801 landed as 6d67023, matched (V163). #361's 836257a with its round 0d06e30 and e85e3b9: READY TO
    LAND (V161, V163), not yet landed. Match each commit by `git patch-id` when it lands.
 1. pi piece 2's idle-limit step is read at the architect's first start after a means run (V51). Everything through
@@ -50,8 +50,8 @@ piece 1 (V40-V43, 9fe9ef9).
 ## Scratch
 
 - This session's scratchpad (`/private/tmp/claude-501/s/476242873181/scratchpad/`): c358/ (suite, main and gate
-  copies), c361/ (step4.py) and c362/ (main, probe, forge, junit) are disposable, with every result in the reviews. names.txt, n1.txt and n2.txt hold
-  listed secrets' base names, so delete them at the finish. The 12-13 session's folder kept nothing.
+  copies), c361/ (step4.py) and c362/ (main, probe, forge, junit) are disposable, with every result in the reviews. The secret-name scratch
+  files are deleted. The 12-13 session's folder kept nothing.
 
 ## How to resume
 
@@ -66,4 +66,4 @@ piece 1 (V40-V43, 9fe9ef9).
   V138): a message or note naming them goes as a file (`--text-file`, `-F`).
 - A pin folder is read by absolute paths, never `cd` (V137, V158: a `cd` that succeeds there keeps the shell there).
 
-Not ready to clear: the test audit plan's revision is awaited, and 836257a's landing is still to be matched.
+Not ready to clear: the test audit's build A is awaited, and 836257a's landing is still to be matched.

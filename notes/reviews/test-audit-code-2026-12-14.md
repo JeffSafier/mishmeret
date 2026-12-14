@@ -135,3 +135,34 @@ follows conditions 1-16; items 1-10 map to them as its "Asked and answered" says
 **READY ONCE REVISED**: MEDIUM 1 (main's record would never hit; measure it and choose), MEDIUM 2 (a commit after
 the verdict), LOW 1 (the plugin's own folder), NOTE 1-5 and NIT 1. Q6 is the reviewer's, through the operator; NOTE 2
 is this role's view on it. A revision that changes items 3 or 6 is read here once more before A or B is built.
+
+## The revision (#374, 98cca77), read once
+
+`git diff a2cba5a 98cca77`: notes/PLAN-TEST-AUDIT-CODE.md alone, +36 -17.
+- MEDIUM 1: closed. Item 3 now runs main's gate at every code landing, beside the branch's and in parallel, on a
+  frozen copy of main's tip, with no record kept. The cost is measured as run, once (the builder's: main alone 452 s;
+  main and the branch together 423 s and 425 s, 370 passed in each). The builder names the machine's load as what one
+  sample cannot separate. Condition 10's record is dropped, and the architect is told.
+  - Mishmeret's suite can run twice at once here. Its servers bind port 0 (tests/test_board.py,
+    tests/test_expiring.py), and tmux, wezterm, claude, osascript and launchctl are stubs first on PATH
+    (tests/conftest.py:111).
+  - The first project's five landing files: `grep` finds its ports only inside URL strings, and each run is in its
+    own frozen copy.
+- MEDIUM 2: closed. The verdict matches the newest commit it can, by sha or by merge-base..C's patch-id. Every later
+  commit must pass the lane check's doc-only test, else the new head needs a verdict. The fresh-clone lockout's 8a7f667
+  passes and 4b1de9f goes back, which is what the record called for.
+- LOW 1: closed. The plugin goes in mishmeret/pytest_record/, and that folder alone goes on PYTHONPATH.
+- NOTE 1 is in items 9 and 10. NOTE 2 is on Board #60. NOTE 3, 4 and 5 are written in, the first project's gate time
+  at the build. NIT 1 is fixed.
+- **NOTE 6 - the doc-only test is "a path ending in `.md`" (.claude/lane_check.py:116), so a shipped skill's text
+  after the verdict passes with no new verdict.**
+  - mishmeret/skills/*/SKILL.md falls under that test, mishmeret-review's apart (not the builder's lane).
+  - The same holds for a notes landing today: 2fd9014 and c235199 changed the shipped status-report skill as notes.
+  - It is the project's existing line between notes and code, not this piece's to move. It is named so that nobody
+    reads item 6 as covering it.
+- **NOTE 7 - another project's gate run twice at once** is measured at that project's pin move, with its gate time.
+  Two runs share whatever lies outside their trees (a fixed port, a file under `~`), and only Mishmeret's suite was
+  run as a pair.
+
+THE REVISION'S VERDICT: **READY TO BUILD**, A first. Each of A, B and C is checked once at its final commit, with
+70871f1 and 589c0fd in A.
