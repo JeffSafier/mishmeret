@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V170.** 2026-12-14 11:53 - #397, A's round on V167 (5334965, notes 3c5727b): READY TO LAND through 3c5727b
+  (notes/reviews/test-audit-build-a-2026-12-14.md, "The round").
+  - 3c5727b's own gate on the full suite: 375 passed, rc 0.
+  - V167's stop probe: out 0.053 s, the hold released, nothing left.
+  - The rename probe: refused, naming test_d.
+  - Mutations a1-a19: all RED.
+  - Not run: R50's landing (the lane). Sent: the verdict to mishmeret-builder.
 - **V169.** 2026-12-14 11:24 - mishmeret-operator's #396: bd53b24 (R33's scratch Board, READY TO LAND at 10:29) landed
   befb3e37..00c958e5 as 00c958e, **matched** by `git patch-id --stable` (fd29d1df03cb), on main
   (`git merge-base --is-ancestor`). Pinned 00c958e (the operator's word, not read here).

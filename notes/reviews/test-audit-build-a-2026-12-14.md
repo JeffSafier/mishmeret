@@ -108,3 +108,35 @@ tests, the case Q3 gives for comparing by id.
 
 NET CODE LINES (`git diff --numstat 0ab0251 5e3f7b7 -- mishmeret/`): +204 -34, net 170 (the landing skill's 8 and 4
 among them).
+
+## The round (#397, 11:37): 5334965 and its notes commit 3c5727b
+
+Checked once at 3c5727b, the branch's head (`git rev-parse builder-audit-fixes`), on `git clone -s` copies c397/
+(the gate), c397p/ (V167's probes, unchanged) and c397m/ (the mutations), each `git rev-parse HEAD` 3c5727b. Read:
+the diff 5e3f7b7..3c5727b of check.py, land.py, pytest_record.py, the docs and the new tests' handling of STOPPING.
+Not read: the new tests' bodies past that.
+- HIGH 1, closed. The plugin reads `_PATH` as it loads. 3c5727b's own `mishmeret/land.py gate --tree <c397>`
+  (the copy unmodified): "exit 0: 375 passed, 3 warnings in 353.35s", rc 0, no refusal.
+- MEDIUM 1, closed. check.py keeps LIVE, and `stop_all()` marks STOPPING before it kills, so a group started after it
+  is killed as it starts (add, then check: no window). `_gate_beside_main` calls it before the join.
+  - `<scratchpad>/stop-probe-397.sh`, V167's probe run unchanged, with the gate running beside it: land.land out
+    0.053 s after the SIGTERM, the hold released ('hold', 'release'), no gate process or child left.
+  - STOPPING is never cleared, which is harmless in land.py, since it exits after a stop. Each new test sets it to
+    a fresh list (`monkeypatch.setattr(check_py, "STOPPING", [])`), so no test's stop reaches the next.
+- MEDIUM 2, closed, on #394's answer. `branch.get(i, "absent")` counts an id the branch does not collect.
+  tests/test_probe_v167.py, unchanged: refused, "passed on main and skipped, xfailed, deselected or not collected
+  here (1): tests/test_q.py::test_d". The docs say a removed or renamed test needs the reviewer's words.
+- Mutations a1-a19 (a14-a19 one per fix, the gap included), on c397m with `<scratchpad>/mutate388.py` and #397's
+  selection: BASELINE passed, all 19 RED. Each new one failed on its rule's assertion:
+  - a14 `{}`, the record empty;
+  - a15 `(['Thread-5 (run_main)'], set())`, main's gate still running at the assert;
+  - a16 `0`;
+  - a17 "DID NOT RAISE ProcessLookupError";
+  - a18 `{}`;
+  - a19 `(2, 2, [])` against `['q::t_d']`.
+- Not run: R50's landing from an older worktree, since this role's lane refuses a code landing. No config sets
+  `gate_timeout`.
+
+VERDICT ON THE ROUND: READY TO LAND, through 3c5727b. A's net code lines (`git diff --numstat 0ab0251 3c5727b --
+mishmeret/`): +240 -34, net 206, the round's share +49 -13. R5: the round adds no second path. stop_all and `_kill_now`
+are the one kill for a stop, and `_kill_group` stays the timeout's.
