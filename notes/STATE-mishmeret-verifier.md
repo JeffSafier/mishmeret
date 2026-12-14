@@ -4,16 +4,17 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V182 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- This role's notes through V183 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The test audit: A, B and C landed and matched (V171, V180: c952da3). The operator's THE SUITE hook reader landed
   and matched (V180: b8879f8).
 - Board #64 answered A (V173): HIGH 1 (`env "X=1" git push` passes every rule) is the next piece. It also carries
   board.py's variable path, the first-words reader's gaps, the quoted verb (V175, V179) and the heredoc false refusal.
-- The own pin move b330abc -> c952da3 (Board #67 A): 08dd3fd READY TO LAND (V182, #488). Until it lands, the shim
-  refuses `--verdict` and verdicts go plain. Then the operator asks for the typed verdict on operator-verdict-words'
-  head (34a51ec READY TO LAND, V180; 1c1fcde notes since).
-- The tmux-servers plan: READY ONCE REVISED at 522adae (V174), revised at d4c6d87 (#451). Its build is checked once.
+- The own pin move b330abc -> c952da3 (Board #67 A): 08dd3fd READY TO LAND, typed (V182-V183, #490). Until this
+  worktree's branch names c952da3, a typed verdict goes through a tree on the new pin (the operator's worktree's
+  shim, or `.pins/c952da3.../mishmeret/board.py`). Next: the typed verdict on operator-verdict-words' head (34a51ec
+  READY TO LAND, V180; 1c1fcde notes since), when the operator asks.
+- The tmux-servers plan: READY ONCE REVISED (V174), revised at d4c6d87. Its build is checked once.
 - Rule 45 on a guard change can be gated (V175): decide.py only on the commands the changed code reaches, and the new
   code every command reaches run over all of them for faults. The method is in the round review, "Rule 45 on the
   round, by a gate".
@@ -28,8 +29,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-0. pi piece 1's live case: PASSED (V53) but a night run's close, not yet seen. Landed and matched: b7dd451's pin
-   move, pi piece 2, #29 A. The time line: seen here (V66), not yet in a pi session.
+0. pi piece 1's live case: PASSED (V53) but a night run's close, not yet seen; the time line not yet in a pi session.
 0a. The uv plan (notes/PLAN-UV-SUPPORT.md, 1419fc6): NOT READY (V37, 93b5829). The case is the
    reviewer's #19 A; the plan goes against #20 A and #21 A and is to be written again on them. Its rewrite is read
    here once.
@@ -46,7 +46,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    step 1 is read again here before its build.
 3. A held note (V11) is checked when the builder answers it or a piece touches it.
 
-Done and on main through V182 (the log has each). The tab icon's address (V17-V23) is done only when the
+Done and on main through V183 (the log has each). The tab icon's address (V17-V23) is done only when the
 reviewer's tab shows Girsa's icon, not this role's to run.
 
 ## Scratch

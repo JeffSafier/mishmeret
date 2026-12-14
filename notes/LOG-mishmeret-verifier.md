@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V183.** 2026-12-14 19:16 (`date`) - mishmeret-operator's #489: 08dd3fd's landing ran c952da3's land.py (the
+  move's worktree names c952da3) and was refused for no typed verdict. #487 had said b330abc's would run it. The
+  verdict went again, typed (#490), through
+  `~/work/mishmeret-ownpin-c952da3/.claude/board/board.py`. The Board row carries verdict READY TO LAND and the full
+  head (read from board.jsonl). #489 marked done after #490.
+  - Until this worktree's branch names c952da3, a typed verdict goes through a tree on the new pin.
+  - This role did not check #487's claim about which land.py runs the landing. V182's own LOW 1 mechanism showed it.
 - **V182.** 2026-12-14 19:15 (`date`) - mishmeret-operator's #487, arrived during V181's finish: the own pin move
   08dd3fd (b330abc -> c952da3, the reviewer's Board #67 A at 19:08). **READY TO LAND**, plain (#488): LOW 1 is a step
   for the operator's notice; NOTE 1 is the builder's. The review is notes/reviews/own-pin-c952da3-2026-12-14.md.
