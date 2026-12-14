@@ -134,8 +134,8 @@ C. THE DOCS
    function and test it names exists. The audit's attacks (a skip-all conftest, a `-k` in an ini file, `--tests
    --version`, the python -c fast-forward) become tests on placeholder repositories, run by every gate.
 10. README's Limits names the token's forgery beside the forged role (condition 4), and the forged record (V162 NOTE
-    1: a conftest hookwrapper on pytest_runtest_makereport turns a failing test to "passed" in-process). Item 9's row
-    "Narrow the suite" names it too; what catches it is the lane check's diff and the verifier's read.
+    1: a conftest hookwrapper on pytest_runtest_makereport turns a failing test to "passed" in-process). Item 9's
+    paragraph under its table names it too; what catches it is the lane check's diff and the verifier's read.
 
 C BUILT on builder-audit-c, from B's tip 7e79be6: "How a change is checked" in docs/REFERENCE.md, the architect's
 table with each control's function and tests, checked by test_the_checks_table_names_functions_and_tests_that_exist
@@ -143,6 +143,26 @@ table with each control's function and tests, checked by test_the_checks_table_n
 token and the forged record. Of the audit's four attacks, three were tests already (the skip-all conftest, `--tests
 --version`, the python -c fast-forward); the fourth, a `-k` in an ini file, is added to
 test_land_compares_the_gate_with_mains_test_by_test.
+
+THE ROUND ON #442 (NOT YET at 3d68631; ~/work/mishmeret-verifier/notes/reviews/test-audit-round-b-c-2026-12-14.md):
+   - MEDIUM 1, a quoted or escaped `--role` (`"--role"`, `--ro\le`, `$R`) past [land-role]: board.py's segment read
+     as the shell gives its words (`_split`, `_expand`, a line continuation made a space) - the verifier's fix, taken
+     whole. Not read: `$'--role'` (shlex reads no ANSI-C quotes), named in README's Limits.
+   - LOW 1, a quoted or escaped assignment (`env "X=1"`, `export X\=1`) past [role-variable]: `_sets_agent` reads a
+     statement's leading words as the shell gives them - assignments, and env's, export's and their kin's - so a
+     quoted `NAME=` an echo or grep holds passes, and a line the mask blanked whole (a heredoc's body) is skipped. One
+     pattern, ROLE_SET, builds SETS_AGENT and SETS_WORD. Not read, in README's Limits: after a wrapper (`nohup env
+     ...`, Board #64's HIGH) or in a `$'...'` word.
+   - LOW 2, rows that mutate nothing: d3, e5 and h5 rewritten onto the round's lines (d2's matches again); i1-i3
+     added. Each run by run.py (guard-measure's mutate.py, `.claude/` copied whole) on a clone with the round's files:
+     d2, d3, e5, h4, h5, i1, i2, i3 under `tests/test_guard.py -k land_through_land_py_only_as_itself`, every one
+     RED; b5 under the whole of `tests/test_board.py`, RED.
+   - RULE 45, the round's two readers alone (old at 3d68631 against new, each command as its own role; the full
+     replay not run - the CPU rule): on the extracts of 12-14 12:24. Mishmeret's 18,574 commands: the first new
+     reader refused one, a heredoc's Python line (`env=dict(env0, CLAUDE_CODE_AGENT=...)`), which the blank-line skip
+     (i3) now passes; then 0 changed in either rule. The first project's 223,365 (its config of 12:23): 0 changed.
+   - NIT 1, BOARD_AS's comment line restored. NIT 2: README's reference list gains "The project's secrets and its
+     gated scripts" and "How a change is checked"; item 10 says the paragraph under the table, as the docs do.
 
 ## Asked and answered
 

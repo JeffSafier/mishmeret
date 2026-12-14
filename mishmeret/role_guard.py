@@ -180,8 +180,33 @@ HEREDOC = re.compile(r"<<-?\s*(['\"]?)([A-Za-z_]\w*)\1")
 # session but the operator's.
 LAND = re.compile(r"(?<![\w./-])(?:\S*/)?land\.py(?![\w.])\s+([a-z][\w-]*)([^;&|\n]*)")
 LAND_AS_ROLE = ("commit", "land")
-BOARD_AS = re.compile(r"(?<![\w./-])(?:\S*/)?board\.py(?![\w.])\s+(send|ask)(?![\w-])([^;&|\n]*)")   # item 7# config.ROLE_VARS, both names; and land.py's token to the ref hook (the test audit's item 5, condition 2)
-SETS_AGENT = re.compile(r"(?<![\w$])(CLAUDE_CODE_AGENT|MISHMERET_ROLE|MISHMERET_LANDING)\+?=")     # V172 LOW 1: +=
+BOARD_AS = re.compile(r"(?<![\w./-])(?:\S*/)?board\.py(?![\w.])\s+(send|ask)(?![\w-])([^;&|\n]*)")   # item 7
+# config.ROLE_VARS, both names; and land.py's token to the ref hook (the test audit's item 5, condition 2)
+ROLE_SET = r"(CLAUDE_CODE_AGENT|MISHMERET_ROLE|MISHMERET_LANDING)\+?="     # V172 LOW 1: +=
+SETS_AGENT = re.compile(r"(?<![\w$])" + ROLE_SET)
+SETS_WORD = re.compile(ROLE_SET)
+DECLARES = ("env", "export", "declare", "typeset", "local", "readonly")
+
+
+def _sets_agent(command, masked):
+    """The role variable a statement sets in its leading words as the shell reads them - an assignment, or env's,
+    export's and their kin's - or None. QUOTED OR ESCAPED TOO (mishmeret-verifier's #442 LOW 1: `env "X=1"`, `export
+    X\\=1` are spaces or a backslash in the mask, where SETS_AGENT looks); a quoted `NAME=` an echo or a grep holds is
+    no assignment (26 such commands on the records, none setting one), nor is a line the mask blanked whole - a heredoc
+    body's (rule 45 on the round: a Python line `env=dict(env0, CLAUDE_CODE_AGENT="...")` in one)."""
+    for seg in re.finditer(r"[^;&|\n]+", masked):
+        if not seg.group(0).strip():
+            continue
+        words = _split(command[seg.start():seg.end()])
+        while words:
+            w = words.pop(0)
+            if SETS_WORD.match(w):
+                return SETS_WORD.match(w).group(1)
+            if w in ("-u", "--unset") and words:
+                words.pop(0)                    # env's -u takes a name
+            elif not (w in DECLARES or w.startswith("-") or re.match(r"[A-Za-z_]\w*\+?=", w)):
+                break
+    return None
 # THE SCRIPT IS THE ONLY WAY IN (the reviewer, 2026-10-26: "add the extra guard"; the landing plan's section 6): in this
 # repository - its main clone or a linked worktree, not a copy and not a corpus root - `git commit` is refused for every
 # role, and `git merge` in the main tree (a landing) too, but `git merge --abort`: land.py commit and land.py land do
@@ -1262,11 +1287,12 @@ def refusal(role, command, cwd, main_tree=is_main_tree, read=_read, depth=0, pro
                         "project lists, which are the operator's alone - work in your worktree or a copy and land with `git "
                         f"merge --ff-only`, or {ask(OPERATOR, 'a HANDOFF')}" + no_role)
     sets = SETS_AGENT.search(masked)
+    sets = sets.group(1) if sets else _sets_agent(command, masked)
     if sets:
         why = ("land.py sets it on its own merge alone, the token by which the ref hook lets main move"
-               if sets.group(1) == "MISHMERET_LANDING" else
+               if sets == "MISHMERET_LANDING" else
                "the session's start sets it to the session's role, and land.py lands as that role")
-        return (f"refused by the role guard [role-variable]: a command may not set {sets.group(1)} - {why}" + no_role)
+        return (f"refused by the role guard [role-variable]: a command may not set {sets} - {why}" + no_role)
     for m in LAND.finditer(masked):
         verb = m.group(1)
         if verb not in LAND_AS_ROLE:
@@ -1292,11 +1318,12 @@ def refusal(role, command, cwd, main_tree=is_main_tree, read=_read, depth=0, pro
     # the session's - from the hook input - are refused here, as land.py's are; its other verbs are not (an inbox read
     # or a hold as another role is common, the architect measured)
     for m in BOARD_AS.finditer(masked):
-        # the option found in the mask, so a quoted text's words are none (V172 NIT 1); its value read from the
-        # command at the same place, a quoted word whole
-        given = [(re.match(WORD, command[m.start(2) + r.end():]) or re.match("", "")).group(0)
-                 for r in re.finditer(r"(?<!\S)--role(?:=|\s+)", masked[m.start(2):m.end(2)])]
-        named = [_expand(_unquote(g), command[:m.start()]) for g in given]
+        # the words as the shell gives them (mishmeret-verifier's #442 MEDIUM 1: "--role", --ro\le, $R found in the
+        # mask were none), so a quoted text stays one word and its `--role X` is no option (V172 NIT 1). Not read:
+        # ANSI-C quoting, $'--role' (shlex does not)
+        words = [_expand(w, command[:m.start()]) for w in _split(command[m.start(2):m.end(2)].replace("\\\n", " "))]
+        named = [w[len("--role="):] if w.startswith("--role=") else nxt
+                 for w, nxt in zip(words, words[1:] + [""]) if w == "--role" or w.startswith("--role=")]
         other = next((n for n in named if n != role), None)
         if other is not None:
             return (f"refused by the role guard [land-role]: `board.py {m.group(1)}` names the role {other or '(none)'}, "

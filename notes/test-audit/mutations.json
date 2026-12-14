@@ -34,13 +34,13 @@
  ["c9 item 6: the landing does not ask", "        refusal = verdict_refusal(where, role, because)", "        refusal = None", "mishmeret/land.py"],
  ["d1 item 7: another role's name let through", "        if other is not None:\n            return (f\"refused by the role guard [land-role]: `board.py", "        if False:\n            return (f\"refused by the role guard [land-role]: `board.py", "mishmeret/role_guard.py"],
  ["d2 item 7: --role=X not read", "w[len(\"--role=\"):] if w.startswith(\"--role=\") else nxt", "nxt", "mishmeret/role_guard.py"],
- ["d3 item 7: a variable not expanded", "        named = [_expand(_unquote(g), command[:m.start()]) for g in given]", "        named = [_unquote(g) for g in given]", "mishmeret/role_guard.py"],
+ ["d3 item 7: a variable not expanded", "        words = [_expand(w, command[:m.start()]) for w in _split(", "        words = [w for w in _split(", "mishmeret/role_guard.py"],
  ["d4 item 7: ask not read", "board\\.py(?![\\w.])\\s+(send|ask)(?![\\w-])", "board\\.py(?![\\w.])\\s+(send)(?![\\w-])", "mishmeret/role_guard.py"],
  ["e1 item 5: the hook text passes no token", "    MISHMERET_LANDING=\"${{MISHMERET_LANDING-}}\" MISHMERET_HOOK_VERSION", "    MISHMERET_HOOK_VERSION", "mishmeret/ref_hook.py"],
  ["e2 item 5: any fast-forward is a landing", "        landed = forward and (landing is None or landing == new)", "        landed = forward", "mishmeret/ref_hook.py"],
  ["e3 item 5: the version not read", "    landing = os.environ.get(\"MISHMERET_LANDING\", \"\") if version.isdigit() and int(version) >= 2 else None", "    landing = None", "mishmeret/ref_hook.py"],
  ["e4 item 5: land.py sets no token", "env=dict(os.environ, MISHMERET_LANDING=head))", "env=dict(os.environ))", "mishmeret/land.py"],
- ["e5 item 5: the token no role variable", "(CLAUDE_CODE_AGENT|MISHMERET_ROLE|MISHMERET_LANDING)=", "(CLAUDE_CODE_AGENT|MISHMERET_ROLE)=", "mishmeret/role_guard.py"],
+ ["e5 item 5: the token no role variable", "(CLAUDE_CODE_AGENT|MISHMERET_ROLE|MISHMERET_LANDING)\\+?=", "(CLAUDE_CODE_AGENT|MISHMERET_ROLE)\\+?=", "mishmeret/role_guard.py"],
  ["e6 item 5: an older hook says nothing", "            if landing is None and o[1] == \"main\" and role != o[0]:", "            if False:", "mishmeret/ref_hook.py"],
  ["f1 item 8: the probe measures nothing", "        return os.path.exists(seen) and \"refs/heads/probe\" in open(seen, encoding=\"utf-8\").read()", "        return True", "mishmeret/ref_hook.py"],
  ["f2 item 8: the install says nothing", "    if not symbolic_ref_seen():", "    if False:", "mishmeret/ref_hook.py"],
@@ -48,7 +48,10 @@
  ["h2 V172 MEDIUM 1: ask takes an abbreviation", "    a = sub.add_parser(\"ask\", allow_abbrev=False)", "    a = sub.add_parser(\"ask\")", "mishmeret/board.py"],
  ["h3 V172 MEDIUM 2: the patch-id drops whitespace", "\"patch-id\", \"--verbatim\"]", "\"patch-id\", \"--stable\"]", "mishmeret/land.py"],
  ["h4 V172 LOW 1: += not read", "(CLAUDE_CODE_AGENT|MISHMERET_ROLE|MISHMERET_LANDING)\\+?=", "(CLAUDE_CODE_AGENT|MISHMERET_ROLE|MISHMERET_LANDING)=", "mishmeret/role_guard.py"],
- ["h5 V172 NIT 1: a quoted text read as options", "r\"(?<!\\S)--role(?:=|\\s+)\", masked[m.start(2):m.end(2)])", "r\"(?<!\\S)--role(?:=|\\s+)\", command[m.start(2):m.end(2)])", "mishmeret/role_guard.py"],
+ ["h5 V172 NIT 1: a quoted text read as options", "_split(command[m.start(2):m.end(2)].replace(\"\\\\\\n\", \" \"))", "command[m.start(2):m.end(2)].replace(\"\\\\\\n\", \" \").split()", "mishmeret/role_guard.py"],
  ["g1 item 9: no name is checked", "    return names, names - defined", "    return names, set()", "tests/test_readme_counts.py"],
- ["g2 item 9: tests not read from the section", "set(re.findall(r\"`(test_\\w+)`\", section))", "set()", "tests/test_readme_counts.py"]
+ ["g2 item 9: tests not read from the section", "set(re.findall(r\"`(test_\\w+)`\", section))", "set()", "tests/test_readme_counts.py"],
+ ["i1 #442 MEDIUM 1: a quoted or escaped --role not read", "words = [_expand(w, command[:m.start()]) for w in _split(command[m.start(2):m.end(2)].replace(\"\\\\\\n\", \" \"))]", "words = [_expand(w, command[:m.start()]) for w in masked[m.start(2):m.end(2)].split()]", "mishmeret/role_guard.py"],
+ ["i2 #442 LOW 1: a quoted or escaped assignment not read", "    sets = sets.group(1) if sets else _sets_agent(command, masked)", "    sets = sets.group(1) if sets else None", "mishmeret/role_guard.py"],
+ ["i3 #442 LOW 1: a heredoc body's line read as a statement", "        if not seg.group(0).strip():\n            continue\n", "", "mishmeret/role_guard.py"]
 ]

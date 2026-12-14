@@ -185,8 +185,9 @@ project's `guard.sensitive_paths` closes stops a mistaken read, not a determined
 it passes, and only the projects that list it close it. A model session a role starts runs without the guard unless
 it loads it: `claude` outside the project's trees or with `--setting-sources` that leaves out `project`; `pi` without
 Mishmeret's extension, anywhere. A role's name, and land.py's landing token (`MISHMERET_LANDING`, by which the ref
-hook lets main move), are refused in a command's words (`=`, `+=`) but not in a script's, or by `printf -v` or `read`:
-`python -c` that sets either forges it.
+hook lets main move), are refused in a command's words (`=`, `+=`, quoted or escaped) but not in a script's, by
+`printf -v` or `read`, after a wrapper (`nohup env ...`) or in a `$'...'` word, which the guard does not read - nor
+board.py's `$'--role'`: `python -c` that sets either forges it.
 The gate's record of what ran is written inside pytest, so a conftest hookwrapper that rewrites a failing test's
 report as passed forges that. What catches both is the lane check's diff and the verifier's read
 ([How a change is checked](docs/REFERENCE.md#how-a-change-is-checked)). The session
@@ -238,6 +239,7 @@ The details of each part are in [docs/REFERENCE.md](docs/REFERENCE.md):
 - [The config](docs/REFERENCE.md#the-config): every field, in tables
 - [The guard alone](docs/REFERENCE.md#the-guard-alone): taking the guard and nothing else
 - [Every tool through the guard](docs/REFERENCE.md#every-tool-through-the-guard)
+- [The project's secrets and its gated scripts](docs/REFERENCE.md#the-projects-secrets-and-its-gated-scripts)
 - [A check's own status, and each refusal counted](docs/REFERENCE.md#a-checks-own-status-and-each-refusal-counted)
 - [A ref is judged by the repository](docs/REFERENCE.md#a-ref-is-judged-by-the-repository), and
   [the ref hook](docs/REFERENCE.md#the-ref-hook)
@@ -249,6 +251,7 @@ The details of each part are in [docs/REFERENCE.md](docs/REFERENCE.md):
 - [The terminal: tmux or WezTerm](docs/REFERENCE.md#the-terminal-tmux-or-wezterm)
 - [Skills shipped to every project](docs/REFERENCE.md#skills-shipped-to-every-project)
 - [A role run by pi](docs/REFERENCE.md#a-role-run-by-pi)
+- [How a change is checked](docs/REFERENCE.md#how-a-change-is-checked)
 - [Tests](docs/REFERENCE.md#tests)
 
 MIT license (`LICENSE`).

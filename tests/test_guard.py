@@ -991,14 +991,23 @@ def test_the_role_guard_lets_a_role_land_through_land_py_only_as_itself():
                  "echo 'board.py send --role ex-verifier' > notes.md",
                  # V172 NIT 1: a quoted text's words are no option
                  "python3 .claude/board/board.py send --role ex-builder --to ex-verifier --text 'a note on --role "
-                 "ex-verifier'", 'python3 .claude/board/board.py send --role "ex-builder" --to ex-verifier --text x'):
+                 "ex-verifier'", 'python3 .claude/board/board.py send --role "ex-builder" --to ex-verifier --text x',
+                 # #442 MEDIUM 1's fix: the words as the shell gives them, the fine forms kept
+                 "python3 .claude/board/board.py send --role='ex-builder' --to ex-verifier --text \"it's\"",
+                 "python3 .claude/board/board.py send \\\n  --role ex-builder --to ex-verifier --text x"):
         assert no("ex-builder", fine) is None, fine
     for other in ("python3 .claude/board/board.py send --role ex-verifier --to ex-builder --text-file v.txt "
                   "--verdict 'READY TO LAND' --head 0123", "board.py ask --role=ex-operator --question x",
                   "V=ex-verifier; python3 /work/book/.claude/board/board.py send --role $V --to ex-builder --text x",
                   "env -u CLAUDE_CODE_AGENT python3 .claude/board/board.py send --role ex-verifier --to ex-builder "
                   "--text x", 'bash -c "python3 .claude/board/board.py send --role ex-verifier --to ex-builder --text x"',
-                  "python3 .claude/board/board.py send --role 'ex-verifier' --to ex-builder --text 'a note'"):
+                  "python3 .claude/board/board.py send --role 'ex-verifier' --to ex-builder --text 'a note'",
+                  # #442 MEDIUM 1: a quoted or escaped --role is the shell's --role
+                  'board.py send "--role" ex-verifier --text x', "board.py send '--role' ex-verifier --text x",
+                  "board.py send --'role' ex-verifier --text x", "board.py send --ro\\le ex-verifier --text x",
+                  "board.py send \\--role ex-verifier --text x", 'board.py send "--role=ex-verifier" --text x',
+                  'board.py send --role""=ex-verifier --text x', 'board.py ask "--role" ex-operator --question x',
+                  "R=--role; board.py send $R ex-verifier --text x"):
         why = no("ex-builder", other)
         assert why and "[land-role]" in why and "sends and asks only as itself" in why, other
     assert no("ex-verifier", "python3 .claude/board/board.py send --role ex-verifier --to ex-builder --text x") is None
@@ -1006,10 +1015,16 @@ def test_the_role_guard_lets_a_role_land_through_land_py_only_as_itself():
     for var in ("CLAUDE_CODE_AGENT", "MISHMERET_ROLE", "MISHMERET_LANDING"):     # the last, land.py's token (item 5)
         for sets in (f"{var}=ex-operator python3 tools/land.py land ex-operator code", f"export {var}=ex-operator",
                      f"{var}+=ex-operator python3 x.py", f"export {var}+=x",           # V172 LOW 1
-                     f"env {var}=ex-operator python3 x.py", f"X=1 {var}=ex-builder python3 tools/land.py land ex-builder code"):
+                     f"env {var}=ex-operator python3 x.py", f"X=1 {var}=ex-builder python3 tools/land.py land ex-builder code",
+                     # #442 LOW 1: quoted or escaped, as the shell reads it
+                     f'env "{var}=ex-operator" python3 x.py', f'export "{var}=x"', f"env '{var}=x' python3 x.py",
+                     f"export {var}\\=x", f'env -u X "{var}=x" python3 x.py', f'cd /tmp && export "{var}=x"'):
             for role in ("ex-builder", "ex-operator"):
                 why = no(role, sets)
                 assert why and f"may not set {var} -" in why, (role, sets)
+        for fine in (f'echo "{var}=x"', f"grep -n '{var}=' notes.md", f"printf '%s\\n' '{var}=a' > cases.txt",
+                     f"cat > t.py <<'EOF'\n  env=dict(env0, {var}=\"ex-operator\")\nEOF\npython3 t.py"):   # a heredoc's body
+            assert no("ex-builder", fine) is None, fine
     # (3) a commit through land.py in the main tree: the operator's alone
     assert "operator's alone" in no("ex-builder", "python3 tools/land.py commit ex-builder code -F m a.py",
                                     cwd="/work/book")
