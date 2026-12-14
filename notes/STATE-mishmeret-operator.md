@@ -9,9 +9,9 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   a listed file is refused, mine too. Keep .pins/03df5cf while a branch or server names it (V156 NOTE 2).
 - THE REF HOOK runs in this repository (Board #42 A; LANDED 4b76ab9, V131; installed 12-11 16:21). Its risks and the
   recovery line are in the brief (THE REF HOOK). guard.main is "main".
-- Pins by the full sha (the shim's lookup); every code landing pinned (newest b8879f8 THE SUITE's hooks, 0e5047e
+- Pins by the full sha (the shim's lookup); every code landing pinned (newest c952da3 B+C, b8879f8, 0e5047e
   the audit's A, 00c958e, 5580303, 6d67023, b330abc A12); notes-only heads are not. Girsa told of each (#6420 A,
-  #6642 b8879f8: only our own lane check).
+  #6642 b8879f8: only our own lane check, #6649 c952da3).
 - origin main 7348fc6 (pushed on the reviewer's "push" in my pane, 12-14 16:48; suite 375 passed, scan PASS 38
   paths; read back). Every pin up to 0e5047e is pushed. Before writing that a push makes something public, grep origin for it.
 - THE TMUX SERVER, new since #62 A (16:07; Girsa's start first), holds Girsa's MISHMERET_CONFIG, _BY_SHIM, _AS
@@ -25,14 +25,10 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 ## The builder's queue (the reviewer's turns)
 
 1. LANDED: the guard keys 03df5cf; A12 b330abc (V154), pinned, Girsa told.
-2. NOW: THE TEST METHODOLOGY AUDIT's code fixes ("audit code fixes now", 12-14 03:01; #348). Validated:
-   notes/AUDIT-TEST-METHOD-2026-12-13.md. Mine LANDED b96e896, 2a82c88 (the lane check's THE SUITE; the verifier's
-   brief and review skill out of the builder's lane). The builder's plan drafted on builder-audit-fixes (803bf56),
-   Q1-Q5 to the architect (#350) with my #333: ANSWERED #355, notes/design/test-audit-code-2026-12-14.md (99812b1),
-   conditions 1-16; the builder's plan READY TO BUILD (V164, 98cca77), A first. Mine: condition 14 LANDED 6d67023;
-   condition 5's verdict words in the verifier's brief and skill after the builder's board.py;
-   condition 3, reinstall the ref hook at the own pin move bringing the token, and tell girsa-operator of its
-   tools/land.py.
+2. THE TEST AUDIT's code fixes (#348; notes/design/test-audit-code-2026-12-14.md): A LANDED 0e5047e, B and C
+   LANDED c952da3. Mine: condition 14 LANDED 6d67023; condition 5, the verdict words, at the verifier (34a51ec);
+   condition 3, the ref hook reinstalled at our own pin move past c952da3 (Girsa told of tools/land.py, #6649).
+   Next in the builder's queue: #64's wrapper hole (A), then #66's answer, the tmux servers.
 3. The timeout manager (notes/design/timeout-manager-2026-12-07.md); with it the watch's tmux calls' missing time
    limit (#251) and a cut-off start read as done (#250).
 4. UV after pi; the push rules (#31); the #item-N links (#14); #10 open -t; the dangerous-open rule. no-tmux: HELD.
@@ -51,15 +47,15 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 ## Next
 
 1. First: the start reads; `git rev-list --count origin/main..main`; the inbox.
-2. HELD, UNCOMMITTED: the verdict words in the verifier's brief and R54 (~/work/mishmeret-op-verdict, branch
-   operator-verdict-words); test_shipped_skills refuses `--verdict`/`--head` until B's board.py (dd635b6) lands.
-   On B's landing: rebase, run tests/test_shipped_skills.py, commit code, to the verifier (#402). B was NOT YET
-   at 7e79be6 (#405/#406). V NOTE 1: `land.verdict` in a config breaks every older pin's config.py (ConfigError);
-   it goes only into the pin bump's own commit that brings B, or later, here and in Girsa's config.
+2. AT THE VERIFIER: the verdict words, 34a51ec (~/work/mishmeret-op-verdict, operator-verdict-words; #483). Land on
+   READY TO LAND, pin, remove. B LANDED c952da3 (pinned; Girsa #6649): land.verdict DEFAULTS ON - our own pin move
+   past it needs the verifier typing verdicts (this piece) and the ref hook reinstalled (condition 3); a config's
+   `land.verdict` key only in that move's commit (older pins refuse it). The move is the reviewer's to time.
+   Before each main-tree commit: board.held() - wait while another role holds (#479).
 3. TODO (#62): a tmux server per project, the builder's plan (#421; with #424, #426 the watch's bare session);
    turn not set. The push-and-pin skill's retired values: the builder's, #432.
-4. At each landing: the new head's pin at once; girsa-operator told what it brings. B with C READY TO LAND
-   (5637260, #474): the builder lands it; then item 2.
+4. At each landing: the new head's pin at once; girsa-operator told what it brings. #66 at the reviewer (when a
+   main-tree commit waits for another's hold).
 5. THE CPU (the reviewer, #431): I check CPU idle (top's 2nd sample), not the load average (it read 14 at 52% idle);
    idle < 15% twice a minute apart = LOW RESOURCE MODE to the roles and girsa-operator; off at > 30%. OFF since
    18:30 (#475, #476, #6634; flips not sent to the architect). Written in ~/work/CLAUDE.md "Machine load" (#65 A, 16:56).

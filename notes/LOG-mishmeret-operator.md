@@ -158,6 +158,13 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - B WITH C LANDED by the builder (main c952da3, the hold released 19:00:59); PINNED
   c952da3050fc92199bbf252d8ea9b17a851744bb (18 code paths, +530/-49 since b8879f8). Girsa's notice with the
   verdict words' landing. Now: the held verdict words.
+- THE VERDICT WORDS: the held branch fast-forwarded onto main 3297dfd (the two files untouched on main; a patch
+  saved first); the skill's sentence made exact ("where the config's land.verdict is on"); a brief line rewrapped.
+  23 passed (the skills test, red on these flags before B, now green). 34a51ec; to the verifier #483.
+- GIRSA'S NOTICE for c952da3, #6649 and its session: land.verdict DEFAULTS ON (land.py `_LAND.get("verdict", True)`)
+  - set false in the bump's commit until Girsa's verifiers type verdicts; do not reinstall the ref hook from it until
+  Girsa's tools/land.py passes MISHMERET_LANDING (condition 3; tools/land.py not read by me); [land-role].
+  FOR MISHMERET'S OWN PIN MOVE to c952da3+: the same default - the verifier types verdicts once 34a51ec lands.
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 
