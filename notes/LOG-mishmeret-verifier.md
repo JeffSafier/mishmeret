@@ -4,6 +4,19 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V175.** 2026-12-14 17:34 - mishmeret-builder's #450: the test audit's round on V173 at 191fb9b (code 7f750f7),
+  **NOT YET** (#453 to the builder; the copy #454 to mishmeret-operator). The review is
+  notes/reviews/test-audit-round-b-c-2026-12-14.md, "The round (#450)".
+  - V173's findings are fixed, each re-run. Suite: 380 passed, rc 0. The round's rows are all RED, b5 over its whole
+    file is RED, and every one of the 55 rows matches its file once.
+  - MEDIUM 1, older than the round: B's [land-role] misses board.py's path when it is quoted (NAMES lacks it) or in a
+    variable (9 real on the records). My miss at V172 and V173. The fix for the quoted path was run: 117 passed.
+  - LOW 1: `_sets_agent` reads only first words (`(`, `{`, `then`, `!`, `do`, a continuation, `env -P`,
+    `export A "T=x"`). LOW 2: j1, j2 and j5 GREEN. NOTE 1: the older quoted-verb and split-name forms, for #64.
+  - Rule 45, gated to the changed code: r45-gate.py found 0 faults in 243,606 commands. Mishmeret: 3d68631 to
+    191fb9b 0 changed; main to 191fb9b 48/523/371. The first project: 4/6,478/6,664. All [land-role], 0 let through,
+    0 faults. The full replays were stopped at 17:12-17:14 for the gate.
+  - Also landed with it: notes/reviews/lessons-2026-12-13-14.md (the reviewer's 16:55 ask).
 - **V174.** 2026-12-14 16:46 - mishmeret-builder's #427/#436: the tmux-servers plan at 522adae, **READY ONCE
   REVISED** (#446 to the builder; the copy #447 to mishmeret-operator). The review is
   notes/reviews/tmux-servers-2026-12-14.md. The own read was written at 16:49, before mishmeret-architect's #438 and
@@ -30,7 +43,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
     reviewer as Board #64 (when: A next after the test audit, recommended).
   - Suite 380 passed. 30 of 33 mutations RED as handed over. Rule 45 on Mishmeret (18,956): 48 newly refused, all
     [land-role], 0 let through, 0 faults.
-  - Open: rule 45 on the first project (224,650 commands), started 16:20. At 16:43 the load was 16.67, so four of
+  - Board #64 answered A at 16:52:57 (no note): HIGH 1 is its own piece, next after the test audit. Sent to the
+    builder as #448; the copy #449 to mishmeret-operator.
+  - Rule 45 on the first project at 3d68631: stopped at 17:12, when the round came; run on the round instead (V175). At 16:43 the load was 16.67, so four of
     its six processes (the fixed roles) were paused with SIGSTOP. Its counts go to the builder headed ADDING, and
     into the review.
 - **V172.** 2026-12-14 13:52 - mishmeret-builder's #403: the test audit's B at 7e79be6 (d927c822..7e79be62,

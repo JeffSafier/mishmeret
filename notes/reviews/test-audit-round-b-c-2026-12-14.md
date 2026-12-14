@@ -158,10 +158,129 @@ mishmeret/. Both records were extracted again at 16:17, and both sides were run 
   - As a fixed role: mishmeret-builder 523 and mishmeret-operator 371 newly refused, all [land-role]; 0 newly let
     through, 0 faults.
   - No newly refused command is a [role-variable].
-- THE FIRST PROJECT: 224,650 triples from 1,376 transcripts. Running at the verdict; its counts follow here.
+- THE FIRST PROJECT: 224,650 triples from 1,376 transcripts. Not finished at 3d68631. The 3d68631 side was stopped at
+  17:12, when the round came (#450). Rule 45 on the first project was run on the round instead (below).
 
 Net code: the round, +15 -11 in mishmeret/*.py; B, its round and C together, +172 -24 (`git diff --numstat`).
 R5's search:
 - MEDIUM 1's fix uses role_guard's own `_split` and `_expand`.
 - The table's test walks the trees for `def` lines. No helper lists the defined names: land.py:836's `ast` walk
   is check-conflict's `statements()`, and test_sessions.py:1188's walk finds `claude agents` calls.
+
+# The round (#450) at 191fb9b62c12 (code 7f750f7) - checked once
+
+The range 3d68631..191fb9b: 7f750f7 changes role_guard.py (+36 -9), tests/test_guard.py (+18 -3), README, the plan and
+mutations.json; the rest are the builder's state. Every run is on clones at 191fb9b in the scratchpad (c450, c450m,
+c450p, c450f), and every guard probe goes through main() under the live config as mishmeret-builder, with its refusals
+kept on a scratch Board. The live Board had 3,219 rows before the probes and after them.
+
+VERDICT: NOT YET. Each of V173's findings is fixed as #450 says, and its forms are refused. A new MEDIUM, older than the
+round: B's [land-role] does not read board.py's path when it is quoted or held in a variable, and on the record
+sessions write it in a variable.
+
+## Fixed, each re-run
+
+- MEDIUM 1: all ten of V173's forms are refused at 191fb9b, `"--role"` through `R=--role; ... $R`. The fine forms
+  pass, including a continuation before `--role` and `--role='own'`. `$'--role'` is named in README's Limits.
+- LOW 1: `env "T=x"`, `export "T=x"`, `env 'T=x'`, `export T\=x` and `env -u X "T=x"` are refused, and so are the
+  `$(env "T=x" ...)` and `bash -c 'export "T=x"'` forms. `echo`, `grep`, `printf` and a heredoc's body pass.
+- LOW 2: each of the 55 rows matches its file once at 191fb9b (a script over mutations.json). d2, d3, e5, h4, h5,
+  i1, i2 and i3 are RED under `tests/test_guard.py -k land_through_land_py_only_as_itself`, and b5 is RED over the
+  whole of tests/test_board.py ("DID NOT RAISE ValueError"). These used the builder's run.py on c450m.
+- NIT 1: the comment is back on its own line. NIT 2: README lists both sections, and item 10 says "the paragraph
+  under the table".
+- The suite at 191fb9b (c450, the brief's command): 380 passed, 5 warnings, rc 0, 544.71 s under load.
+
+## MEDIUM 1 (new, older than the round): [land-role] misses board.py's path when it is quoted or in a variable
+
+BOARD_AS finds `board.py send|ask` in the mask. land.py's rule finds a quoted path because NAMES (role_guard.py:100)
+holds `land.py`, so the mask gives a quoted `land.py` back. NAMES does not hold `board.py`. Through main(), as
+mishmeret-builder, with the verdict `--verdict 'READY TO LAND' --head <sha>`:
+- L1 `python3 ".claude/board/board.py" send --role mishmeret-verifier ...`: rc 0 at 191fb9b and at 3d68631.
+- L5 `P=.claude/board/board.py; ... python3 $P send --role mishmeret-verifier ...`: rc 0 at both.
+- The control (the path bare) and a quoted `land.py` (L8) are refused, rc 2.
+
+THE CASE ON THE RECORD: in the gated commands of both records (below), `board.py` is followed by `send` or `ask` in
+the shell's words, but BOARD_AS does not find it, in 17 commands. Eight of those are text: heredoc bodies, a sed
+script, notes. The other 9 are real sends and asks, each with the path in a variable, `B=".claude/board/board.py";
+python3 $B ask --role ...`. One is on Mishmeret's record, mishmeret-builder asking as itself on a scratch Board. Eight
+are on the first project's: five name the session's own role. The other three are its operator asking as
+girsa-builder, girsa-verifier and girsa-ui-steward, each on a scratch Board (`$S/boardtest`).
+No literal quoted path is on either record. So sessions write the variable form, and the rule never reads it.
+
+MY MISS: the rule came with B (7e79be6). V172 and V173 probed the option, not the path.
+
+FIX, RUN ON A COPY (c450f): `"board.py"` added to NAMES. L1 and a single-quoted ask as mishmeret-operator are then
+refused. A quoted path with the session's own role passes, and so do `echo "board.py send --role ..."` and
+`grep -n 'board.py'`. tests/test_guard.py and tests/test_board.py: 117 passed, rc 0. That closes L1 only. L5 needs
+the path read from the shell's words after `_expand`, the reading Board #64's piece gives PREFIX. Whether it is
+built in this round or in that piece is the builder's call. If it waits, README's Limits names it.
+
+## LOW 1: the new reader reads only a statement's first words
+
+`_sets_agent` stops at the first word that is not an assignment, an option or one of DECLARES. So these pass at
+191fb9b (rc 0), each with `"MISHMERET_LANDING=abc"`:
+- a statement opened by `(` (R6), `{` (R7), `then` (R8), `!` (R9) or `do` (R15);
+- a line continuation before it (R1), which the round turns into a space for board.py's words but not here;
+- an option of env that takes an argument: `env -P /usr/bin` (R2), and GNU's `-C dir` (R3);
+- a bare name before it: `export A "T=x"` (R4), `declare -x A "T=x"` (R5).
+
+The same forms unquoted are refused by SETS_AGENT, which reads the whole mask (U1, U2). README's new sentence says the
+quoted forms are refused except after a wrapper or in a `$'...'` word. None of these is a wrapper. `(` is
+BASE_BOUNDARY's, and `{`, `then`, `!` and `do` are KEYWORDS (role_guard.py:85-86). `time env "T=x"` (R10) also passes,
+but `time` is in NAMES with the wrappers, so Limits covers it. On the record: 0. Every command `_sets_agent` names is also one
+SETS_AGENT finds (the gate below). FIX IN KIND, not run: skip BASE_BOUNDARY's `(` and the KEYWORDS before the first word, make a
+continuation a space as BOARD_AS does, let DECLARES' words run to the statement's end, and skip the argument of
+env's `-P`, `-S`, `-C`, `-L` and `-U`. Or put it in Board #64's piece, with README's sentence saying what is read.
+
+## LOW 2: three of the new branches have no test that fails without them
+
+This role's own mutations on c450m, under the same selection: j3 (DECLARES cut to `env`) and j4 (env's `-u` name not
+skipped) are RED. Three are GREEN:
+- j1, `w.startswith("-")` taken out: `env -i "T=x"` and `declare -x "T=x"` are refused at 191fb9b, and no test has
+  them.
+- j2, the assignment skip taken out: `env A=1 "T=x" python3 x.py` is refused, and no test has it.
+- j5, `.replace("\\\n", " ")` taken out of board.py's words: the test's continuation comes before `--role`, which
+  reads the same either way. `send --role \<newline> mishmeret-builder` (own role) passes at 191fb9b, and would be
+  refused without the replace. No test has it.
+
+## NOTE 1: the verb, a split name and land.py, older than the test audit
+
+The mask hides these from both rules at 191fb9b, and from land.py's at main:
+- a quoted verb: `board.py "send"` (L2), `land.py "land"` (K1);
+- a name split by quotes: `boa""rd.py` (L3), `se''nd` (L4), `la""nd.py` (K2), `l''and` (K3);
+- land.py's path in a variable: `$P` (K4), `"$P"` (K5).
+
+Each is rc 0, the bare form rc 2. They have Board #64's cause: a rule finds its command in the mask, not in the shell's
+words. They belong to that piece, with its table of equivalent forms
+(notes/reviews/lessons-2026-12-13-14.md, item 1).
+
+## Rule 45 on the round, by a gate
+
+Every guard change from main (33845cb's mishmeret/, as at d927c82) to 191fb9b is SETS_AGENT (now with
+MISHMERET_LANDING and `+=`), `_sets_agent` and BOARD_AS. config.py's change is the optional key `land.verdict`. A
+decision can differ only where one of them reaches, so r45-gate.py ran 191fb9b's code over every command of both
+records. It kept each command that SETS_AGENT or BOARD_AS finds in the mask, or that `_sets_agent` names a variable in,
+or whose text holds a role variable's name or `board.py`. It ran `_sets_agent` on every command, the one new code
+every command reaches: 0 faults in 18,956 + 224,650 commands. Kept: Mishmeret 4,252, the first project 38,882. Every
+command `_sets_agent` names is also SETS_AGENT's (9 on each record).
+
+decide.py and compare.py from 191fb9b's guard-measure, as each command's own role and as a fixed builder and operator:
+- MISHMERET, 3d68631 against 191fb9b: 0 newly refused, 0 newly let through, 0 faults, each way. Main against 191fb9b:
+  48 (each), 523 (mishmeret-builder) and 371 (mishmeret-operator) newly refused, 0 let through, 0 faults, all
+  [land-role] (r45-classify.py). These equal main against 3d68631 over the whole record (above), so the gate dropped
+  none.
+- THE FIRST PROJECT, main against 191fb9b (its config through decide_girsa.py, the retired "mean" read as 7200):
+  As each command's own role: 4 newly refused, 0 let through, 0 faults, all [land-role] asks.
+  - Two are tests on a scratch Board, which the rule refuses as it would a live one: girsa-operator as
+    girsa-ui-steward (`GIRSA_BOARD_DIR=$S/boardtest`), and girsa-ui-steward as girsa-builder (`$B/dir`).
+  - One is false: girsa-operator's Python patch of board.py, fed to `venv/bin/python -` through a heredoc. The guard
+    reads that body as commands, so board.py's usage text in a Python string was read as an ask.
+  - One is a session with no role asking as girsa-operator, the kind Mishmeret's 12 are.
+  As a fixed role: girsa-builder 6,478 and girsa-operator 6,664 newly refused, all [land-role], 0 let through, 0
+  faults.
+  Built for B's [land-role] (#409, #60 B). The two scratch-Board tests and the patch script are for the builder to
+  weigh before the first project's pin moves; none is the round's.
+
+The full replays at 3d68631 on the first project were stopped (17:12), and so were main's (17:14), for this gate. The
+CPU rule: three niced workers at a time, at idle 67.6%.

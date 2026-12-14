@@ -4,17 +4,16 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V172 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- This role's notes through V175 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - The test audit's A: landed and matched (V171). B at 7e79be6: NOT YET (V172). B's round and C at 3d68631: NOT YET
-  (V173, #442; copy #443): MEDIUM 1 (a quoted `--role`), LOW 1-2, NIT 1-2. Its next round comes back here once.
-- OPEN, V173: rule 45 on the first project (scratch r45/, `r45-decide.sh` in the background). The girsa-operator
-  pair (pids 29352, 29355) is PAUSED with SIGSTOP: `kill -CONT` it once the `each` pair ends, if `top`'s idle allows
-  (#439: idle over 30%; 10 cores). Then classify (`r45-classify.py`), send the counts to the builder headed ADDING,
-  fill the review's last part, and land.
+  (V173). Their round at 191fb9b: NOT YET (V175, #453; copy #454): MEDIUM 1 (board.py's path quoted or in a
+  variable), LOW 1-2, NOTE 1. Its next round comes back here once, at its final commit.
+- Rule 45 on a guard change can be gated (V175, scratch r45-gate.py): run decide.py only on the commands the changed
+  code reaches, with the new code that every command reaches run over all of them for faults.
 - The tmux-servers plan at 522adae: READY ONCE REVISED (V174, #446). Its build is checked once, at its final commit.
-- WAITING ON THE REVIEWER: Board #64 (HIGH 1, older than B: `env "X=1" git push` passes every rule, both pins) -
-  when it is closed. `board.py wait 64` runs in the background; its answer goes to the builder.
+- Board #64 answered A (V173, #448): HIGH 1 (`env "X=1" git push` passes every rule, both pins) is its own piece,
+  next after the test audit. Its plan is reviewed here when it comes.
 - The hold of 2026-12-03 is lifted: message #48, the reviewer's "Both review now" (the pi and uv plans), relayed by
   mishmeret-operator. The order, the reviewer's (#49): the check wrapper's round, the one live reader, pi, then uv.
 - Board #23 answered A (V39): mishmeret-architect runs under pi first; each pi piece's case is run on it. Board #27
@@ -46,15 +45,14 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    step 1 is read again here before its build.
 3. A held note (V11) is checked when the builder answers it or a piece touches it.
 
-Done and on main through V172 (the log has each). The tab icon's address (V17-V23) is done only when the
+Done and on main through V175 (the log has each). The tab icon's address (V17-V23) is done only when the
 reviewer's tab shows Girsa's icon, not this role's to run.
 
 ## Scratch
 
-- This session's scratchpad (`/private/tmp/claude-501/s/631450453226/scratchpad/`): c409/ (suite), c409m/
-  (mutations; mut409/ the builder's runners), c409p/ (probes: p409-guard.py, p409-wrap.py, c409-count.py), c409f/
-  (MEDIUM 1's fix), pin-b330abc/ and pin-93798aa/; r45/ the rule 45 run (decide_girsa.py holds the first project's
-  retired "mean" as 7200).
+- This session's scratchpad (`/private/tmp/claude-501/s/631450453226/scratchpad/`): c450/ c450m/ c450p/ c450f/ at
+  191fb9b (suite, mutations, probes p450.py and p409_judge.py, the NAMES fix), the 3d68631 clones c409*, mut409/ (the
+  builder's runners); r45/ the rule 45 runs (decide_girsa.py holds the first project's retired "mean" as 7200).
 - The 12-14 morning session's (`/private/tmp/claude-501/s/476242873181/scratchpad/`) is disposable; c403b/ (main's
   guard) and c403p/ (B) were read by V173's probes.
 
@@ -73,4 +71,4 @@ reviewer's tab shows Girsa's icon, not this role's to run.
   the config's Board (V166: 190 false rows on Girsa's Board, about 680 on Mishmeret's).
 - A pin folder is read by absolute paths, never `cd` (V137, V158: a `cd` that succeeds there keeps the shell there).
 
-Not ready to clear: rule 45 on the first project (V173, two processes paused) and its ADDING; Board #64 open.
+The session is ready to clear and exit.
