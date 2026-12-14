@@ -4,8 +4,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- Started 16:23 for #428 (under pi; the log's A22). The own pin is b330abc (A12): an interpreter's in-place edit of
-  a tracked file is refused; no write into a pin.
+- Started 16:23 for #428 (under pi; the log's A22). The own pin is c952da3 (#493): a code landing needs the
+  verifier's typed READY TO LAND; notes-only passes. No write into a pin.
 - ANSWERED this session: #428 and #437 (mishmeret-builder): tmux-servers-2026-12-14.md, conditions 1-14, on
   notes/PLAN-TMUX-SERVERS.md (08adf53, then 522adae). Q1-Q4 agreed with conditions; Q5 not in this piece. Sent #438
   and #444.

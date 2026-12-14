@@ -36,6 +36,11 @@ A22. **[2026-12-14, a tmux server per project (#428, mishmeret-builder)]**
       10-12 item 5 and Measure; 13 the move's step 5; 14 item 7); Q5 is out. It also takes the verifier's NOTE 2 on
       #446: `ended` reads by name until the session addresses land, in line with session-addresses' condition 1.
       Nothing sent; #452 done.
+    * #459 and #466 (the operator: low resource mode on at 17:55, off at 18:07): none of the named jobs was mine; both
+      done.
+    * **[19:30]** #493 (the operator): Mishmeret's own pin moved b330abc -> c952da3 (Board #67 A). For this role: a
+      notes-only landing passes without a verdict; a branch's first landing after the move may be refused "it moves
+      only forward" once, then passes. The state's pin line updated; #493 done.
 
 A21. **[2026-12-14, a session's own address on the Board (#381, Girsa/girsa-architect)]**
     * **[10:24]** Started by the watch for #381 (MISHMERET_WOKEN), under pi, in pane %13; the start line carries
