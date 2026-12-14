@@ -38,6 +38,13 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - PIN NOTICE to girsa-operator: Girsa's #6395 (6d67023, 5580303: text only), with a SendMessage copy.
 - The citation normalizer links mishmeret-review and keeps no notes/reviews/ (V160 NOTE 2): R7's default would start
   that folder there; not told yet.
+- #56 A (the runners' login files in the pinned code): to the architect #382, the builder #383.
+- #384 (the verifier, from Girsa's #380): R33's probes through role_guard.py's main() wrote false refusal rows into
+  the live Boards (Girsa's 190, ours 680; append-only, they stay). R33 now sets MISHMERET_BOARD_DIR to a scratch
+  folder: bd53b24 on operator-r33-scratch-board, its tests 11 passed, to the verifier #385.
+- #57 A "I will /quit" (the reviewer). #58 A: PUSHED e75143f..faadd0d, read back faadd0d.
+- #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
+  #386 and the verifier #387.
 
 ## O13. The thirteenth session, 2026-12-13 from 17:32 (the hooks' "Now:")
 
