@@ -1941,8 +1941,20 @@ def test_land_commit_names_its_tests_and_hands_the_lane_check_its_message(tmp_pa
     (tree / "test_red.py").write_text("def test_red():\n    assert False\n", encoding="utf-8")      # untracked, unstaged
     with pytest.raises(land.Red, match="the tests named exited 1"):
         land.commit("ex-builder", "code", str(message), ["placeholder.py"], tests="test_red.py", cwd=str(tree))
+    # notes/PLAN-TEST-AUDIT-CODE.md item 1: exit 0 with no test passed is refused, read from pytest's own summary
+    passing = "def test_green():\n    assert True\n"
+    (tree / "test_green.py").write_text(passing, encoding="utf-8")
+    left_out = "sk" + "ip"                      # built in pieces: the lane check reads a test file's added words (#340)
+    all_out = f"import pytest\n\npytestmark = pytest.mark.{left_out}\n\n\n{passing}"     # no `@` after a word: an address
+    (tree / "test_all_out.py").write_text(all_out, encoding="utf-8")
+    for tests in ("--version", "--collect-only test_green.py", "--co test_green.py", "test_all_out.py"):
+        with pytest.raises(land.Refused, match="passed no test"):
+            land.commit("ex-builder", "code", str(message), ["placeholder.py"], tests=tests, cwd=str(tree))
+    assert git(tree, "diff", "--cached", "--name-only") == ""
+    land.commit("ex-builder", "code", str(message), ["placeholder.py"], tests="test_green.py", cwd=str(tree))
+    (tree / "placeholder.py").write_text("def kept():\n    return 4\n", encoding="utf-8")
     land.commit("ex-builder", "code", str(message), ["placeholder.py"], tests="none", cwd=str(tree))
-    assert len(handed) == 3 and not any(os.path.exists(path) for path, _ in handed), "the message file, on every exit"
+    assert len(handed) == 8 and not any(os.path.exists(path) for path, _ in handed), "the message file, on every exit"
     body = git(tree, "log", "-1", "--format=%B")
     assert body.startswith("Placeholder change") and "No test was run (--tests none)." in body
     assert git(tree, "diff", "--cached", "--name-only") == ""

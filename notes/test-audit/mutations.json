@@ -1,0 +1,4 @@
+[
+ ["t1 item 1: exit 0 with no test passed let through", "            if not re.search(r\"\\b[1-9]\\d* passed\\b\", said_last[0]):", "            if False:"],
+ ["t2 item 1: the summary not handed back", "        summary.append(lines[-1] if lines else \"\")", "        summary.append(\"1 passed\")"]
+]

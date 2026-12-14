@@ -10,10 +10,11 @@ parallel"):
   * `git push` - pushing is the operator's, on the reviewer's word; and the operator never pushes `--all`,
     `--mirror`, a force or a delete, in any form (PUSH_LONG below), nor to `old-origin` (the retired repository);
   * CHANGING THE MAIN TREE through git - it is the operator's alone; every other role works in its own worktree and
-    lands with `git merge --ff-only`, the one change it may make there (girsa-verifier's probe, 2026-10-01: commit,
-    update-ref, merge --no-ff, cherry-pick, revert and reset --hard had all passed the first version).
+    lands through land.py (`land.py land`), whose fast-forward of main is the one change it makes there - a `git
+    merge` typed in the main tree is refused (THROUGH_LAND) (girsa-verifier's probe, 2026-10-01: commit, update-ref,
+    merge --no-ff, cherry-pick, revert and reset --hard had all passed the first version).
   * STOPPING THE LIVE TMUX SERVER OR WEZTERM'S PANES - for every role, the operator too (below, TMUX_KILL, WEZ_KILL).
-  * LANDING AS ANOTHER ROLE through `tools/land.py`, which runs git where this hook cannot see it (below, LAND); and
+  * LANDING AS ANOTHER ROLE through land.py, which runs git where this hook cannot see it (below, LAND); and
     a `git commit` or a landing `git merge` in this repository run any other way (below, THROUGH_LAND).
   * A GIT VERB THAT IS NOT GIT'S OWN - an alias or an add-on - for every role (GIT_VERBS); and WRITING A GUARDED
     REPOSITORY'S CONFIG (`git config`, `git remote add`), or the global one, for every role, the operator too.
