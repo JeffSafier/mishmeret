@@ -19,10 +19,9 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   globally; session mishmeret removes them (4e7f251). --resume skips on-call roles (#424).
 - Girsa pins 00c958e (landed 02d539ce8, #512; it has 4e7f251). For its next move: #6649, #6655 (land.verdict false
   in that bump; the ref hook only after its land.py passes the token). Earlier notices #6094, #6101, #6164, #6291.
-- The citation normalizer (~/work/sefaria-citation-normalizer) pins eafb678 (LACKS 4e7f251); its Board
-  (~/work/norm-board, 8452). Asked (via the reviewer, 21:17): one tmux session "norm" with the watch, pin to c952da3.
-- MISHMERET-ARCHITECT RUNS UNDER PI, on call, Board messages only; since the reviewer's /quit (#57) the watch
-  starts it in %13 itself (next.log 12-14 10:24:18, message #381; pi the pane shell's child).
+- Norm (~/work/sefaria-citation-normalizer) pins b330abc; Board 8452. Asked via the reviewer: tmux session "norm",
+  the sessions part, the agents.sh shim, the watch (not done at 23:30).
+- MISHMERET-ARCHITECT RUNS UNDER PI, on call, Board messages only; the watch starts it in %13.
 
 ## The builder's queue (the reviewer's turns)
 

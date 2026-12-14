@@ -266,6 +266,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   role variable or MISHMERET_LANDING is let through (main refuses); 383 passed, 44/44 mutations red. The third HIGH in
   the word reader. Put as Board #73 (A the rule first, the architect, a generated grid - recommended; B as before;
   C set aside). Builder and verifier told to hold (#541, #542).
+- SLIP: 53cf864 committed the state at 6,011 bytes - measured, not acted on. Trimmed to 5,868 (Norm's stale line:
+  its pin is b330abc; the architect's line shortened) and committed again.
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 
