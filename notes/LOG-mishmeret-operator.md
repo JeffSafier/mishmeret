@@ -196,6 +196,15 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   fast-forward; lane check scan PASS (38 paths); the secret file's name 0 added, 0 removed, 0 in messages; the
   suite: the landing's main gate on 9d35233, 381 passed, only notes after it (not run again). Pushed by the full
   sha; ls-remote 0ffcb95. Girsa #6659 and its session.
+- #502 (copy, no action): the wrapper hole's plan (0afb361, #64 A) READY ONCE REVISED - MEDIUM 1-3 (an option's
+  =value blanked; names split by quotes and $'...'; `env -C` reset let through on main), LOW 1, NOTEs, NIT. MEDIUM 3's
+  piece the builder's and the reviewer's call.
+- #505 (copy, no action): the revised wrapper-hole plan (81bf414) READY - build it; LOW 1 (sudo -D/--chdir, MEDIUM
+  3's sibling), LOW 2, NIT 1, NOTE 1 into the build's rows.
+- LOW RESOURCE MODE ON: idle 11.3% (20:30:23), then 7.29%. Builder #506, verifier #507, Girsa #6672 and its
+  session (not the architect, as before). Watching for two readings over 30%.
+- LOW RESOURCE MODE OFF: idle over 30% twice (36.4% at 20:38:12). Builder #508, verifier #509, Girsa #6673 and its
+  session. The watch for two readings under 15% runs again.
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 
