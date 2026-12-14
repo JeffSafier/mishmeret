@@ -16,7 +16,7 @@ listing the two paths and the script, a scratch HOME (pp/setup.sh, pp/probe.py, 
 - Main lets every case form through. The build refuses each as planned:
   - [sensitive], for a builder, the operator, a subagent and a session with no role: the record's own form
     (`json.load(open(os.path.expanduser('~/.claude.json')))`, inline and in a heredoc), `stat`, `grep -c`, `cat`,
-    `jq`, `head -c $HOME/...`, a variable (`D=~/.config/girsa; cat $D/spaceship.json`), `..` in the path, a name
+    `jq`, `head -c $HOME/...`, a variable (`D=~/.config/girsa; cat $D/<the file>`), `..` in the path, a name
     after `cd` and `pushd`, a case variant (`~/.CLAUDE.JSON`), a link to the file, Monitor's `tail -f`; Read, Write,
     Grep on `~/.config` and Glob `**/*.json` in the home folder; `claude mcp get` and `add -H` for a builder; a
     commit message naming the path (the named cost).
@@ -123,7 +123,7 @@ the same.**
 
 **LOW 1 - [sensitive] lets `"$HOME"/x`, `"${HOME}"/x` and `~/"x"` through, though the guard's own word reader reads
 them whole (DON'T REINVENT THE WHEEL).**
-- The probe: `cat "$HOME"/.claude.json`, `cat "${HOME}"/.config/girsa/spaceship.json` and `cat ~/".claude.json"`
+- The probe: `cat "$HOME"/.claude.json`, `cat "${HOME}"/.config/girsa/<the file>` and `cat ~/".claude.json"`
   pass. `cat "$HOME/.claude.json"` and `cat $HOME/.claude.json` are refused.
 - The cause: PATHISH (:1608) ends a token at every quote, so `"$HOME"` and `/.claude.json` are two tokens and neither
   names the file. The guard already has `_word` (:485): "A shell word as the shell reads it, its quotes taken off
@@ -316,7 +316,7 @@ read as one of a command's words, then dropped, `_no_redirects`; XARGS_AFTER all
 had come back once, so the fix was not checked here as a round; the pin carries it, and the probes below run its forms.
 
 - The change is .claude/mishmeret.json alone, +3 -2: the pin 167da29 -> 03df5cf72b6a..., and `guard.sensitive_paths`
-  ["~/.claude.json", "~/.config/girsa/spaceship.json"] in the same commit. The second file does not exist yet (the
+  ["~/.claude.json", "~/.config/girsa/<the token's file>"] in the same commit. The second file does not exist yet (the
   first project's swap); it is matched by its name, case-folded.
 - The pin folder ~/work/mishmeret/.pins/03df5cf... equals `git archive 03df5cf` (diff -r without .git and caches: 0
   lines), and its worktree is clean.

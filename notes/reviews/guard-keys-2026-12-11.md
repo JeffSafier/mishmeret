@@ -11,7 +11,7 @@ content was read for these counts: roles, first words and path fields only, so t
 The reviewer's "plan role-guards" (#245) and Board #18 A. The case is the first project's spaceship-cli-plan.md
 (44e4028d7). Its lines 15-18 keep "that exact trust boundary" of its Board #96: the token "can write files, run
 commands, and set cron jobs", so "role_guard.py denies Read, Grep, Glob, and Bash access to
-~/.config/girsa/spaceship.json and ~/.claude.json across every agent role so no model can inspect or exfiltrate the
+[a file in ~/.config/girsa/] and ~/.claude.json across every agent role so no model can inspect or exfiltrate the
 raw JWT". Only girsa-operator and girsa-demo-operator may run tools/spaceship_cli.py. Its config grants
 `mcp__spaceship-shared-hosting-server59__*` to those two today (read).
 
@@ -39,7 +39,7 @@ builds.**
 - Mishmeret's record already holds 8 such rows, its builder's and verifier's, 4 through python3.
 - Seen if never fixed: the first project moves its token behind a rule that its own plan describes as "across every
   agent role so no model can inspect", and any role of the other two projects reads it with
-  `cat ~/.config/girsa/spaceship.json`.
+  `cat` of its file in ~/.config/girsa/.
 - The fix: the plan says the boundary holds for the listing project's sessions alone, and names how the others close
   it. Either each project on the machine lists the same paths at its pin move (for Mishmeret's own config, the
   reviewer's word), or the guard reads a machine-wide list beside the project's (a design question for the

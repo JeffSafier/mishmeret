@@ -4,6 +4,31 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V161.** 2026-12-14 08:55 (the hooks' "Now:" line) - mishmeret-operator's message #361, on V159's #360:
+  operator-status-report-configs at 836257a checked once before it lands. Step 4 of the own status-report skill now
+  finds each pinning project by its config. **READY TO LAND**, with LOW 1
+  (notes/reviews/status-report-configs-2026-12-14.md).
+  - The case occurs: the old script found no pinning project.
+  - The script, extracted and run, prints the operator's 15 trees.
+  - LOW 1: it reads one level under ~/work and misses the first project's two girsa-copies worktrees. The fix was
+    run, and it prints 17.
+  - NOTE 1: the shipped mishmeret-status-report:9 still names `.claude/mishmeret.json`.
+- **V160.** 2026-12-14 08:55 (the hooks' "Now:" line) - mishmeret-operator's message #358: operator-escapes-default
+  at 5ad0801 checked once before it lands. R7 names notes/reviews/ESCAPES.md as the default. **READY TO LAND**
+  (notes/reviews/escapes-default-2026-12-14.md).
+  - The case occurs: no escapes file and no own review skill.
+  - At 5ad0801 the suite is 369 passed and 1 failed. The failure is main's README count, red since b36f2ae and fixed
+    on main by 9ee9c7a. Rebased onto faadd0d it is 370 passed.
+  - NOTE 1: "no test reads R7's text" is narrower than the tree: test_shipped_skills reads every rule.
+  - NOTE 2: the normalizer has no notes/reviews/.
+  - #358's second ask is done in the same commit. The first project's token file was named in two of this role's
+    reviews (guard-keys-2026-12-11.md 2, guard-keys-2026-12-12.md 3, the architect's count, matched by a search for
+    the folder). Each now names the folder. Both reviews are on origin, so history keeps the name.
+- **V159.** 2026-12-14 08:42 (`date`) - the reviewer's "full status report on the board": Board Q&A #5, by the
+  own status-report skill.
+  - Its step 4 script found no pinning project: it reads `.claude/mishmeret.json`. Sent to mishmeret-operator as #360.
+  - This role's own count of #357's names used the config entries' base names. One of them is Claude Code's own file,
+    so the count was wrong. The report said it was not settled; V160 settles it.
 - **V158.** 2026-12-14 06:00 (the hooks' "Now:" line) - The finish (`/finish-and-exit`) of the session begun
   2026-12-13 with message #303.
   - The reviewer's own requests: the brief, followed through V139-V157, each check verified as its entry says; this
