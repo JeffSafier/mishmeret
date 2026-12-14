@@ -7,11 +7,8 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 - To 2026-12-07: the log's M01-M50 (pi pieces 1-2, the push hole, the time and corners, #79, #81, #86, #83). Open
   from them: pi piece 1's V47 NIT 1, NOTE 2, NOTE 3; Board #25's NOTE 1; V55 NOTE 3's wrappers; time-corners' NOTE 1
   and item 7's week-after measure (about 2026-12-14); #79 wezterm unmeasured live.
-- #96 the time check reads every Board message file: LANDED f3169e8e..6c6ac803 (V89, V92 matched; M51).
-- #66 ~/Downloads (`guard.handover`): LANDED a276aa18..ed3b0206 (V94, V95; M52); its key in each pin-move commit.
-- The watch faults and one doorbell (#105, #117, #123-#126): LANDED 4919cc80..82434436 (V103, round V104; M53).
-  Pinned at bbb99fa (f1d863e). Open: the two history-link clicks; girsa-ui-steward's shots.
-- #160 (M54), #102 (M55), #170 (M56): LANDED and pinned; the log holds their ranges.
+- #96 (M51), #66 ~/Downloads (M52), the watch faults (M53), #160 (M54), #102 (M55), #170 (M56): LANDED and
+  pinned; the log holds their ranges. Open from M53: the two history-link clicks; girsa-ui-steward's shots.
 - #199 Girsa's idle-exit rule (the waits' percentile, keep-alives removed, `with` once): LANDED b19a786a..167da297
   (V115, V116, V119; M57). Pin notice #235: the architect's "percentile": 95 in our pin's commit; Girsa's three.
 - #245 the guard keys `guard.sensitive_paths`, `guard.scripts`: LANDED d506d0e8..03df5cf7 (V129, V134 and its round;
@@ -28,6 +25,8 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## Next, in order (the operator's #105, #109, on the reviewer's word)
 
+0. The test audit's code findings (#348, the reviewer's "audit code fixes now", before all else):
+   notes/PLAN-TEST-AUDIT-CODE.md on `builder-audit-fixes`, drafted; Q1-Q5 to the architect (#350) beside #333.
 1. The timeout manager (notes/design/timeout-manager-2026-12-07.md, conditions 1-14). Its case: the watch stalled
    16 h on one `tmux send-keys` (12-10 21:14, #244); V122 (#249, #251 kept open): a start cut off mid-way logs "started"
    (agents.sh:309 on rc 0) - a killed call must give non-zero and its own line.
