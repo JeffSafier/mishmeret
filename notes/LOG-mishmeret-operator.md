@@ -87,6 +87,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   one (panes stacked, its other roles' panes missing, no layout, roles fresh); --resume only attached. Asked: the
   watch lays out the whole session or starts nothing; a start lays out missing panes; plan with #421. To the builder
   #426. Answered #6525 (correction: our start ran second, not first).
+- #429 (16:40, the architect's copy of Girsa #6538): 00c958e refuses `"idle": "mean"` at load; Girsa's config gives
+  it to two roles, and its pin move to 00c958e is under way. Carried #6538 into girsa-operator's session (pi has no
+  SendMessage). The push-and-pin skill's step 3 says nothing of a value a pin retires: the builder's lane, #432.
+  Girsa's #430 (to the architect): the values change in the bump's own commit, loaded by 00c958e's config first.
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 
