@@ -2,21 +2,22 @@
 
 Rewritten in place when a piece lands and at the end of a session; the log is `notes/LOG.md`, by item.
 
-## Built, on main (main e4723c1)
+## Built, on main (main 0e5047e)
 
 - To 2026-12-07: the log's M01-M50 (pi pieces 1-2, the push hole, the time and corners, #79, #81, #86, #83). Open
   from them: pi piece 1's V47 NIT 1, NOTE 2, NOTE 3; Board #25's NOTE 1; V55 NOTE 3's wrappers; time-corners' NOTE 1
   and item 7's week-after measure (about 2026-12-14); #79 wezterm unmeasured live.
-- #96 (M51), #66 ~/Downloads (M52), the watch faults (M53), #160 (M54), #102 (M55), #170 (M56): LANDED and
-  pinned; the log holds their ranges. Open from M53: the two history-link clicks; girsa-ui-steward's shots.
-- #199 Girsa's idle-exit rule: LANDED b19a786a..167da297 (M57). Pin notice #235.
+- M51-M57 (#96, #66, the watch faults, #160, #102, #170, #199): LANDED and pinned; the log holds their ranges.
+  Open from M53: the two history-link clicks; girsa-ui-steward's shots.
 - #245 the guard keys `guard.sensitive_paths`, `guard.scripts`: LANDED d506d0e8..03df5cf7 (V129, V134 and its round;
-  Board #45 A for rules.py; M58). Pinned at 03df5cf (#295, #296); Girsa's notice #6101. Due: R50 at the listing.
+  M58). Pinned at 03df5cf (#295, #296); Girsa's notice #6101. Due: R50 at the listing.
 - The fresh-clone lockout (the shim, Board #52 A): LANDED 9678bd77..4b1de9f6 (V142, V143; M59); pinned 4b1de9f
   (f2d1e02); #318.
 - The session faults (Board #53 B): LANDED 54515d5b..4e7f251f (V144, V146; M60); #322 to the operator.
 - The A12 guard gaps (#43 A, #51 B, #54 A): LANDED e6fee634..b330abc6 (V130, V149, V150, V154; M61); pinned by
   the operator (e4723c1), Girsa's notice #6291; its item 3 cost sent to the operator to check in that notice.
+- The test audit's A, the gate (notes/PLAN-TEST-AUDIT-CODE.md items 1-4): LANDED 2a6d809e..0e5047e2 (V162, V164,
+  V167, V170; M62); #400 to the operator for the pin. R50 not run by anyone.
 
 ## In flight
 
@@ -25,8 +26,8 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 ## Next, in order (the operator's #105, #109, on the reviewer's word)
 
 0. The test audit's code findings (#348, the reviewer's "audit code fixes now", before all else):
-   notes/PLAN-TEST-AUDIT-CODE.md on `builder-audit-fixes` (V164 READY TO BUILD; M62). A built (e5d65f7), at the
-   verifier for its check; then B (token, typed verdict on Q6 = Board #60, [land-role]), then C (docs).
+   notes/PLAN-TEST-AUDIT-CODE.md: A LANDED; B building on `builder-audit-b` (token, the five verdict words of
+   #386 in board.py - its commit to the operator, [land-role] on send/ask, git's probe); then C (docs).
 1. The timeout manager (notes/design/timeout-manager-2026-12-07.md, conditions 1-14). Its case: the watch stalled
    16 h on one `tmux send-keys` (12-10 21:14, #244); V122 (#249, #251 kept open): a start cut off mid-way logs "started"
    (agents.sh:309 on rc 0) - a killed call must give non-zero and its own line.
