@@ -214,6 +214,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   flock while staging). First commits 71a393f, bdcad26 (3,476 lines, each whole JSON). launchd
   ~/Library/LaunchAgents/com.mishmeret.board-record.plist: hourly, RunAtLoad; its first run exit 0. Girsa #6685 and
   its session; Norm's operator: the note on the reviewer's clipboard (no Norm session here).
+- NORM-OPERATOR'S NOTE (via the reviewer, 21:10): setup_project.py's agent-file start line (:122-124) lacks LINK, the
+  printed one (:232-234) has it - checked on main; to the builder #510 (turn: the reviewer's). The reviewer asked how
+  to start Norm's roles: Norm's config has both roles `"tmux": false` and no agents.sh copy - by hand, the operator
+  with LINK, the builder by its agent file's pi line. Norm's record note back on the clipboard.
+- #511 the builder: confirmed, not meant to differ; the fix (one start lambda for both, a test) queued after #64's
+  and #66's pieces. The answer to norm-operator joined to the record note on the reviewer's clipboard.
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 
