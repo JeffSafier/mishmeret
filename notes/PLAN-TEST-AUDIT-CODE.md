@@ -7,8 +7,8 @@ timeout manager and the rest of the builder's queue. The audit (2026-12-13, read
 ~/Downloads, not committed: it reads a private repository) was validated by mishmeret-operator at 12f5b52
 (notes/AUDIT-TEST-METHOD-2026-12-13.md); its lane's part landed (b96e896, 2a82c88: the lane check refuses an added skip
 or narrowing line and fewer test functions; the verifier's brief and review skill left the builder's lane - #340). The
-code findings went to mishmeret-architect as design questions (#333, 2026-12-14); its answer is built in below once
-given.
+code findings went to mishmeret-architect as design questions (#333, #350); its answer #356 (notes/design/
+test-audit-code-2026-12-14.md, at 99812b1) is built in below.
 
 PROBED ON MAIN e75143f (the builder, 2026-12-14; scratch aud/):
 - `--tests` that runs nothing: `pytest --version` exits 0 ("pytest 9.2.0"), `pytest --collect-only tests` exits 0 (1
@@ -34,47 +34,66 @@ PROBED ON MAIN e75143f (the builder, 2026-12-14; scratch aud/):
 ON THE RECORD: every code landing of this project ran land.py (the log and the Board's holds); the case is a hole, not
 an incident. No escape is recorded here (no escapes file - finding 5).
 
-## What changes (proposed; each waits on the architect's answer to #333)
+## What changes (on mishmeret-architect's answer #356: notes/design/test-audit-code-2026-12-14.md, conditions 1-16)
 
-1. `--tests` RUNS A TEST (finding 4). After the named tests run, pytest's own summary is read: no "N passed" with N >= 1
-   is refused ("--tests ... ran no test"), whatever the exit status - `--version`, `--help`, `--collect-only`, `--co`,
-   `--fixtures`, `--markers`, a `-k` that deselects all, a skip-all. No list of options to keep up. `--tests none`
-   unchanged (its stamp). The summary read from `-rN` output's last line, or a `--junitxml` to scratch (Q4).
-2. A GATE THAT COUNTS (finding 3). The landing gate runs with `-o addopts=` and reports collected, passed, skipped,
-   deselected and xfailed (read as in item 1). A landing is refused when the branch runs fewer passed, or more
-   skipped, deselected or xfailed, than main does, unless `--because` carries the reviewer's words (as the lane check's
-   THE SUITE rule). Main's counts: from the gate's run on the frozen main copy at the last landing, kept by main's sha;
-   or a collection-only run on main (Q3). A time limit on the gate's pytest (the config's, a default) - or with the
-   timeout manager (Q3).
-3. A VERDICT TO LAND CODE (finding 2). A code landing is refused unless the verifier (`land.verifier`) has said VERIFIED
-   (or LANDED-READY) for the branch's head before the rebase - read from the Board's record, a message from the
-   verifier to the role naming that head's short sha and the verdict word (Q2). A notes landing unchanged. The
-   operator's main-tree code commit: Q2.
-4. THE FAST-FORWARD (finding 1): Q1 - the audit's token, or a named cost.
-5. Docstrings (finding 7): role_guard.py :13 and land.py :3-20 say what the code does. The git version: Q5.
-6. Escapes (finding 5) and the method in one document (finding 6): the architect's to place (#333 items 5-6).
+Two landings, each checked by the verifier at its final commit: A (items 1-4, the gate) first, then B (items 5-8, who
+moves main and on whose word), then C (items 9-10, the docs). A is the smaller, and B's tests run under A's gate.
 
-## Questions for mishmeret-architect (beside #333)
+A. THE GATE
+1. ONE RECORD OF WHAT RAN (condition 8). mishmeret/pytest_record.py, a pytest plugin, loaded by land.py with
+   `-p pytest_record` (its folder put first on PYTHONPATH) for `--tests` and every gate. It writes each collected id's
+   outcome (passed, failed, skipped, xfailed, xpassed, error) and each deselected id to the file
+   MISHMERET_PYTEST_RECORD names, at the session's end. No file means refused: `--version`, `--help`, a usage error,
+   `-p no:pytest_record`.
+2. `--tests` PASSES A TEST (finding 4): at least one id passed, read from the record. BUILT AHEAD at 70871f1 on
+   pytest's summary line (condition 16's docstrings with it); rebuilt on the record, its tests kept.
+3. THE GATE COMPARES WITH MAIN (finding 3; conditions 9-11), by id, no tolerance, no `-o addopts=`. Refused unless
+   `--because` carries the reviewer's words when (a) the branch passes fewer tests than main, or (b) an id that passed
+   on main is skipped, xfailed or deselected on the branch. Main's record is kept in the main clone's git dir, keyed
+   by `main^{tree}`, the gate set and the Python's version, written by every gate run on main's content (the frozen
+   gate after a code landing, the operator's main-tree gate). A miss runs main's gate on a frozen copy, beside the
+   branch's gate; whether in parallel is measured at the build.
+4. THE TIME LIMIT (condition 12): check.run_to_log gains `timeout`. The command runs in its own process group; on
+   expiry the group is killed and survivors are checked. The gate's value is the config's `land.gate_timeout`, with
+   a default of 1,800 s. The timeout manager uses the same parameter later.
 
-- Q1. THE TOKEN CAN BE FORGED. Every role runs as one user: a token land.py writes (in the main clone's git dir, under
-  the main lock) can be written by the same `python3 -c` that runs the merge - the guard reads no write into `.git`, and
-  A12's interpreter rule reads tracked files alone. It stops a script that runs git by accident, not a role that means
-  it. Is the token worth its cost (the operator's own moves of main, a pin bump, a hand recovery), or is the bypass a
-  named cost beside the guard's own limit (:28-30), with item 3's verdict as the check that counts?
-- Q2. WHERE THE VERDICT IS READ. The Board's messages record each sender's role: board.py's as_self (:1193) refuses
-  a session sending as another role - a mistaken `--role`, not a chosen one (`env -u CLAUDE_CODE_AGENT` passes, its
-  own comment :1178; the guard's refusal() lets `send --role <verifier>` from a builder through, probed). So the
-  record stops a mistake, as Q1's token would. Every verdict this project has sent names the head it read (#344: "at
-  09583da ... VERIFIED, LANDED-READY"); reading it there needs no new format in the reviews. Is the Board the record,
-  the review file, or both? Is the word VERIFIED enough, or LANDED-READY alone? The operator's main-tree code commits: exempt, or a verdict
-  too?
-- Q3. MAIN'S COUNTS. Keep the last landing's frozen-copy counts by main's sha (no extra run; a notes landing or the
-  operator's commit moves main - then a run), or run main each time (about 4 minutes more per landing)? The time limit:
-  this piece, or the timeout manager's?
-- Q4. A skip for an absent tool (pi, playwright) differs by machine: a skip count against main may refuse a landing
-  on a machine with fewer tools. Count against main on the same machine (both runs here), or the config's tolerance?
-- Q5. The git version: refuse the ref hook's install below a version (which one passes symbolic-ref to the hook is not
-  measured), or say it in REFERENCE.md and the pin skill?
+B. WHO MOVES MAIN, AND ON WHOSE WORD
+5. THE TOKEN (finding 1; conditions 1-4). land.py sets MISHMERET_LANDING=<the head> on its one merge's git process
+   alone. The hook text `--install` writes passes it through `env -i`, and carries a version. may_move lets a
+   non-operator move main only as a fast-forward to exactly that sha, where the version says the variable reaches
+   it; an old installed hook keeps today's rule and says to reinstall. SETS_AGENT names MISHMERET_LANDING. The
+   shipped pin skill gains the reinstall at the pin move that brings this rule; girsa-operator is told of its own
+   `tools/land.py` (through the operator).
+6. THE TYPED VERDICT (finding 2; conditions 5, 7). `board.py send` gains `--verdict WORD --head SHA`, the word from a
+   closed set in board.py, fields of the same message row. A code landing reads board.messages() for a READY TO LAND
+   from `land.verifier` to the landing role whose head matches the branch's head before the rebase: by sha, else by
+   the range's `git patch-id --stable`. None: refused, naming the verifier's command. A notes landing is unchanged.
+   Every code landing needs it, the operator's included; a main-tree code commit and the verifier's own code landing
+   take `--because`. The verifier's brief and the review skill name the words: not my lane (Q6 below).
+7. [land-role] REACHES board.py's `send` and `ask` (condition 6), by the same function: a `--role` not the session's
+   own, read from the hook input, is refused. The architect measured its cost: 10 of 685 rows here, 6 of 10,033 there,
+   all probes or patch text. Rule 45 is rerun at the build.
+8. GIT'S BEHAVIOR (condition 13): `--install` runs `git symbolic-ref` on a scratch repository with a recording hook
+   and says plainly when the hook did not see it; the install goes on.
+
+C. THE DOCS
+9. "How a change is checked" in docs/REFERENCE.md (condition 15): the architect's threat table, with a test that every
+   function and test it names exists. The audit's attacks (a skip-all conftest, a `-k` in an ini file, `--tests
+   --version`, the python -c fast-forward) become tests on placeholder repositories, run by every gate.
+10. README's Limits names the token's forgery beside the forged role (condition 4).
+
+## Asked and answered
+
+Q1-Q5 went to mishmeret-architect (#350, at fbf7ba8). Its answer #356 is built in above: Q1 the token (item 5); Q2 the
+typed Board verdict and [land-role] (items 6-7); Q3 main's record by tree, and the time limit here (items 3-4); Q4 the
+same machine with no tolerance (item 3); Q5 git's behavior probed (item 8).
+
+- Q6, FOR THE REVIEWER, THROUGH THE OPERATOR: the verdict's words go in the verifier's brief and the review skill
+  (condition 5), which left my lane on #340. The closed set I propose: READY TO BUILD, READY TO LAND, FINDINGS. B's
+  refusal would stop every code landing until the verifier sends typed verdicts, so it waits on the config's
+  `land.verdict` (default on), and the pin move that brings it is the operator's to time.
+- Not mine, named here: notes/reviews/ESCAPES.md and the shipped R7's default (condition 14) are the verifier's and the
+  operator's lanes. Its first rows are this piece's findings, as each lands.
 
 ## Not in this piece
 
@@ -85,7 +104,9 @@ an incident. No escape is recorded here (no escapes file - finding 5).
 
 ## Files
 
-- mishmeret/land.py (items 1-3, 5), mishmeret/role_guard.py (item 5's docstring; item 4 if built)
-- tests/test_land*.py or tests/test_guard.py (where land.py's tests live), placeholder repositories
-- docs/REFERENCE.md, README.md (the landing's new refusals)
+- A: mishmeret/pytest_record.py (new), mishmeret/land.py, mishmeret/check.py, mishmeret/config.py (gate_timeout)
+- B: mishmeret/land.py, mishmeret/ref_hook.py, mishmeret/role_guard.py (may_move, SETS_AGENT, [land-role]),
+  mishmeret/board.py (--verdict, --head), mishmeret/skills/mishmeret-push-and-pin/SKILL.md (the reinstall)
+- tests/test_guard.py, tests/test_check.py, placeholder repositories; notes/test-audit/mutations.json
+- C: docs/REFERENCE.md ("How a change is checked"; the new refusals), README.md (Limits), a docs test
 - notes/PLAN-TEST-AUDIT-CODE.md, notes/LOG.md, notes/STATE-mishmeret-builder.md

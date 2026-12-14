@@ -14,7 +14,7 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 - #245 the guard keys `guard.sensitive_paths`, `guard.scripts`: LANDED d506d0e8..03df5cf7 (V129, V134 and its round;
   Board #45 A for rules.py; M58). Pinned at 03df5cf (#295, #296); Girsa's notice #6101. Due: R50 at the listing.
 - The fresh-clone lockout (the shim, Board #52 A): LANDED 9678bd77..4b1de9f6 (V142, V143; M59); pinned 4b1de9f
-  (f2d1e02); #318. project_shim.py unchanged (named).
+  (f2d1e02); #318.
 - The session faults (Board #53 B): LANDED 54515d5b..4e7f251f (V144, V146; M60); #322 to the operator.
 - The A12 guard gaps (#43 A, #51 B, #54 A): LANDED e6fee634..b330abc6 (V130, V149, V150, V154; M61); pinned by
   the operator (e4723c1), Girsa's notice #6291; its item 3 cost sent to the operator to check in that notice.
@@ -26,7 +26,8 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 ## Next, in order (the operator's #105, #109, on the reviewer's word)
 
 0. The test audit's code findings (#348, the reviewer's "audit code fixes now", before all else):
-   notes/PLAN-TEST-AUDIT-CODE.md on `builder-audit-fixes`, drafted; Q1-Q5 to the architect (#350) beside #333.
+   notes/PLAN-TEST-AUDIT-CODE.md on `builder-audit-fixes`, on the architect's #356 (A gate, B token and verdict,
+   C docs); at the verifier for plan review. Items 1, 5 built ahead (70871f1), item 1 to move onto the record.
 1. The timeout manager (notes/design/timeout-manager-2026-12-07.md, conditions 1-14). Its case: the watch stalled
    16 h on one `tmux send-keys` (12-10 21:14, #244); V122 (#249, #251 kept open): a start cut off mid-way logs "started"
    (agents.sh:309 on rc 0) - a killed call must give non-zero and its own line.
