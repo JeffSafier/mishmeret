@@ -3,6 +3,23 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A20. **[2026-12-14, the test audit's code findings (#333, #350)]**
+    * **[07:55]** (the reviewer's prompt) "builder is waiting for you". Inbox: 6 open - #329, #331 and #341 (the
+      operator: where each project's secrets are listed), #333 (the operator: the audit's code findings), #350 (the
+      builder: Q1-Q5 on notes/PLAN-TEST-AUDIT-CODE.md, fbf7ba8) and #354 (the own pin moved to b330abc, A12). The
+      worktree was fast-forwarded to main b36f2ae.
+    * MEASURED:
+      - Fresh extracts: Mishmeret 16,597 triples, the first project 221,788. An interpreter running git as a list with
+        a write verb, by non-operators: 4 and 16 rows, all probes, mutation reverts or fixtures.
+      - `board.py send|ask --role <another>`: 10 of 685 and 6 of 10,033, all probes or patch text.
+      - Main's reflog since 2026-11-12: 387 merges and 159 commits. 3 of the commits touched non-doc paths, the last
+        on 2026-12-02.
+      - The Board: 48 verifier verdict messages, all naming a sha, worded READY TO LAND 22, LANDED-READY 24 and
+        VERIFIED 26.
+    * READ: lanes.txt:5 gives the builder notes/reviews/. The ref hook's role comes from the environment.
+    * **[08:05]** WRITTEN: notes/design/test-audit-code-2026-12-14.md (conditions 1-16). The notebook gains a standing
+      view (ONE ACCOUNT, ONE BAR) and a section-2 entry.
+
 A19. **[2026-12-13, the fresh-clone lockout (#302)]**
     * **[18:05]** (the earlier session's state) A session started by hand as a bare `pi`: no `--role`, no pi_guard.ts,
       in the main clone, with the first project's MISHMERET_CONFIG inherited (the shim replaced it). pi went 1.9.0 ->

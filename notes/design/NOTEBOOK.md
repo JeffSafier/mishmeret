@@ -82,6 +82,10 @@ At start read section 1 alone; the rest by section, on demand.
   missing), every session keeps reads inside its own tree and loses the rest; only a machine never set up steps
   aside. A stand-in rule with no guard to call is made narrower than the guard's, not copied from it, and a test
   holds the two one way: the stand-in never passes what the guard refuses (fresh-clone-lockout-2026-12-13.md).
+- ONE ACCOUNT, ONE BAR. Every session runs as one user, so every check stops all but a forged environment or an
+  interpreter's write to a record: the ref hook's role is an environment variable. A rule is not refused for being
+  forgeable at that bar. A rule that sits below it (main's fast-forward, which no forgery was needed for) is raised to
+  it, and the way around is made the rule (test-audit-code-2026-12-14.md).
 
 ## 2. Questions and answers
 
@@ -241,6 +245,18 @@ At start read section 1 alone; the rest by section, on demand.
   - Q2: Read, Grep, Glob and ToolSearch. Q3: a narrower rule, held to the guard one way by a test. Q4: no repair,
     agreed.
   - The departure from the reviewer's pasted report goes to the reviewer.
+- notes/design/test-audit-code-2026-12-14.md - mishmeret-operator's #333 (items 1-7) and mishmeret-builder's #350
+  (Q1-Q5) on notes/PLAN-TEST-AUDIT-CODE.md (fbf7ba8), conditions 1-16:
+  - The case: a hole, not an incident; no route around land.py in 238,385 commands.
+  - Q1: build the token, as one variable on land.py's merge. The ref hook's role is an environment variable already,
+    and main's forward move was the one rule needing no forgery. The operator stays exempt; an old installed hook
+    keeps today's rule.
+  - Q2: a typed verdict on the Board message the verifier sends, with [land-role] reaching board.py's send and ask.
+    The review file is in the builder's lane. Main-tree code commits take the reviewer's words.
+  - Q3/Q4: one record of what ran, from a plugin of Mishmeret's own; compare by id; main's result kept by its whole
+    tree; same machine, no tolerance; the time limit on check.run_to_log.
+  - Q5: probe git's behavior at install. Escapes go in notes/reviews/ESCAPES.md; the method goes in a REFERENCE.md
+    section whose drills are tests.
 
 ## 3. The reviewer's decisions on its advice
 
