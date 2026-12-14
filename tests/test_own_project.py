@@ -310,7 +310,12 @@ def test_a_skip_a_narrowed_collection_or_a_test_fewer_needs_the_reviewers_words(
             ("tests/conftest.py", f"from mishmeret.qa import {p}_pyfunc" + "_call\n"),
             ("tests/conftest.py", f"{p}_pyfunc" + "_call = lambda pyfuncitem: True\n"),
             ("tests/conftest.py", f"import _{p}" + ".python\n"),
-            ("tests/test_i.py", f"import _{p}" + ".python\n_" + p + ".python.Function.runtest = lambda self: None\n"))):
+            ("tests/test_i.py", f"import _{p}" + ".python\n_" + p + ".python.Function.run" + "test = "
+                                "lambda self: None\n"),
+            # the run method patched by its public name, or on request.node (V on a28ef21, LOW 1: F8, F9)
+            ("tests/conftest.py", f"import {p}\n{p}.Function.run" + "test = lambda self: None\n"),
+            ("tests/conftest.py", f"import {p}\n@{p}.fixture(autouse=True)\ndef f(request):\n"
+                                  "    request.node.run" + "test = lambda: None\n"))):
         stage(path, text)
         rc, out = check("mishmeret-builder")
         assert rc == 1 and f"THE SUITE: {path}: " in out and "what pytest collects" in out, (i, out)
@@ -320,6 +325,11 @@ def test_a_skip_a_narrowed_collection_or_a_test_fewer_needs_the_reviewers_words(
     stage("notes/x.md", p + ".mark." + "skip is a word in a note\n")    # outside a test file: words, not a skip
     assert check("mishmeret-builder")[0] == 0
     git("rm", "-q", "--cached", "notes/x.md")
+    stage("mishmeret/qa.pyc", "\x00compiled\n")             # F7: binary in the diff, no line to read (V, LOW 1)
+    rc, out = check("mishmeret-builder")
+    assert rc == 1 and "THE SUITE: mishmeret/qa.pyc: compiled Python" in out, out
+    assert check("mishmeret-builder", "--because", "A - yes")[0] == 0
+    git("rm", "-q", "--cached", "mishmeret/qa.pyc")
     stage("mishmeret/y.py", f"def {p}_found(x):\n    return x\n")       # a name that is no hook (demo.py's)
     assert check("mishmeret-builder")[0] == 0
     git("rm", "-q", "--cached", "mishmeret/y.py")

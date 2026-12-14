@@ -46,10 +46,13 @@ NARROWS = re.compile(r"pytest\.(?:mark\.)?(?:skip|skipif|xfail)\b|\bimportorskip
                      # pyfunc_call hook returning True reports a test asserting False as passed, exit 0
                      r"|\bdef\s+pytest_\w+\s*\(|\bhookimpl\b|\bpytest_plugins\b|\bpytest11\b")
 # A HOOK BY ITS NAME, OR PYTEST'S INSIDES, IN ANY .py (the verifier's MEDIUM 1 on c3e47a9, #462): defined in a module
-# a conftest imports, assigned a lambda, or pytest's private runtest patched, each forged a pass outside NARROWS's
-# reach. pytest's own hook names (pytest 9.2.0's hookspec module, 52; a test compares them with the installed pytest's),
-# kept without their prefix so this file does not name them. shortcut: a name built at run time (`globals()[...]`)
-# is not read - the verifier's read is behind it (the verifier's NOTE 1); a plugin's own new hook names neither
+# a conftest imports, assigned a lambda, or the private module's test run patched, each forged a pass outside
+# NARROWS's reach. pytest's own hook names (pytest 9.2.0's hookspec module, 52; a test compares them with the installed
+# pytest's), kept without their prefix so this file does not name them; and the run method's name, which an item's
+# patch, public or on request.node, must spell (V on a28ef21, LOW 1: F8, F9). shortcut: Python that replaces a test's
+# run, its function or its report without naming a hook, the private module or the run method (a name built at run
+# time, `request.node.obj` reassigned - F4, F10) is not read; the verifier's read is behind it. Nor a plugin's own
+# new hook names
 PYTEST_HOOKS = (
     "addhooks addoption assertion_pass assertrepr_compare cmdline_main cmdline_parse collect_directory collect_file "
     "collection collection_finish collection_modifyitems collectreport collectstart configure deselected enter_pdb "
@@ -59,7 +62,8 @@ PYTEST_HOOKS = (
     "report_from_serializable report_header report_teststatus report_to_serializable runtest_call runtest_logfinish "
     "runtest_logreport runtest_logstart runtest_makereport runtest_protocol runtest_setup runtest_teardown runtestloop "
     "sessionfinish sessionstart terminal_summary unconfigure warning_recorded").split()
-HOOKED = re.compile(r"\bpytest_(?:" + "|".join(PYTEST_HOOKS) + r")\b|\b_pytest\b")
+HOOKED = re.compile(r"\bpytest_(?:" + "|".join(PYTEST_HOOKS) + r")\b|\b_pytest\b|\brun" + r"test\b")
+COMPILED = (".pyc", ".pyo")     # compiled Python, which a diff shows as binary, with no line to read (F7)
 TEST_DEF = re.compile(r"^[+-]\s*(?:async\s+)?def\s+test\w*\s*\(")
 PYTEST_CONFIG = {"conftest.py", "pytest.ini", "tox.ini", "setup.cfg", "pyproject.toml"}
 
@@ -160,6 +164,9 @@ def main(argv):
     for p, n in sorted(narrowed.items()):
         out.append(f"  THE SUITE{said}: {p}: {n} added line{'s' * (n != 1)} skip{'s' * (n == 1)} a test, narrow"
                    f"{'s' * (n == 1)} what pytest collects or add{'s' * (n == 1)} a pytest hook or plugin")
+        failed |= not because
+    for p in (p for p in names if p.endswith(COMPILED)):
+        out.append(f"  THE SUITE{said}: {p}: compiled Python, which a hook or patch can hide in with no line shown")
         failed |= not because
     if tests["-"] > tests["+"]:
         out.append(f"  THE SUITE{said}: {tests['-'] - tests['+']} test function{'s' * (tests['-'] - tests['+'] != 1)} "
