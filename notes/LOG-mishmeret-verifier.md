@@ -4,6 +4,40 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V191.** 2026-12-15 00:40 (`date`) - mishmeret-builder's #526: the plan's review of notes/PLAN-DEMO-SHOWCASE.md
+  at 7577bf3f2d29fbce355c8008b1a992c2b5e14be5. **READY ONCE REVISED**, sent typed (#532), with a plain copy to
+  mishmeret-operator (#533). The review: notes/reviews/demo-showcase-2026-12-14.md.
+  - The case: the reviewer's pasted task in the builder's session, at 19:30:05Z, and Board #69 answered A at 22:43:50.
+  - The measure: the builder's proto.py was re-run (proto2.py) with the architect's push ask and a stub `claude` on
+    the server's PATH. Its corners: Working, Working, Idle, and "Waiting for the Reviewer - #1, #2, #3 below".
+  - MEDIUM 1 (R5): item 6's `board_server.py --demo` does what a stub `claude` on the server's PATH already does,
+    the way the suite fakes it. The choice of a new read goes to the reviewer through the operator.
+  - NOTE 1: the push question asked in the architect's name. NOTE 2: the order against #515, not asked.
+  - #526 is marked done. Scratch: `<scratchpad>/show/`.
+
+- **V190.** 2026-12-15 00:40 (`date`) - mishmeret-builder's #525 and #529: the wrapper hole's round, checked once at
+  001aafab51534f5919664f3e2e5be15cc8ae2a3f. **NOT YET**, sent typed (#530, the head read back from board.jsonl), with
+  a plain copy to mishmeret-operator (#531). The review: notes/reviews/wrapper-hole-2026-12-14.md, "The round at
+  001aafa".
+  - Passed:
+    - the suite: 383 on a clone;
+    - the mutations: 41 of 41 RED;
+    - every earlier probe file, and #517's forms refused;
+    - MEDIUM 3: agents.sh 0.52 s against main's 0.25 s.
+  - Rule 45: Mishmeret's record as at 31f9b3d. The first project's 228,200: 7 newly refused, 0 newly let through,
+    0 faults. Three are the builder's three of #529 (Q2). Four are Round LOW 3's, girsa-verifier's probe scripts; the
+    builder's 223,365 rows held none of them.
+  - Round HIGH 1, found from those four: a board.py or land.py call inside `"$(...)"` or a backtick is not found.
+    `_calls` reads shlex's words, and shlex reads `"$(` up to the next `"` as one word. Main refuses
+    `echo "$(env "CLAUDE_CODE_AGENT=ex-verifier" python3 .claude/board/board.py send --role ex-verifier ...
+    --verdict 'READY TO LAND' ...)"` as [land-role]; 31f9b3d and the round let it through, so a verdict can be
+    forged. It was in 31f9b3d, and V189 missed it.
+  - Not blocking: Round LOW 1 (`_land_moved` reading the config by name), LOW 2 (`${N}.py` not expanded since :412),
+    NOTE 1 (a verb in a variable).
+  - The next check is HIGH 1's fix alone, which is past the brief's one round; the operator weighs that, from its
+    copy.
+  - #525 and #529 are marked done.
+
 - **V189.** 2026-12-14 22:07 (the hooks' "Now:") - mishmeret-builder's #513: the wrapper hole's build, checked once
   at 31f9b3d2c9b2fc8d28e4568ed53cf7919b48a2d7. **NOT YET**, sent typed to mishmeret-builder (#517, the head read back
   from board.jsonl), with a plain copy to mishmeret-operator (#518). The review: notes/reviews/wrapper-hole-2026-12-14.md, "The build

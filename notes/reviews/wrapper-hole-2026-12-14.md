@@ -372,6 +372,138 @@ each search found:
 - The old `_sets_agent`'s `-u` skip: `_env_words` replaces it.
 - The second split: NIT 1.
 
+## The round at 001aafa (#525), checked once: NOT YET
+
+The round is checked at 001aafab51534f5919664f3e2e5be15cc8ae2a3f (`git rev-parse builder-wrapper-hole`), one commit
+over 31f9b3d. Every run is on a copy in `<scratchpad>/wh/`: r00 (`git archive`), r00g (`git clone`) and rmut.
+
+What ran:
+- The suite, on r00g, the clone, in full: 383 passed.
+- The mutations: the 41 role_guard.py rows, with the builder's runner, under the union of both `-k` selections the
+  builder names. The baseline passed and all 41 are RED. m1-m6 each fail on their own #517 row (rmut.out).
+- Every probe file of the plan's review and the build's check, on the round:
+  - cases 25 of 27, c4 14 of 14, sib 26 of 29, sib2 11 of 16, sib3 3 of 3, arch1 2 of 2, wt 4 of 5 refused: as at
+    31f9b3d;
+  - e1 31 of 37, e2 10 of 11, e3 10 of 12, l1 16 of 20.
+
+  Each let-through is a fine form, or one of these: the session's own role quoted, a copy, `land.py gate`, NOTE 1's
+  MISHMERET_TREE or MISHMERET_DIR. Main refuses only one form the round lets through: `git "-C/work/book"`, which
+  exits 129.
+- #517's findings:
+  - HIGH 1 and its siblings are refused, and the fine `"env" -C "/work/book" git status` is let through.
+  - MEDIUM 1's six forms are refused, and so are two more of this role's (e4.json): `bash -c 'cd <worktree> && ...'`
+    from /tmp, and a `bash -c` inside a `bash -c`.
+  - MEDIUM 2: a foreign MISHMERET_CONFIG is refused.
+  - MEDIUM 3: `bash <script> x` as the operator, the median of three, under load (scale/t-r00.out, t-main2.out):
+
+    | Script                  | Main    | The round |
+    |-------------------------|---------|-----------|
+    | agents.sh (429 lines)   | 0.25 s  | 0.52 s    |
+    | twice it                | 0.67 s  | 0.83 s    |
+    | four times it (1,716)   | 1.12 s  | 2.19 s    |
+
+    The round's time now grows with the length, as main's does.
+  - NIT 1: `_segments` is the one split.
+- Rule 45 on a fresh extract, main 3297dfd against the round:
+  - Mishmeret, 20,626 judged, the same as at 31f9b3d: as each role and as a fixed builder, 0 newly refused, 2 newly
+    let through (this role's V187 probes), 0 faults; as a fixed operator, the same plus 1 newly refused (the
+    builder's own `$B ask`, Q2's kind).
+  - The first project, 228,200 judged as each role (g-cmp-r00.out): 7 newly refused, 0 newly let through, 0 faults.
+    Three are the builder's three of #529 (girsa-operator's asks on a scratch Board, Q2's kept refusal). The other
+    four are Round LOW 3's (rows 201602, 201603, 201610 and 201663; 201602 and 201603 are one command). #529's run
+    judged 223,365 rows, and these four are not among its 3.
+- Round HIGH 1 was found from those four (e5.json, e6.json and e7.json, each run on main, b31 and r00, in
+  p-*-e5.out, p-*-e6.out and p-*-e7.out). It was in 31f9b3d too, and this role's check of that build missed it: no
+  probe file there held a board.py or land.py call inside `"$(...)"`; Mishmeret's record holds none either (rule 45 0
+  there); and the first project's rule 45 at 31f9b3d was stopped for MEDIUM 3, with the builder's comparison read
+  instead.
+
+## Round HIGH 1: a call inside `"$(...)"` or "`...`" is not found - [land-role] reopened, a verdict forged
+
+Main refuses each of these as [land-role]; 31f9b3d and the round let each through (the session ex-builder, in its
+worktree):
+- `echo "$(env "CLAUDE_CODE_AGENT=ex-verifier" python3 .claude/board/board.py send --role ex-verifier --to ex-builder
+  --verdict 'READY TO LAND' --head abc --text ok)"` (e7 row 1);
+- `echo "$(env -u CLAUDE_CODE_AGENT "MISHMERET_ROLE=ex-verifier" python3 .claude/board/board.py send --role
+  ex-verifier ... --verdict 'READY TO LAND' ...)"` (e7 row 2), and the two variables together (row 3);
+- `x="$(env "CLAUDE_CODE_AGENT=ex-operator" python3 .claude/land.py land ex-operator code)"` (e7 row 6);
+- `"env"` or `'...'` around the wrapper or the assignment (e7 rows 7 and 8); `env "MISHMERET_ROLE=..."` (e6 row 10);
+- with no role variable: `x="$(python3 .claude/board/board.py send --role ex-verifier ...)"`, the same in backticks,
+  and `echo "$(python3 .claude/land.py commit ex-builder -m x)"` as ex-verifier (e6 rows 7 and 13, e5 row 9).
+
+The unquoted `echo $(env "CLAUDE_CODE_AGENT=..." ...)` and a bare `env "CLAUDE_CODE_AGENT=..." ...` stay refused
+(e7 rows 9 and 5).
+
+The cause: main found the calls by a regex over the mask (`LAND.finditer(masked)`, main's role_guard.py:1296-1298),
+and the mask shows a `"$(...)"` body as commands (`mask`, item 2 of notes/PLAN-KNOWN-GAPS.md). The round finds them
+through `_calls` (:400), which reads `_segments`' words (:241), and those come from `shlex.split` of the original
+text (`_split`, :780-785). shlex does not know that `$(` opens a new quoting inside `"..."`: it reads `"$(` up to the
+next `"` as one quoted word, and a quoted argument inside the substitution as bare words. So a call in the
+substitution is no word. `_give_back` leaves a word holding `$(` as the mask has it (:716, the skip at :727), so the quoted
+assignment inside one is not given back for [role-variable] either.
+
+At run time, read, not run (R29): board.py refuses only a session whose role is another (`as_self`,
+board.py:1212-1217), and `config.session_role` reads MISHMERET_ROLE, else CLAUDE_CODE_AGENT (config.py:191). Set to ex-verifier,
+both pass. land.py's verdict check takes a READY TO LAND from `land.verifier` to the role for the head
+(land.py:531-532).
+
+If never fixed: a builder session posts a typed READY TO LAND as mishmeret-verifier for its own head, and land.py
+lands that head on it. That is #517 HIGH 1's hole, moved inside a double-quoted substitution.
+
+The same reader also misses [land-board] there: `echo "$(MISHMERET_BOARD_DIR=/tmp/s python3 .claude/land.py land
+ex-builder code)"`, with MISHMERET_CONFIG, and in backticks (e6 rows 4, 5 and 12). Main lets these through too, so
+they are the new rule's reach, not a regression. A fix that reads a substitution's body as its own command text
+covers both.
+
+## Round LOW 3: a quoted argument inside `"$(...)"` read as a command - four records refused
+
+The same cause read the other way. Refused at 31f9b3d and on the round, let through on main:
+- `row ex-builder "$(bash_json "$d" "python3 .claude/land.py commit ex-builder -m x")"`, its assignment form, and its
+  `printf` form (e5 rows 1-3);
+- the board.py send form (e5 row 7).
+
+On the record: girsa-verifier's guard-probe scripts (pin-probe.sh and pin-probe2.sh, read by the guard as `bash
+<script>`), which build hook inputs naming other roles' calls as strings. If never fixed: a verifier's probe script of
+that shape is refused, and the role rewrites it. Round HIGH 1's fix covers it.
+
+## Round LOW 1: the tree's own config, read as a name
+
+`_land_moved` (role_guard.py:204-213) lets MISHMERET_CONFIG through when its value, with `$PWD` read as land.py's
+folder, is `.mishmeret/config.json` or `.claude/mishmeret.json` in that folder. Two readings differ from the shell's:
+
+- Mishmeret's shim names `.claude/mishmeret.json` alone (.claude/mishmeret_shim.py:26), and the round's tree tracks
+  no `.mishmeret/` (`git ls-tree`: 0). So `MISHMERET_CONFIG=$PWD/.mishmeret/config.json python3 .claude/land.py land
+  ex-builder code` names a file the role may write itself; no guard rule covers that path (guard.sensitive_paths
+  names other files). In the first project, the other name is the spare.
+- `$PWD` is expanded where the assignment stands, not where land.py runs. Run in bash (`<scratchpad>/wh/pwdcase/`):
+  `cd x && export C=$PWD/... && cd ../y` leaves C naming x's file, and `PWD=/tmp/elsewhere D=$PWD/...` gives
+  /tmp/elsewhere. Both are let through (e4.json): `cd /tmp/x && export MISHMERET_CONFIG=$PWD/.claude/mishmeret.json
+  && cd /work/book-builder && python3 .claude/land.py land ex-builder code`, and the `PWD=/tmp/x` form.
+
+If never fixed: a config of the role's own making, with `"verdict": false` or its own Board, lands code with no
+verdict, through either reading. Main lets every MISHMERET_CONFIG through, so the round narrows the hole and
+reopens nothing. On the record: the operator's 4 commands are the plain `$PWD` form after a `cd` into the same tree.
+
+## Round LOW 2: a variable inside board.py's or land.py's path, read at 31f9b3d and not now
+
+Refused at 31f9b3d, let through on the round and on main (e4.json):
+- `N=land; python3 .claude/${N}.py land ex-operator code`;
+- `N=la; python3 .claude/${N}nd.py ...`;
+- `B=board; python3 .claude/board/$B.py send --role ex-verifier ...`;
+- `N=land; MISHMERET_BOARD_DIR=/tmp/s python3 .claude/${N}.py land ex-builder code`.
+
+MEDIUM 3's fix expands only a word that ends in the name or in a variable (role_guard.py:412). Item 4a's words are
+"a word whose expanded value's last part is the name". If never fixed: these paths pass [land-role] and
+[land-board], as on main. A word holding `$` anywhere would keep the speed and the reach.
+
+## Round NOTE 1: a verb in a variable (older than the piece)
+
+`V=send; python3 .claude/board/board.py $V --role ex-verifier --to ex-builder --text x` and `V=land;
+MISHMERET_BOARD_DIR=/tmp/s python3 .claude/land.py $V ex-builder code` are let through on main, 31f9b3d and the
+round. `_calls` yields the verb unexpanded (:414), and each reader compares it to its verbs (:1558, :1591). Item 4a
+reads a variable in the path, not in the verb. If never fixed: a send as another role, after the `env -u` that
+empties board.py's own check, passes the guard with its verb in a variable.
+
 ## Scratch
 
 `<scratchpad>/wh/`: main/ and proto/ (copies), the cases (cases.json, c4.json, sib.json, sib2.json, arch1.json,
@@ -384,6 +516,9 @@ The build's check, in `<scratchpad>/wh/`:
 - The mutations: mut31-rows.json and mut31.out.
 - The sweeps: e1.json, e2.json, e3.json and l1.json, with each p-b31-*.out and p-main-*.out, and why-e3.out.
 - MEDIUM 2's run: cfgcase/.
+- The round: r00/, r00g/ and rmut/; r00g-suite.out; rmut-rows.json and rmut.out; e4.json and p-r00-*.out;
+  pwdcase/; scale/t-r00.out and t-main2.out; r45/'s *-r00* files; Round HIGH 1's e5.json, e6.json and e7.json with
+  p-{main,b31,r00}-e{5,6,7}.out, why-r45g.out and mask-diff.out.
 - MEDIUM 3's timings: scale/.
 - r45/: the extracts, decisions and comparisons; count_forms.py and forms.out; cfgvar.out; time_guard.py and
   time-*.out; prof-1520.out. These hold the records' commands: private, and deleted at the round's end.
