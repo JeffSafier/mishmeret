@@ -17,6 +17,9 @@ A24. **[2026-12-14, slots for heavy jobs (the reviewer, in this pane)]**
       answer file: a `slots` key, absent = cores less 4. Two projects' values may differ, and `run` says so.
     * **[22:43]** Board #68 answered A, "After the hold fix". SENT #520 to mishmeret-builder: the piece, conditions
       1-7 with 1 amended. The ~/work/CLAUDE.md line is named as the reviewer's to make or assign.
+    * `land.py land` right after `land.py commit` was refused "uncommitted changes" twice (after 841255d and
+      f09384c). `git status --short` then showed none, and the retry landed. SENT #521 to mishmeret-builder: the
+      refusal should print the porcelain lines it found. Cause not read.
 
 A23. **[2026-12-14, the wrapper hole (#498, mishmeret-builder)]**
     * **[20:14]** #498: Q1-Q3 on notes/PLAN-WRAPPER-HOLE.md at 0afb361.
