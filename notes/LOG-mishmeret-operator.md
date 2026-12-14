@@ -145,6 +145,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #469 (18:11): READY TO LAND at a28ef21 with LOW 1 (the comment's claim; F7-F10 pass). Taken in before landing,
   one pin: the run method's name and .pyc/.pyo (0 history lines each, its measure), the comment naming the class
   (F4, F10). bf07e15; mutations red on their own cases; to the verifier #470. Landing waits for the mode's end.
+- #472 READY TO LAND at bf07e15 (NIT 1, a deleted .pyc reported as added: left). #474: B with C READY TO LAND at
+  5637260. MODE OFF 18:30 (42.74%, 38.6%; #475, #476, Girsa #6634). LANDING: the first refused ("HEAD or main moved
+  while the gate ran" - a verifier notes commit, f70f6b1); the second LANDED f70f6b14..b8879f8a, both gates 376
+  passed. PINNED b8879f8a0148b7d81d992816be9172d1eaef388c. Worktree and branch removed (merged). The builder told
+  (#478: pytest_record/ lines now need the reviewer's words; B's range passes the landed check); Girsa #6642.
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 

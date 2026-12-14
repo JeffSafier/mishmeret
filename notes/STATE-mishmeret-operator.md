@@ -9,9 +9,9 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   a listed file is refused, mine too. Keep .pins/03df5cf while a branch or server names it (V156 NOTE 2).
 - THE REF HOOK runs in this repository (Board #42 A; LANDED 4b76ab9, V131; installed 12-11 16:21). Its risks and the
   recovery line are in the brief (THE REF HOOK). guard.main is "main".
-- Pins by the full sha (the shim's lookup); every code landing pinned (newest 0e5047e the audit's A, 00c958e,
-  5580303, 6d67023, b330abc A12); notes-only heads are not. Girsa told of each (#6395, #6417; #6420 the audit's A:
-  its landings change - main's gate beside the branch's, gate_timeout; not measured on Girsa).
+- Pins by the full sha (the shim's lookup); every code landing pinned (newest b8879f8 THE SUITE's hooks, 0e5047e
+  the audit's A, 00c958e, 5580303, 6d67023, b330abc A12); notes-only heads are not. Girsa told of each (#6420 A,
+  #6642 b8879f8: only our own lane check).
 - origin main 7348fc6 (pushed on the reviewer's "push" in my pane, 12-14 16:48; suite 375 passed, scan PASS 38
   paths; read back). Every pin up to 0e5047e is pushed. Before writing that a push makes something public, grep origin for it.
 - THE TMUX SERVER, new since #62 A (16:07; Girsa's start first), holds Girsa's MISHMERET_CONFIG, _BY_SHIM, _AS
@@ -44,7 +44,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - Turn not set: guard-measure's mutate.py copies no .claude/ (the builder's #312, #318; my lane); #107 with #111 and
   #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup; V131 LOW 1's code half.
 - Branches: not merged builder-audit-fixes (in flight), builder-no-tmux (HELD); the builder's merged ones not
-  deleted (theirs). Mine: none (R33 LANDED 00c958e, its worktree removed).
+  deleted (theirs). Mine: operator-verdict-words (held); THE SUITE's LANDED b8879f8, removed.
 - The normalizer not yet told R7's default would start notes/reviews/ there (V160 NOTE 2).
 - A prune keeps every pin a config names (each clone's and worktree's, #282).
 
@@ -58,11 +58,10 @@ Rewritten in place when it changes and at the end of a session; the log is `note
    it goes only into the pin bump's own commit that brings B, or later, here and in Girsa's config.
 3. TODO (#62): a tmux server per project, the builder's plan (#421; with #424, #426 the watch's bare session);
    turn not set. The push-and-pin skill's retired values: the builder's, #432.
-4. At each landing: the new head's pin at once; girsa-operator told what it brings. AT THE VERIFIER: bf07e15
-   (~/work/mishmeret-op-suitehooks), THE SUITE reads pytest's hooks in any .py (#455, #469, #470); land on READY TO
-   LAND, then tell the builder: pytest_record/ changes need the reviewer's words.
+4. At each landing: the new head's pin at once; girsa-operator told what it brings. B with C READY TO LAND
+   (5637260, #474): the builder lands it; then item 2.
 5. THE CPU (the reviewer, #431): I check CPU idle (top's 2nd sample), not the load average (it read 14 at 52% idle);
-   idle < 15% twice a minute apart = LOW RESOURCE MODE to the roles and girsa-operator; off at > 30%. ON since
-   18:10 (#467, #468, #6600; not to the architect). Written in ~/work/CLAUDE.md "Machine load" (#65 A, 16:56).
+   idle < 15% twice a minute apart = LOW RESOURCE MODE to the roles and girsa-operator; off at > 30%. OFF since
+   18:30 (#475, #476, #6634; flips not sent to the architect). Written in ~/work/CLAUDE.md "Machine load" (#65 A, 16:56).
 
 The session is ready to clear and exit.
