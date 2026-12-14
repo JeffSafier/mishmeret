@@ -34,7 +34,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 0a. The uv plan (notes/PLAN-UV-SUPPORT.md, 1419fc6): NOT READY (V37, 93b5829). The case is the
    reviewer's #19 A; the plan goes against #20 A and #21 A and is to be written again on them. Its rewrite is read
    here once.
-0b. Board #64's piece: the operator's word on V192; then the tmux-servers build and the showcase's build.
+0b. Board #64's piece: held till the reviewer answers Board #73 (#542). Then the tmux-servers and showcase builds.
 1. pi piece 2's idle-limit step is read at the architect's first start after a means run (V51). Everything through
    V157 is landed and matched (the log has each). A12's NOTE 2 is in the builder's Open. V131 LOW 1's code half is
    the builder's, with no turn set.
