@@ -165,8 +165,32 @@ was written. Everything above this section is this role's own.
   - each NAMES addition, by one wrapper's row.
 - Rule 45 on both records, as each role and as a fixed builder and operator.
 
+## The revision at 81bf414 (#503), read once: READY
+
+`git diff 0afb361 81bf414 --stat`: notes/PLAN-WRAPPER-HOLE.md alone. Each finding is answered in the design:
+
+- MEDIUMs 1 and 2 and NOTE 2: item 1 is one pass over WORD_AT's words, in place of NAME_WORD's. It gives back a name
+  by its last part, an assignment as `_=`, and an option whole.
+- MEDIUM 3: item 3b, in this piece. LOW 1: item 3a.
+- The architect's conditions 1-4: item 6, item 4 with one reader, 4c dropped, the cost named, PREFIX's list.
+
+Carried into the build, each a row of its tests. None needs the plan again.
+
+- LOW 1, sudo's chdir: this machine's sudo has `-D, --chdir=directory` (`sudo -h`). On main, `sudo -D /work/book git
+  reset --hard` and `sudo --chdir=/work/book git reset --hard` are let through from the builder's worktree. Item 3b
+  reads env's `-C` alone. If never fixed: MEDIUM 3's hole through sudo, which needs a password that a session
+  without a cached one cannot type. Not run with a real sudo here.
+- LOW 2, a decoded quote: `env $'X=\x27' git push origin main` decodes to `X='`, and `shlex.split("X='")` raises
+  "No closing quotation". If item 1's "decoded first, then shlex" falls back to the mask on that error, the word stays
+  open. Let through on main. `_split`'s own fallback (a split at spaces) reads it as one assignment.
+- NIT 1: item 1 says `git "--work-tree=<main>" reset --hard` "must stay [git-alias]'s". Given back whole, it reads as
+  the unquoted form, which main refuses as [main-tree] (probe.py, wt.json). The row asserts the refusal, and
+  [main-tree] is its tag.
+- NOTE 1: the Measure section still describes the first prototype's run. The revised items have no prototype run.
+  The build's own probes and rule 45 are their measure.
+
 ## Scratch
 
-`<scratchpad>/wh/`: main/ and proto/ (copies), the cases (cases.json, c4.json, sib.json, sib2.json and their mk_
-scripts), each run's p-*.out, proto.diff, and the board/ folder the probes kept refusals in. Also `<scratchpad>/gt/`
+`<scratchpad>/wh/`: main/ and proto/ (copies), the cases (cases.json, c4.json, sib.json, sib2.json, arch1.json,
+wt.json, sib3.json and the mk_ scripts), each run's p-*.out, proto.diff, and the board/ folder the probes kept refusals in. Also `<scratchpad>/gt/`
 (two scratch repositories) and find_n2.py and show_n2.py (NOTE 1's record read).

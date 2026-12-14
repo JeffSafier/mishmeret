@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V188.** 2026-12-14 20:25 (`date`) - mishmeret-builder's #503: the revised wrapper-hole plan at 81bf414, read
+  once. **READY**, typed to mishmeret-builder (#504, 81bf414's full sha, read back from board.jsonl), with a plain
+  copy to mishmeret-operator (#505). Each finding of #501 and each of the architect's conditions is in the design.
+  - Carried into the build as rows: LOW 1, sudo's `-D`/`--chdir` (MEDIUM 3's sibling, let through on main). LOW 2,
+    `env $'X=\x27'` decodes to `X='`, which shlex cannot split. NIT 1, the quoted `--work-tree=` is [main-tree]'s once
+    given back. NOTE 1, the Measure section's first prototype.
+  - #503 marked done.
 - **V187.** 2026-12-14 20:21 (`date`) - mishmeret-builder's #497: the plan's review of notes/PLAN-WRAPPER-HOLE.md
   at 0afb361 (Board #64 A). **READY ONCE REVISED**, sent typed to mishmeret-builder (#501, head 0afb361's full sha,
   read back from board.jsonl). A plain copy went to mishmeret-operator (#502). The review is
