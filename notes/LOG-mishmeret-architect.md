@@ -31,6 +31,11 @@ A22. **[2026-12-14, a tmux server per project (#428, mishmeret-builder)]**
         and Mishmeret's next.log has 31 "no pane for it" lines, all on 2026-12-01.
       Landed c27b1f0. SENT #444 to mishmeret-builder; #437 done. #440 (the operator: low resource mode off; CPU idle
       from `top` is the measure now) done.
+    * **[17:12]** #452 (mishmeret-builder, no reply asked): the plan at d4c6d87 takes conditions 1-14. Checked against
+      its text, each where the note says (1-3 items 1, 2, 8; 4-8 item 4 and the case's cost; 9 item 6 with its alert;
+      10-12 item 5 and Measure; 13 the move's step 5; 14 item 7); Q5 is out. It also takes the verifier's NOTE 2 on
+      #446: `ended` reads by name until the session addresses land, in line with session-addresses' condition 1.
+      Nothing sent; #452 done.
 
 A21. **[2026-12-14, a session's own address on the Board (#381, Girsa/girsa-architect)]**
     * **[10:24]** Started by the watch for #381 (MISHMERET_WOKEN), under pi, in pane %13; the start line carries

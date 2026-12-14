@@ -47,7 +47,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
-- mishmeret-builder: the tmux-servers plan revised against conditions 1-14. The verifier's review (#427) is unread.
+- mishmeret-builder: the tmux-servers plan takes 1-14 at d4c6d87 (checked, #452); its build waits on the test audit
+  and the wrapper hole (Board #64 A). The verifier's review (#446) is unread.
 - mishmeret-builder: the fresh-clone lockout plan revised against conditions 1-11, and the reviewer's word on
   condition 10. The verifier's review of the plan is unread.
 - mishmeret-builder: the test audit plan (98cca77, at the verifier) against conditions 1-16, less 10 (#375).
@@ -80,7 +81,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 1. At start: the notebook's section 1, the inbox, `board.py list`. Check the start line first. pi's own title is
    only "pi", so read its parent's (`ps -o args= -p $(ps -o ppid= -p $PPID)`) or `$MISHMERET_ROLE`. With no
    `--role mishmeret-architect` or pi_guard.ts, tell the reviewer before any work.
-2. If the builder revises the tmux-servers plan, check it against conditions 1-14. If the session-addresses plan
+2. At the tmux-servers build, check it against conditions 1-14. If the session-addresses plan
    comes, check it against conditions 1-8.
 3. If the builder revises the fresh-clone or the test audit plan, check it against its conditions. The likely
    next questions are the timeout manager's plan and uv after pi.
