@@ -186,13 +186,13 @@ project's `guard.sensitive_paths` closes stops a mistaken read, not a determined
 it passes, and only the projects that list it close it. A model session a role starts runs without the guard unless
 it loads it: `claude` outside the project's trees or with `--setting-sources` that leaves out `project`; `pi` without
 Mishmeret's extension, anywhere. A role's name, and land.py's landing token (`MISHMERET_LANDING`, by which the ref
-hook lets main move), are refused in a command's words (`=`, `+=`), quoted or escaped only among a statement's first
-words (its assignments, and env's, export's or declare's options and assignments, up to the first other word); not
-in a script's, by `printf -v` or `read`, after a wrapper (`nohup env ...`), a group
-or a keyword (`( `, `{ `, `!`, `do`), env's own option arguments (`env -P DIR`), a continuation or a `$'...'` word.
-Nor are board.py's and land.py's path held in a variable, a quoted verb, a name split by quotes (`boa""rd.py`), or
-board.py's `$'--role'` - each a form the shell's own reading closes, a piece of its own (Board #64): `python -c` that
-sets a role or the token forges it.
+hook lets main move), are refused in a command's words (`=`, `+=`), quoted, escaped or `$'...'`, as the shell gives
+them: a statement's assignments, env's options and assignments, every word of export, declare and their kin, after a
+group, a keyword or a continuation. Not in a script's, by `printf -v` or `read`, or after another wrapper (`nohup env
+...`): `python -c` that sets a role or the token forges it. board.py's and land.py's calls are read the same way, a
+path in a variable the command sets too; a variable it does not set is read from the guard's own environment. A word
+before a command is read by its shape, not its place, so a quoted assignment where the shell runs a command of that
+name (`"X=1" git push`, `X=1 "Y=2" git push`: exit 127) is refused.
 The gate's record of what ran is written inside pytest, so a conftest hookwrapper that rewrites a failing test's
 report as passed forges that. What catches both is the lane check's diff and the verifier's read
 ([How a change is checked](docs/REFERENCE.md#how-a-change-is-checked)). The session

@@ -3763,3 +3763,100 @@ def test_a_commands_words_end_at_its_closer_and_an_interpreters_inline_write_is_
     # an interpreter's write reaches the hand-over rule too, through the one reader
     assert rg.handover_refusal(f"python3 -c \"open('{H}/theirs.txt', 'w')\"", scratch, (H,))
     assert rg.handover_refusal(f"python3 -c \"open('{H}/new.txt', 'w')\"", scratch, (H,)) is None
+
+
+def test_a_quoted_word_among_a_wrappers_words_hides_nothing(monkeypatch):
+    """notes/PLAN-WRAPPER-HOLE.md (Board #64 A; mishmeret-verifier's HIGH 1, #501, #504; mishmeret-architect's #499).
+    Each form below ran its command past every rule at 3297dfd: the mask had kept a quoted word's quotes around spaces,
+    so PREFIX stopped at it. Item 1, the mask gives a quoted or escaped word back as the shell reads it; item 2, the
+    wrappers are names; item 3, env's and sudo's words; item 4, board.py and land.py by the word reader; item 6, land.py
+    on another Board. Placeholder paths: the main tree /work/book, a worktree /work/book-builder."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("role_guard", os.path.join(PKG, "role_guard.py"))
+    rg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rg)
+    wt, P = "/work/book-builder", "git push origin main"
+    ours = lambda p: (os.path.normpath(p) + "/").startswith(("/work/book/", "/work/book-"))
+    is_main = lambda p: (os.path.normpath(p) + "/").startswith("/work/book/") and "/work/book/.git" not in p
+    no = lambda cmd: (rg.refusal("ex-builder", cmd, wt, main_tree=is_main, read={}.get, project_tree=ours)
+                      or rg.tmux_refusal(cmd, wt, lambda p: None)
+                      or rg.copy_refusal(cmd, wt, is_worktree=lambda p: os.path.normpath(p) == wt))
+    tagged = lambda cmd, tag: (no(cmd) or "").startswith(f"refused by the role guard [{tag}]")
+    bp, lp = ".claude/board/board.py", ".claude/land.py"
+    rows = {
+        "push": [  # item 1 (HIGH 1, MEDIUM 2) and item 2
+            f'env "X=1" {P}', f"env 'X=1' {P}", f"env X\\=1 {P}", f'env "PATH=$PATH" {P}', f'nice "-n" 5 {P}',
+            f'nohup "--" {P}', f'sudo "-u" me {P}', f'"nohup" {P}', f"\\nohup {P}", f"'stdbuf' -oL {P}",
+            f'nohup env "X=1" {P}', f"env $'X=1' {P}", f"nohup $'--' {P}", f"env $'-i' {P}", f"env $'X=\\x27' {P}", f"env $'X=a b' {P}",
+            'g"it" push origin main', "gi''t push origin main", "g\\it push origin main", '/usr/bin/g"it" push origin main',
+            f'no"hup" {P}',
+            # item 3a: env's split string (LOW 1)
+            f"env -S '{P}'", f'env -S"{P}"', f'env --split-string="{P}"', f"env -u X -S '{P}'", f"env -C /tmp -S '{P}'",
+            f"env -iS '{P}'", f'env "--split-string={P}"', f'env "-S{P}"', "env -S git\\ push\\ origin\\ main"],
+        "tmux-live": ['env "X=1" tmux kill-server', 'env "X=1" "tmux" kill-server', 'tm"ux" kill-server'],
+        "tmux-kill": ['env "X=1" pkill tmux', "pk''ill tmux"],
+        "main-tree": [  # V MEDIUM 1, its NIT 1: an option given back whole; item 3b, a wrapper's folder (MEDIUM 3, LOW 1)
+            'git "--work-tree=/work/book" reset --hard', 'git "--git-dir=/work/book/.git" reset --hard',
+            'git "--git-dir" /work/book/.git reset --hard', 'env "GIT_DIR=/work/book/.git" git reset --hard',
+            "env -C /work/book git reset --hard", 'env "-C" /work/book git reset --hard', "env --chdir=/work/book git reset --hard",
+            'env "--chdir=/work/book" git reset --hard', "sudo -D /work/book git reset --hard",
+            "sudo --chdir=/work/book git reset --hard", "nice -n 5 env -C /work/book git reset --hard",
+            "nohup sudo -u me -D /work/book git reset --hard"],
+        "worktree-copy": ['env "X=1" cp -R /work/book-builder /tmp/c'],
+        "land-role": [  # item 4a (#453 MEDIUM 1, NOTE 1; V179 NOTE 1)
+            f"P={bp}; python3 $P send --role ex-verifier --to ex-builder --text x",
+            f'python3 "$PLACEHOLDER_MAIN/{bp}" send --role ex-verifier --to ex-builder --text x',
+            f'python3 {bp} "send" --role ex-verifier --to ex-builder --text x',
+            'python3 .claude/board/boa""rd.py send --role ex-verifier --to ex-builder --text x',
+            f"python3 {bp} se''nd --role ex-verifier --to ex-builder --text x",
+            f"python3 {bp} send $'--role' ex-verifier --to ex-builder --text x",
+            f"L={lp}; python3 $L land ex-operator code", f'python3 {lp} "land" ex-operator code',
+            f"python3 .claude/la''nd.py land ex-operator code",
+            f"export MISHMERET_BOARD_DIR=/tmp/s/boardtest; python3 {bp} ask --role ex-verifier --title x"],   # Q2
+        "role-variable": [  # item 4b (#453 LOW 1)
+            'export A "MISHMERET_ROLE=x"', 'declare -x A "MISHMERET_ROLE=x"', '( env "MISHMERET_ROLE=x" python3 x.py )',
+            '{ env "MISHMERET_ROLE=x" python3 x.py; }', '! env "MISHMERET_ROLE=x" python3 x.py',
+            'for i in 1; do env "MISHMERET_ROLE=x" python3 x.py; done', 'env \\\n "MISHMERET_ROLE=x" python3 x.py',
+            'env -P /usr/bin "MISHMERET_ROLE=x" python3 x.py', "env $'CLAUDE_CODE_AGENT=x' python3 x.py"],
+        "land-board": [  # item 6, condition 1
+            f"MISHMERET_BOARD_DIR=/tmp/s python3 {lp} land ex-builder code",
+            f"export MISHMERET_BOARD_DIR=/tmp/s; python3 {lp} land ex-builder code",
+            f'env "MISHMERET_BOARD_DIR=/tmp/s" python3 {lp} commit ex-builder code -F m x.py',
+            f"MISHMERET_PYTHON=/tmp/py python3 {lp} land ex-builder code"],
+    }
+    monkeypatch.setenv("PLACEHOLDER_MAIN", "/work/book")
+    for tag, cmds in rows.items():
+        for cmd in cmds:
+            assert tagged(cmd, tag), (tag, cmd, no(cmd))
+    for fine in (P.replace("git push origin main", "git status"),
+                 # the shell runs none of these as git: a command named `X=1`, `--` or `git push origin main`; git
+                 # refuses -C attached (`unknown option`)
+                 f'env "X=1" "{P}"', f'timeout 60 "--" {P}', 'git "-C/work/book" reset --hard',
+                 'git --work-tree=/work/book status', 'git log --grep "X=1" -n 3', 'echo "MISHMERET_ROLE=x"',
+                 'grep -n "CLAUDE_CODE_AGENT=" file', 'echo "git push origin main"', 'tmux -Lx kill-server',
+                 'tmux "-Lx" kill-server', 'echo "$(echo a)" "X=1"',
+                 # a copy keeps land.py's Board variable; land.py's own role and Board
+                 f"cd /tmp/copy && MISHMERET_BOARD_DIR=/tmp/s python3 {lp} land ex-builder code",
+                 f"python3 {lp} land ex-builder code", f'python3 {bp} "send" --role ex-builder --to ex-verifier --text x',
+                 f"grep -n '{bp}' notes.md", f"echo {bp} send"):
+        assert no(fine) is None, (fine, no(fine))
+    # item 1's cost (condition 4): a quoted assignment where the shell runs a command of that name, refused
+    assert no(f'"X=1" {P}') and no(f'X=1 "Y=2" {P}')
+
+
+def test_prefix_readers_lists_every_pattern_that_compiles_prefix():
+    """mishmeret-architect's condition 3 (notes/PLAN-WRAPPER-HOLE.md): a pattern compiling PREFIX reads a wrapper's
+    words through the mask's give-back, and PREFIX_READERS names each - a new one unlisted fails here."""
+    import ast
+    import importlib.util
+    path = os.path.join(PKG, "role_guard.py")
+    spec = importlib.util.spec_from_file_location("role_guard", path)
+    rg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rg)
+    compiles = []
+    for node in ast.parse(open(path, encoding="utf-8").read()).body:
+        if isinstance(node, ast.Assign) and isinstance(node.value, ast.Call):
+            names = {n.id for n in ast.walk(node.value) if isinstance(n, ast.Name)}
+            if names & {"PREFIX", "TMUX_PREFIX"}:
+                compiles += [t.id for t in node.targets if isinstance(t, ast.Name)]
+    assert compiles and sorted(compiles) == sorted(rg.PREFIX_READERS), (compiles, rg.PREFIX_READERS)

@@ -122,7 +122,44 @@ let through on main (.../wh/c4.json):
   project 223,365 judged (its config of 12:23) - 0, 0, 0. The prototype's first form (the name given back) had 8
   newly refused on Mishmeret's, all false (item 1).
 - The build: each item's rows in tests/test_guard.py, each shown red with its rule taken out (mutation rows); rule 45
-  as each role and as a fixed builder and operator on both records.
+  as each role on both records.
+
+## The build (#504 READY on 81bf414)
+
+BUILT on builder-wrapper-hole:
+- Item 1, `_give_back`, one pass over WORD_AT's words at mask()'s end (NAME_WORD's pass gone): in place where taking
+  the quotes out leaves the one word (so `_git_trees` reads an option's value at the same offsets: #501 MEDIUM 1),
+  else the value padded; a word whose head the mask already shows (`GIT_DIR="..."`, `--x="..."`) left as it was (the
+  first build moved its value and `GIT_DIR="<main>/.git" git reset --hard` passed - test_a_quoted_word_... caught
+  it); a role variable's name as underscores. `$'...'` decoded (`_ansi`, quoted for shlex: #504 LOW 2).
+- FOUND: NAMES is bound again at the file tools' kinds (`NAMES, CONTENT = "names", "content"`), so a run-time read
+  of NAMES is a string; NAME_WORD had compiled the tuple at import. The give-back reads RUN_NAMES.
+- "land.py" and "board.py" out of NAMES: no pattern reads either over the mask now (`_calls` finds them by the word);
+  the audit's k1 row went with them.
+- Item 3, `_wrapped`: each env or sudo found inside PREFIX's own match of a statement's lead, so a wrapper before it
+  with its option arguments is stepped over as every rule steps over it (a hand-written skip let `nice -n 5 env -C
+  <main> git reset --hard` through; the probe found it); its split string, or its command behind a cd to each -C/-D
+  folder, judged through shell_c as `bash -c`'s argument is.
+- Item 4, `_statements` (the word reader), `_sets` (`_sets_agent` its role-variable form), `_calls`; item 6,
+  [land-board] with LAND_FIELDS from config.FIELDS; condition 3, PREFIX_READERS and its test.
+- Kept let through, each run by no shell as written: `git -C<path>` (git: "unknown option", rc 129), `timeout 60 --
+  git` (exit 127), `env "X=1" "git push origin main"`.
+
+MEASURED:
+- Tests: test_a_quoted_word_among_a_wrappers_words_hides_nothing (its rows by tag), test_prefix_readers_lists_every_
+  pattern_that_compiles_prefix; tests/test_guard.py, test_guard_measure.py and test_readme_counts.py 83 passed.
+- Mutations: notes/test-audit/mutations.json, every row on role_guard.py (35: the audit's d-k rows moved onto the new
+  code, l1-l22 this piece's), under `-k "wrappers_words or quoted_word_before_git or land_through_land_py_only_as_
+  itself or prefix_readers"`: all RED, each on its own row (i3 and l16 narrowed until so; the dead blank-line check
+  that left i3 GREEN removed).
+- Probes, the build (.../248617224598/scratchpad/wh/b-*.out): cases 25 of 27, c4 14 of 14, the verifier's sib 26 of
+  29, sib2 11 of 16, sib3 3 of 3, arch1 2 of 2, wt 4 of 5 refused; each let through is a fine form or one the shell
+  does not run.
+- RULE 45, as each command's own role, main 3297dfd against the build, the extracts of 12-14 12:24: Mishmeret 18,574
+  judged - 0 newly refused, 0 let through, 0 faults. The first project 223,365 - 3 newly refused, 0 let through, 0
+  faults: each girsa-operator asking as another role on a scratch Board (`export <PROJECT>_BOARD_DIR=$S/...`) with
+  board.py's path in a variable (`B=".claude/board/board.py"; python3 $B ask`, `P="python3 <board.py>"; $P ask`) -
+  item 4a reads that path, and Q2 keeps that kind refused. Not run: the fixed-role passes (builder, operator).
 
 ## Files
 
