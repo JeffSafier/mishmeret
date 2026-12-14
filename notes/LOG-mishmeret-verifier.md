@@ -10,6 +10,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
   for a code landing only; a notes landing neither takes it nor waits for it. This is the gap of #479/#480, Board #66 A
   (the builder's). Until that fix lands, this role reads `board.held()` before a notes landing and waits while
   another role holds main. #496 marked done; this entry landed after the hold was free.
+  - The hold ended at 19:51:09 (`date`, by a background `board.held()` loop). operator-verdict-words is landed and
+    matched: b6cf66a has 34a51ec's `--stable` patch-id (236579ca), and 9d35233 has 847ad5d's (e5b0d70e).
 - **V185.** 2026-12-14 19:32 (`date`) - mishmeret-operator's #494: V180's READY TO LAND on operator-verdict-words
   (34a51ec), sent typed as #495, for 34a51ec's full sha. The Board row carries the verdict and the head (read from
   board.jsonl). #494's claims were each run here first:
