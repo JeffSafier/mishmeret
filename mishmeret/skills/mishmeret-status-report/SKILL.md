@@ -6,8 +6,8 @@ description: Mishmeret's general procedure for the reviewer's big picture of a p
 Shipped with Mishmeret (`mishmeret/skills/`), linked into the project's `.claude/skills/` by `link_skills.py` from the
 commit the project pins. It reads records and runs read-only counts; it changes nothing and proposes nothing new.
 
-**Read, in the same turn as the report** (each name is a field of the project's config, `.mishmeret/config.json`, or its old home
-`.claude/mishmeret.json` where that is absent):
+**Read, in the same turn as the report** (each name is a field of the project's config,
+`.mishmeret/config.json`, or its old home `.claude/mishmeret.json` where that is absent):
 1. The status file, `sizes.status_file`; every role's state file, `sizes.state_files`; the logs, `start_reads.logs` -
    each role's now, next, open and waiting lines. A newer state file beats an older status file on the same point,
    and the report says which it used.
