@@ -104,6 +104,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   7.79% sys, 51.90% idle at a load of 9.49 / 12.38. The load average was the wrong measure (it counts waiting
   threads); MODE OFF at 16:44 (#439-#441, Girsa #6540 and its session). The measure now: CPU idle from top's second
   sample; HIGH = under 15% on two readings a minute apart, off over 30%. The check loop replaced.
+- #443 (16:45, the verifier's copy of #442): B round and C at 3d68631 NOT YET (MEDIUM 1 a quoted --role misses
+  [land-role]). Its HIGH older than the audit, Board #64 (the reviewer's): a quoted word after a wrapper hides git
+  from every guard rule, at b330abc and 93798aa; 0 of 243,606 recorded commands. Not on main's notes yet (grep).
+  Mine at a push: the review that records it goes public with the push - say so when a push is asked before #64's
+  fix. Its CPU pause (four of six r45 processes stopped at load 16.67) predates #439, which says the measure.
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
 
