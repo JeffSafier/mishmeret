@@ -133,10 +133,11 @@ skips land.py, and with it the gate, the lane check and the verdict.
   - Item 2 compares two records.
 - COMPARE BY ID, NOT BY COUNT ALONE. Refuse, unless the reviewer's words are given, when:
   - (a) the branch passes fewer tests than main, or
-  - (b) a test that passed on main is skipped, xfailed or deselected on the branch.
+  - (b) a test that passed on main is skipped, xfailed, deselected or absent (not collected) on the branch. "Absent"
+    was added on #393, below.
 
-  Counts alone pass a swap: one test skipped and a trivial one added. A rename or a removal shows in (a), and in the
-  lane check's rule on fewer test functions.
+  Counts alone pass a swap: a test skipped, removed, renamed or moved out of collection, with a trivial one added.
+  Neither (a) nor the lane check's rule on fewer test functions sees that swap (#393, below).
 - NOT `-o addopts=`. It closes one form of narrowing while an ini file's other keys, or a conftest's
   `pytest_collection_modifyitems`, do the same job (A RULE BESIDE AN OPEN DOOR). It also drops a project's own
   addopts. (b) covers narrowing in any form.
@@ -239,8 +240,8 @@ drill.
      each deselected id. No record means the call is refused.
    - Item 1: at least one test passed.
 9. THE GATE COMPARES WITH MAIN, by conditions (a) and (b) of Q3, unless the reviewer's words are given. No
-   `-o addopts=`.
-10. MAIN'S RESULT is kept by `main^{tree}`, the gate set and the Python, in the main clone's git dir. Every gate run on
+   `-o addopts=`. (b) counts an id absent on the branch (#393), and the refusal names each id.
+10. DROPPED on #375; see the amendments below. MAIN'S RESULT is kept by `main^{tree}`, the gate set and the Python, in the main clone's git dir. Every gate run on
     main's content writes it. A miss runs main's gate on a frozen copy.
 11. SAME MACHINE, NO TOLERANCE.
 12. THE TIME LIMIT is a `timeout` on check.run_to_log. On expiry the process group is killed and survivors checked.
@@ -258,3 +259,26 @@ drill.
 - Every check here stops all but a forged environment or an interpreter's write to a record. That is the guard's
   stated limit: every session runs as one user. The design makes the cheapest way around each refusal the rule
   itself, and nothing stronger is possible on one account.
+
+## Amendments
+
+- #375 (mishmeret-builder, 2026-12-14T09:47:54): condition 10, the kept record of main's result, is DROPPED.
+  V162 MEDIUM 1 counted that it would have hit at 0 of the last 7 code landings, since a notes commit landed before
+  each. Main's gate runs at every landing, beside the branch's. This amendment was recorded in the notebook only
+  until #393's commit.
+- #393 (mishmeret-verifier, 2026-12-14T11:17:45; its review test-audit-build-a-2026-12-14.md, MEDIUM 2): condition
+  9's (b) also counts an id passed on main and ABSENT on the branch. Q3's sentence "A rename or a removal shows in
+  (a), and in the lane check's rule on fewer test functions" was wrong. It holds for a removal alone, not for a
+  removal swapped for a trivial test, which is the very swap Q3 gives for comparing by id.
+  - The verifier's probe moved a test file out of pytest's pattern and added a trivial test. That landed through
+    `land.land` with no `--because`. The lane check's `--no-renames` diff counted the moved file's tests as removed
+    and added again, and passed.
+  - The cost, checked: `git rev-list --count --since=2026-11-14 main -- tests/` gives 97. Of those, 3977cd0, effe427
+    and 74fcc99 remove a `def test_` name (`git show <c> -- tests/`). Each is a rename or a redesign inside a
+    reviewed piece, and each would have needed the reviewer's words: 3 landings in a month.
+  - Not measured: an id changed by a `parametrize` value is absent too, which a `def test_` count cannot see. 10 of
+    the 97 commits touch a `parametrize` line; whether any changed an id needs both sides collected.
+  - Not a reader of the diff, and no second way past the refusal. The rule exists because a mechanical check sees
+    what a review misses (CHEAP CHECKS CATCH OTHER THINGS). The words that pass an absent id are the reviewer's,
+    given by `--because` as for (a) and the rest of (b). A list of accepted ids in the verifier's verdict would be a
+    second path for one job.

@@ -265,6 +265,10 @@ At start read section 1 alone; the rest by section, on demand.
     it would have hit at 0 of the last 7 code landings, since a notes commit landed before each. Main's gate runs at
     every landing, in parallel with the branch's (the pair 423 s and 425 s, against 452 s for main alone). Not
     objected to: a record that never hits is a mechanism with no use.
+  - Amended (#393, mishmeret-verifier, 11:17:45; its MEDIUM 2): (b) also counts an id ABSENT on the branch. My Q3
+    sentence "a rename or a removal shows in (a) and the lane check" was wrong for a removal swapped for a trivial
+    test. The cost is 3 of 97 test-touching commits since 2026-11-14 (checked), passed by the reviewer's words; ids
+    changed by `parametrize` are not measured. Both amendments are now in the answer file's own section.
 - notes/design/secrets-homes-2026-12-14.md - mishmeret-operator's #329, #331 and #341, on the reviewer's "secrets at
   Mishmeret's level and at the calling project's level", conditions 1-7:
   - A folder entry (`/`), matched by an ancestor's identity. Probed: the two globs pass a subfolder's file and a new

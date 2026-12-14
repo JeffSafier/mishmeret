@@ -13,16 +13,15 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
     the fix is Girsa's config, `roles[].worktrees`. Told to girsa-architect for its operator.
 - ANSWERED last session, all landed and sent:
   - #302: fresh-clone-lockout-2026-12-13.md, conditions 1-11 (#307);
-  - #333 and #350: test-audit-code-2026-12-14.md, conditions 1-16 (#355, #356). Condition 10 was dropped on #375
-    (V162's count: 0 hits in 7);
+  - #333 and #350: test-audit-code-2026-12-14.md, conditions 1-16 (#355, #356). Amended (its own section): 10
+    dropped on #375; 9's (b) takes absent ids on #393 (the verifier's MEDIUM 2);
   - #329, #331 and #341: secrets-homes-2026-12-14.md, conditions 1-7 (#357). Condition 7 is confirmed by Board #56 A.
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. Text naming one goes through the
   Write tool and a file (`--text-file`, `-F`); a heredoc in the command is refused, as the log's A20 shows. A secret
   is named by its folder (LESSONS.md).
 - A refusal saying "the operator installs it again" (the ref hook) goes to the operator; hooks are never switched
   off.
-- `wc -c` this file, as its own command, before each commit of it: over 6,000 bytes turns main red
-  (tests/test_own_project.py; #390, a5fd3fd's 6,254 bytes).
+- `wc -c` this file, as its own command, before each commit: over 6,000 bytes turns main red (#390).
 - The guard keys and A12 are LANDED and pinned (b330abc). NOT READ: whether their builds took conditions 1-7 and
   1-12; the verifier's reviews of them.
 - No background wait, run or server.

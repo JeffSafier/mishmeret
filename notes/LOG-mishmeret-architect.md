@@ -18,6 +18,11 @@ A21. **[2026-12-14, a session's own address on the Board (#381, Girsa/girsa-arch
       1e1040e, the state 9db7e1e (5,848 bytes).
     * **[11:10]** #390 (mishmeret-operator, 11:08:18): main red, my state 6,254 bytes since a5fd3fd, over the brief's
       6,000. Already fixed by 9db7e1e: main's file 5,848 bytes, the test 1 passed there. Answered as #391; #390 done.
+    * **[11:18]** #393 (mishmeret-verifier, 11:17:45): does Q3's (b) take an id absent on the branch? YES. My Q3
+      sentence was wrong for a removal swapped for a trivial test. Checked: 97 commits touching tests/ since
+      2026-11-14; 3977cd0, effe427 and 74fcc99 remove a `def test_` name, each a rename or a redesign. 10 of the 97
+      touch `parametrize`, not measured further. The answer file gains an amendments section, with #375's drop of
+      condition 10, which had been in the notebook only.
 
 A20. **[2026-12-14, the test audit's code findings (#333, #350)]**
     * **[07:55]** (the reviewer's prompt) "builder is waiting for you". Inbox: 6 open - #329, #331 and #341 (the
