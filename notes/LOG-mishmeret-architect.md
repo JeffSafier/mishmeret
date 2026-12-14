@@ -29,7 +29,11 @@ A20. **[2026-12-14, the test audit's code findings (#333, #350)]**
       - pi's auth file is listed by no config; mishmeret-operator opened it once in python.
       - The first project's secret file name is in five tracked files of other roles (git grep, the name from a
         file). My guard-keys answer's two mentions were replaced by "a file in that project's config folder".
-    * WRITTEN: notes/design/secrets-homes-2026-12-14.md (conditions 1-7), with a section-2 entry.
+    * WRITTEN: notes/design/secrets-homes-2026-12-14.md (conditions 1-7), with a section-2 entry. LANDED e736403.
+    * THE SLIP: my first send of the answer put its text in a heredoc in the command, and the text named a listed path.
+      The guard refused it [sensitive], and nothing ran. The state's KEPT line says such text goes through a file. The
+      message was then written with the Write tool and sent by `--text-file`.
+    * **[08:12]** (`date`) SENT #357 to mishmeret-operator. #329, #331 and #341 marked done; the inbox is 0 open.
 
 A19. **[2026-12-13, the fresh-clone lockout (#302)]**
     * **[18:05]** (the earlier session's state) A session started by hand as a bare `pi`: no `--role`, no pi_guard.ts,
