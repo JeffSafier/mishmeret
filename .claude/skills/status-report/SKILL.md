@@ -26,23 +26,36 @@ nothing and proposes nothing new.
    for role, r in last.items(): print(role, r["ts"][:16], r.get("state"), "waits for", r.get("waiting_for"), "|", r.get("now", ""))
    '
    ```
-4. EACH PROJECT THAT PINS MISHMERET - each tree under `~/work` whose config (`.mishmeret/config.json`, else its old
-   home `.claude/mishmeret.json`, the order config.py reads them) names a `mishmeret_commit`, Mishmeret's own trees
-   left out; `guard.foreign` is not the list (it misses a project that names none, and holds repositories that pin
-   nothing). Read only: the commit each tree names, main trees and worktrees alike, against Mishmeret's main, and the
-   open items on each project's Board (its config's `board_dir`, once) that ask about Mishmeret - the reviewer answers
-   those there, not here:
+4. EACH PROJECT THAT PINS MISHMERET - found by its trees under `~/work` whose config (`.mishmeret/config.json`, else
+   its old home `.claude/mishmeret.json`, the order config.py reads them) names a `mishmeret_commit`, Mishmeret's own
+   trees left out, a project with no tree under `~/work` not found; `guard.foreign` is not the list (it misses a project that names none, and holds repositories that
+   pin nothing). Read only: the commit each tree names - every tree in each project's `git worktree list`, wherever
+   it sits (a release copy outside ~/work included) - against Mishmeret's main, and the open items on each project's
+   Board (its config's `board_dir`, once) that ask about Mishmeret - the reviewer answers those there, not here:
    ```
    python3 -c '
-   import glob, json, os
-   boards = {}
-   for tree in sorted(glob.glob(os.path.expanduser("~/work/*/"))):
+   import glob, json, os, subprocess
+   def pin(tree):  # (the config, the commit it names) - None for a tree that pins nothing, or Mishmeret's own
        paths = [os.path.join(tree, ".mishmeret", "config.json"), os.path.join(tree, ".claude", "mishmeret.json")]
        path = next((p for p in paths if os.path.isfile(p)), None)
        cfg = json.load(open(path, encoding="utf-8")) if path else {}
-       if "mishmeret_commit" not in cfg or os.path.isdir(os.path.join(tree, "mishmeret")): continue  # not pinning, or Mishmeret
-       print(tree, "pins", cfg["mishmeret_commit"][:7])
-       if cfg.get("board_dir"): boards.setdefault(os.path.expanduser(cfg["board_dir"]), tree)
+       if "mishmeret_commit" not in cfg or os.path.isdir(os.path.join(tree, "mishmeret")): return None
+       return cfg
+   projects = {}  # its git dir: one tree of it
+   for tree in sorted(glob.glob(os.path.expanduser("~/work/*/"))):
+       if pin(tree):
+           git_dir = subprocess.run(["git", "-C", tree, "rev-parse", "--path-format=absolute", "--git-common-dir"],
+                                    capture_output=True, text=True, check=True).stdout.strip()
+           projects.setdefault(git_dir, tree)
+   boards = {}
+   for tree in projects.values():
+       listing = subprocess.run(["git", "-C", tree, "worktree", "list", "--porcelain"],
+                                capture_output=True, text=True, check=True).stdout
+       for wt in sorted(l[len("worktree "):] for l in listing.splitlines() if l.startswith("worktree ")):
+           cfg = pin(wt)
+           if not cfg: continue
+           print(wt, "pins", cfg["mishmeret_commit"][:7])
+           if cfg.get("board_dir"): boards.setdefault(os.path.expanduser(cfg["board_dir"]), wt)
    for board, tree in boards.items():
        rows, closed = {}, set()
        for line in open(os.path.join(board, "board.jsonl"), encoding="utf-8"):
