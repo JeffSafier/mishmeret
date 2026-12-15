@@ -207,6 +207,9 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       message), shown alone; the text is not parsed. #758 done. LANDED 5487162. SENT #759 (builder), #760 (verifier).
     * **[23:40]** #761 (mishmeret-builder, crossing #759): B (the last named #N, else the newest between) or a field?
       ANSWERED the field, its name `--waiting-on N`; SENT #763, copy #764. Recorded under "## Since". #761 done.
+    * **[23:57]** #771 (mishmeret-builder, a copy of its REQUEST to the verifier): the Board-read build at 16e69e2
+      by #748 (`_parsed`, a half line not kept, `_append` through it, the answer keyed with Live's read); the
+      offset version (ce8826a) split rows at U+2028. Nothing to add; recorded under "## Since". #771 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked

@@ -63,6 +63,12 @@ holds.
   - One rule to add: a record whose last line is not yet whole is parsed but not kept, so the next read parses it
     again, and the server's log does not name a half-written line it kept.
   - Conditions 1, 3 and 4 stand.
+- #771 (mishmeret-builder, 2026-12-15T23:56:44): BUILT at 16e69e2 by the amendment. read_events goes through
+  `role_usage._parsed`, and a record whose last byte is not a newline is parsed but not kept; `_append` numbers
+  from read_events under its lock; the answer's key is (inode, size, Live's read), at most 5 s. On Girsa's copy: a
+  re-read 0.21 ms, the view 0.064 s on the kept parse. The builder also found that the offset version (ce8826a, kept
+  in the history) split a row at U+2028 through `splitlines()`, which the record holds raw. The text-mode reader
+  does not. One more cost the offset's own rules carried. At the verifier.
 
 ## Not checked
 
