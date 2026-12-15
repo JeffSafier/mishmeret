@@ -35,6 +35,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import config  # noqa: E402
+import plat  # noqa: E402
 import role_usage  # noqa: E402
 
 HEAD_LINES = 200        # the agent-setting record is among a transcript's first lines
@@ -126,6 +127,9 @@ def presence_dir():
 
 def _pi_alive(pid, started):
     """True when `pid` is a pi process that was running by `started` (ms since the epoch)."""
+    if plat.IS_WIN:
+        proc = plat.win_process(pid)
+        return bool(proc) and proc[1].lower() == "pi" and proc[0] <= float(started) / 1000 + 1
     try:
         r = subprocess.run(["ps", "-o", "lstart=", "-o", "comm=", "-p", str(int(pid))], capture_output=True, text=True,
                            timeout=5, env=dict(os.environ, LC_ALL="C"))

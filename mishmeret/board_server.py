@@ -23,6 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import board  # noqa: E402
 import config  # noqa: E402
 import expiring  # noqa: E402
+import plat  # noqa: E402
 import finish_hook  # noqa: E402  (the finishes' history: its writer, and its reader here)
 import role_usage  # noqa: E402
 
@@ -1030,7 +1031,7 @@ class Handler(BaseHTTPRequestHandler):
             if role not in config.role_names(tmux=True) or LIVE.get().get(role):
                 return self._send(409, f"{role} is not a role with a pane that is not running", "text/plain; charset=utf-8")
             try:
-                run = subprocess.run(["bash", os.path.join(os.path.dirname(os.path.abspath(__file__)), "agents.sh"), role],
+                run = subprocess.run([plat.bash(), os.path.join(os.path.dirname(os.path.abspath(__file__)), "agents.sh"), role],
                                      stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60)
             except subprocess.TimeoutExpired:
                 return self._send(504, f"agents.sh {role} did not return in 60 s", "text/plain; charset=utf-8")
@@ -1071,7 +1072,12 @@ def main(argv=None):
     server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)      # bound before detaching: a busy port fails here
     board.prune_sessions()
     if os.path.isfile(log) and os.path.getsize(log) > LOG_LIMIT:         # one old log kept (PLAN-KNOWN-GAPS, item 12)
-        os.replace(log, log + ".1")
+        plat.replace(log, log + ".1")
+    if args.detach and plat.IS_WIN:          # no fork there: the same server started again in a session of its own
+        server.server_close()
+        plat.spawn_detached([sys.executable, os.path.abspath(__file__), "--port", str(args.port)], log)
+        print(f"the Board on http://127.0.0.1:{args.port}/ (log {log})")
+        return
     if args.detach:                          # as scratch/serve_detached.py starts the review servers
         if os.fork() > 0:
             print(f"the Board on http://127.0.0.1:{args.port}/ (log {log})")

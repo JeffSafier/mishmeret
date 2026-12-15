@@ -28,6 +28,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)   # config.py and role_usage.py are beside it
 import config  # noqa: E402
+import plat  # noqa: E402
 import role_usage  # noqa: E402
 
 
@@ -95,9 +96,8 @@ def main():
             return
     except config.ConfigError:
         return
-    subprocess.Popen(["bash", os.path.join(HERE, "agents.sh"), "--next", role, pane] + ["exit"] * (said == "exit"),
-                     start_new_session=True,    # its own session: it outlives the session it exits
-                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    plat.spawn_detached([plat.bash(), os.path.join(HERE, "agents.sh"), "--next", role, pane] + ["exit"] * (said == "exit"))
+    # its own session: it outlives the session it exits
 
 
 if __name__ == "__main__":

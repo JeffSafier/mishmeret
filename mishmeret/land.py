@@ -39,7 +39,6 @@ import argparse
 import ast
 import collections
 import contextlib
-import fcntl
 import io
 import json
 import os
@@ -55,6 +54,7 @@ import time
 
 import check
 import config
+import plat
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # THE PROJECT'S OWN (its .claude/mishmeret.json, `land`): the operator, the role whose code landing names its plan, the
@@ -428,7 +428,7 @@ def main_lock(where, step):
         start = time.time()
         while True:
             try:
-                fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                plat.lock(fh, blocking=False)
                 break
             except BlockingIOError:
                 if time.time() - start < LOCK_SAID_AFTER:
@@ -437,7 +437,7 @@ def main_lock(where, step):
                 fh.seek(0)
                 print(f"  waiting for the main tree's lock ({LOCK}), held by {fh.read().strip() or 'a process'}",
                       flush=True)
-                fcntl.flock(fh, fcntl.LOCK_EX)
+                plat.lock(fh)
                 break
         fh.seek(0)
         fh.truncate()

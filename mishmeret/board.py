@@ -51,7 +51,6 @@ stays private and no role's tree carries it): an item, its answer, a withdrawal,
     python3 board.py done N [N ...] --role ROLE    # messages acted on, marked by their receiver
 Needs only Python's standard library."""
 import argparse
-import fcntl
 import json
 import os
 import re
@@ -61,6 +60,7 @@ from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import config  # noqa: E402  (the project's config: mishmeret/config.py)
+import plat  # noqa: E402  (the operating system's differences)
 
 # every role the config names, so each holds main under its own name (girsa-demo-operator, 2026-10-18: holding as
 # girsa-operator, one operator's release freed the other's hold). The page draws a corner for each role the config
@@ -139,7 +139,7 @@ def _append(make, folder=None):
     os.makedirs(folder, exist_ok=True)
     path = os.path.join(folder, "board.jsonl")
     with open(path, "a", encoding="utf-8", newline="\n") as fh:
-        fcntl.flock(fh, fcntl.LOCK_EX)
+        plat.lock(fh)
         event = make(read_events(folder))     # the kept parse, exact under the lock (condition 1)
         cut = _last_byte(path) not in (b"", b"\n")       # a cut-off last line: the new event on a line of its own
         fh.write(("\n" if cut else "") + json.dumps(event, ensure_ascii=False) + "\n")
@@ -365,12 +365,7 @@ def held(events=None):
 # too. A gone session's hold is taken over or freed, said; a hold with no session is judged by role, as before.
 def _started(pid):
     """When process `pid` started, as `ps` says it, or None (no such process, or no `ps`)."""
-    import subprocess
-    try:
-        out = subprocess.run(["ps", "-o", "lstart=", "-p", str(pid)], capture_output=True, text=True, timeout=10)
-    except (OSError, subprocess.SubprocessError):
-        return None
-    return (out.stdout.strip() or None) if out.returncode == 0 else None
+    return plat.started(pid)
 
 
 def _session():
@@ -776,7 +771,7 @@ def waits(refresh=False, now=None):
         tmp = f"{_waits_path()}.{os.getpid()}.tmp"
         with open(tmp, "w", encoding="utf-8") as fh:
             json.dump(kept, fh)
-        os.replace(tmp, _waits_path())
+        plat.replace(tmp, _waits_path())
     return kept.get("waits", {})
 
 
@@ -1182,7 +1177,7 @@ def record_usage(rate_limits, session=None):
     tmp = os.path.join(board_dir(), f".usage.{os.getpid()}.json")
     with open(tmp, "w", encoding="utf-8", newline="\n") as f:
         json.dump(rec, f)
-    os.replace(tmp, os.path.join(board_dir(), "usage.json"))
+    plat.replace(tmp, os.path.join(board_dir(), "usage.json"))
     return rec
 
 
@@ -1219,7 +1214,7 @@ def budget_notice(session_id):
     told_path = os.path.join(board_dir(), "budget_told.json")
     os.makedirs(board_dir(), exist_ok=True)
     with open(told_path + ".lock", "w") as lock:     # one writer at a time, as record_session (the audit's item 12)
-        fcntl.flock(lock, fcntl.LOCK_EX)
+        plat.lock(lock)
         try:
             with open(told_path, encoding="utf-8") as f:
                 told = json.load(f)
@@ -1232,7 +1227,7 @@ def budget_notice(session_id):
         tmp = f"{told_path}.{os.getpid()}.tmp"       # whole or not at all, as usage.json (girsa-verifier's note)
         with open(tmp, "w", encoding="utf-8", newline="\n") as f:
             json.dump(told, f)
-        os.replace(tmp, told_path)
+        plat.replace(tmp, told_path)
     said = "; ".join(f"the {label} window is at {w['used_percentage']:.0f}%, resetting "
                      f"{datetime.fromtimestamp(w['resets_at']).strftime('%a %H:%M')}" for k, label, w in due)
     return (f"THE PLAN'S BUDGET: {said}. Say so to the reviewer in your next reply. Commit what is finished, keep your "
@@ -1264,7 +1259,7 @@ def record_session(session_id, **fields):
     # ONE WRITER AT A TIME (girsa-verifier's note): the status line and the hook both read, merge and write; unlocked,
     # one could write back a prompt the other had just cleared
     with open(path + ".lock", "w") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
+        plat.lock(lock)
         rec = session_record(session_id)
         for k, v in fields.items():
             if v is None:
@@ -1274,7 +1269,7 @@ def record_session(session_id, **fields):
         tmp = f"{path}.{os.getpid()}.tmp"
         with open(tmp, "w", encoding="utf-8", newline="\n") as f:
             json.dump(rec, f)
-        os.replace(tmp, path)
+        plat.replace(tmp, path)
     return rec
 
 

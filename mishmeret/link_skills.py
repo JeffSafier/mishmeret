@@ -19,6 +19,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import config  # noqa: E402
+import plat  # noqa: E402
 
 SKILLS = os.path.join(HERE, "skills")
 # EACH SHIPPED SKILL AND THE CONFIG PARTS ITS PROCEDURE RUNS (config.PARTS): linked only where the project has them all,
@@ -41,20 +42,22 @@ def link(top, cfg):
     os.makedirs(into, exist_ok=True)
     for name in sorted(os.listdir(into)):
         t = os.path.join(into, name)
-        if name.startswith("mishmeret-") and os.path.islink(t) and name not in want:
-            os.unlink(t)
+        if name.startswith("mishmeret-") and plat.is_link(t) and name not in want:
+            plat.remove_link(t)
             print(f"skills: {name} is no longer shipped - its link removed" if name not in NEEDS else
                   f"skills: {name} needs parts this config lacks ({', '.join(NEEDS[name])}) - its link removed")
     for name in want:
         t, src = os.path.join(into, name), os.path.join(SKILLS, name)
-        if os.path.lexists(t) and not os.path.islink(t):
+        if os.path.lexists(t) and not plat.is_link(t):
             print(f"skills: {t} is the project's own - left as it is, the shipped {name} not linked")
-        elif not (os.path.islink(t) and os.readlink(t) == src):     # one already right is not written
+        elif not (plat.is_link(t) and plat.link_target(t) == src):     # one already right is not written
             # several starts link one folder at once: moved over, never removed first; a name the loop above does not
             # take (mishmeret-verifier's NOTE 1: `mishmeret-*.tmp` was another run's to remove, mid-move)
             tmp = os.path.join(into, f".{name}.{os.getpid()}.tmp")
-            os.symlink(src, tmp)
-            os.replace(tmp, t)
+            plat.make_link(src, tmp)
+            if plat.IS_WIN and os.path.lexists(t):
+                plat.remove_link(t)      # a folder cannot be moved over another there
+            plat.replace(tmp, t)
 
 
 def main(argv):

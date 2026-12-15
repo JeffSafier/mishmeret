@@ -19,7 +19,7 @@ def checkout(tmp_path):
     t = tmp_path / "mishmeret-checkout"
     if not t.exists():
         (t / "mishmeret").mkdir(parents=True)
-        for name in ("setup_project.py", "project_shim.py", "config.py", "link_skills.py", "check.py", "pi_start.py",
+        for name in ("setup_project.py", "project_shim.py", "config.py", "link_skills.py", "plat.py", "check.py", "pi_start.py",
                      "agents.sh", "agents-morning.sh"):
             shutil.copy(os.path.join(PKG, name), t / "mishmeret" / name)
         subprocess.run(["git", "init", "-q", str(t)], check=True)

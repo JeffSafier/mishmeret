@@ -107,6 +107,25 @@ os.environ.pop("CLAUDE_CODE_AGENT", None)
 os.environ.pop("CLAUDE_CODE_SESSION_ID", None)
 os.environ.pop("CLAUDE_PID", None)
 
+if os.name == "nt":
+    # Windows runs no extensionless script, and `which` skips one: each stub a test chmods (a `#!` file) is made LF, bash
+    # reading no CR, and given a .cmd shim beside it, so a Python caller (role_sessions.py's `claude agents`) finds it too
+    import shutil
+    _chmod = os.chmod
+
+    def _chmod_with_shim(path, mode, *a, **k):
+        _chmod(path, mode, *a, **k)
+        p = os.fspath(path)
+        if os.path.isfile(p) and not os.path.splitext(p)[1]:
+            with open(p, "rb") as fh:
+                data = fh.read()
+            if data.startswith(b"#!"):
+                with open(p, "wb") as fh:
+                    fh.write(data.replace(b"\r\n", b"\n"))
+                with open(p + ".cmd", "w", newline="") as fh:
+                    fh.write('@"%s" "%%~dp0%s" %%*\r\n' % (shutil.which("bash"), os.path.basename(p)))
+    os.chmod = _chmod_with_shim
+
 STUBS = os.path.join(REPO, "stub-bin")
 os.makedirs(STUBS)
 for name in ("tmux", "wezterm", "claude", "osascript", "launchctl"):

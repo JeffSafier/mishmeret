@@ -22,6 +22,7 @@ import subprocess
 import sys
 import traceback
 
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONFIG = os.path.join(ROOT, ".claude", "mishmeret.json")
 KINDS = {"refuses": 2, "reports": 1, "command": 1}
@@ -213,6 +214,9 @@ def stand_in(name, old, module, kind):
         _fail(old, kind, "Mishmeret could not be found: " + traceback.format_exc().strip())
     path = os.path.join(pkg, module + ".py")
     sys.argv[0] = path
+    if sys.platform == "win32":     # hooks speak UTF-8 (JSON in, refusals out), not the console's code page
+        for stream in (sys.stdin, sys.stdout, sys.stderr):
+            stream.reconfigure(encoding="utf-8")
     try:
         runpy.run_path(path, run_name="__main__")
     except SystemExit:
@@ -236,7 +240,15 @@ def main(argv):
         _fail(old, "command", str(e) + VISITOR_HINT)
     except Exception:
         _fail(old, "command", "Mishmeret could not be found: " + traceback.format_exc().strip())
-    os.execv("/bin/bash", ["/bin/bash", os.path.join(pkg, script)] + argv[3:])
+    sys.path.append(os.path.join(ROOT, "mishmeret"))
+    import plat         # type: ignore # the package's own plat.py: _prepare() put its folder first on sys.path
+    try:
+        bash = plat.bash()
+    except FileNotFoundError as e:
+        _fail(old, "command", str(e))
+    if plat.IS_WIN:         # no exec there: run it, and end with its status
+        sys.exit(subprocess.run([bash, os.path.join(pkg, script)] + argv[3:]).returncode)
+    os.execv(bash, [bash, os.path.join(pkg, script)] + argv[3:])
 
 
 if __name__ == "__main__":
