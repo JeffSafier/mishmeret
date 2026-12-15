@@ -75,7 +75,8 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       mishmeret-operator (v10's finding, condition 2 for its round).
     * **[17:51]** #629 (mishmeret-verifier): READY TO LAND on c6c9d90 (`.claude/` whole) and b30393f (v10 RED); 18
       visitor rows: RED 8, GREEN 3 (v10; v12, v13 the demo's), NOT FOUND 7. AMENDED condition 2: a row whose test
-      needs a clone runs on one or is listed apart, never GREEN. #629 done.
+      needs a clone runs on one or is listed apart, never GREEN. #629 done. LANDED 0b9d13f. SENT #630 to
+      mishmeret-builder.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
