@@ -428,6 +428,9 @@ At start read section 1 alone; the rest by section, on demand.
   MESSAGE). The next is due 2027-01-15; each compares with the last report.
 - audit-2026-12-15.md: "a 1-4 go in that order" (15:39, the operator's pane, #593); 5-7 not taken. Finding 2 the
   operator's (c51f9bc, at the verifier); 1, 3, 4 the builder's, in that order, after the Norm fix (#77 A).
+- Board #80 and #81 (mutation-drill-2026-12-15.md, conditions 1 and 8): both A, as recommended (20:44, relayed
+  #673). The drill lives in `.claude/skills/mutation-drill/`, the builder committing there under "Board #80 A";
+  the verifier runs it monthly on the operator's REQUEST on the 15th, beside this role's audit.
 
 Taken by the role that asked, not decided by the reviewer, kept here beside the advice:
 - #27 (review-skill-2026-12-03.md): mishmeret-builder took conditions 1-4 and 6; 5 was not needed. Plan efe3b4d went

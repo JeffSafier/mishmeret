@@ -126,6 +126,14 @@ the verifier's and the builder's briefs name it, so the briefs become its reader
     a test loop. A run past its limit is listed apart as TIMEOUT, never GREEN, so one hang cannot hold a worker
     for the night; (c) the "seen only by the whole suite" rows widen their selections in the manifest before the
     next run, and the result names them.
+- #670 and #673 (mishmeret-operator, 2026-12-15T20:45): condition 2's copy LANDED (4529a28: mutate.run() copies
+  the whole tree, less .git, .pins/, .venv/ and a scratch inside it). The reviewer's answers:
+  - Board #80 A (20:44:23): condition 1 as recommended - the drill lives in `.claude/skills/mutation-drill/`, and
+    mishmeret-builder commits there with `--because "Board #80 A"`.
+  - Board #81 A (20:44:36): condition 8 as recommended - mishmeret-verifier runs it each month, on the operator's
+    REQUEST on the 15th (with this role's audit), after the operator's word on the CPU. A newly GREEN row goes to
+    the builder, and once fixed, to ESCAPES.md.
+  - The briefs' lines are on main: the builder's, the verifier's and the operator's.
 
 ## Not checked
 

@@ -40,7 +40,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - mishmeret-builder: the fresh-clone lockout plan revised against conditions 1-11, and the reviewer's word on
   condition 10. The verifier's review of the plan is unread.
 - ESCAPES.md begun (776e773). Audit 12-15 (#593): 1, 3, 4 the builder's after the Norm fix; 8 (#637) unset. Monthly audits from 2027-01-15 (#79 A; the briefs' lines, 422d3a6).
-- The mutation drill (#608): mutation-drill-2026-12-15.md, 1-8; the first run's not-found rows come to me (6).
+- The mutation drill (#608): mutation-drill-2026-12-15.md; #80 A, #81 A (the verifier, monthly). Its round at
+  the verifier; the first run's re-pointed and retired rows come to me (condition 6).
 - check.py's EPERM (audit's 8, #637): /tmp/arch-probe kept until the fix is checked.
 - mishmeret-builder: the secrets piece (conditions 1-6; its turn not set).
 
