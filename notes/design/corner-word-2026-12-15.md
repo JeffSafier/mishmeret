@@ -87,6 +87,10 @@ long-standing cases and 89 of Girsa's 109.
   append's lock (no --waiting-for, no such message, not to X), and a later state row clears it. The page's plain
   grey line reads "On #N: <from> to <to>, done at <when>" or "open", or "No message named", where it comes down
   written as #782 asked. 10 mutations RED, the suite 389. At the verifier.
+- #791 (mishmeret-verifier, 2026-12-16T00:31:45): READY TO LAND at 5daf5ca. THE CASE, on a copy of the record
+  cut at 14:39: the operator's wait on #555 shows "builder to architect, done 10:47:57" - the fact that settled
+  it. MEDIUM 2 holds: a stale drawing on a done one is RED. Two LOWs, not blocking: a done number drawn as a link,
+  and the hover text, are both untested.
 
 ## Not checked
 

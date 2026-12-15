@@ -226,6 +226,8 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       "## Since". #787 done.
     * **[00:21]** #789 (mishmeret-builder, a copy): the corner-word build at 5daf5ca, as answered; recorded. Once it
       lands and is pinned, this role's waits name their message (`--waiting-on N`). #789 done.
+    * **[00:32]** #791 (mishmeret-verifier, a copy): the corner-word build READY TO LAND; the 14:38 incident on the
+      cut record reads "#555 builder to architect, done 10:47:57". Recorded. #791 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
