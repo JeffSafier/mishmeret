@@ -61,6 +61,19 @@ NOTE 1 (for the look's owner). In the counted class at +30 minutes, X's message 
 Mishmeret's 13 and 50 of Girsa's 78 (beside.out). A corner standing after the role marked X's message done is the
 corner it forgot to reset. It gets no stale drawing.
 
+## The architect's amendment (#756), measured for the revision (#757)
+
+#756 takes MEDIUM 1: beside the corner, each #N its text names, with its state. "Board #N" or "item #N" is an item,
+a bare "#N" a message, else an item. Run on the records (`<scratch>/cw/names.py`):
+- The 14:38 corner names six numbers. #555 reads "a message, done 10:47", the wait. Beside it: #565, #566 and #567;
+  `#75 A` read as message #75, where the text means item #75's answer A; `Girsa #6863` found nowhere here.
+- Mishmeret: 301 corners, 69 name no #N. Of the #N named: 403 messages, 26 items, 20 item answers (`#N A`, `#N B`)
+  read as messages, 3 nothing found, 3 another Board's.
+- Girsa: 2,954 corners, 1,087 name no #N. Of the rest: 3,576 messages, 321 items, 167 item answers read as messages.
+
+The revision needs the item-answer form and another Board's form, and a line readable with six numbers. Read once
+when it comes.
+
 ## Scratch
 
-`<scratch>/cw/`: waits.py, beside.py, waits.out, beside.out (counts only).
+`<scratch>/cw/`: names.py, names.out; waits.py, beside.py, waits.out, beside.out (counts only).

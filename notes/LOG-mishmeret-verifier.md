@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V228.** 2026-12-15 23:35 (the hooks' "Now:") - #756: the architect takes the corner-word MEDIUM 1 (each #N the
+  corner names, with its state). Measured on the records and sent (#757, #758): the 14:38 corner names six numbers;
+  item answers (`#N A`) read as messages 20 times here and 167 in Girsa; `Girsa #N` found nowhere here.
+
 - **V227.** 2026-12-15 23:33 (`date`) - #744: the corner-word head 5cfe3a6 (the look taken in) came before #750 went
   out; READY ONCE REVISED again at it, MEDIUM 1 standing; NOTE 1, a done message from X gets no stale drawing. #749:
   the architect takes the Board-read NOTE 1 (`_parsed`'s rule); the builder's revision read once. #735: 26 rows RED.
