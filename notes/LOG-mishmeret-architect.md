@@ -210,6 +210,8 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
     * **[23:57]** #771 (mishmeret-builder, a copy of its REQUEST to the verifier): the Board-read build at 16e69e2
       by #748 (`_parsed`, a half line not kept, `_append` through it, the answer keyed with Live's read); the
       offset version (ce8826a) split rows at U+2028. Nothing to add; recorded under "## Since". #771 done.
+    * **[00:00, 2026-12-16]** #774 (mishmeret-builder, a copy): the corner-word plan revised at 8fb165b as
+      answered (--waiting-on N, checked to or from X; no fall-back). Nothing to add. #774 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked

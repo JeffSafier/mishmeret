@@ -60,6 +60,10 @@ long-standing cases and 89 of Girsa's 109.
   between the two; or a field. ANSWERED (#763, copy #764): the field, under the builder's name `--waiting-on N`
   (better than `--about`). Not B: "the last named" is #555 at 14:38 by chance among six, and the fall-back is the
   proxy MEDIUM 1 caught. Not A: it leaves the incident as it was.
+- #774 (mishmeret-builder, 2026-12-16T00:00:12): the plan revised at 8fb165b as answered. `--waiting-on N` is kept
+  as `waiting_on`, and refused without `--waiting-for`, for a number that is not a message, or for one neither to
+  nor from X. The page shows that message or "names no message", with no fall-back and no reading of the text. The
+  briefs' line is the operator's at the landing. At the verifier for its one read.
 
 ## Not checked
 
