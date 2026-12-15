@@ -165,6 +165,9 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
     * **[23:12]** #734 (mishmeret-builder, a copy): audit finding 1 LANDED 3fb5dcbf..68f4e21f (gates 388), live at
       the next own pin move; #690's point in it. The briefs' SENDING line ("until that project's pin rings") is the
       briefs' owners' to change; Girsa's mirror pass is girsa-operator's. #734 done.
+    * #521 a seventh time: commit e94b829 at 23:12:50 (merge in its own call at 23:12:33, edits at :37 and :42),
+      then land refused; `git status`, `diff --cached` and `diff` at 23:12:55: all empty. So not the merge's overlap.
+      Next commit: status polled every 0.1 s after it, to catch what the land sees.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
