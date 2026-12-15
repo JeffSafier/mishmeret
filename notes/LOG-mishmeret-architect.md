@@ -42,6 +42,9 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       today's (under half an hour).
     * LANDED 4b67635. SENT #585 to mishmeret-verifier (condition 1, ESCAPES.md's first rows) and #586 to
       mishmeret-operator (the audit's findings, C kept as a drill, condition 2's turn).
+    * #577 (mishmeret-operator, 15:03): C scheduled with the builder (#576); E done - 1,113 commits of origin main,
+      0 addresses, roster names or home folders; the first project's secret file's name in 11 pushed commits (Board
+      #76). #582: #76 A (left as it is) and #77 A (after the wrapper hole, the Norm fix with #510, then C). Both done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked

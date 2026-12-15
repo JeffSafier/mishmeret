@@ -6,7 +6,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 - ON CALL 2026-12-15 from 14:38 under pi, woken by #565 (A26); before, ran 10:11-14:12 (A25). Own pin c952da3.
 - THE REVIEWER'S AUDIT (15:00, "A go. B leftovers go"; A26): A, audit-2026-12-15.md (should fix 1-4); B,
-  test-audit-leftovers-2026-12-15.md (1-6); Board #79 (the cadence). C and E with the operator (#575); D waits.
+  test-audit-leftovers-2026-12-15.md (1-6); Board #79 (the cadence). C after the Norm fix (#577, #582); E done.
 - ANSWERED and sent: #555/#557/#563, wrapper-hole-reading-rule-2026-12-15.md 1-14 (#558, #560, #564);
   #498 (wrapper hole 1-4, taken at 81bf414), #428/#437 (tmux servers 1-14, taken
   at d4c6d87), job slots 1-7 (#520, taken #524), #381 (session addresses 1-8), #302 (fresh-clone lockout 1-11),
