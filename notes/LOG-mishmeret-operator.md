@@ -413,7 +413,19 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   37f8f13): agents.sh starts a worktree role in the main clone. Answered by the clipboard: by design (DIR = MM_ROOT;
   our builder and architect too); a worktree role names its tree in each command; no pin starts one in its worktree
   (not recommended: --resume, pi presence); the watch finds a pane by @role, so a hand-started pane is not rung and a
-  second session may start (pi presence file; not tried on Norm). 943c99a pushed already (559a21a). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  second session may start (pi presence file; not tried on Norm). 943c99a pushed already (559a21a).
+- #698 V READY TO LAND to the builder on the drill's round (6bcfbde); LOW 2 mine: notes/mutation-drill/runs/ not in
+  the verifier's lane. Branch operator-drill-lane ebbfe79: lanes.txt's row + test (11 passed; row out: 1 failed).
+  To the verifier #701. The drill's full run waits my CPU word once it lands.
+- #700 the architect: the smaller change is the folder - SKILL.md names notes/reviews/mutation-drill/ (the
+  verifier's already), no lane widens; mine to decide. Taken: #701 withdrawn (#702), the architect told (#703),
+  branch operator-drill-lane deleted. SKILL.md:21's line once the drill is on main (only SKILL.md names runs/).
+- #704 V READY TO LAND on ebbfe79, crossed with #702: not landed, the decision kept. Its copy to the builder: the
+  drill round's own result is refused by lane_check (an added line with an address or home folder) - LOW 3, theirs.
+- #709 V: crossed, ebbfe79 held as not to land; LOW 3 blocks the monthly result in either folder until fixed.
+- The drill LANDED (builder) d1ab62c; pinned d1ab62cf...; mishmeret/ unchanged since 943c99a; Girsa #6983. CPU
+  20.23% idle (30 s): the drill's run not yet. #711 V READY TO LAND on check.py's EPERM (f145966).
+- #713 V READY TO LAND on cross-send (7757065); NOTE 2 mine: the four briefs' SENDING line, once it lands. #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.

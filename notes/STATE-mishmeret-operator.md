@@ -13,7 +13,6 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   notes-only heads are not. Girsa told of each (latest #6935).
 - origin main 559a21a (pushed on the reviewer's "push" in my pane, 12-15 21:31; 114 commits; scan PASS 41 paths;
   read back). Every pin up to 43c2b5c (943c99a, the Norm fix) is pushed. Before writing that a push makes something public, grep origin for it.
-- THE TMUX SERVER is shared; session mishmeret removes Girsa's MISHMERET_* (4e7f251).
 - Girsa pins 00c958e (landed 02d539ce8, #512; it has 4e7f251). For its next move: #6649, #6655 (land.verdict false
   in that bump; the ref hook only after its land.py passes the token). Earlier notices #6094, #6101, #6164, #6291.
 - Norm (~/work/sefaria-citation-normalizer) pins b330abc; Board 8452. The --sh fix LANDED 943c99a (pinned); its six
@@ -38,7 +37,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup; V131 LOW 1's code half.
 - Branches: not merged builder-audit-fixes (in flight), builder-no-tmux (HELD); the builder's merged ones not
   deleted (theirs). Mine: operator-verdict-words (held); THE SUITE's LANDED b8879f8, removed.
-- The normalizer not yet told R7's default would start notes/reviews/ there (V160 NOTE 2).
+- Norm not told R7's default would start notes/reviews/ there (V160 NOTE 2).
 - A prune keeps every pin a config names (each clone's and worktree's, #282).
 
 ## Next
@@ -54,8 +53,9 @@ Rewritten in place when it changes and at the end of a session; the log is `note
    board.jsonl (the page drops a message at done). The builder's build, girsa-ui-steward's look; turn not set.
    THE BOARD'S RECORD in a private repository: ~/work/mishmeret-board (git, no remote), committed hourly by
    launchd com.mishmeret.board-record (commit_record.py; errors to commit_record.log). Girsa's done (#519); Norm via clipboard.
-4. At each landing: the new head's pin at once; girsa-operator told what it brings. The drill's round (bb3b738)
-   to the verifier, then check.py's 126 (#82 A); the drill's run waits my CPU word. Open: --sh pin-missing test.
+4. At each landing: the new head's pin at once; girsa-operator told what it brings. The drill READY TO LAND (#698);
+   LANDED d1ab62c (pinned); mine: SKILL.md:21 -> notes/reviews/mutation-drill/ (#700); run waits my CPU word.
+   When cross-send (7757065, #713) lands: four briefs' SENDING "until that project's pin rings" -> its watch. Open: --sh pin-missing test.
    The 15th: REQUESTs to the architect (audit) and the verifier (drill, #81 A).
    OWN PYTHON LANDED 8370090 (pinned; #600-#602, Girsa #6896): the config's python is the main clone's .venv
    (3.15.2; pytest 9.2.0, playwright 1.65.2); commits by plain python3 .claude/land.py. Old branches rebase first.
