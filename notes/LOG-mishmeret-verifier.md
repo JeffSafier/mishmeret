@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V210.** 2026-12-15 20:32 (the hooks' "Now:") - #661, operator-mutate-whole at 14b3cd4 (mutate.py copies TREE
+  whole, less .git, .pins/, .venv/ and a scratch inside it): READY TO LAND (notes/reviews/mutation-drill-
+  2026-12-15.md). Test 3 passed, red with main's mutate.py; w1-w3 RED, w4 GREEN (NOTE 1). The case: the 25
+  selections unmutated through it at 195ee01, 24 pass. The ninth, config.py's, fails by an order dependence on main
+  since 67aa5cc (NOTE 2, for the builder's round): test_setup_project.py:197 loads setup_project.py from a temporary
+  checkout, whose link_skills then shadows the real one for test_shipped_skills.py's link test.
+
 - **V209.** 2026-12-15 19:52 (the hooks' "Now:") - The Norm fix LANDED 3caf1dc..943c99a: `git range-diff` against
   365de9d's branch, five `=`. #651/#655, the mutation drill's build at 195ee01 (a0be26e rebased, five `=`, and the
   Norm fix's manifest entry): NOT YET (notes/reviews/mutation-drill-2026-12-15.md). Its plan reached this role

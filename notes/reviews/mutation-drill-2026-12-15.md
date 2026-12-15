@@ -95,7 +95,43 @@ in 297.83s (suite.out). The warnings are test_shipped_skills.py:133's "re-read t
 review, sessions and status-report (role_guard.py, agents.sh, board.py and pi_guard.ts changed after them). The
 drill touches none of those files.
 
+## operator-mutate-whole (#661) at 14b3cd4: READY TO LAND
+
+The operator's branch, head 14b3cd494ba5daed741527a23a25c5ae4ab3ec06, one commit on main 9a150a8. It applies
+condition 2 as settled (8f334da) on HIGH 1: mutate.run() copies TREE whole, less .git, .pins/ and .venv/ and any
+scratch folder inside TREE. All runs are in `<scratch>/mw/`.
+- tests/test_guard_measure.py on a `git clone -s` of 14b3cd4: 3 passed. With main's mutate.py in that clone: 1
+  failed (BASELINE EXIT 1, FileNotFoundError), as the operator says.
+- Mutations, through the branch's mutate.py on its own test (mrows.out): w1 (nothing left out), w2 (.venv copied)
+  and w3 (the scratch inside the tree copied) RED; w4 GREEN (NOTE 1).
+- THE CASE: the 25 selections run unmutated through the branch's mutate.run() on f2 (195ee01), `-q -x` as drill.py
+  runs them (bases2.out): 24 pass, eight of them among this review's nine. The ninth, config.py's selection (its
+  11 rows), fails: `test_every_shipped_skill_names_the_config_parts_it_needs_and_is_linked_only_where_they_are`,
+  "a link already right is not written again" (NOTE 2).
+- The copy costs 0.06 s a row against 0.02 s for the three folders (361 files against 139). The main clone's five
+  symlinks, all under .claude/skills/, are untracked, and none dangles. The old copy took .claude/ whole too.
+- `git merge-tree --write-tree main 14b3cd4`: rc 0.
+- The operator's questions:
+  - Leaving out .pins/ and .venv/ is right. Neither is tracked, a frozen clone holds neither, and the old copy never
+    held them.
+  - LOW 1 needs nothing in mutate.py. A row on a file missing from TREE never reaches run(): the drill counts `old`
+    in FROZEN and lists the row apart. A stored row cannot name an untracked folder's file.
+
+NOTE 1. w4: leaving the three names out at every depth, not at the top alone, is GREEN. No test holds that rule,
+and a nested folder named .venv is unlikely.
+
+NOTE 2, for the builder's round: an order dependence already on main, since 67aa5cc (12-08). It is not the copy's:
+- tests/test_setup_project.py:126's test loads setup_project.py from a temporary checkout (:197). That module puts
+  its own folder first on sys.path and imports link_skills from there.
+- In a run where nothing imported the real link_skills first, test_shipped_skills.py's link test then gets the
+  temporary module. Its SKILLS path is wrong, the link is rewritten, and the inode changes.
+- The pair `pytest tests/test_setup_project.py tests/test_shipped_skills.py::<that test>` fails on clones of
+  d9659a5, 943c99a and 195ee01 alike. Each of the other nine files in config.py's selection, paired with it, passes.
+- The full suite hides it by its order.
+- If never fixed: config.py's 11 rows stay apart in every drill run.
+
 ## Scratch
 
+`<scratch>/mw/`: c/ and m/ (clones of 14b3cd4), m2/ (main's mutate.py), at-*/ (the pairs), bases2.out, mrows.out.
 `<scratch>/md/`: frozen/ (a0be26e), f2/ (195ee01), dclone/ (the probes, restored), bases.py and bases.out,
 drows.py and drows.out, case.out, runs/, v3.out, vall.out.
