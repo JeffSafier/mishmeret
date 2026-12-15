@@ -408,7 +408,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   and Norm's own folders, not Girsa's.
 - PUSH on the reviewer's "push" in my pane (21:31): fetched; e36510a..559a21a, 114 commits, 41 paths; lane scan
   PASS; secret name 0 in added lines and messages; home path 0. `git push origin 559a21a...:refs/heads/main`;
-  ls-remote reads 559a21a. Pushes every pin through 43c2b5c, 943c99a (Norm's) with them. #632 V READY on the Norm fix's revised plan (e0bf43b):
+  ls-remote reads 559a21a. Pushes every pin through 43c2b5c, 943c99a (Norm's) with them.
+- norm-operator's second QUESTION (pasted, 21:37; Norm on 943c99a at 57b3009, sessions part 282da8a, origin
+  37f8f13): agents.sh starts a worktree role in the main clone. Answered by the clipboard: by design (DIR = MM_ROOT;
+  our builder and architect too); a worktree role names its tree in each command; no pin starts one in its worktree
+  (not recommended: --resume, pi presence); the watch finds a pane by @role, so a hand-started pane is not rung and a
+  second session may start (pi presence file; not tried on Norm). 943c99a pushed already (559a21a). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
