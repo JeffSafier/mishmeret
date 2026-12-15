@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V226.** 2026-12-15 23:31 (the hooks' "Now:") - #743, the corner-word plan: READY ONCE REVISED at 8762ffc
+  (notes/reviews/corner-word-2026-12-15.md). The counts re-run (297, 146, median 1.6 min, 15, 5). MEDIUM 1: the named
+  incident (14:38, #555) was a builder-architect exchange; beside the corner the build shows #565, the operator's own
+  open message - a real wait by the plan's reading. The counted class: X's message shown in 13 of 15 (Girsa 78/109).
+
 - **V225.** 2026-12-15 23:26 (the hooks' "Now:") - #737/#741, the Board-read plan: READY at b7539a3
   (notes/reviews/board-read-2026-12-15.md). The case re-run: every poll parses the whole record; Girsa's 14.9 MB;
   its server 4.7% of a core over 55 min, 0.9% in a sampled minute. My read written before the architect's #740; its

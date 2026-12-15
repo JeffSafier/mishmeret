@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V225 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- This role's notes through V226 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - Board #64's piece, the wrapper hole: LANDED 16e85ed..d9659a5 as checked (V206, V208); its ESCAPES rows written.
 - The Norm fix (#580, #510): LANDED 3caf1dc..943c99a as checked (V208, V209).
@@ -19,6 +19,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 - The cross-send (the audit's Should fix 1): plan READY ONCE REVISED at d81ea64 (V214); LANDED 3fb5dcb..68f4e21
   as checked at 3d68319 (V219, V222, V224); its ESCAPES row written.
 - The Board-read plan (the audit's Should fix 3): READY at b7539a3 (V225); its build checked once.
+- The corner-word plan (Should fix 4): READY ONCE REVISED at 8762ffc (V226, MEDIUM 1); its build checked once.
 - check.py's EPERM (#687, Board #82 A): LANDED 5d55b4e..3fb5dcb as checked at cdbd53f (V222, V223); its ESCAPES
   row written.
 - Mishmeret's own pin is 943c99a: LANDED b8d9912..43c2b5c as checked (V212, V213); this worktree on it.
@@ -48,7 +49,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at 2aa21b8 (V14); the reviewer did not
    approve it at 62d8d6d (Board #6: refine first). **Waiting on the reviewer:** the route, once asked again; it
    blocks step 1's build. A revised plan that changes step 1 is read again here before its build.
-Done and on main through V225 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
+Done and on main through V226 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
 
 ## Scratch
 
@@ -63,8 +64,7 @@ Done and on main through V225 (the log has each). The tab icon (V17-V23) is done
 - The start reads, then the inbox. Every message goes on the Board alone and the watch rings it; SendMessage carries
   only "URGENT: message #N" after a Board text beginning "URGENT:".
 - In check: #735, the drill's follow-up at 339edc3 (`<scratch>/fu/round.sh`: rows, scripts timed, the case, the
-  suite; probes x1 x2 GREEN). Next: #743, the audit's Should fix 4 plan. The drill's full run waits on the
-  operator's word (#685).
+  suite; probes x1 x2 GREEN). The drill's full run waits on the operator's word (#685).
   On the reviewer: the no-tmux route (Next 2), the lessons' suggestions.
 - Before a notes landing: `board.held()` read, and wait while another role holds main (V186).
 - A `git clone` copy is its own checkout, with no pin: run shimmed commands from a worktree, or set MISHMERET_DIR.
