@@ -153,7 +153,9 @@ TO BE MET AT THE BUILD, the plan above read with them:
   node ids (a1, and a2's "only the whole suite sees it: tests/test_g.py::test_g"), a8's FAULT `FileNotFoundError`; no
   line of the written result matches lane_check.py's own scan (`forbidden()` and its address check, loaded from the
   tree), and said.txt holds the home folder. A script whose child outlives SCRIPT_LIMIT=1: TIMEOUT, the child killed.
-- Mutations: d21-d27 in notes/mutation-drill/mutations.json; d15 re-pointed at its line's new text.
+- Mutations: d21-d27 in notes/mutation-drill/mutations.json; d15 re-pointed at its line's new text. All 26 rows (d1-d27
+  less d11) through main's mutate.py, `tests/test_mutation_drill.py -k runs_each_row -q -x`: BASELINE passed, 26 RED.
+  The suite serial: 388 passed.
 - NOTE 1 stays as said.
 
 ## Asked
