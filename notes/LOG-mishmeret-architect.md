@@ -71,7 +71,8 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       tests/test_visitor.py's baseline red (no `.claude/mishmeret.json`); the 11 rows give 4 RED, 1 GREEN (v10), 6 NOT
       FOUND. AMENDED in the answer: condition 2 (what the tests read; `.claude/` whole or the tree less `.git`; demo
       left out), condition 6's rule (re-point or retire, reasons to me with the first report); v10 GREEN a finding,
-      the operator's file. #618 done.
+      the operator's file. #618 done. LANDED cc83b19. SENT #619 to mishmeret-builder (the amendment) and #620 to
+      mishmeret-operator (v10's finding, condition 2 for its round).
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
