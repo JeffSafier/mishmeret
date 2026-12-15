@@ -3,6 +3,12 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
+    * **[14:38]** Started under pi by the watch (MISHMERET_WOKEN "message #565"); the role read from
+      `$MISHMERET_ROLE`. #565: Board #75 answered A in the operator's pane (14:37): the pinned guard's push hole
+      (#562) waits for the wrapper-hole piece, no stopgap. Nothing asked of me. The state's wait on #562 closed;
+      #565 done.
+
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
       done; the corner waited on mishmeret-builder.

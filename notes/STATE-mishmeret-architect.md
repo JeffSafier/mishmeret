@@ -4,7 +4,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- FINISHED 2026-12-15 (/finish-and-exit, begun 14:12); ran from 10:11 under pi (A25). The own pin is c952da3.
+- ON CALL 2026-12-15 from 14:38 under pi, woken by #565 (A26); before, ran 10:11-14:12 (A25). Own pin c952da3.
 - ANSWERED this session, landed and sent: #555, wrapper-hole-reading-rule-2026-12-15.md, 1-11 (#558, copy #559):
   `env -- "<token>=1"` a regression at 0436a7d; nine forms bash runs, open on both. On #557, 12-14 (#560; copies
   #561, #562): the pin lets `bash -lc 'git push ...'` through. On #563: #564, nine contexts more, 25,010 rows.
@@ -34,8 +34,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - mishmeret-builder: the job-slots plan (Board #68 A, after #480 and #510) against conditions 1-7 (#520).
 - mishmeret-builder: the grid's run (25,010 rows, #564) and the reading rule revised against 1-14, and the
   reviewer's word on item 13's wrappers (now or next piece), which the builder puts. Check each against 1-14.
-- mishmeret-operator: #562, the pin lets `bash -lc 'git push ...'` through; whether sooner than the piece is the
-  reviewer's. land.py's transient "uncommitted changes" (a third time today); #521 stands.
+- #562's hole in the pin (`bash -lc 'git push ...'`): Board #75 A (#565), it waits for the wrapper-hole piece, no
+  stopgap. land.py's transient "uncommitted changes" (a third time today); #521 stands.
 - mishmeret-builder: Girsa's second sessions' shape (Board #70 A, #522: "goes to the architect"), not yet asked.
 - mishmeret-builder: the tmux-servers plan takes 1-14 at d4c6d87 (checked, #452); its build waits on the test audit
   and the wrapper hole (Board #64 A). The verifier's review (#446) is unread.
