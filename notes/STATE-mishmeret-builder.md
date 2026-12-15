@@ -11,8 +11,8 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 ## In flight
 
 - The wrapper hole (Board #64 A, #74 A): `builder-wrapper-hole`, notes/PLAN-WRAPPER-HOLE.md. The rule built to
-  #558-#564 (conditions 1-14); grid, mutations, rule 45 in the plan. Left: the first project's 39,717 `<<`
-  commands rerun after low resource mode (#597), then to the verifier. Queued: #530 LOW 1, NOTE 1.
+  #558-#564 (conditions 1-14); grid, mutations, rule 45 in the plan; rebased on 8370090 (the
+  config's .venv). At mishmeret-verifier for its check. Queued: #530 LOW 1, NOTE 1.
 - The showcase: notes/PLAN-DEMO-SHOWCASE.md on `builder-demo-showcase` (7577bf3), READY ONCE REVISED (#532; Board
   #72 A: a stub `claude` first on the demo's PATH, no `--demo`; NOTE 1, another architect question).
 - Tmux servers (#424, #426): notes/PLAN-TMUX-SERVERS.md on `builder-tmux-servers` (d4c6d87); after job slots.

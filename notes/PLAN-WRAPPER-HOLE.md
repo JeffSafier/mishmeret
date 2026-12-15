@@ -387,7 +387,10 @@ RULE 45, as each command's own role, main 2db0b9c's decisions (the verifier's m-
     and the `'` opened a quote that ran past the body's tag, hiding the next command. The body now ends at its tag
     whatever opened in it (mask; the test's `cat <<EOF / a `b'c` d / EOF / git push` row; mutation r9 RED).
     Rerun with the fix: Mishmeret's 1,955 commands holding `<<` and the grid's 25,010 rows - no decision changed.
-    The first project's 39,717 holding `<<` wait for low resource mode's end (#597).
+    The first project's 39,717 holding `<<`, rerun at 7c8f99a's guard: 1 decision changed, that one, now
+    refused; 0 faults; against main, 2 differ - the two of the 3 Board rehearsals that hold a `<<`.
+- Both records at the final build: 0 regressions; 3 + 0 newly refused (holes closed), 2 + 3 newly let through (2
+  false refusals fixed, 3 drift).
 
 ## Files
 
