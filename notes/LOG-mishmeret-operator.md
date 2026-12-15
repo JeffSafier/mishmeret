@@ -390,7 +390,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   #668-#670. Worktree and branch removed.
 - #80 A (20:44:23) the drill in .claude/skills/mutation-drill/, the builder with --because; #81 A (20:44:36) the
   verifier runs it monthly on my 15th REQUEST. Briefs' lines: the builder's COMMITS, the verifier's WHEN YOU RUN,
-  mine THE MONTHLY AUDIT. Told #671-#673. #632 V READY on the Norm fix's revised plan (e0bf43b):
+  mine THE MONTHLY AUDIT. Told #671-#673.
+- #82 A (20:45:13): check.py's 126 next for the builder (#674, with its order). #83 B (20:45:35): own pin once after
+  the Norm fix - worktree operator-own-pin-943c99a, f0a0e6f (c952da3 -> 943c99a; --tools rc 0, --shell rc 0,
+  test_own_project 11 passed; no config key, no ref hook change). To the verifier #675. #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.

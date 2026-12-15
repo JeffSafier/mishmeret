@@ -4,10 +4,9 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 ## Now (2026-12-14, O14)
 
-- MISHMERET'S OWN PIN is c952da3, the test audit's B and C (b9dcf53, V182-V183); the Board's server runs it (pid 21466,
-  12-14 19:30:05). The main clone's config binds every role's guard at once; a worktree's config governs its land.py
-  (and its shim's board.py) - a pin move's own landing already runs the new land.py. Keep .pins/b330abc while a
-  branch or server names it.
+- MISHMERET'S OWN PIN is c952da3 (b9dcf53); the Board's server runs it (pid 21466, 12-14 19:30:05). The main
+  clone's config binds every role's guard at once; a worktree's config governs its land.py - a pin move's own
+  landing already runs the new land.py. Keep .pins/b330abc while a branch or server names it.
 - THE REF HOOK runs in this repository (Board #42 A; LANDED 4b76ab9, V131; installed 12-11 16:21). Its risks and the
   recovery line are in the brief (THE REF HOOK). guard.main is "main".
 - Pins by the full sha; every code landing pinned (newest 943c99a Norm fix, d9659a5 wrapper hole, 37e5567, b7f87cd, 8370090, c952da3);
@@ -55,8 +54,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
    board.jsonl (the page drops a message at done). The builder's build, girsa-ui-steward's look; turn not set.
    THE BOARD'S RECORD in a private repository: ~/work/mishmeret-board (git, no remote), committed hourly by
    launchd com.mishmeret.board-record (commit_record.py; errors to commit_record.log). Girsa's done (#519); Norm via clipboard.
-4. At each landing: the new head's pin at once; girsa-operator told what it brings. AT THE REVIEWER: #82 (check.py's
-   126), #83 (own pin: B, once to 943c99a). mutate.py whole tree LANDED 4529a28. Open: --sh pin-missing test.
+4. At each landing: the new head's pin at once; girsa-operator told what it brings. OWN PIN MOVE (#83 B) at the
+   verifier: f0a0e6f, c952da3 -> 943c99a; on landing restart the server. mutate.py whole tree LANDED 4529a28. Open: --sh pin-missing test.
    The 15th: REQUESTs to the architect (audit) and the verifier (drill, #81 A).
    OWN PYTHON LANDED 8370090 (pinned; #600-#602, Girsa #6896): the config's python is the main clone's .venv
    (3.15.2; pytest 9.2.0, playwright 1.65.2); commits by plain python3 .claude/land.py. Old branches rebase first.
