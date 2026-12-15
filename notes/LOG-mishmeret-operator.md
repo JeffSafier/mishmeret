@@ -311,7 +311,7 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   secrets' folders and Claude Code's config, not Girsa's globs).
 - #76 A (15:13:00): the name in history left. #77 A (15:13:12): the Norm fix with the link step next after the wrapper
   hole, before the mutation re-run. Told the builder #581, the architect #582, the verifier #583; Norm's note on the
-  clipboard updated.
+  clipboard updated. #584 the builder: the order taken; the mutation re-run while the verifier checks the Norm piece.
 
 ## O13. The thirteenth session, 2026-12-13 from 17:32 (the hooks' "Now:")
 
