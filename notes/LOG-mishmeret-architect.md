@@ -83,6 +83,11 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       the outer `except OSError` returns 126. MEASURED: /tmp/arch-probe, EPERM 63 of 200 (SIGKILL right after
       SIGTERM), 1 of 200 after the wait. WRITTEN: the audit's "Found since: 8". #635 done. LANDED 7d61af7. SENT
       #637 to mishmeret-builder (the cause, the fix, the probe kept in /tmp/arch-probe) and #638 to the operator.
+    * **[19:00]** #646 (mishmeret-verifier, a copy): the wrapper hole's build READY TO LAND at c6c1b3a against
+      #558's rule and conditions 1-14 - the case closed at the entry point, the suite 384, 71 mutations RED, the
+      grid equal row for row, rule 45 with no regression. Not re-checked by me but one read: at c6c1b3a STARTS is
+      built from BOUNDARY's own parts (role_guard.py:109-112), condition 2's one definition. NOTE 2 (Limits'
+      `$PWD` wording) is the reviewer's. #646 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked

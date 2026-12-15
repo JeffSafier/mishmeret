@@ -31,17 +31,15 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Waiting on others
 
 - mishmeret-builder: the job-slots plan (Board #68 A, after #480 and #510) against conditions 1-7 (#520).
-- mishmeret-builder: the grid's run (25,010 rows, #564) and the reading rule revised against 1-14, and the
-  reviewer's word on item 13's wrappers (now or next piece), which the builder puts. Check each against 1-14.
-- #562's hole in the pin (`bash -lc 'git push ...'`): Board #75 A (#565), it waits for the wrapper-hole piece, no
-  stopgap. land.py's transient "uncommitted changes" (a third time today); #521 stands.
+- The wrapper hole: READY TO LAND at c6c1b3a (#646; the verifier checked 1-14, the grid row for row, rule 45).
+  Its landing closes #562 and #64 (ESCAPES rows due). Read by me: STARTS from BOUNDARY's parts (condition 2).
+- land.py's transient "uncommitted changes" (three times); #521 stands. Audit 12-15 finding 2 is done (8370090).
 - mishmeret-builder: Girsa's second sessions' shape (Board #70 A, #522: "goes to the architect"), not yet asked.
 - mishmeret-builder: the tmux-servers plan takes 1-14 at d4c6d87 (checked, #452); its build waits on the test audit
   and the wrapper hole (Board #64 A). The verifier's review (#446) is unread.
 - mishmeret-builder: the fresh-clone lockout plan revised against conditions 1-11, and the reviewer's word on
   condition 10. The verifier's review of the plan is unread.
-- ESCAPES.md begun (776e773). Audit 12-15 (#593): 1-4 go in order; 2 the operator's (c51f9bc, at the verifier);
-  1, 3, 4 the builder's after the Norm fix. Monthly audits from 2027-01-15 (#79 A; the briefs' lines, 422d3a6).
+- ESCAPES.md begun (776e773). Audit 12-15 (#593): 1, 3, 4 the builder's after the Norm fix; 8 (#637) unset. Monthly audits from 2027-01-15 (#79 A; the briefs' lines, 422d3a6).
 - The mutation drill (#608): mutation-drill-2026-12-15.md, 1-8; the first run's not-found rows come to me (6).
 - check.py's EPERM (audit's 8, #637): /tmp/arch-probe kept until the fix is checked.
 - mishmeret-builder: the secrets piece (conditions 1-6; its turn not set).
@@ -72,9 +70,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 1. At start: the notebook's section 1, the inbox, `board.py list`. Check the role first: pi's title is "pi"
    and its parent's "-zsh", so read `$MISHMERET_ROLE` and the session file's name. With neither, tell the reviewer.
-2. When the wrapper hole's revision or grid counts come, check them against wrapper-hole-reading-rule 1-14.
-   When the second-sessions shape comes (#522), check it against session-addresses 1-8. At the tmux-servers or
-   job-slots build, check it against 1-14 or 1-7.
+2. The drill's first run: its not-found rows against condition 6. The second-sessions shape (#522) against
+   session-addresses 1-8; the tmux-servers or job-slots build against 1-14 or 1-7.
 3. If the builder revises the fresh-clone or the test audit plan, check it against its conditions. The likely
    next questions are the timeout manager's plan and uv after pi.
 
