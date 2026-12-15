@@ -19,17 +19,16 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   globally; session mishmeret removes them (4e7f251). --resume skips on-call roles (#424).
 - Girsa pins 00c958e (landed 02d539ce8, #512; it has 4e7f251). For its next move: #6649, #6655 (land.verdict false
   in that bump; the ref hook only after its land.py passes the token). Earlier notices #6094, #6101, #6164, #6291.
-- Norm (~/work/sefaria-citation-normalizer) pins b330abc; Board 8452. Asked via the reviewer: tmux session "norm",
-  the sessions part, the agents.sh shim, the watch (not done at 23:30).
+- Norm (~/work/sefaria-citation-normalizer) pins b330abc; Board 8452. Its agents.sh waits on the builder's --sh fix
+  (#77 A); then its pin, setup --write, sessions/tmux/watch (norm-operator's, via the reviewer).
 - MISHMERET-ARCHITECT RUNS UNDER PI, on call, Board messages only; the watch starts it in %13.
 
 ## The builder's queue (the reviewer's turns)
 
 1. LANDED: the guard keys 03df5cf; A12 b330abc (V154), pinned, Girsa told.
-2. THE TEST AUDIT's code fixes (#348; notes/design/test-audit-code-2026-12-14.md): A LANDED 0e5047e, B and C
-   LANDED c952da3. Mine: condition 14 LANDED 6d67023; condition 5, the verdict words, at the verifier (34a51ec);
-   condition 3, the ref hook reinstalled at our own pin move past c952da3 (Girsa told of tools/land.py, #6649).
-   Next in the builder's queue: #64's wrapper hole (A), then #66's answer, the tmux servers.
+2. THE TEST AUDIT's code fixes: LANDED (A 0e5047e, B+C c952da3, verdict words 9d35233).
+   ORDER NOW: wrapper hole (#74 A) -> Norm --sh fix + link step (#77 A; mutation re-run as a drill beside its check,
+   #576/#587) -> audit 12-15 findings 1, 3, 4 (#592) -> second sessions (#71 A; #567, #590) -> showcase (#72 A) -> hold fix.
 3. The timeout manager (notes/design/timeout-manager-2026-12-07.md); with it the watch's tmux calls' missing time
    limit (#251) and a cut-off start read as done (#250).
 4. UV after pi; the push rules (#31); the #item-N links (#14); #10 open -t; the dangerous-open rule. no-tmux: HELD.
@@ -58,8 +57,10 @@ Rewritten in place when it changes and at the end of a session; the log is `note
    board.jsonl (the page drops a message at done). The builder's build, girsa-ui-steward's look; turn not set.
    THE BOARD'S RECORD in a private repository: ~/work/mishmeret-board (git, no remote), committed hourly by
    launchd com.mishmeret.board-record (commit_record.py; errors to commit_record.log). Girsa's done (#519); Norm via clipboard.
-4. At each landing: the new head's pin at once; girsa-operator told what it brings. Nothing at the reviewer. Next after the wrapper hole: Norm's --sh fix (#77 A). #74 A
-   (12-15, #552-#554): the builder's reading rule -> architect -> grid -> build -> verifier. Then #71 A, #72 A (#550, #551).
+4. At each landing: the new head's pin at once; girsa-operator told what it brings. Nothing at the reviewer.
+   MINE AT THE VERIFIER (#591): operator-own-python 422d3a6 (~/work/mishmeret-operator-python) - audit finding 2,
+   the config's python .venv/bin/python (the venv made in the main clone), and the monthly audit's brief lines.
+   THE MONTHLY AUDIT (#79 A): a REQUEST to the architect on the 15th; NEXT 2027-01-15.
 5. THE CPU (the reviewer, #431): I check CPU idle (top's 2nd sample), not the load average (it read 14 at 52% idle);
    idle < 15% twice a minute apart = LOW RESOURCE MODE to the roles and girsa-operator; off at > 30%. OFF since
    20:38 (#508, #509, #6673; on 20:30-20:38; flips not sent to the architect). Written in ~/work/CLAUDE.md "Machine load" (#65 A, 16:56).

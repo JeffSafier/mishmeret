@@ -318,6 +318,15 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   which to fix the reviewer's (asked in its pane); finding 2 (the config names no `python`, so the gate runs on
   Girsa's venv; README's "Next" stale) is my lane, waiting for that word. B, leftovers (4b67635): condition 4, the
   mutation re-run kept as a drill (committed runner, dated result) - to the builder #587. Board #79 (audit cadence).
+- "a 1-4 go in that order" (my pane, 15:39). FINDING 2, mine: .venv in the main clone (python3 3.15.2, pytest==9.2.0
+  alone); on branch operator-own-python (~/work/mishmeret-operator-python): c51f9bc the config's python
+  .venv/bin/python, .gitignore, README (how to make it; "Next" without the landed piece), the builder's and my
+  briefs (python3 .claude/land.py). Its commit's tests ran on the venv (66 passed; python3 has no pytest). 1, 3, 4
+  to the builder #592, after the Norm fix (my reading of "go"), with girsa-operator's #590 (a second session blocks
+  its role's start: role_sessions.py reads the agent, not the name) for the second-sessions piece.
+- #589 the architect: Board #79 A, monthly audits - 422d3a6 on the same branch (my brief, the architect's WHEN YOU
+  RUN). Next 2027-01-15. The branch to the verifier #591; the architect #593; Girsa #6877 (no SendMessage copy: its
+  watch rings, and finding 1 removes the copy).
 
 ## O13. The thirteenth session, 2026-12-13 from 17:32 (the hooks' "Now:")
 
