@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V231.** 2026-12-16 00:09 (the hooks' "Now:") - #735/#772, the drill's follow-up at 7ce4e48: READY TO LAND
+  (#783, copies #784, #785). 28 rows RED (d28, d29 my LOWs); suite 388 at 339edc3 plus the changed test file at
+  7ce4e48. #778: the architect drops the stale drawing for messages to X too - my "right for N to X" was wrong
+  (#558 done 11:06:38, its work's verdict 18:59); agreed. #779, #780 read (cb785f0 takes MEDIUM 2: held at build).
+
 - **V230.** 2026-12-16 00:00 (the hooks' "Now:") - #773, the corner-word plan revised at 8fb165b, read once: READY
   ONCE REVISED (#775, copy #776). MEDIUM 1 closed (`--waiting-on N`). MEDIUM 2: a done is the receiver's, so a named
   message from X to the role reads done at once - 36 of 210 here, 263 of 1,760 in Girsa (`way.py`). Notes fix, held

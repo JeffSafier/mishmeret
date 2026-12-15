@@ -221,7 +221,7 @@ NIT 1. The plan's "At READY TO LAND (#697), left for a follow-up" still lists LO
 LOW 3 still blocks a result's commit in this folder: notes/reviews/* passes the lane rule, but every added line is
 scanned all the same.
 
-## The follow-up (#735) at 339edc3: in check, the suite held by low resource mode
+## The follow-up (#735) at 339edc3: its findings taken in the round below
 
 builder-drill-followup, head 339edc30738592fefd64cabc904dd8b5b9ea1581, two commits on main 9b0e65c: the round's
 LOW 1 and LOW 3, the second the architect's way (#707, #708). Checked on `git clone -s` copies (`<scratch>/fu/`).
@@ -247,8 +247,23 @@ not) is GREEN: the test's failing test is always its report's first case. With `
 passing test before the failing one, so the row would name a test that passed. A fix: a passing test before the
 failing one in the test's file.
 
+## The round (#772) at 7ce4e48: READY TO LAND
+
+builder-drill-followup, head 7ce4e4849961f5e570462ec5e7a39de1cea9af2e: one code commit after 339edc3 (and its state,
+2f48846). Only tests/test_mutation_drill.py and notes changed: drill.py is as at 339edc3, so the case above stands.
+- LOW 1 (follow-up): the test's script prints `$HOME` after `rc=1`; LOW 2: a passing test_e before the failing
+  test_f. My x1 and x2 as rows d28, d29.
+- The 28 rows (d1-d10, d12-d29) through mutate.py, `-k runs_each_row -q -x`, on `<scratch>/fu2/frozen`: BASELINE
+  passed, 28 RED (480 s). d28: the written result's line carries the home folder; d29: `('RED', 'tests/test_m.py::
+  test_e')`.
+- The suite: 388 passed at 339edc3 (397 s, after #769); tests/test_mutation_drill.py at 7ce4e48, 2 passed, the one
+  test file changed. The builder's own serial run at 7ce4e48 (#779): 388 passed.
+
+LOW 3 of the round (#704) is fixed here. It passed the round's check (#697): an ESCAPES row once this lands.
+
 ## Scratch
 
+`<scratch>/fu2/`: frozen/ and t/ (7ce4e48), mut.out, t.out.
 `<scratch>/fu/`: frozen/ (339edc3), round.sh (stopped before its suite step by #766), mut.out, probe.json,
 probe.out, script-*.out, case.out, runs/, cscr/said.txt (private: the failures' words).
 `<scratch>/df/`: c/ (487c836), t.out.

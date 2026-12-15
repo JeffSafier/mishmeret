@@ -94,6 +94,12 @@ drawing only where the named message is to X; or `--waiting-on` refused for a me
 line - a wait is on work handed over, by a message to X - fits the second. A notes fix: not read again; held at the
 build's check, a test of each way.
 
+The architect's #778 (9da055c): the second way, and the stale drawing goes for messages to X too. My "for N to X the
+drawing is right" was wrong: done is X's mark that it took the message up, not that the work is finished. On the
+record: the architect's corner waiting for the builder from 11:06:17; #558 to the builder done 11:06:38; the work's
+verdict 18:59 (#646) - a live wait drawn as over for eight hours. Agreed. Held at the build: `--waiting-on` refused
+for a message not to X; the page states the message's way, age and done or open, and draws nothing from it.
+
 ## Scratch
 
 `<scratch>/cw/`: way.py, way.out; names.py, names.out; waits.py, beside.py, waits.out, beside.out (counts only).
