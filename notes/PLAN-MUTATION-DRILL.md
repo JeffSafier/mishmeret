@@ -44,7 +44,9 @@ TO BE MET AT THE BUILD, the plan above read with them:
 2. AMENDED (#619): the copy holds what each row's tests read - `.claude/` whole (the verifier's fix to mutate.py,
    the operator's, 51ac067 at the verifier, #614) or the frozen tree less `.git`. Its test: each file's selection
    passes its baseline in the drill's copy. The visitor rows' selection is `-k "not demo"` (the demo test needs a
-   clone with an origin), in the manifest.
+   clone with an origin), in the manifest. AND (#630): a GREEN made by the drill's own selection is no finding -
+   the manifest marks a row whose catching test needs a clone; it runs on a `git clone -s` of the frozen head (the
+   verifier ran the demo there: 10 passed), or is listed apart as "not run here", never counted GREEN (v12, v13).
 3. The two scripts always get the frozen copy as TREE: bare, they default to the builder's live worktree.
 4. The manifest is an enumeration with a test: every notes/*/mutations* file has an entry, every entry's file exists.
 5. Each result names main's sha, the Python and pytest versions, and each row's target and selection.
@@ -53,7 +55,7 @@ TO BE MET AT THE BUILD, the plan above read with them:
    piece's file stays as its record. The list, each with its reason, goes to the architect with the first report.
    Known now (the operator's #622, mutate.py at c6c9d90, `tests/test_visitor.py -k "not demo"`): BASELINE passed;
    RED v5 v7 v9 v11 v14 v15 v17 v18; GREEN v10 v12 v13 (v12, v13 demo rows, their test left out); NOT FOUND ONCE
-   v1-v4 v6 v8 v16. To read at the build.
+   v1-v4 v6 v8 v16. To read at the build. v10 RED since the operator's b30393f (#630).
 7. Workers under the CPU check, then the job slots.
 8. Who runs it each month: Board #81 (the reviewer's).
 
