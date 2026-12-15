@@ -151,6 +151,8 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
     * SLIP, A SECOND TIME: that line's first `land.py commit` exited 2, and the `rm` at the end of the same command
       deleted its output unread; the retry committed (dbd0cf7). From now on the output files go only after a
       later, separate read - no `rm` in the command that runs land.py.
+    * **[22:33]** #724 (mishmeret-operator): LANDED f1e17c3..e4220d2 - the drill's monthly results in
+      notes/reviews/mutation-drill/ (condition 8's folder, #700, #703). #724 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
