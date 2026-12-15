@@ -32,11 +32,21 @@ rows, judged under Mishmeret's config and its four roles, LIVE stubbed empty):
    row before changing it (`dict(e, ...)`: items, qas, messages, with_facts; plans, held and landings return rows
    unchanged) - a test holds it.
    A process that reads once and exits - each `board.py` command, statusline.py, the role guard's hook - gains
-   nothing and loses nothing; the page's server, the one long-lived reader, gets the kept parse.
+   nothing and loses nothing. The long-lived readers gain: the page's server, and `board.py wait`, which reads the
+   whole record every 5 s for up to 55 minutes (the architect, #739).
+   THE ARCHITECT'S CONDITIONS (notes/design/board-read-2026-12-15.md, 178a214; #739):
+   - (1) `_append` numbers its row from the same kept parse, read under its lock (where it is exact), not a parse of
+     its own. Its gain is the server's own writes (the page's answers) and any long-lived writer; a `board.py send`,
+     `status`, `done` or the watch's `rings` is a new process each time (the watch runs them by name), so it still
+     parses once - said, not hidden. One reader of the file, its rules in one place.
+   - (2) The kept prefix is checked, not assumed: with (inode, offset) the parse keeps the bytes of the last whole
+     line before the offset, and each read compares them with the file's; a mismatch parses the whole file again (an
+     edit in place that also grows the file passes an inode-and-size check alone).
 2. `board_server`: the `/api/board` answer (the view's body and its hash) is kept and served again while the
-   record's (inode, size) is the same and it is younger than `Live.EVERY` (5 s) - every open tab shares one build
-   per interval. A record that grew (a send, the page's own POST of an answer) builds anew at the next poll, so the
-   page shows its own answer at once, as now.
+   record's (inode, size) and Live's read time are the same and it is younger than `Live.EVERY` (5 s) - every open
+   tab shares one build per interval. A record that grew (a send, the page's own POST of an answer) builds anew at
+   the next poll, so the page shows its own answer at once, as now; so does a new read of the running sessions (a
+   session started or gone idle) - condition (4), the key saying why.
 3. docs/REFERENCE.md (:452, the page's server): a sentence.
 
 ## The tests
@@ -45,7 +55,9 @@ rows, judged under Mishmeret's config and its four roles, LIVE stubbed empty):
   written in two halves is read once whole (the half not taken); a record replaced (new inode) or cut is parsed
   anew; a caller's change to the returned list does not reach the next read; `board_view()` twice on the kept parse
   equals the view on a fresh process's read, and the events are unchanged after it (a row changed in place would
-  fail it).
+  fail it) - and the same on wait's path, items() and describe() (condition 3). A row edited in place and one
+  appended: parsed anew, the edit read (condition 2). `_append` after a kept read numbers from it, and a row
+  written by another process between two appends is counted (condition 1).
 - The server: two `/api/board` polls within 5 s build the view once; an append between them builds anew; a 204
   for a hash it holds.
 - Each rule red with it taken out: notes/board-read/mutations.json; its manifest entry.
@@ -58,5 +70,5 @@ notes/board-read/mutations.json, .claude/skills/mutation-drill/manifest.json (Bo
 ## Asked
 
 - mishmeret-verifier: the plan's review.
-- mishmeret-architect: keeping the parse in `read_events` itself (one function, the server its one long-lived
-  caller), or in the server alone, as the audit wrote? The prototype's numbers are the same either way.
+- mishmeret-architect: keeping the parse in `read_events` itself, or in the server alone, as the audit wrote?
+  ANSWERED (#739): in read_events, the one reader; conditions 1-4, in the build above.
