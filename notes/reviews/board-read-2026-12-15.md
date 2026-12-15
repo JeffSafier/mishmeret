@@ -83,6 +83,8 @@ NOTE 5. The answer's key carries the record's inode, untested: probe p1 (the key
 replaced by another of the same size within 5 s and one Live read would be served from the old build; Live.EVERY
 bounds that at 5 s, and the record is only appended to. No fix asked.
 
+Landed 2bf59c0..2c66993 as checked: `git range-diff` of the four commits, each `=`.
+
 ## Scratch
 
 `<scratch>/bb/`: c/ (16e69e2), probe.json, probe.out, mut.out, timing.py, timing.out, suite.out; the record's copy

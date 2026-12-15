@@ -4,6 +4,9 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V236.** 2026-12-16 00:58 (the hooks' "Now:") - the Board read landed 2bf59c0..2c66993 as checked (four `=`).
+  #794 read (the drill follow-up's landing, three tries: main moved under two).
+
 - **V235.** 2026-12-16 00:45 (the hooks' "Now:") - the drill's follow-up landed 854dcd7..6f4c55b as checked (four
   `=`); LOW 3's ESCAPES row (passed my round check #697; fix 4b5c84c). V234 landed after the builder's hold.
 
