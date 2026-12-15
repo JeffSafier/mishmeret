@@ -4,12 +4,12 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 ## Now (2026-12-14, O14)
 
-- MISHMERET'S OWN PIN is c952da3 (b9dcf53); the Board's server runs it (pid 21466, 12-14 19:30:05). The main
+- MISHMERET'S OWN PIN is 943c99a (43c2b5c, #83 B); the Board's server runs it (pid 8357, 12-15 21:06:36). The main
   clone's config binds every role's guard at once; a worktree's config governs its land.py - a pin move's own
   landing already runs the new land.py. Keep .pins/b330abc while a branch or server names it.
 - THE REF HOOK runs in this repository (Board #42 A; LANDED 4b76ab9, V131; installed 12-11 16:21). Its risks and the
   recovery line are in the brief (THE REF HOOK). guard.main is "main".
-- Pins by the full sha; every code landing pinned (newest 943c99a Norm fix, d9659a5 wrapper hole, 37e5567, b7f87cd, 8370090, c952da3);
+- Pins by the full sha; every code landing pinned (newest 43c2b5c own pin, 4529a28, 943c99a Norm fix, d9659a5, 37e5567, b7f87cd);
   notes-only heads are not. Girsa told of each (latest #6935).
 - origin main e36510a (pushed on the reviewer's "push" in my pane, 12-15 14:44; 28 commits, notes only; scan PASS 11
   paths; read back). Every pin up to 9d35233 is pushed. Before writing that a push makes something public, grep origin for it.
@@ -54,14 +54,14 @@ Rewritten in place when it changes and at the end of a session; the log is `note
    board.jsonl (the page drops a message at done). The builder's build, girsa-ui-steward's look; turn not set.
    THE BOARD'S RECORD in a private repository: ~/work/mishmeret-board (git, no remote), committed hourly by
    launchd com.mishmeret.board-record (commit_record.py; errors to commit_record.log). Girsa's done (#519); Norm via clipboard.
-4. At each landing: the new head's pin at once; girsa-operator told what it brings. OWN PIN MOVE (#83 B) at the
-   verifier: f0a0e6f, c952da3 -> 943c99a; on landing restart the server. mutate.py whole tree LANDED 4529a28. Open: --sh pin-missing test.
+4. At each landing: the new head's pin at once; girsa-operator told what it brings. The drill's round (bb3b738)
+   to the verifier, then check.py's 126 (#82 A); the drill's run waits my CPU word. Open: --sh pin-missing test.
    The 15th: REQUESTs to the architect (audit) and the verifier (drill, #81 A).
    OWN PYTHON LANDED 8370090 (pinned; #600-#602, Girsa #6896): the config's python is the main clone's .venv
    (3.15.2; pytest 9.2.0, playwright 1.65.2); commits by plain python3 .claude/land.py. Old branches rebase first.
    THE MONTHLY AUDIT (#79 A): a REQUEST to the architect on the 15th; NEXT 2027-01-15.
 5. THE CPU (the reviewer, #431): I check CPU idle (top's 2nd sample), not the load average (it read 14 at 52% idle);
-   idle < 15% twice a minute apart = LOW RESOURCE MODE to the roles and girsa-operator; off at > 30%. OFF since
-   12-15 16:51 (#603, #604, #6907; on 16:13-16:51; not sent to the architect). Written in ~/work/CLAUDE.md "Machine load" (#65 A, 16:56).
+   idle < 15% twice a minute apart = LOW RESOURCE MODE to the roles and girsa-operator; off at > 30%. ON since
+   12-15 21:01:45 (11.27%; #678, #679, #6961; not the architect); a watch waits for two over 30%. Written in ~/work/CLAUDE.md "Machine load" (#65 A, 16:56).
 
 The session is ready to clear and exit.

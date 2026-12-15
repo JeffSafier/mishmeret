@@ -393,7 +393,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   mine THE MONTHLY AUDIT. Told #671-#673.
 - #82 A (20:45:13): check.py's 126 next for the builder (#674, with its order). #83 B (20:45:35): own pin once after
   the Norm fix - worktree operator-own-pin-943c99a, f0a0e6f (c952da3 -> 943c99a; --tools rc 0, --shell rc 0,
-  test_own_project 11 passed; no config key, no ref hook change). To the verifier #675. #632 V READY on the Norm fix's revised plan (e0bf43b):
+  test_own_project 11 passed; no config key, no ref hook change). To the verifier #675.
+- #676 V READY TO LAND, no findings (rule 45 on 3,690 commands since 18:00: 0 newly refused, 1 let through, 0
+  faults). LANDED b8d9912..43c2b5c (385 x3); pinned 43c2b5c0...; the server stopped (pid 21466) and started (pid
+  8357, 21:06:36, page 200). Worktree and branch removed. Roles #680-#682, Girsa #6965 (nothing for Girsa).
+- #677 the builder: the drill's round first (bb3b738, in .claude/skills/mutation-drill/), then check.py's 126.
+- LOW RESOURCE MODE ON: the watch's 30 s averages, the second 11.27% at 21:01:45; fresh 15.72%. #678, #679, #6961. #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
