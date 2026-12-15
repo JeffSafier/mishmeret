@@ -11,8 +11,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   recovery line are in the brief (THE REF HOOK). guard.main is "main".
 - Pins by the full sha; every code landing pinned (newest 43c2b5c own pin, 4529a28, 943c99a Norm fix, d9659a5, 37e5567, b7f87cd);
   notes-only heads are not. Girsa told of each (latest #6935).
-- origin main e36510a (pushed on the reviewer's "push" in my pane, 12-15 14:44; 28 commits, notes only; scan PASS 11
-  paths; read back). Every pin up to 9d35233 is pushed. Before writing that a push makes something public, grep origin for it.
+- origin main 559a21a (pushed on the reviewer's "push" in my pane, 12-15 21:31; 114 commits; scan PASS 41 paths;
+  read back). Every pin up to 43c2b5c (943c99a, the Norm fix) is pushed. Before writing that a push makes something public, grep origin for it.
 - THE TMUX SERVER is shared; session mishmeret removes Girsa's MISHMERET_* (4e7f251).
 - Girsa pins 00c958e (landed 02d539ce8, #512; it has 4e7f251). For its next move: #6649, #6655 (land.verdict false
   in that bump; the ref hook only after its land.py passes the token). Earlier notices #6094, #6101, #6164, #6291.

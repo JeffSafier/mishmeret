@@ -405,7 +405,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   enough); new keys land.gate_timeout, land.verdict (Norm has no land part); Norm's config loads with 943c99a's
   reader (checked); the guard's newly refused list (not measured on Norm's commands); setup's line with --project
   as the config's name, tmux_session/launchd_prefix set to norm/com.norm when pasted; sensitive_paths: ~/.claude.json
-  and Norm's own folders, not Girsa's. #632 V READY on the Norm fix's revised plan (e0bf43b):
+  and Norm's own folders, not Girsa's.
+- PUSH on the reviewer's "push" in my pane (21:31): fetched; e36510a..559a21a, 114 commits, 41 paths; lane scan
+  PASS; secret name 0 in added lines and messages; home path 0. `git push origin 559a21a...:refs/heads/main`;
+  ls-remote reads 559a21a. Pushes every pin through 43c2b5c, 943c99a (Norm's) with them. #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
