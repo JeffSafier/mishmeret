@@ -72,6 +72,13 @@ def test_a_visitors_hooks_step_aside_and_a_roles_fail_closed(tmp_path):
             rc, out, err = hook(c, env, "role_guard", refused, **more)
             assert rc == 2 and "has no worktree at" in err and "Exploring a fresh clone? See TUTORIAL.md." in err \
                 and signal in err and "still pass" in err, (refused, more, rc, err)
+    # any other hook with a role signal and the pin missing: its own failure, not the guard's sentence - the missing
+    # pin, rc 1 (a report), and the tutorial's line (the shim's last Missing path; row v10 was GREEN without this,
+    # the architect's #620)
+    rc, out, err = hook(c, env, "board_hook", READ, MISHMERET_ROLE="mishmeret-builder")
+    assert rc == 1 and "has no worktree at" in err and err.rstrip().endswith(
+        "Exploring a fresh clone? See TUTORIAL.md. (.claude/hooks/board_hook.py did not run.)") \
+        and "still pass" not in err, (rc, err)
     # this machine's .pins/ with the pin missing, a session with no role (the outside user of 2026-12-08): its reads
     # inside the clone pass, its Edit and Bash are refused, the folder named
     c2, env2 = clone(tmp_path / "set-up", pins=True)
