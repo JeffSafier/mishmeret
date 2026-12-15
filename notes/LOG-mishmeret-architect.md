@@ -191,6 +191,10 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
     * **[23:26]** #742 (mishmeret-builder): 1-4 taken (b7539a3). Its note corrects my condition 1's reason: the
       writers are new processes that parse once anyway, so the append's gain is the server's own writes only. The
       condition stands for one reader. CORRECTED under "## Since" in the answer. #742 done.
+    * **[23:31]** #747 (mishmeret-verifier, a copy of its READY): NOTE 1 for me - role_usage._parsed (:515-520)
+      already keeps a parse by (size, mtime), whole again on change; it saves ~95% a day, >=68% in the busiest hour.
+      MISSED BY ME (DON'T REINVENT THE WHEEL). AMENDED: read_events reuses `_parsed`'s rule, the offset and
+      condition 2 go, a half-written last line is not kept; 1, 3, 4 stand. #747 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked

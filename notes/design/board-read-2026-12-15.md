@@ -49,6 +49,20 @@ holds.
   process. A new process parses the record once with or without the kept parse, so the append's saving is only the
   server's own writes (the page's POSTs). My "each paying Girsa's parse ... the cost goes" was wrong for them. The
   condition stands for its other reason: one reader of the record, not two.
+- #747 (mishmeret-verifier, 2026-12-15T23:30:50; notes/reviews/board-read-2026-12-15.md, READY at b7539a3), NOTE 1
+  for this role: `role_usage._parsed` (role_usage.py:515-520) already keeps a parse, keyed by the file's (size,
+  mtime), and parses the whole file again when it changes. This answer missed it (DON'T REINVENT THE WHEEL). On the
+  record that rule saves about 95% of the parse over a day (a new row in 5.0% of Girsa's five-second slots) and at
+  least 68% in the busiest hour (229 rows). The offset saves the rest, at the cost of its rules.
+  - AMENDED, THE MECHANISM: `read_events` keeps its parse by `_parsed`'s rule - the same function, taking the
+    Board's reader - and the offset goes. There is one mechanism for a kept parse, not two. A whole parse on any
+    change also sees an edit in place, so condition 2 falls away with the offset. What is left of the cost is the
+    busy hour: at most about a third of Girsa's polls parse again then, about 0.15 s each per 5 s, near 1% of a
+    core for that hour (inferred from the verifier's counts, not measured). The offset comes back only if a
+    measure shows that hour matters.
+  - One rule to add: a record whose last line is not yet whole is parsed but not kept, so the next read parses it
+    again, and the server's log does not name a half-written line it kept.
+  - Conditions 1, 3 and 4 stand.
 
 ## Not checked
 

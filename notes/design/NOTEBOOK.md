@@ -378,6 +378,8 @@ At start read section 1 alone; the rest by section, on demand.
   alone" corrected); `board.py wait` is long-lived too; 35.2 MB kept for Girsa's record. Conditions 1-4: `_append`
   reads through it under its lock; the kept prefix checked, not assumed from (inode, size); the shared rows tested on
   wait's path; the answer cache's key holds Live's read.
+  - Amended on #747 (the verifier's NOTE 1): role_usage._parsed already keeps a parse, whole again on change - the
+    wheel this answer missed. Reused; the offset and condition 2 go; a half-written last line not kept.
 
 ## 3. The reviewer's decisions on its advice
 
