@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V233.** 2026-12-16 00:31 (the hooks' "Now:") - #788, the corner-word build at 5daf5ca: READY TO LAND (#790,
+  copy #791). The case on the record cut at 14:39: #555 shown done 10:47:57; refusals right. w1-w10 RED; q1b (a real
+  stale drawing) RED; LOW 1-2: q3 (a done one's link), q2 (the hover text) GREEN. The suite 389, held till idle 35%.
+
 - **V232.** 2026-12-16 00:11 (the hooks' "Now:") - #770, the Board-read build at 16e69e2: READY TO LAND (#786, copy
   #787). Measures re-run (a read again 0.24 ms); b1-b9 RED; probes p2, p3 RED; no reader writes a shared row; the
   suite 389. NOTE 5: p1 GREEN, the answer key's inode untested, bounded by Live.EVERY.

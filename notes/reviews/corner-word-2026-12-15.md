@@ -100,6 +100,37 @@ record: the architect's corner waiting for the builder from 11:06:17; #558 to th
 verdict 18:59 (#646) - a live wait drawn as over for eight hours. Agreed. Held at the build: `--waiting-on` refused
 for a message not to X; the page states the message's way, age and done or open, and draws nothing from it.
 
+## The build (#788) at 5daf5ca: READY TO LAND
+
+builder-corner-word, head 5daf5ca61cdbf6fb72926e218daefe55073c79f0 (plan cb785f0). Checked on `<scratch>/cb/c`.
+- MEDIUM 2, held: `--waiting-on` refused for a message not to X (in `_append`'s make, under the lock); the page
+  draws no verdict. A real stale drawing (probe q1b, `.age.old`'s classes on a done one) is RED: the test reads the
+  line's colour and weight.
+- The case, on a scratch copy of the record cut at 14:39 (the incident as it stood), the build's code, each role
+  idle (`case.py`): the operator waiting for the architect on #555 - shown waiting-agent, "builder to architect",
+  done 10:47:57, the fact that settled it. On #565 (its own, to the architect): taken, open. The architect on #558
+  (#778): done 11:06:38. On #558 for the operator: refused, to the builder. #99999: refused. On the whole record
+  the operator's corner is shown "Waiting for the Reviewer - #84 below", and no line: the line goes with the wait.
+- notes/corner-word/mutations.json by its manifest selection (`-k waiting_corner`): BASELINE passed, w1-w10 RED.
+- `git merge-tree --write-tree main 5daf5ca`: rc 0. The suite: 389 passed (378 s, started at idle 35%).
+
+LOW 1. A done message's number as a link is not held: probe q3 (`m.done ? ... : <button>` made always the button) is
+GREEN. The build says a done one's is plain text, and the test reads `link` for the open one only. A link there would
+open X's open messages, where the done message is not. A fix: `not got["ex-operator"]["link"]`.
+
+LOW 2. The message's text on hover is not held: probe q2 (`"text": ""` in `waits_on`) is GREEN. A fix: the line's
+`title` in the test's evaluate.
+
+NOTE 1. A busy role with a wait shows "Working" and "and waiting for X" (`also_waiting`), and no line: the build
+draws it on a corner shown waiting-agent alone, as the plan and the look say. The badge lasts only until the role's
+next prompt, so the claim stands without its message for one turn at most.
+
+NIT 1. The link shares the pill's click handler (board_server.py:474-480), which gives the focus back to the first
+button naming X after the redraw. The named message is open and to X, so X's corner has a pill: where X's corner is
+drawn before the waiting one, the keyboard's focus leaves the waiting corner for X's. Read, not run.
+
 ## Scratch
 
+`<scratch>/cb/`: c/ (5daf5ca), probe.json, probe2.json, mut.out, probe.out, probe2.out, case.py, case.out,
+case1438.out, suite.out; the record's copy deleted after each run.
 `<scratch>/cw/`: way.py, way.out; names.py, names.out; waits.py, beside.py, waits.out, beside.out (counts only).
