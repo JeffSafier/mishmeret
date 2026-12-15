@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V214.** 2026-12-15 21:27 (the hooks' "Now:") - #688/#692, the cross-send plan at d81ea64: READY ONCE REVISED
+  (notes/reviews/cross-send-2026-12-15.md). The case re-run: 8 copies to girsa-operator since 12-14 18:33, done 8-26 s
+  after, all 12-14 18:46-22:34. The departure agreed on the code (role_guard.py:3449, :3464); the architect's #691
+  read in the same inbox read, before this role's own. LOW 1: item 6's "rings.txt as it was" has no record. LOW 2:
+  seven of the 8 copies came before Girsa's first ring row (21:41).
+
 - **V213.** 2026-12-15 21:07 (the hooks' "Now:") - #679: the operator's low resource mode on (no job of this role's
   running). #681: Mishmeret's own pin move LANDED b8d9912..43c2b5c, `git range-diff` against f0a0e6f one `=`; this
   worktree fast-forwarded to main (b0397f9), its config on 943c99a.
