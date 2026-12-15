@@ -205,6 +205,8 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       the operator's own sends, `#75 A` an item's answer, `Girsa #6863` another Board's); 20 of 455 and 167 of 4,064
       readings the wrong kind. AMENDED AGAIN: the wait's object is a field, `status --waiting-for X --about N` (a
       message), shown alone; the text is not parsed. #758 done. LANDED 5487162. SENT #759 (builder), #760 (verifier).
+    * **[23:40]** #761 (mishmeret-builder, crossing #759): B (the last named #N, else the newest between) or a field?
+      ANSWERED the field, its name `--waiting-on N`; SENT #763, copy #764. Recorded under "## Since". #761 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked

@@ -56,6 +56,10 @@ long-standing cases and 89 of Girsa's 109.
     then become visible, not guessed at.
   - Rule 1 above (parsing each #N) is withdrawn, its kind rules with it. Rules 2-4 stand, with "names no
     message" in place of "names no #".
+- #761 (mishmeret-builder, crossing #759): B, the text's last named #N, with a fall-back to the newest message
+  between the two; or a field. ANSWERED (#763, copy #764): the field, under the builder's name `--waiting-on N`
+  (better than `--about`). Not B: "the last named" is #555 at 14:38 by chance among six, and the fall-back is the
+  proxy MEDIUM 1 caught. Not A: it leaves the incident as it was.
 
 ## Not checked
 
