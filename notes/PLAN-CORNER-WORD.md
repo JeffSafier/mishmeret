@@ -21,12 +21,19 @@ the ones the reviewer reads and acts on. Not counted: a corner wrong the other w
 1. `board.newest_between(a, b, events)`: the newest Board message from a to b or b to a, as {msg, from, to, ts,
    done} (`done` the receiver's mark's time, or None), or None. From `messages(events)`, the rows board_view reads
    already; no second read.
-2. `board_view`: a role whose corner names `waiting_for` X - shown "Waiting for X", or working with it in its
-   also-words - carries `last_word`, that message.
-3. The page: beside "Waiting for X", the message's number, its way (X to the role, or the role to X), its age and
-   done or open; a click opens it in the messages list, as the open-messages counter does. Its look is
-   girsa-ui-steward's (the brief: a look on the Board's page is asked of it before it is built) - asked with this
-   plan, by `board.py send --to Girsa/girsa-ui-steward`.
+2. `board_view`: a role shown waiting-agent with a `waiting_for` X carries `last_word`, that message; no other
+   corner does (the look's rule, below).
+3. The page - THE LOOK, girsa-ui-steward's answer to Girsa #7033 (2026-12-15 23:28, in this role's pane):
+   - A line of its own directly under the corner's head (.chead), before the rows: the head has no room.
+   - .tele's look exactly: 11.5px, var(--muted), one line, cut with an ellipsis; no new colour or token.
+   - Words, no arrow: "Last with builder: #742 from builder, 12 min ago, open"; the role's own: "#742 to builder".
+     X by its short name, as the corner names roles; the age in the .age line's units.
+   - Open and done in words, the same grey - but the one case the line exists for, the newest FROM X and still open
+     (X's answer not yet acted on), the whole line drawn as .age.old is: var(--st-waiting-agent), weight 600, the
+     page's existing sign of a corner that may be stale.
+   - The number a link to the message, as the open-messages counter's click is; grey, underlined on hover only.
+   - Shown only while the corner is waiting-agent with a waiting_for, and a message lies between the two.
+   girsa-ui-steward offers shots on Girsa's Board after its pin move, both themes and sizes, if asked then.
 4. docs/REFERENCE.md: the corner's paragraph, a sentence.
 
 What it does not do: decide the wait is over, or change the corner. The role's claim stays as it wrote it; the
@@ -36,8 +43,9 @@ is real).
 ## The tests
 
 tests/test_board.py: newest_between - none; one each way, the newest by number; done and open; another pair's
-message not taken. board_view: a waiting-agent corner carries last_word, a working corner with no waiting_for does
-not. The page's drawing: the playwright test of the corners, if the look asks for more than text.
+message not taken. board_view: a waiting-agent corner carries last_word; a working corner, with or without a
+waiting_for, does not. The page (the corners' playwright test): the line's words each way, the stale case's class,
+the link, and no line without a message.
 Each rule red with it taken out: notes/corner-word/mutations.json; its manifest entry.
 
 ## Files
@@ -48,4 +56,4 @@ notes/corner-word/mutations.json, .claude/skills/mutation-drill/manifest.json (B
 ## Asked
 
 - mishmeret-verifier: the plan's review.
-- girsa-ui-steward (Girsa's): the look of the line beside "Waiting for X".
+- girsa-ui-steward (Girsa's): the look of the line beside "Waiting for X". ANSWERED, item 3 above.
