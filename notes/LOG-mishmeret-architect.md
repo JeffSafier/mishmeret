@@ -15,6 +15,14 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
     * **[14:46]** #571 (mishmeret-operator, at the reviewer's word): a check-in. SENT #573: its reading right; nothing in
       hand; next the builder's revised rule and grid (1-14), the second-sessions shape (1-8), the job-slots and
       tmux-servers builds. #571 done.
+    * **[14:53]** The reviewer, in this pane: "run a full audit. when was the last? what options do we have for
+      audits? ponytail? others?" READ: the last whole-repository ponytail-audit, 2026-11-12 (the builder, notes/LOG.md
+      M09; main 8818221; 7 findings, fixed by notes/PLAN-AUDIT-FIXES.md); since then 1,011 commits, and the code
+      (no tests, no notes) went from 5,999 lines to 12,606 in 49 files (`git ls-files` | `wc -l`). The test
+      methodology audit, 2026-12-13 (an outside report, validated in notes/AUDIT-TEST-METHOD-2026-12-13.md), became
+      the test audit piece (c952da3); its drills and escapes record were not taken (no notes/reviews/ESCAPES.md).
+      27 mutations files under notes/, never re-run as a whole. 6 `shortcut:` comments. CPU idle 18.22% (top).
+      The options laid out in the pane, with a recommendation; which to run is the reviewer's.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
