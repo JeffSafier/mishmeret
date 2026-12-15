@@ -420,6 +420,8 @@ At start read section 1 alone; the rest by section, on demand.
 - Board #79 (test-audit-leftovers-2026-12-15.md, condition 6): A, "Monthly" (read 15:39). A whole-repository
   audit each month by this role, read-only, at main's head; the wake is the operator's monthly REQUEST (A WAKE IS A
   MESSAGE). The next is due 2027-01-15; each compares with the last report.
+- audit-2026-12-15.md: "a 1-4 go in that order" (15:39, the operator's pane, #593); 5-7 not taken. Finding 2 the
+  operator's (c51f9bc, at the verifier); 1, 3, 4 the builder's, in that order, after the Norm fix (#77 A).
 
 Taken by the role that asked, not decided by the reviewer, kept here beside the advice:
 - #27 (review-skill-2026-12-03.md): mishmeret-builder took conditions 1-4 and 6; 5 was not needed. Plan efe3b4d went

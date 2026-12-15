@@ -5,8 +5,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Now
 
 - ON CALL 2026-12-15 from 14:38 under pi, woken by #565 (A26); before, ran 10:11-14:12 (A25). Own pin c952da3.
-- THE REVIEWER'S AUDIT (15:00, "A go. B leftovers go"; A26): A, audit-2026-12-15.md (should fix 1-4); B,
-  test-audit-leftovers-2026-12-15.md (1-6); Board #79 (the cadence). C after the Norm fix (#577, #582); E done.
+- THE REVIEWER'S AUDIT (15:00; A26): audit-2026-12-15.md and test-audit-leftovers-2026-12-15.md (1-6), both
+  answered. C after the Norm fix (#577, #582); E done.
 - ANSWERED and sent: #555/#557/#563, wrapper-hole-reading-rule-2026-12-15.md 1-14 (#558, #560, #564);
   #498 (wrapper hole 1-4, taken at 81bf414), #428/#437 (tmux servers 1-14, taken
   at d4c6d87), job slots 1-7 (#520, taken #524), #381 (session addresses 1-8), #302 (fresh-clone lockout 1-11),
@@ -24,7 +24,6 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   `board.py send`; turns billed per token; a tracked file changed through Edit, never `cat >>` (A17).
 - Commits: `~/work/sefer-digitization-pipeline/venv/bin/python .claude/land.py commit|land mishmeret-architect notes`,
   run from `~/work/mishmeret-architect`. Bring main in first with `git merge --ff-only main`.
-- The reference is docs/REFERENCE.md. Read it by section, on demand.
 - THE DESIGN ANSWERS IN FORCE (notes/design/, the notebook's section 2): job slots, wrapper hole, tmux servers,
   session addresses, secrets homes, test-audit code, fresh-clone lockout, A12 gaps, guard keys, idle limit (+ m4),
   pi package, watch faults, visitor, timeout manager, pi piece 2, pi first-class, uv, one live reader, and older.
@@ -41,7 +40,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   and the wrapper hole (Board #64 A). The verifier's review (#446) is unread.
 - mishmeret-builder: the fresh-clone lockout plan revised against conditions 1-11, and the reviewer's word on
   condition 10. The verifier's review of the plan is unread.
-- ESCAPES.md begun (776e773, #588: leftovers 1 met). The operator: the audit and C's drill, #586.
+- ESCAPES.md begun (776e773). Audit 12-15 (#593): 1-4 go in order; 2 the operator's (c51f9bc, at the verifier);
+  1, 3, 4 the builder's after the Norm fix. Monthly audits from 2027-01-15 (#79 A; the briefs' lines, 422d3a6).
 - mishmeret-builder: the secrets piece (conditions 1-6; its turn not set).
 
 ## The reviewer's
@@ -49,7 +49,6 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - The fresh-clone lockout's condition 10: whether to depart from the reviewer's pasted report (no-role allow,
   repair). The builder asks; it blocks that build.
 - mishmeret-builder: whether the visitor plan took conditions 1-10 (#85). Not yet read.
-- Which of audit-2026-12-15.md's findings (1-7) to fix: asked in the pane. #79 A: monthly, next 2027-01-15.
 
 ## Open, not the reviewer's
 

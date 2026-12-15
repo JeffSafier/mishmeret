@@ -50,6 +50,9 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
     * **[15:39]** Board #79 answered A, "Monthly". Recorded in the answer (how it runs: the operator's REQUEST on the
       15th, the read, the findings; next 2027-01-15) and the notebook's section 3. LANDED bfe4b3a. SENT #589 to
       mishmeret-operator: the monthly REQUEST and the two briefs' lines.
+    * **[15:44]** #593 (mishmeret-operator): both lines on operator-own-python (422d3a6), at the verifier with finding
+      2's fix (c51f9bc). The reviewer, in its pane at 15:39: "a 1-4 go in that order"; 1, 3, 4 to the builder after
+      the Norm fix; 5-7 not taken. Recorded in the audit's "## The reviewer's answer" and the notebook. #593 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
