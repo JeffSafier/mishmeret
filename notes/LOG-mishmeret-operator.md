@@ -379,7 +379,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #652 the builder: the drill 456 rows ~3-4 h at 3 workers; starts on my CPU word after it lands.
 - #654 the builder: the Norm fix LANDED 3caf1dc..943c99a (385); pinned 943c99a404c0.... The notice to norm-operator
   (the six steps, config.py --shell from the reviewer's terminal, launchd_prefix com.<slug>) on the clipboard.
-  Girsa #6941. #83's B can be done now, on the reviewer's answer. #632 V READY on the Norm fix's revised plan (e0bf43b):
+  Girsa #6941. #83's B can be done now, on the reviewer's answer.
+- #657 V NOT YET on the drill (195ee01): its selections leave out test files (v14 v17 v18 GREEN); 9 of 25 fail
+  unmutated in mutate.py's copy (README, a brief, agents.sh read) - 176 of 511 rows apart. #660 the architect: the
+  copy is the whole tree less .git. Branch operator-mutate-whole 14b3cd4: LEFT_OUT .git .pins .venv and a scratch
+  inside; test RED with LEFT_OUT empty and on main's mutate.py; test_own_project + test_readme_counts baseline passes.
+  The verifier #661; the builder #662, the architect #663. #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
