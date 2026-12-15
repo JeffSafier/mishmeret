@@ -385,6 +385,10 @@ At start read section 1 alone; the rest by section, on demand.
   Shown instead: each #N the corner names, its kind and state; none named, "names no #", nothing guessed.
   - Amended on #758 (the verifier's counts: six numbers at 14:38, wrong-kind readings): the wait's object is a
     field, `status --waiting-for X --about N` (a message), shown alone; no parse of the text.
+- notes/design/verdict-binding-2026-12-16.md - the verifier's #820 (the builder's finding: a rebase that changes
+  only context lines loses the verdict): context in the id, or `-U0`? Keep the context. A false drop costs a short
+  re-check; a false keep lands an unchecked combination, and this rebase crossed the same functions. My
+  test-audit sentence "a clean rebase keeps the verdict" corrected. A finer proxy (`statements()`) only on a count.
 
 ## 3. The reviewer's decisions on its advice
 

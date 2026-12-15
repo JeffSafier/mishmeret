@@ -115,7 +115,8 @@ skips land.py, and with it the gate, the lane check and the verdict.
 - WHICH HEAD: the verdict's sha, against the branch's head before the landing's rebase. A hand rebase onto a newer
   main changes the sha, so compare the range's patch-id as well (`git diff <merge-base> <head> | git patch-id
   --verbatim`; `--stable` was amended on #407, below). A clean rebase keeps the verdict; a resolved conflict does not, and land.py already sends that back to
-  the verifier.
+  the verifier. (CORRECTED on #820, notes/design/verdict-binding-2026-12-16.md: a rebase keeps the verdict only
+  when the range's diff, its context lines included, is unchanged; one that crossed nearby changes goes back.)
 - WHO: every code landing, the operator's included. The operator's last seven code changes on main landed from
   branches (they are first-parent merges, absent from the reflog's commits). A code commit in the main tree has no
   sha for a verdict to name before it is made, so it takes the reviewer's words (`--because`). The cost: 3 of the

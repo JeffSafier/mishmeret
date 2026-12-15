@@ -245,6 +245,12 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       moved"), the third such tonight. A notes landing takes no hold, so the lander checks. FROM NOW ON: the page's
       `held` read before each notes landing, and a wait while another role holds main; log lines landed in batches.
       SENT #814 (builder), copy #815 (operator; Board #66 A's piece is the structural fix). #809 done.
+    * **[01:13]** #817 (mishmeret-operator): its #813 is Board #66 A's hold fix; its turn is the reviewer's, Board #85
+      (next after the corner word, A recommended, or last). #817 done. (Batched, landed with the next.)
+    * **[01:20]** #820 (mishmeret-verifier, READY TO LAND on the corner word rebased, 06427cd): a design question,
+      the verdict's binding - patch-id with context (as now) or `-U0` (the builder's item). READ: land.py:505-515.
+      WRITTEN: notes/design/verdict-binding-2026-12-16.md - keep the context (the cheap mistake is the re-check);
+      `-U0` not to build; my test-audit sentence corrected in place. #820 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
