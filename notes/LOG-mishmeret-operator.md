@@ -293,7 +293,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - PUSH (the reviewer's "push", 14:44): 3ba5945..e36510a, 28 commits, 11 paths, notes only; scan PASS; secret name,
   home path 0 in added lines and messages; ls-remote reads e36510a. Check-ins at the reviewer's word: the builder
   #569, the verifier #570, the architect #571. The architect (#568, crossed): nothing open with it; my corner's wait
-  set to the builder.
+  set to the builder. Replies: the verifier #572 (nothing in hand; the wrapper hole's build next), the architect #573
+  (idle on call), the builder #574 (rule built to 1-14, uncommitted; grid run, 25,010 rows, 0 owed refusals let
+  through, 3,280 newly refused, 5 left for README's Limits, 3 reading faults fixed; rule 45 and mutations running).
 
 ## O13. The thirteenth session, 2026-12-13 from 17:32 (the hooks' "Now:")
 
