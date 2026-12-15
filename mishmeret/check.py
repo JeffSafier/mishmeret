@@ -31,32 +31,39 @@ def run_to_log(command, log=None, cwd=None, env=None, timeout=None):
     caller's other thread - one started after that is killed as it starts."""
     out = open(log, "wb") if log else tempfile.NamedTemporaryFile(prefix="check-", suffix=".log", delete=False)
     with out:
+        # 127 and 126 for a command that cannot start, only: an OSError after the start is not "not runnable" (the
+        # audit's finding 8: a kill's EPERM had read as 126)
         try:
             proc = subprocess.Popen(command, cwd=cwd, env=env, stdout=out, stderr=subprocess.STDOUT,
                                     stdin=subprocess.DEVNULL, start_new_session=timeout is not None)
-            if timeout is not None:
-                LIVE.add(proc.pid)
-                if STOPPING:            # stop_all() ran before this group was in LIVE (after: it is killed there)
-                    _kill_now(proc.pid)
-            try:
-                rc = proc.wait(timeout=timeout)
-            except subprocess.TimeoutExpired:
-                rc = 124
-                out.write(f"\ncheck.py: timed out after {timeout} s: its process group killed\n".encode())
-                out.write(_kill_group(proc).encode())
-            except BaseException:       # a Ctrl-C or a stop: the child goes with it, its group too where it has one
-                _kill_now(proc.pid) if timeout is not None else proc.kill()
-                proc.wait()
-                raise
-            finally:
-                LIVE.discard(proc.pid)
         except FileNotFoundError as e:
             out.write(f"check.py: {e}\n".encode())
-            rc = 127
+            return 127, out.name
         except OSError as e:        # not runnable: a permission, a file with no shebang (mishmeret-verifier's NIT 2)
             out.write(f"check.py: {e}\n".encode())
-            rc = 126
+            return 126, out.name
+        if timeout is not None:
+            LIVE.add(proc.pid)
+            if STOPPING:            # stop_all() ran before this group was in LIVE (after: it is killed there)
+                _kill_now(proc.pid)
+        try:
+            rc = proc.wait(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            rc = 124
+            out.write(f"\ncheck.py: timed out after {timeout} s: its process group killed\n".encode())
+            out.write(_kill_group(proc).encode())
+        except BaseException:       # a Ctrl-C or a stop: the child goes with it, its group too where it has one
+            _kill_now(proc.pid) if timeout is not None else proc.kill()
+            proc.wait()
+            raise
+        finally:
+            LIVE.discard(proc.pid)
     return (128 - rc if rc < 0 else rc), out.name
+
+
+# macOS refuses a signal to a group of our own with EPERM while its members are exiting, not ESRCH (the audit's
+# finding 8: 63 in 200 right after SIGTERM): taken as gone - an exiting process writes nothing
+GONE = (ProcessLookupError, PermissionError)
 
 
 LIVE = set()            # the process groups of their own run_to_log waits on
@@ -66,7 +73,7 @@ STOPPING = []           # non-empty once stop_all() ran: a group started after i
 def _kill_now(pgid):
     try:
         os.killpg(pgid, signal.SIGKILL)
-    except ProcessLookupError:
+    except GONE:
         pass
 
 
@@ -88,13 +95,13 @@ def _kill_group(proc, grace=5):
         except subprocess.TimeoutExpired:
             pass
         os.killpg(proc.pid, signal.SIGKILL)
-    except ProcessLookupError:
+    except GONE:
         pass
     proc.wait()
     for _ in range(20):         # the group's last members go a moment after its leader
         try:
             os.killpg(proc.pid, 0)
-        except ProcessLookupError:
+        except GONE:
             return ""
         time.sleep(0.1)
     return f"check.py: a process of group {proc.pid} SURVIVED the kill: find it (ps -g {proc.pid}) before trusting the tree\n"

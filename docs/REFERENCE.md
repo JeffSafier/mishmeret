@@ -198,8 +198,8 @@ reads env's split string (`-S`) as a command, env's `-C` and sudo's `-D` as a cd
 variable a statement sets, and board.py's and land.py's calls. land.py's land and commit are refused in the project's
 trees while the command sets a `MISHMERET_<FIELD>` the config reads (its Board's folder among them), or
 `MISHMERET_CONFIG` naming another file than the tree's own config: land.py would read its verdict and take its hold
-there. A variable the command sets reaches a `bash -c`, `eval` or script it runs. A quoted assignment where the shell runs a command of that name (`"X=1" git
-push`) is refused too: the mask reads a word's shape, not its place.
+there. A variable the command sets reaches a `bash -c`, `eval` or script it runs. A quoted assignment where the
+shell runs a command of that name (`"X=1" git push`) is refused too: the mask reads a word's shape, not its place.
 
 An in-place shell edit - sed or gsed with -i, -I or --in-place, perl or ruby with -i, gawk with `-i inplace` - of a file
 git tracks in a guarded tree is refused to every role, the operator too: such a file is changed through the Edit tool,
@@ -272,8 +272,10 @@ check's own status in one step, through the project's shim:
 It runs the command with its output and errors to LOG (a new temporary file when none is named), prints LOG's last N
 lines (20), `rc=<its status>` and LOG's path, and exits with that status. No shell runs the command: a pipeline or a
 redirect is `-- bash -c '...'`. A signal reads 128 + its number; a program not found 127, one the OS cannot start 126.
-`land.py`'s gate and `commit --tests` run pytest through the same function, with a time limit (`land.gate_timeout`)
-and a plugin of Mishmeret's own (`mishmeret/pytest_record/`) that records each test's outcome. `--tests` must pass a
+`land.py`'s gate and `commit --tests` run pytest through the same function, with a time limit (`land.gate_timeout`;
+past it the process group is killed and the status is 124 - a kill macOS refuses with EPERM while the group exits is
+taken as done) and a
+plugin of Mishmeret's own (`mishmeret/pytest_record/`) that records each test's outcome. `--tests` must pass a
 test in that record; a run that writes none is refused (`--version`, `--help`). A code landing runs main's gate beside
 the branch's, in parallel on a clone of main's tip, and refuses a branch that passes fewer tests than main or skips,
 xfails, deselects or no longer collects one that passed there (a test removed or renamed included), unless `--because`

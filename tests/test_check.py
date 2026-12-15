@@ -172,6 +172,36 @@ def test_a_check_past_its_time_limit_is_killed_with_its_process_group(tmp_path):
     os.unlink(log)
 
 
+def test_a_kill_refused_eperm_by_an_exiting_group_is_no_126(tmp_path, monkeypatch):
+    """The audit's finding 8 (#638; Board #82 A): on macOS killpg on a group whose members are exiting fails EPERM, not
+    ESRCH. It had escaped to the `except OSError` meant for a command that cannot start, and a timed-out check read
+    126 at random (the operator's landing gate, #635). A stub killpg refusing the SIGKILL and the survivor probe with
+    PermissionError, as macOS does: still 124 and the time-out said; a stop's kill refused so is no 126 either; and a
+    command that cannot start is still 126."""
+    import signal
+    import check as check_py
+    real = os.killpg
+
+    def refusing(pgid, sig):
+        if sig in (signal.SIGKILL, 0):
+            raise PermissionError(1, "Operation not permitted")
+        return real(pgid, sig)
+    monkeypatch.setattr(check_py.os, "killpg", refusing)
+    rc, log = check_py.run_to_log(["sh", "-c", "sleep 60"], timeout=1)
+    text = open(log, encoding="utf-8").read()
+    assert rc == 124 and "timed out after 1 s" in text and "not permitted" not in text, (rc, text)
+    os.unlink(log)
+    monkeypatch.setattr(check_py, "STOPPING", [True])      # a stop before the group was live: its kill refused EPERM
+    rc, log = check_py.run_to_log(["sh", "-c", "exit 0"], timeout=30)
+    assert rc == 0, (rc, open(log, encoding="utf-8").read())
+    os.unlink(log)
+    script = tmp_path / "x.sh"
+    script.write_text("echo never\n")                      # no execute bit: cannot start
+    rc, log = check_py.run_to_log([str(script)], timeout=30)
+    assert rc == 126, rc
+    os.unlink(log)
+
+
 def test_a_stop_kills_every_group_of_its_own_in_flight_and_any_started_after_it(tmp_path, monkeypatch):
     """V167 MEDIUM 1: a group of its own is out of reach of a stop's SIGTERM to land.py's group. check.stop_all(), from
     another thread, kills each group run_to_log waits on - a child left in the background too - and one that starts

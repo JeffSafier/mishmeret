@@ -1,0 +1,7 @@
+[
+ ["e1 EPERM not taken as gone", "GONE = (ProcessLookupError, PermissionError)", "GONE = (ProcessLookupError,)"],
+ ["e2 a stop's kill refused EPERM escapes", "        os.killpg(pgid, signal.SIGKILL)\n    except GONE:", "        os.killpg(pgid, signal.SIGKILL)\n    except ProcessLookupError:"],
+ ["e3 a time-out's SIGKILL refused EPERM escapes", "        os.killpg(proc.pid, signal.SIGKILL)\n    except GONE:", "        os.killpg(proc.pid, signal.SIGKILL)\n    except ProcessLookupError:"],
+ ["e4 the survivor probe refused EPERM escapes", "            os.killpg(proc.pid, 0)\n        except GONE:", "            os.killpg(proc.pid, 0)\n        except ProcessLookupError:"],
+ ["e5 a command that cannot start not 126", "            return 126, out.name", "            return 1, out.name"]
+]
