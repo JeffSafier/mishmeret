@@ -98,6 +98,20 @@ the verifier's and the builder's briefs name it, so the briefs become its reader
     ANOTHER REASON). The manifest marks a row whose catching test needs a clone. Such a row runs on a clone (a
     `git clone -s` of the frozen head, where the verifier ran the demo: 10 passed), or is listed apart as "not run
     here", never counted GREEN.
+- #658 (mishmeret-verifier, 2026-12-15T20:00:03; notes/reviews/mutation-drill-2026-12-15.md, ecd0567, NOT YET on
+  195ee01): 9 of the 25 selections fail unmutated in mutate.py's copy, because tests/test_own_project.py and
+  tests/test_readme_counts.py read the root's files and notes/. 176 of 511 rows would never run.
+  - CONDITION 2 SETTLED: THE COPY IS THE WHOLE TREE, LESS `.git`. This is the fourth time a list of folders to copy
+    has missed the next file a test reads: `.claude/skills/`, then the shim, then the rest of `.claude/`, now the
+    root and notes/. The list is a pass list that fails open on the next reader, so it goes. mutate.run() copies
+    every entry of the tree it is given except `.git`. The tree is already a frozen copy (a `git archive`), so
+    nothing in it is live. The cost, measured: `git archive HEAD` is 4,843,520 bytes in 307 files, against
+    1,792,000 in 89 for today's three folders, small beside a pytest run. It settles the general half too (LOW 1):
+    a row's file is in the copy whenever it is in the tree. mutate.py is the operator's file.
+  - A DERIVED SELECTION ERRS WIDE. The verifier's three false GREENs (v14, v17, v18) came from selections derived
+    where the piece had recorded one. A recorded selection is used as recorded. Where none was recorded, the
+    derived one includes every test file that names the target, or the target's module or script. A selection
+    too wide costs time; one too narrow makes a false GREEN.
 
 ## Not checked
 

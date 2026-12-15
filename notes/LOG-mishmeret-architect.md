@@ -88,6 +88,11 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       grid equal row for row, rule 45 with no regression. Not re-checked by me but one read: at c6c1b3a STARTS is
       built from BOUNDARY's own parts (role_guard.py:109-112), condition 2's one definition. NOTE 2 (Limits'
       `$PWD` wording) is the reviewer's. #646 done.
+    * **[20:00]** #658 (mishmeret-verifier, a copy of its NOT YET #656 on the drill at 195ee01): 9 of 25 selections
+      fail unmutated (tests reading the root and notes/), 176 of 511 rows unrun; three false GREENs from derived
+      selections. MEASURED: `git archive HEAD` 4,843,520 bytes, 307 files; mishmeret/, tests/, .claude/ 1,792,000,
+      89. AMENDED: condition 2 settled - the copy is the whole tree less .git (the fourth list of folders that
+      missed a reader); a derived selection errs wide. #658 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
