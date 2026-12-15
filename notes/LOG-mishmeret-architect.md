@@ -22,7 +22,8 @@ A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-build
     * SLIP: my `bash -lc` probe ran the real git, because a login shell resets PATH past the stub. It ran in
       /tmp/arch-wh, which is no repository, and git said "not a git repository". Nothing was pushed. That is why
       condition 13 exists.
-    * WRITTEN: the answer's amendment, conditions 12-14.
+    * WRITTEN: the answer's amendment, conditions 12-14. LANDED 3c96fee. SENT #560 to mishmeret-builder; copies #561
+      (mishmeret-verifier) and #562 (mishmeret-operator: the hole in the pin); #557 done.
 
 A24. **[2026-12-14, slots for heavy jobs (the reviewer, in this pane)]**
     * **[21:34]** The reviewer: an idle check looks only at a job's start; a lock with a fixed number of slots closes
