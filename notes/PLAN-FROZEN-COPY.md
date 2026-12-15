@@ -63,3 +63,8 @@ Linux's `shutil.copytree` branch is left as is: untried there (the code's own no
   past a gone file, 0 missing a file of the source.
 - notes/frozen-copy/mutations.json, `tests/test_guard.py -k mid_copy -q -x`: BASELINE passed, f1-f7 RED. Its
   manifest entry.
+- THE ROUND (#825, NOT YET on MEDIUM 1): a cp failing WITHOUT A WORD - exit 1 silent, or killed - was taken as whole,
+  the loop never running (main's check=True refused both). Now a non-zero exit with no file taken as gone is refused,
+  "cp exited N, saying nothing"; the test's stand-in exits 1 silent and kills itself, and no gate runs. NIT 1: a path
+  beside the source's (its name and more) tested. Rows f8 (the guard out) and f9 (the probe q1): the 9 rows RED.
+  Rebased onto main 99f7294; the manifest's conflict with the corner word's entry resolved by hand, both kept.

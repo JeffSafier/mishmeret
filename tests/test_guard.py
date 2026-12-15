@@ -2597,6 +2597,7 @@ def test_the_gate_after_a_landing_takes_a_copy_past_a_file_gone_mid_copy(tmp_pat
     stand = tmp_path / "cpbin"
     stand.mkdir()
     (stand / "cp").write_text('#!/bin/sh\n/bin/cp "$@"\necho "$LC_ALL" > "$CP_SAW"\n[ -s "$CP_SAYS" ] || exit 0\n'
+                              'grep -qx KILLED "$CP_SAYS" && kill -9 $$\ngrep -qx SILENT "$CP_SAYS" && exit 1\n'
                               'sed -e "s|SRC|$3|g" -e "s|DST|$4|g" "$CP_SAYS" >&2\nexit 1\n', encoding="utf-8")
     (stand / "cp").chmod(0o755)
     says, saw = tmp_path / "says.txt", tmp_path / "saw.txt"
@@ -2624,8 +2625,14 @@ def test_the_gate_after_a_landing_takes_a_copy_past_a_file_gone_mid_copy(tmp_pat
                   ["cp: DST/kept.txt: clonefile failed: No such file or directory"],
                   ["cp: SRC/.night/rings.txt.1: No such file or directory", "cp: SRC/locked: Permission denied"],
                   ["cp: /elsewhere/rings.txt.1: No such file or directory"],       # neither tree's path
+                  ["cp: SRC-beside/rings.txt.1: No such file or directory"],       # beside it (#825 NIT 1)
                   ["cp: SRC/.night/rings.txt.1: No such file or directory (in a sentence)"]):
         with pytest.raises(land.Refused, match="the copy of the main tree for the gate failed: cp: "):
+            frozen(lines)
+    # A FAILURE WITHOUT A WORD (the verifier's MEDIUM 1, #825): exit 1 saying nothing, or killed - never a whole copy
+    for lines, rc in ((["SILENT"], 1), (["KILLED"], -9)):
+        with pytest.raises(land.Refused, match=f"the copy of the main tree for the gate failed: cp exited {rc}, "
+                                               f"saying nothing$"):
             frozen(lines)
     assert len(gated) == 1, "a refused copy runs no gate"
     frozen([])

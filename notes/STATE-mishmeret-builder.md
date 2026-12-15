@@ -2,21 +2,21 @@
 
 Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
-## Built, on main (main 2c66993)
+## Built, on main (main 27db81c)
 
-- M01-M70, LANDED (ranges in the log; the drill's follow-up 6f4c55b, the Board read 2c66993). Open: V47 NIT 1,
+- M01-M71, LANDED (ranges in the log; the drill's follow-up 6f4c55b, the Board read 2c66993, the corner word
+  27db81c - its briefs' line the operator's, #827; Girsa's #7096). Open: V47 NIT 1,
   NOTES 2-3; #25's NOTE 1; time-corners' NOTE 1, item 7; #79; M53's clicks; R50 not run; #530 LOW 1, NOTE 1;
   REFERENCE.md's 157-wide line (from d9659a5, #653), rewrap when next touched. The Board read's NOTE 5 (#786):
   the answer key's inode untested.
 
 ## In flight
 
-- The corner word (M71, `builder-corner-word` 4bf6c18): READY TO LAND (#790), its two LOWs' round at the verifier
-  (#798). At landing: the operator gets the briefs' line (each wait names `--waiting-on`).
-- #642, the frozen copy: notes/PLAN-FROZEN-COPY.md on `builder-frozen-gate`; at the verifier.
+- #642, the frozen copy (M72, `builder-frozen-gate`): NOT YET (#825, MEDIUM 1: a silent cp failure taken); its
+  round at the verifier, the one code round.
 - Left from M67/M68 (landed): lines over 120 (#712 NIT 2, #727 NIT 2, #728 NIT 3).
-- #754 (girsa-verifier): tests/conftest.py:96's `mkdtemp(prefix="mishmeret-project-")` never removed - 10,340 left
-  in the temp folder; also 1,303 `example-land-*`, cause not traced. Its fix: an atexit rmtree. Small, turn not set.
+- #754: tests/conftest.py:96's `mkdtemp(prefix="mishmeret-project-")` never removed (10,340 left; 1,303
+  `example-land-*`, cause not traced). An atexit rmtree. Small, turn not set.
 - The showcase: notes/PLAN-DEMO-SHOWCASE.md on `builder-demo-showcase` (7577bf3), READY ONCE REVISED (#532; Board
   #72 A: a stub `claude` first on the demo's PATH, no `--demo`; NOTE 1, another architect question).
 - Tmux servers (#424, #426): notes/PLAN-TMUX-SERVERS.md on `builder-tmux-servers` (d4c6d87); after job slots.
@@ -24,8 +24,9 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## Next, in order (the operator's #674, Board #82 A)
 
-0. After #642: second sessions (#515, #71 A; #567, #590, #592), the showcase, #480 (#66 A),
-   job slots (#520, #68 A).
+0. After #642: second sessions (#515, #71 A; #567, #590, #592), the showcase, #480 (#66 A: a notes landing waits
+   for another role's hold - Board #85 asks whether it goes next, #816), job slots (#520, #68 A).
+   NOT TO BUILD: the verdict's patch-id without context (#824: the context stays in the id).
    Small, turn not set: #521 land.py's refusal lines - and #683: the index, not the files, disagrees a moment
    after a commit; re-read `git status` once a second later before refusing (#725-#726: at `commit` too, after a
    returned `merge --ff-only`, the merged paths staged a moment; cause unknown); #547 the frozen gate's dates.

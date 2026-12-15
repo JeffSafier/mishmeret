@@ -808,6 +808,8 @@ def _copy_whole(src, dst):
         if not rel or os.path.lexists(os.path.join(src, rel)):
             raise Refused(f"the copy of the main tree for the gate failed: {r.stderr.strip()}")
         gone.append(rel)
+    if not gone:                # failed without a word, or killed: never a whole copy (the verifier's MEDIUM 1, #825)
+        raise Refused(f"the copy of the main tree for the gate failed: cp exited {r.returncode}, saying nothing")
     return gone
 
 
