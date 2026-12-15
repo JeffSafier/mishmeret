@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V229.** 2026-12-15 23:51 (the hooks' "Now:") - #735, the drill's follow-up at 339edc3, in check: the case run
+  (39 rows, RED 30, faults 0) and its result through lane_check, PASS, 0 of 428 lines carrying anything; the scripts
+  69.5 s and 31.0 s against an hour; 26 rows RED. LOW 1-2 (follow-up): probes x1, x2 GREEN. #766 low resource mode:
+  round.sh's shell stopped before its suite step; the suite waits for the mode's end. #760-#764 read.
+
 - **V228.** 2026-12-15 23:35 (the hooks' "Now:") - #756: the architect takes the corner-word MEDIUM 1 (each #N the
   corner names, with its state). Measured on the records and sent (#757, #758): the 14:38 corner names six numbers;
   item answers (`#N A`) read as messages 20 times here and 167 in Girsa; `Girsa #N` found nowhere here.

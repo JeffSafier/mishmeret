@@ -221,8 +221,36 @@ NIT 1. The plan's "At READY TO LAND (#697), left for a follow-up" still lists LO
 LOW 3 still blocks a result's commit in this folder: notes/reviews/* passes the lane rule, but every added line is
 scanned all the same.
 
+## The follow-up (#735) at 339edc3: in check, the suite held by low resource mode
+
+builder-drill-followup, head 339edc30738592fefd64cabc904dd8b5b9ea1581, two commits on main 9b0e65c: the round's
+LOW 1 and LOW 3, the second the architect's way (#707, #708). Checked on `git clone -s` copies (`<scratch>/fu/`).
+- LOW 3, the case run (`drill.py ... --workers 3 --only` the visitor file and both scripts): "rows 39: RED 30, GREEN
+  0, apart 9, EXIT 0, faults 0, timeouts 0", 519 s. The result staged in a clone at 339edc3 under
+  notes/reviews/mutation-drill/: `lane_check.py mishmeret-verifier` rc 0, PASS. Scanned with the main clone's roster
+  (forbidden() from this worktree): 0 of its 428 lines carry a name, an address or the home folder. The visitor
+  REDs' lines are node ids; the script rows' are empty; said.txt holds the home folder.
+- LOW 1: the two scripts run whole in 69.5 s and 31.0 s under load (10 and 11 rows, each rc=1), against
+  SCRIPT_LIMIT's 3,600 s. The builder's "not measured" is measured here.
+- The 26 stored rows (d1-d10, d12-d27) through mutate.py, `tests/test_mutation_drill.py -k runs_each_row -q -x`:
+  BASELINE passed, 26 RED (477 s).
+- `git merge-tree --write-tree main 339edc3`: rc 0.
+
+LOW 1 (follow-up). A script row's words are not held out of the result. Probe x1 (`line=said or rest.strip()`) is
+GREEN: the test's script prints nothing after `rc=1`. The real check-wrapper script prints the row's FAILED lines and
+first `E ` line there (notes/check-wrapper/mutations.sh:14), and 5 of the 21 script rows' words in this run carry the
+home folder or the login. If never fixed: a change that puts them back passes every test, and the monthly result is
+refused at its commit. A fix: the test's script prints the home folder after `rc=1`, and the scan covers it.
+
+LOW 2 (follow-up). The failing test's choice is not held. Probe x2 (failed_node takes the first test case, failing or
+not) is GREEN: the test's failing test is always its report's first case. With `-x`, a real report lists every
+passing test before the failing one, so the row would name a test that passed. A fix: a passing test before the
+failing one in the test's file.
+
 ## Scratch
 
+`<scratch>/fu/`: frozen/ (339edc3), round.sh (stopped before its suite step by #766), mut.out, probe.json,
+probe.out, script-*.out, case.out, runs/, cscr/said.txt (private: the failures' words).
 `<scratch>/df/`: c/ (487c836), t.out.
 `<scratch>/rd/`: frozen/ and frozen2/ (6bcfbde; frozen2's probe uncommitted), round.sh, drows.out, case.out,
 baselines.out, suite.out, runs/.

@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V228 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- This role's notes through V229 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - Landed as checked, ESCAPES rows written (the log has each): the wrapper hole, the Norm fix, operator-mutate-whole,
   the drill (d1ab62c), the cross-send (68f4e21), check.py's EPERM (3fb5dcb), own pin 943c99a (this worktree on it).
@@ -41,7 +41,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at 2aa21b8 (V14); the reviewer did not
    approve it at 62d8d6d (Board #6: refine first). **Waiting on the reviewer:** the route, once asked again; it
    blocks step 1's build. A revised plan that changes step 1 is read again here before its build.
-Done and on main through V228 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
+Done and on main through V229 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
 
 ## Scratch
 
@@ -54,8 +54,9 @@ Done and on main through V228 (the log has each). The tab icon (V17-V23) is done
 
 - The start reads, then the inbox. Every message goes on the Board alone and the watch rings it; SendMessage carries
   only "URGENT: message #N" after a Board text beginning "URGENT:".
-- In check: #735, the drill's follow-up at 339edc3 (`<scratch>/fu/round.sh`: rows, scripts timed, the case, the
-  suite; probes x1 x2 GREEN). The drill's full run waits on the operator's word (#685).
+- In check: #735, the drill's follow-up at 339edc3 - all done (V229, LOW 1-2) but the suite, held by low resource
+  mode (#766): run it on `<scratch>/fu/frozen` once the operator says it is off, then the verdict. The drill's full
+  run waits on the operator's word (#685).
   On the reviewer: the no-tmux route (Next 2), the lessons' suggestions.
 - Before a notes landing: `board.held()` read, and wait while another role holds main (V186).
 - A `git clone` copy is its own checkout, with no pin: run shimmed commands from a worktree, or set MISHMERET_DIR.
