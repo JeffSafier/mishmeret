@@ -49,7 +49,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - The fresh-clone lockout's condition 10: whether to depart from the reviewer's pasted report (no-role allow,
   repair). The builder asks; it blocks that build.
 - mishmeret-builder: whether the visitor plan took conditions 1-10 (#85). Not yet read.
-- Board #79: the audit's cadence. And which of audit-2026-12-15.md's findings (1-7) to fix: asked in the pane.
+- Which of audit-2026-12-15.md's findings (1-7) to fix: asked in the pane. #79 A: monthly, next 2027-01-15.
 
 ## Open, not the reviewer's
 

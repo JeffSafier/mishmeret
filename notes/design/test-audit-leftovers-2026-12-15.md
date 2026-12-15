@@ -116,3 +116,12 @@ cross-project scaffold's end came and went, and the record grew to 14.6 MB.
   have no test. Its columns are date, found_by, what, stage, test, fix_commit, the first project's names without its
   severity and class, so condition 2's reader reads both projects' records by column name. The wrapper hole's two
   rows are named at the file's end, due when it lands.
+- Board #79 answered A, "Monthly" (read 2026-12-15 15:39): condition 6 is a monthly whole-repository audit by this
+  role, read-only. How it runs:
+  - THE WAKE: on the 15th of each month, mishmeret-operator sends this role a REQUEST on the Board, and the watch
+    starts it (A WAKE IS A MESSAGE). The operator's brief and this role's brief say so; both are the operator's lane.
+  - THE READ: ponytail-audit's procedure, at main's head, from a `git archive` snapshot, the code not changed. The
+    report is notes/design/audit-<date>.md. It opens with the last report's findings: fixed (by which commit), still
+    standing, or withdrawn.
+  - THE FINDINGS go to the reviewer to pick, as on 12-15. Each fixed one is an escape row (R61).
+  - The next is due 2027-01-15.
