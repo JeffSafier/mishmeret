@@ -86,7 +86,7 @@ def ask(owner, request="a REQUEST"):
 WORD = r"""(?:"[^"]*"|'[^']*'|\$\([^()]*\)|`[^`]*`|\\.|[^\s"';&|()<>`])+"""
 # COMMAND POSITION (M07 item 1, notes/PLAN-GUARD-KEYWORDS.md): after a separator, and after any run of the shell's
 # keywords - `if true; then git push; fi`, `{ git push; }`, `! git push` had gone through every check built on it
-BASE_BOUNDARY = r"(?:^|[;&|(`]|\$\()\s*"
+BASE_BOUNDARY = r"(?:[;&|(`]|\$\(|^)\s*"     # a separator before `^`: STARTS keeps the first that matches
 KEYWORDS = ("if", "!", "then", "else", "elif", "do", "while", "until", "{", "coproc")
 KEYWORD = r"(?:(?:" + "|".join(KEYWORDS) + r")\s+)"
 # A CASE ARM (notes/PLAN-KNOWN-GAPS-SEVEN.md, item 5): after `in`, `;;`, `;&` or `;;&`, a pattern - its words, `|`
@@ -98,7 +98,19 @@ CASE_ARM = r"(?:\bin|;;&?|;&)\s+" + CASE_PATTERN + r"\s*"
 # "$@"; }`): after a definition's `()` or `function NAME`, before its `{` or `(`. `f(){ git push --force origin main;
 # }; f` had gone through every check built on BOUNDARY; a body may not run, so a cd in one is read as after a keyword
 FUNC = r"(?:\b(?:function|coproc)\s+[\w.:-]+\s*(?:\(\s*\)\s*)?|\(\s*\)\s*)(?=[{(])"     # coproc NAME { ... } too
-BOUNDARY = r"(?:" + BASE_BOUNDARY + "|" + CASE_ARM + "|" + FUNC + ")" + KEYWORD + "*"
+# A REDIRECTION before a command's words, or among its assignments and wrappers (mishmeret-architect's #558 condition 5:
+# `2>&1 env "MISHMERET_ROLE=<another>" ...` had been read from `2>&1`): stepped over at every start and in PREFIX
+REDIR = r"\d*(?:<<<|<<-?|&>>?|>>?&?|<&?|<>|>\|)\s*" + WORD
+LEADING = r"(?:" + KEYWORD + "|" + REDIR + r"\s+)"
+# AN UNQUOTED EXPANSION THAT MAY BE EMPTY before the command (#558 condition 5): bash drops it and runs the next word -
+# `$(true) git push origin main`; PREFIX's readers step over one, the word reader reads the statement both ways
+EXPANSION = r"(?:\$\w+|\$\{[^}\s]*\}|\$\([^()]*\)|`[^`]*`)"
+BOUNDARY = r"(?:" + BASE_BOUNDARY + "|" + CASE_ARM + "|" + FUNC + ")(?:" + LEADING + "|" + EXPANSION + r"\s+)*"
+# THE WORD READER'S STARTS, from BOUNDARY's own parts (#558 condition 2: one definition of where a command starts - a
+# case arm's and a function body's first word had been read by PREFIX's readers alone). Every place one ends, looked
+# for at every place it may begin; a function's `()` before a group's `(` so `f() {` is not read as a group
+STARTS = re.compile(r"(?=((?:" + CASE_ARM + "|" + FUNC + "|" + BASE_BOUNDARY + ")" + LEADING + "*))", re.M)
+REDIR_AT = re.compile(r"(?<![^\s;&|(])" + REDIR)
 # the names the guard reads in command position: `mask` gives each back however it is quoted or escaped (`\name`,
 # `"name"`, `g"it"`, a path holding it), as the shell runs it - and every wrapper PREFIX reads (notes/PLAN-WRAPPER-HOLE.md
 # item 2: `"nohup" git push` had hidden the git)
@@ -123,7 +135,7 @@ _ARG = r"(?!-|[A-Za-z_]\w*=|" + _ANY_WRAPPER + r")" + WORD
 _OPTS = r"(?:\s+-" + WORD + r"(?:\s+" + _ARG + r")?)*"
 WRAP = (r"(?:\S*/)?(?:(?:g?timeout|chrt)" + _OPTS + r"\s+" + _ARG + r"|(?:flock|script)" + _OPTS + r"\s+" + _ARG
         + r"|(?:" + "|".join(WRAP_NAMES) + r")" + _OPTS + r")")
-PREFIX = r"(?:(?:[A-Za-z_]\w*=(?:" + WORD + r")?|" + WRAP + r")\s+)*"
+PREFIX = r"(?:(?:[A-Za-z_]\w*=(?:" + WORD + r")?|" + WRAP + "|" + REDIR + r")\s+)*"
 # WHO READS THROUGH PREFIX, over the mask (mishmeret-architect's condition 3, notes/PLAN-WRAPPER-HOLE.md): each pattern
 # below compiles it, and reads a quoted or escaped wrapper's word as the mask gives it back (_give_back). A test holds
 # this list to the file's own patterns. Read by the word reader instead (_statements): env's -S, -C and sudo's -D
@@ -168,7 +180,42 @@ def shell_c(command, masked):
     probe of it)."""
     lead = lambda m: m.start() + (command[m.start()] in "\\\"'")       # the name's first letter: a quote before it
     return ([m for m in SHELL_C.finditer(command) if masked[lead(m)] == command[lead(m)]]   # is given back blank
+            + [_Sub(m.start(), s) for m in SHELL_HEAD.finditer(command) if masked[lead(m)] == command[lead(m)]
+               for s in [_shell_string(m, command, masked)] if s is not None]
             + list(_wrapped(command, masked)))
+
+
+# A SHELL'S WORDS, READ AS ENV'S ARE (mishmeret-architect's #558 condition 12): SHELL_C reads `-c` after separate `-x`
+# options and one quoted string, so `bash -lc '...'`, `bash -o pipefail -c '...'`, `bash -c -- '...'`, `bash -c $'...'`
+# and a string of joined quotes (`'a'\''b'`, in trap's and `<<<`'s too) had not been read
+SHELL_HEAD = re.compile(r"(?<![\w-])(?:" + SHELL + r"(?=\s+[-+]|\s*<<<)|trap(?=\s))")
+
+
+def _shell_string(m, command, masked):
+    """The command string a SHELL_HEAD match runs, as one word the shell gives (R7), or None: the word after bash's
+    options when one holds `c` (`-o`, `+o`, `-O`, `+O` and --rcfile take an argument; `--` ends them), `<<<`'s word,
+    or trap's first."""
+    e = next((x.start() for x in re.finditer(r"[;&|\n]", masked[m.end():])), len(masked) - m.end()) + m.end()
+    words = _shell_words(command[m.end():e], masked[m.end():e])
+    if m.group(0) == "trap":
+        words = words[1:] if words[:1] == ["--"] else words
+        return words[0] if words else None
+    j, c = 0, False
+    while j < len(words):
+        a = words[j]
+        if a in ("--", "-"):
+            j += 1
+            break
+        if a.startswith("--"):
+            j += 2 if a in ("--rcfile", "--init-file") else 1
+        elif len(a) > 1 and a[0] in "-+" and not a.startswith("<<<"):
+            c = c or (a[0] == "-" and "c" in a[1:])
+            j += 2 if re.search(r"[oO]", a[1:]) else 1
+        else:
+            break
+    if j < len(words) and words[j].startswith("<<<"):
+        return words[j][3:] or (words[j + 1] if j + 1 < len(words) else None)
+    return words[j] if c and j < len(words) else None
 
 
 # A cd after a keyword may stand in a branch that does not run (girsa-verifier's MEDIUM 1 on 2324302: `if false; then
@@ -219,8 +266,6 @@ DECLARES = ("env", "export", "declare", "typeset", "local", "readonly")
 
 
 ASSIGNS = re.compile(r"[A-Za-z_]\w*\+?=")
-# a statement's lead the shell reads before its first word: a group, a negation, a keyword (#453 LOW 1)
-LEAD = re.compile(r"(?:\s*(?:[({]|!(?=\s)|(?:if|then|else|elif|do|while|until)(?=\s)))*\s*")
 
 
 @functools.lru_cache(maxsize=16)
@@ -237,34 +282,61 @@ def _segments(command, masked):
     board.py send ...)"` from the first `"` to the next as one word, and the call inside was not found; its #539 HIGH 1:
     cutting the statement at the `$(` left `env "X=1" python3 x.py "` with a quote unpaired, and every word kept its
     quotes). Each statement as (its start, where its first word starts, its end, its words, its text and its mask as
-    read - the substitutions in it as `_`)."""
+    read - the substitutions in it as `_`, its redirections as spaces). A statement starts where STARTS says (#558
+    condition 2); one whose first word is an unquoted expansion is read again from its next word (condition 5)."""
     text, joined = command.replace("\\\n", "  "), masked.replace("\\\n", "  ")
-    subs = _substitutions(joined)
-    out = []
+    subs = _substitutions(text, joined)
+    out = set()
     for a, b in [(0, len(joined))] + [(body, close) for _, body, close, _ in subs]:
         tx, jn = list(text[a:b]), list(joined[a:b])
         for o, _, _, c in subs:
             if a <= o and c <= b:
                 tx[o - a:c - a] = jn[o - a:c - a] = "_" * (c - o)
+        for r in REDIR_AT.finditer("".join(jn)):      # in the mask: a quoted `>` is no redirection
+            tx[r.start():r.end()] = jn[r.start():r.end()] = " " * (r.end() - r.start())
         tx, jn = "".join(tx), "".join(jn)
-        for seg in re.finditer(r"[^;&|\n]+", jn):
-            s, e = seg.start(), seg.end()
-            at = s + LEAD.match(seg.group(0)).end()      # a line the mask blanked whole: LEAD's to its end
-            while s < at < e and jn[at - 1] == " " and tx[at - 1] in "\"'\\":
+        if a:       # a body's own quoted names given back (#564's grid: `"$(\env -S '...')"` - the give-back reads
+            jn = _give_back(tx, jn)     # a word holding `$(` as it is, so nothing inside one had been given back)
+        for at in {m.end(1) for m in STARTS.finditer(jn)}:
+            e = next((m.start() for m in re.finditer(r"[;&|\n]", jn[at:])), len(jn) - at) + at
+            while 0 < at < e and jn[at - 1] == " " and tx[at - 1] in "\"'\\":
                 at -= 1
-            out.append((a + s, a + at, a + e, tuple(_shell_words(tx[at:e], jn[at:e])), tx[s:e], jn[s:e]))
+            words = tuple(_shell_words(tx[at:e], jn[at:e]))
+            if not words:
+                continue
+            out.add((a + at, a + at, a + e, words, tx[at:e], jn[at:e]))
+            if text[a + at] in "$`" and joined[a + at] == text[a + at] and len(words) > 1:    # empty: absent
+                nxt = re.match(r"\S+\s+", jn[at:e]).end() + at
+                out.add((a + nxt, a + nxt, a + e, tuple(_shell_words(tx[nxt:e], jn[nxt:e])), tx[nxt:e], jn[nxt:e]))
     return tuple(sorted(out))
 
 
-def _substitutions(joined):
+CASE_WORD = re.compile(r"(?<![\w-])(case|esac)(?![\w-])")
+
+
+def _arith(text, i):
+    """Whether the `$((` at text[i] is arithmetic: the `(` it opens second closes on `))` (#558 condition 3: else it is
+    `$(` holding a subshell, `$((git push) )`)."""
+    depth = 0
+    for j in range(i + 2, len(text)):
+        depth += {"(": 1, ")": -1}.get(text[j], 0)
+        if not depth:
+            return text.startswith(")", j + 1)
+    return True
+
+
+def _substitutions(text, joined):
     """Each command substitution the mask shows, as (where it opens, its body's start, its body's end, where it ends):
-    a `$(` to its own `)`, counting the `(` inside, or a backtick to the next. Each seen in the mask is the shell's: a
-    quote's inside is blank there. `$((` is arithmetic, not a body."""
-    out, opened, tick, i = [], [], None, 0
+    a `$(` to its own `)`, counting the `(` inside and a `case` arm's `)` (#558 conditions 3, 7); or an unescaped
+    backtick to the next. Each seen in the mask is the shell's: a quote's inside is blank there. `$((` closing on
+    `))` is arithmetic, not a body. A process substitution's body and an escaped backtick's are read as statements by
+    STARTS alone (its `(`, the backtick the mask shows): no command was found whose decision a region of their own
+    changes (the build's mutations r3, r7d)."""
+    out, opened, ticks, i = [], [], [], 0
     while i < len(joined):
         c = joined[i]
-        if c == "$" and joined.startswith("(", i + 1) and not joined.startswith("((", i + 1):
-            opened.append([i, 0])               # where it opens, its count of `(` inside
+        if c == "$" and joined.startswith("(", i + 1) and not (joined.startswith("((", i + 1) and _arith(joined, i)):
+            opened.append([i, 0, 0])            # where it opens, its count of `(` inside, of `case` open inside
             i += 2
             continue
         if opened and c == "(":
@@ -272,15 +344,24 @@ def _substitutions(joined):
         elif opened and c == ")":
             if opened[-1][1]:
                 opened[-1][1] -= 1
-            else:
+            elif not opened[-1][2]:             # else a case arm's `)`
                 o = opened.pop()[0]
                 out.append((o, o + 2, i, i + 1))
-        elif c == "`":
-            if tick is None:
-                tick = i
-            else:
-                out.append((tick, tick + 1, i, i + 1))
-                tick = None
+        elif opened and CASE_WORD.match(joined, i) and (i == 0 or not re.match(r"[\w-]", joined[i - 1])):
+            word = CASE_WORD.match(joined, i)
+            opened[-1][2] = max(0, opened[-1][2] + (1 if word.group(1) == "case" else -1))
+            i = word.end()
+            continue
+        elif c in "`\\":
+            n = len(text[i:]) - len(text[i:].lstrip("\\"))         # a backslash run: an escaped backtick is text
+            if text.startswith("`", i + n) and not n:
+                if ticks:
+                    o = ticks.pop()
+                    out.append((o, o + 1, i, i + 1))
+                else:
+                    ticks.append(i)
+            i += n + 1 if text.startswith("`", i + n) else max(n, 1)
+            continue
         i += 1
     return out
 
@@ -293,12 +374,12 @@ def _statements(command, masked):
 def _env_words(words, j):
     """env's options and assignments from words[j]: (the folders its -C/--chdir go to, its -S/--split-string's text or
     None, the index of its command). An option with an argument takes it attached, in a cluster's tail (`-iS...`) or
-    as the next word (#501 LOW 1)."""
+    as the next word (#501 LOW 1). `--` ends the options, not the assignments (#558 condition 1)."""
     chdir, split = [], None
     while j < len(words):
         a = words[j]
         if a == "--":
-            return chdir, split, j + 1
+            return chdir, split, _past_assignments(words, j + 1)
         if a.startswith("--"):
             name, eq, value = a.partition("=")
             if name in ("--chdir", "--split-string", "--unset", "--argv0") and not eq:
@@ -322,13 +403,18 @@ def _env_words(words, j):
     return chdir, split, j
 
 
+def _past_assignments(words, j):
+    return next((k for k in range(j, len(words)) if not ASSIGNS.match(words[k])), len(words))
+
+
 def _sudo_words(words, j):
-    """sudo's options from words[j]: (the folders its -D/--chdir go to, the index of its command) (#504 LOW 1)."""
+    """sudo's options from words[j]: (the folders its -D/--chdir go to, the index of its command) (#504 LOW 1). Its
+    `VAR=value` after the options, `--` or not, are assignments (sudo(8); #558 conditions 1, 6)."""
     chdir = []
     while j < len(words) and words[j].startswith("-"):
         a = words[j]
         if a == "--":
-            return chdir, j + 1
+            return chdir, _past_assignments(words, j + 1)
         if a.startswith("--"):
             name, eq, value = a.partition("=")
             if name in ("--chdir", "--chroot", "--close-from", "--group", "--host", "--prompt", "--role", "--type",
@@ -346,7 +432,7 @@ def _sudo_words(words, j):
                     chdir += [value] if c == "D" else []
                     break
         j += 1
-    return chdir, j
+    return chdir, _past_assignments(words, j)
 
 
 class _Sub:
@@ -391,13 +477,13 @@ def _leads(command, masked):
             i = k + w.start()
             while i > at and jn[i - 1] == " " and tx[i - 1] in "\"'\\":
                 i -= 1
-            said = _shell_words(tx[i:], jn[i:])
+            said = _expanded(command, start, _shell_words(tx[i:], jn[i:]))
             if w.group(1) == "env":
                 c, s, j = _env_words(said, 1)
                 split = s if s is not None else split
-                sets += [x for x in said[1:j] if ASSIGNS.match(x)]
             else:
                 c, j = _sudo_words(said, 1)
+            sets += [x for x in said[1:j] if ASSIGNS.match(x)]
             chdir, rest = chdir + c, said[j:]
         yield start, sets, chdir, split, rest
 
@@ -413,15 +499,38 @@ def _sets(command, masked, word=None):
     return next((name for name, _, _ in _set_words(command, masked, word or SETS_WORD)), None)
 
 
+@functools.lru_cache(maxsize=16)
+def _assigned(command):
+    """The command's assignments, read once: (where each ends, [(name, value)]) (#517 MEDIUM 3)."""
+    found = [(m.end(), (m.group(1), m.group(2))) for m in ASSIGN.finditer(command)]
+    return [e for e, _ in found], [nv for _, nv in found]
+
+
+def _expanded(command, at, words):
+    """`words` of the statement at `at`, each with a `$` expanded as the shell would (the command's assignments
+    before it, `${X:-...}`) and split at spaces (#558 condition 6: `V="X=1"; env $V`); else as they are. An
+    assignment keeps its value as written: its reader expands it where it runs (`_land_moved`'s $PWD)."""
+    ends, pairs = _assigned(command)
+    before = pairs[:bisect.bisect_right(ends, at)]
+    return [y for x in words for y in (_expand(x, None, before).split() if "$" in x and not ASSIGNS.match(x)
+                                       else [x])]
+
+
 def _set_words(command, masked, word):
-    """Each (name, value, the statement's start) a statement sets whose name `word` matches, read as `_sets` reads."""
+    """Each (name, value, the statement's start) a statement sets whose name `word` matches, read as `_sets` reads.
+    A word with a `$` is expanded first, as `_calls` expands (#558 condition 6: `V="X=1"; env $V`, `env ${X:-"X=1"}`)."""
+    said = lambda xs, start: _expanded(command, start, xs)
     for start, words in _statements(command, masked):
         i = 0
         while i < len(words):
             w = words[i]
-            if os.path.basename(w) == "env" or w in DECLARES[1:]:
-                j = len(words) if w in DECLARES[1:] else _env_words(words, i + 1)[2]    # export's: every word
-                for x in words[i + 1:j]:
+            if w in ("command", "builtin") and i + 1 < len(words) and words[i + 1] in DECLARES[1:]:
+                i += 1
+                continue
+            if os.path.basename(w) == "env" or w in DECLARES[1:]:      # sudo's: `_leads` (its PREFIX lead)
+                rest = said(words[i + 1:], start)
+                j = len(rest) if w in DECLARES[1:] else _env_words(rest, 0)[2]      # export's: every word
+                for x in rest[:j]:
                     if word.match(x):
                         yield word.match(x).group(1), x[word.match(x).end():], start
                 break
@@ -431,7 +540,7 @@ def _set_words(command, masked, word):
                 yield word.match(w).group(1), w[word.match(w).end():], start
             i += 1
     for start, sets, _, _, _ in _leads(command, masked):      # env's after another wrapper: `nohup env X=1`
-        for x in sets:
+        for x in said(sets, start):
             if word.match(x):
                 yield word.match(x).group(1), x[word.match(x).end():], start
 
@@ -446,10 +555,9 @@ def _calls(command, masked, name):
     statement's start, the verb, the words after it, expanded)."""
     # the command's assignments read once, each statement's those ending before it (#517 MEDIUM 3: every word of every
     # statement was expanded, each reading every assignment before it - 7,594 times in one script)
-    found = [(m.end(), m.group(1), m.group(2)) for m in ASSIGN.finditer(command)]
-    ends = [e for e, _, _ in found]
+    ends, pairs = _assigned(command)
     for at, words in _statements(command, masked):
-        before = [(n, v) for _, n, v in found[:bisect.bisect_right(ends, at)]]
+        before = pairs[:bisect.bisect_right(ends, at)]
         for i, w in enumerate(words[:-1]):
             # only a word that can end in `name` is expanded: it does, or its last part holds a variable (`$B.py`,
             # `${N}.py`: mishmeret-verifier's #530 LOW 2)
@@ -675,9 +783,34 @@ def mask(text, runs=True):
     a pipeline's status, its body is masked once it is closed: a pipe in a check's argument (`pytest -k "$(echo $t |
     sed x)"`) is not the check's pipe (the guard run on the transcripts, girsa-verifier's rule 45)."""
     out, quote, i, n, pending, escaped = list(text), None, 0, len(text), [], -1
-    subs = []           # each "$(...)" or "`...`" opened inside "...": [its closer, its open parentheses]
+    # each "$(...)" or "`...`" opened inside "..." or a heredoc's body: [its closer, its open parentheses, where it
+    # opens, the quote it goes back to, its count of `case` open inside]
+    subs = []
+    # AN UNQUOTED HEREDOC'S BODY (#558 condition 4: `<<EOF` runs its `$(...)` and backticks - a push in one had been
+    # blanked as words) is a state of its own, "H": a backslash escapes, a quote is itself, a substitution is commands
+    bodies, h_start, h_stop, h_after = [], n, n, n
+
+    def next_body(i):
+        nonlocal quote, h_start, h_stop, h_after
+        h_start = h_stop = h_after = n
+        while bodies:
+            j, stop, after, quoted = bodies.pop(0)
+            if not quoted:
+                quote, h_start, h_stop, h_after = "H", j, stop, after
+                return j
+            for k in range(j, stop):
+                if text[k] != "\n":
+                    out[k] = " "
+            i = after
+        return i
     while i < n:
         c = text[i]
+        # THE BODY ENDS AT ITS TAG'S LINE, whatever opened inside it: bash reads the lines first, then expands them -
+        # a `'` in a backtick of a body (`a `b'c` d`) had run past the tag and hidden the commands after it (rule 45)
+        if i >= h_stop:
+            quote, subs = None, [s for s in subs if s[2] < h_start]
+            i = next_body(h_after)
+            continue
         if quote:
             # AN ESCAPED CHARACTER IS NOT THE CLOSING QUOTE (girsa-verifier, 2026-11-10, HIGH): the quote closed at the
             # first quote character, escaped or not, so the string's real closing quote OPENED one, and the rest of the
@@ -691,25 +824,34 @@ def mask(text, runs=True):
                 continue
             # A COMMAND INSIDE "$(...)" OR "`...`" RUNS (notes/PLAN-KNOWN-GAPS.md, item 2): `echo "$(git push origin
             # main)"` had been masked as words. Its body is read as commands to its own `)` or backtick, and the "..."
-            # goes on after it; `$((` is arithmetic, still words
-            if quote == '"' and (c == "`" or (text.startswith("$(", i) and not text.startswith("$((", i))):
-                subs.append(["`" if c == "`" else ")", 0, i])
+            # goes on after it; `$((` closing on `))` is arithmetic, still words (#558 condition 3)
+            if quote in '"H' and (c == "`" or (text.startswith("$(", i) and not (text.startswith("$((", i)
+                                                                                and _arith(text, i)))):
+                subs.append(["`" if c == "`" else ")", 0, i, quote, 0])
                 quote = None
                 i += 1 if c == "`" else 2
                 continue
-            if c == quote[-1]:
+            if quote != "H" and c == quote[-1]:
                 quote = None
             elif c != "\n":
                 out[i] = " "
-        elif subs and (subs[-1][0] == c == "`" or (subs[-1][0] == ")" and c == ")" and not subs[-1][1])):
-            start = subs.pop()[2]
-            quote = '"'
+        elif subs and (subs[-1][0] == c == "`" or (subs[-1][0] == ")" and c == ")" and not subs[-1][1]
+                                                   and not subs[-1][4])):
+            _, _, start, quote, _ = subs.pop()
             if not runs and not subs:           # the outermost one closed: its body words, for the pipe rules
                 for k in range(start, i + 1):
                     if text[k] != "\n":
                         out[k] = " "
         elif subs and subs[-1][0] == ")" and c in "()":
-            subs[-1][1] += 1 if c == "(" else -1
+            if c == "(":
+                subs[-1][1] += 1
+            elif subs[-1][1]:                   # else a case arm's `)` (#558 condition 7)
+                subs[-1][1] -= 1
+        elif subs and CASE_WORD.match(text, i) and (i == 0 or not re.match(r"[\w-]", text[i - 1])):
+            word = CASE_WORD.match(text, i)
+            subs[-1][4] = max(0, subs[-1][4] + (1 if word.group(1) == "case" else -1))
+            i = word.end()
+            continue
         elif c == "#" and (i == 0 or (text[i - 1] in " \t\n;&|()" and i - 1 != escaped)):
             while i < n and text[i] != "\n":
                 out[i] = " "
@@ -726,7 +868,8 @@ def mask(text, runs=True):
                 j -= 1
             quote = "$'" if c == "'" and (i - j) % 2 else c
         elif c == "\\" and i + 1 < n:
-            out[i + 1] = " "
+            if text[i + 1] != "`":      # an escaped backtick stays: one inside a backtick body opens one (#558, 7)
+                out[i + 1] = " "
             if text[i + 1] == "\n":     # a line continuation is the space the shell makes of it (item 17's sibling:
                 out[i] = " "            # `git \<newline> push` had hidden the verb from every rule)
             escaped = i + 1
@@ -739,19 +882,17 @@ def mask(text, runs=True):
                 eol = text.find("\n", m.end())
                 if not (STDIN_SHELL.match(done[start:]) or STDIN_SHELL.match(text[start:i])     # `"bash" <<EOF` too
                         or PIPED_TO_SHELL.search(text[m.end():n if eol < 0 else eol])):
-                    pending.append(m.group(2))
+                    pending.append((m.group(2), bool(m.group(1))))
                 i = m.end()
                 continue
         elif c == "\n" and pending:         # the bodies of the heredocs opened on this line, in order
             j = i + 1
-            for tag in pending:
+            for tag, quoted in pending:
                 end = re.compile(r"^\s*%s\s*$" % re.escape(tag), re.M).search(text, j)
-                stop = end.start() if end else n
-                for k in range(j, stop):
-                    if text[k] != "\n":
-                        out[k] = " "
+                bodies.append((j, end.start() if end else n, end.end() if end else n, quoted))
                 j = end.end() if end else n
-            pending, i = [], j
+            pending = []
+            i = next_body(i + 1)
             continue
         i += 1
     return _give_back(text, "".join(out))
@@ -804,8 +945,30 @@ def _ansi(m):
 def _shell_words(s, masked):
     """`s`'s words as the shell gives them, `masked` its mask (the same length): a `$'...'` standing in command text
     (its `$` not blanked inside a quote or a comment) decoded, then `_split`."""
-    s = ANSI_C.sub(lambda m: _ansi(m) if masked[m.start()] != " " else m.group(0), s)
+    spots = _ansi_spots(s)
+    s = ANSI_C.sub(lambda m: _ansi(m) if m.start() in spots else m.group(0), s)
     return _split(s)
+
+
+def _ansi_spots(s):
+    """Where a `$'` opens in `s`'s command text, read from `s`'s own quotes - `s` starts in command text (a statement,
+    a region, a shell's words). Not from the mask: its give-back writes a word's value over the word, so a `$'\\''`
+    inside a `bash -c '...'` string and a given-back `$'--role'` looked alike there (the grid's run, #564)."""
+    spots, quote, i = set(), None, 0
+    while i < len(s):
+        c = s[i]
+        if quote in (None, '"', "$'") and c == "\\":
+            i += 2
+            continue
+        if quote is None and c in "'\"":
+            dollars = len(s[:i]) - len(s[:i].rstrip("$"))
+            quote = "$'" if c == "'" and dollars % 2 else c
+            if quote == "$'":
+                spots.add(i - 1)
+        elif quote is not None and c == quote[-1]:
+            quote = None
+        i += 1
+    return spots
 
 
 def _unquote(s):

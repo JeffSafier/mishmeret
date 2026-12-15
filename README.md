@@ -187,9 +187,14 @@ it passes, and only the projects that list it close it. A model session a role s
 it loads it: `claude` outside the project's trees or with `--setting-sources` that leaves out `project`; `pi` without
 Mishmeret's extension, anywhere. A role's name, and land.py's landing token (`MISHMERET_LANDING`, by which the ref
 hook lets main move), are refused in a command's words (`=`, `+=`), quoted, escaped or `$'...'`, as the shell gives
-them: a statement's assignments, env's options and assignments, every word of export, declare and their kin, after a
-group, a keyword or a continuation. Not in a script's, by `printf -v` or `read`, or after another wrapper (`nohup env
-...`): `python -c` that sets a role or the token forges it. board.py's and land.py's calls are read the same way, a
+them: a statement's assignments, env's and sudo's options and assignments (past `--` too), every word of export,
+declare and their kin (after `command` or `builtin` too), after a wrapper, a group, a keyword, a case arm, a function's
+start, a redirection or an expansion that may be empty, inside a command or process substitution and an unquoted
+heredoc's, and in a shell's `-c`, trap's or `<<<`'s string; a word with a `$` as the command sets it (`V="X=1"; env
+$V`, `${Y:-"X=1"}`). Not in a script's, by `printf -v` or `read`, or from run-time output (`env $(echo X=1)`):
+`python -c` that sets a role or the token forges it. find's `-exec` and a command piped to a shell (`echo '...' |
+bash`) are not read as wrappers, so git and a role variable pass through them. A `$PWD` the shell leaves as it is
+(`MISHMERET_CONFIG='$PWD/...'`) is read as land.py's folder. board.py's and land.py's calls are read the same way, a
 path in a variable the command sets too; a variable it does not set is read from the guard's own environment. A word
 before a command is read by its shape, not its place, so a quoted assignment where the shell runs a command of that
 name (`"X=1" git push`, `X=1 "Y=2" git push`: exit 127) is refused.

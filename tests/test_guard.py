@@ -3793,7 +3793,20 @@ def test_a_quoted_word_among_a_wrappers_words_hides_nothing(monkeypatch):
             # item 3a: env's split string (LOW 1)
             f"env -S '{P}'", f'env -S"{P}"', f'env --split-string="{P}"', f"env -u X -S '{P}'", f"env -C /tmp -S '{P}'",
             f"env -iS '{P}'", f'env "--split-string={P}"', f'env "-S{P}"', "env -S git\\ push\\ origin\\ main",
-            f'"env" -S "{P}"'],     # #517 HIGH 1: a quoted wrapper at a statement's start
+            f'"env" -S "{P}"',      # #517 HIGH 1: a quoted wrapper at a statement's start
+            # the reading rule (#558): 3, a process substitution and `$((` holding a subshell; 4, an unquoted heredoc's
+            # substitutions; 5, a redirection or an empty expansion first; 7, a case arm and an escaped backtick
+            f'echo "$(({P}) )"', f"cat <({P})", f"diff <(echo a) <({P})", f"echo a > >({P})",
+            f"cat <<EOF\n$({P})\nEOF", f"cat <<EOF\n`{P}`\nEOF", f"cat <<-EOF\n\t$({P})\n\tEOF",
+            f"cat <<EOF\na `b'c` d\nEOF\n{P}",     # rule 45: a quote opened in a body's backtick ends with the body
+            f"$(true) {P}", f"$X {P}", f"`true` {P}", f">/dev/null {P}", f"2>&1 {P}", f"nohup >/dev/null {P}",
+            f'echo "$(case a in a) {P};; esac)"', f"echo `echo \\`{P}\\``",
+            # 12, a shell's words read as env's
+            f"bash -lc '{P}'", f"sh -ec '{P}'", f"bash -xc '{P}'", f"bash -o pipefail -c '{P}'", f"bash --norc -c '{P}'",
+            f"bash -c -- '{P}'", f"bash -c $'{P}'", "bash -c git\\ push\\ origin\\ main",
+            "bash -c 'git push '\\''origin'\\'' main'", "trap 'git push '\\''origin'\\'' main' EXIT",
+            "bash <<< 'git push '\\''origin'\\'' main'", "trap 'echo '\\''a'\\''; git push origin main' EXIT",
+            "bash <<< 'echo '\\''a'\\''; git push origin main'"],
         "tmux-live": ['env "X=1" tmux kill-server', 'env "X=1" "tmux" kill-server', 'tm"ux" kill-server'],
         "tmux-kill": ['env "X=1" pkill tmux', "pk''ill tmux"],
         "main-tree": [  # V MEDIUM 1, its NIT 1: an option given back whole; item 3b, a wrapper's folder (MEDIUM 3, LOW 1)
@@ -3824,7 +3837,10 @@ def test_a_quoted_word_among_a_wrappers_words_hides_nothing(monkeypatch):
             f"N=land; python3 .claude/${{N}}.py land ex-operator code", f"B=.claude/land; python3 $B.py land ex-operator code",
             # #539: board.py's or land.py's path built by a substitution, the role another's
             f'python3 "$(git rev-parse --show-toplevel)/{lp}" commit ex-verifier -m x',
-            f'python3 "$(pwd)"/{bp} send --role ex-verifier --to ex-builder --text ok'],
+            f'python3 "$(pwd)"/{bp} send --role ex-verifier --to ex-builder --text ok',
+            # the grid (#564): a `$'\''...'\''` word inside a shell's string; an escaped wrapper inside "$(...)"
+            f"bash -c 'P={lp}; $'\\''sudo'\\'' env python3 $P commit ex-verifier code'",
+            f"echo \"$(\\env -S 'python3 {bp} send --role ex-verifier --to ex-builder --text ok')\""],
         "role-variable": [  # item 4b (#453 LOW 1)
             'export A "MISHMERET_ROLE=x"', 'declare -x A "MISHMERET_ROLE=x"', '( env "MISHMERET_ROLE=x" python3 x.py )',
             '{ env "MISHMERET_ROLE=x" python3 x.py; }', '! env "MISHMERET_ROLE=x" python3 x.py',
@@ -3844,7 +3860,33 @@ def test_a_quoted_word_among_a_wrappers_words_hides_nothing(monkeypatch):
             '"env" "MISHMERET_LANDING=1" python3 x.py "a $(echo b) c"', 'env "MISHMERET_LANDING=1" python3 "$(pwd)/x.py"',
             'env "MISHMERET_ROLE=ex-builder" python3 x.py "$(echo a)"',
             f'env "CLAUDE_CODE_AGENT=ex-verifier" python3 "$(git rev-parse --show-toplevel)/{bp}" send --role '
-            "ex-verifier --to ex-builder --verdict 'READY TO LAND' --head abc --text ok"],
+            "ex-verifier --to ex-builder --verdict 'READY TO LAND' --head abc --text ok",
+            # the reading rule (#558): 1, `--` ends env's and sudo's options, not their assignments
+            'env -- "MISHMERET_LANDING=1" python3 x.py', 'nohup "env" -- "MISHMERET_ROLE=x" python3 x.py',
+            'sudo -- "MISHMERET_LANDING=1" python3 x.py', 'sudo "MISHMERET_LANDING=1" python3 x.py',
+            # 2, one start: a function's body, a case arm
+            'f() { env "MISHMERET_ROLE=x" python3 x.py; }', 'function f { env "MISHMERET_ROLE=x" python3 x.py; }',
+            'f() ( env "MISHMERET_ROLE=x" python3 x.py )', 'case a in a) env "MISHMERET_ROLE=x" python3 x.py;; esac',
+            'case a in (a) env "MISHMERET_ROLE=x" python3 x.py;; esac',
+            'echo "$(case a in (a) env "MISHMERET_ROLE=x" python3 x.py;; esac)"',
+            # 3, 4, 5, 7
+            'cat <(env "MISHMERET_LANDING=1" python3 x.py)', 'echo $((env "MISHMERET_LANDING=1" python3 x.py) )',
+            'cat <<EOF\n$(env "MISHMERET_LANDING=1" python3 x.py)\nEOF',
+            '$(true) env "MISHMERET_LANDING=1" python3 x.py', '2>&1 env "MISHMERET_ROLE=x" python3 x.py',
+            '>/dev/null env "MISHMERET_ROLE=x" python3 x.py', 'env >/dev/null "MISHMERET_ROLE=x" python3 x.py',
+            'echo `echo \\`env "MISHMERET_LANDING=1" python3 x.py\\``',
+            'echo "$((env "MISHMERET_LANDING=1" python3 x.py) )"',
+            'env "MISHMERET_LANDING=1" python3 x.py "$(case a in a) echo "b c";; esac)"',
+            'echo "$(case a in a) echo b;; esac; env "MISHMERET_LANDING=1" python3 x.py)"',
+            # a `;` in a backtick body inside a quoted word: the body is one word of the statement around it (R4)
+            'env "MISHMERET_LANDING=1" python3 x.py "`echo a; echo b`"',
+            'env "MISHMERET_LANDING=1" python3 x.py "a `echo b; echo c` d"',
+            'echo "$("nice" -n 5 env -- ${Y:-"MISHMERET_LANDING=1"} python3 x.py)"',
+            'echo "$(\\nice -n 5 env -- "MISHMERET_ROLE=x" python3 x.py)"',
+            # 6, one expansion for every reader; export after command or builtin
+            'V="MISHMERET_LANDING=1"; env $V python3 x.py', 'env ${X:-"MISHMERET_LANDING=1"} python3 x.py',
+            'V="MISHMERET_ROLE=x"; nohup env $V python3 x.py',
+            'command export "MISHMERET_ROLE=x"', 'builtin export "MISHMERET_ROLE=x"'],
         "land-board": [  # item 6, condition 1
             f"MISHMERET_BOARD_DIR=/tmp/s python3 {lp} land ex-builder code",
             f"export MISHMERET_BOARD_DIR=/tmp/s; python3 {lp} land ex-builder code",
@@ -3892,10 +3934,36 @@ def test_a_quoted_word_among_a_wrappers_words_hides_nothing(monkeypatch):
                  # #539: the session's own calls with a substitution among their words
                  f'python3 {bp} send --role ex-builder --to ex-verifier --head "$(git rev-parse HEAD)" --text ok',
                  f'python3 "$(git rev-parse --show-toplevel)/{lp}" land ex-builder code',
-                 f'x=$(python3 {bp} inbox --role ex-builder) && echo "$x"', 'echo $(( $(wc -l < f) + 1 ))'):
+                 f'x=$(python3 {bp} inbox --role ex-builder) && echo "$x"', 'echo $(( $(wc -l < f) + 1 ))',
+                 # the reading rule (#558): a quoted heredoc's body is words; arithmetic with parentheses inside; a
+                 # shell's options with no -c; fine statements in the places now read
+                 f"cat <<'EOF'\n$({P})\nEOF", f"cat <<EOF\nthen run {P}\nEOF", "echo $((1 + (2 * 3)))",
+                 "bash -n x.sh", "bash --version", "bash -lc 'git status'", "case a in a) echo ok;; esac",
+                 "f() { echo hi; }", "2>/dev/null git status", "V=x; env $V python3 x.py", "$PY x.py"):
         assert no(fine) is None, (fine, no(fine))
     # item 1's cost (condition 4): a quoted assignment where the shell runs a command of that name, refused
     assert no(f'"X=1" {P}') and no(f'X=1 "Y=2" {P}')
+
+
+def test_the_word_reader_starts_a_command_where_boundary_does():
+    """mishmeret-architect's #558 condition 2 (notes/PLAN-WRAPPER-HOLE.md, "The rule, revised"): ONE DEFINITION OF WHERE
+    A COMMAND STARTS. In each statement context, the word reader's statements that begin with the env stand where
+    PREFIX's readers' BOUNDARY reads it - a case arm's and a function body's included, which LEAD had not read."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("role_guard", os.path.join(PKG, "role_guard.py"))
+    rg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rg)
+    C = "env X=1 git push origin main"
+    for ctx in ("{}", "true; {}", "true && {}", "true || {}", "echo | {}", "true & {}", "true\n{}",
+                "if true; then {}; fi", "while x; do {}; done", "until x; do {}; done", "for i in 1; do {}; done",
+                "! {}", "( {} )", "{{ {}; }}", "f() {{ {}; }}", "function f {{ {}; }}", "f() ( {} )",
+                "case a in a) {};; esac", "case a in (a) {};; esac", "case a in b) true;; a) {};; esac",
+                'echo "$({})"', "echo `{}`", "cat <({})", "2>&1 {}", ">/dev/null {}", "if true; then 2>&1 {}; fi"):
+        cmd = ctx.format(C)
+        m = rg.mask(cmd)
+        reader = {at for _, at, _, words, _, _ in rg._segments(cmd, m) if words[:1] == ("env",)}
+        boundary = {x.end() for x in re.finditer(rg.BOUNDARY + r"(?=env )", m, re.M)}
+        assert reader and reader == boundary, (ctx, reader, boundary)
 
 
 def test_prefix_readers_lists_every_pattern_that_compiles_prefix():
