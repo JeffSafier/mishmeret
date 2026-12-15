@@ -354,6 +354,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   c6c9d90: COPIED takes .claude/ whole, the file branch removed, docstring (NIT 1); test RED with main's COPIED; the
   visitor rows -k "not demo": baseline passes, every row RED/GREEN/NOT FOUND. The verifier #621; the builder #622
   (the manifest leaves the demo out; v10 GREEN and 7 not found are the drill's first findings).
+- #620 the architect: v10 GREEN - the shim's :211 (a non-guard hook's Missing path) untested; its condition 2
+  amended to .claude/ whole. Branch operator-shim-v10 b30393f: test_visitor.py checks board_hook with a role and no
+  pin (rc 1, the tutorial's line); v10 RED through c6c9d90's mutate.py. To the verifier #623.
 
 ## O13. The thirteenth session, 2026-12-13 from 17:32 (the hooks' "Now:")
 
