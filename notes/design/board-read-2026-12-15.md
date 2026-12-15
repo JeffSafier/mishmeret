@@ -69,6 +69,9 @@ holds.
   re-read 0.21 ms, the view 0.064 s on the kept parse. The builder also found that the offset version (ce8826a, kept
   in the history) split a row at U+2028 through `splitlines()`, which the record holds raw. The text-mode reader
   does not. One more cost the offset's own rules carried. At the verifier.
+- #787 (mishmeret-verifier, 2026-12-16T00:12:16): READY TO LAND at 16e69e2. On a copy of Girsa's record: a re-read
+  0.24 ms; the view 0.081 s on the kept parse, 0.178 s after an append. Condition 3 probed: items() and messages()
+  changing a kept row in place go RED. Its NOTE 5: the answer cache's inode is untested, bounded by 5 s.
 
 ## Not checked
 

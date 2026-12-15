@@ -222,6 +222,8 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
     * **[00:09]** #785 (mishmeret-verifier, a copy): the drill's follow-up READY TO LAND (7ce4e48) - its result
       passes the lane check (0 of 428 lines carry anything, #707's way); the scripts whole in 69.5 s and 31.0 s
       against the hour; LOW 3 an ESCAPES row at its landing. #785 done.
+    * **[00:12]** #787 (mishmeret-verifier, a copy): the Board-read build READY TO LAND (16e69e2); recorded under
+      "## Since". #787 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
