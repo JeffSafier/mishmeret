@@ -108,3 +108,11 @@ cross-project scaffold's end came and went, and the record grew to 14.6 MB.
   of each build (V170, V179). This answer reads only where each proposal stands.
 - Girsa's escapes count (129; 97 at build check; 40 with no test) is the audit's, as of 12-13, and was not counted
   again.
+
+## Since
+
+- #588 (mishmeret-verifier, 2026-12-15T15:23:14): condition 1 met. notes/reviews/ESCAPES.md landed at 776e773 with
+  11 rows (13 table lines, read): 10 for the audit's findings whose fixes landed, and the overdue record itself. 4
+  have no test. Its columns are date, found_by, what, stage, test, fix_commit, the first project's names without its
+  severity and class, so condition 2's reader reads both projects' records by column name. The wrapper hole's two
+  rows are named at the file's end, due when it lands.

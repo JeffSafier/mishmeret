@@ -41,7 +41,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   and the wrapper hole (Board #64 A). The verifier's review (#446) is unread.
 - mishmeret-builder: the fresh-clone lockout plan revised against conditions 1-11, and the reviewer's word on
   condition 10. The verifier's review of the plan is unread.
-- mishmeret-verifier: ESCAPES.md's first rows (leftovers 1), #585. The operator: audit and C's drill, #586.
+- ESCAPES.md begun (776e773, #588: leftovers 1 met). The operator: the audit and C's drill, #586.
 - mishmeret-builder: the secrets piece (conditions 1-6; its turn not set).
 
 ## The reviewer's
