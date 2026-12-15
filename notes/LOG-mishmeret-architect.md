@@ -103,7 +103,7 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
     * **[20:07]** #664 (mishmeret-builder): A, narrow selections with each GREEN rerun on the whole suite, or B,
       wide (955 s against 285 s on 12 rows). TAKEN A, the question itself over a proxy; "errs wide" withdrawn. With
       it: a demo-needing GREEN on a clone or apart; a time limit per mutated run (mutate.run has none, :39, here and
-      at 14b3cd4); the whole-suite-only rows widen their selection. #664 done.
+      at 14b3cd4); the whole-suite-only rows widen their selection. #664 done. LANDED 96aab1b. SENT #665.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
