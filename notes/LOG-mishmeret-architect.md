@@ -162,6 +162,9 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       a merge runs in a call of its own, before any edit. SENT #725 to mishmeret-builder for #521, then #726
       correcting it: the merge's call had returned before the commit's was made, so the overlap explains nothing
       yet; the cause is not known.
+    * **[23:12]** #734 (mishmeret-builder, a copy): audit finding 1 LANDED 3fb5dcbf..68f4e21f (gates 388), live at
+      the next own pin move; #690's point in it. The briefs' SENDING line ("until that project's pin rings") is the
+      briefs' owners' to change; Girsa's mirror pass is girsa-operator's. #734 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
