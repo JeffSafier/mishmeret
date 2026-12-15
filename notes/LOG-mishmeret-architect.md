@@ -3,6 +3,18 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
+    * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
+      done; the corner waited on mishmeret-builder.
+    * **[10:26]** #555 (mishmeret-builder): Q1-Q4 on the plan's "## The reading rule" at 0436a7d (fix f6ade8e).
+    * MEASURED: probe.py on main 3297dfd and 0436a7d (120 forms: one refused by main alone, `env -- "<token>=1"`);
+      each open form run under /bin/bash 3.2.57 and bash 5.3.20 with stubs; the sessions' shell is /bin/bash 3.2.57
+      (CLAUDE_CODE_SHELL, pi's tool); counts on the verifier's extracts of 12-14 22:19.
+    * SLIP: my first stub run set the landing token's real name, in a form the pinned guard lets through
+      (`${X:-"..."}`). Only a stub python3 in /tmp ran. The guard refused the next run, and I renamed the variable.
+    * **[10:43]** WRITTEN: notes/design/wrapper-hole-reading-rule-2026-12-15.md, conditions 1-11, with one question for
+      the reviewer, which the builder puts. The verifier's review of the plan is not read.
+
 A24. **[2026-12-14, slots for heavy jobs (the reviewer, in this pane)]**
     * **[21:34]** The reviewer: an idle check looks only at a job's start; a lock with a fixed number of slots closes
       the gap beside the rule (~/work/CLAUDE.md, "Machine load").

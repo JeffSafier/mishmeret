@@ -104,6 +104,13 @@ At start read section 1 alone; the rest by section, on demand.
 - A CHECK THEN A START IS A RACE; A SHARED RESOURCE IS TAKEN, NOT LOOKED AT. Where two actors may both pass a
   check, the fix is a lock taken in one step by the kernel, released by any exit, naming its holder. A better check
   does not close the gap (job-slots-2026-12-14.md).
+- A READER IS MEASURED AGAINST THE SHELL THE SESSIONS RUN. Here both runners run /bin/bash 3.2.57 (CLAUDE_CODE_SHELL;
+  pi's tool), not the bash 5 first on PATH. A form is owed a refusal when any shell a session may run runs it
+  (wrapper-hole-reading-rule-2026-12-15.md).
+- ONE DEFINITION PER FACT OF A COMMAND. Where a command starts, what is quoted and what a word expands to are each read
+  by one function that every reader calls. The word reader's four HIGHs each came where two readers of quoting
+  disagreed, and it misses case arms and function bodies, which BOUNDARY reads for git. What the reader cannot read
+  and no session types is refused, not guessed (wrapper-hole-reading-rule-2026-12-15.md).
 
 ## 2. Questions and answers
 
@@ -331,6 +338,17 @@ At start read section 1 alone; the rest by section, on demand.
   (A after #480, B after the queue, C not now; A recommended).
   - Amended on the reviewer's 21:40 word: N is a config key, `slots`, from the machine's cores (absent: cores less
     4). Two projects' values may differ; `run` says so, read raw through `other_project`.
+- notes/design/wrapper-hole-reading-rule-2026-12-15.md - mishmeret-builder's #555 (Board #74 A) on the plan's "## The
+  reading rule" at 0436a7d, Q1-Q4. Conditions 1-11:
+  - Q1: R4 is right. The rule is not yet: (a) `env -- "<token>=1"` is a regression (`_env_words` returns at `--`);
+    (b) LEAD and BOUNDARY are two definitions of where a command starts; (c) three readers of quoting.
+  - Q2: process substitution and a nested backtick fail open. Not listed, and open on both trees: an unquoted
+    heredoc's substitutions, an empty first word, a leading redirection, `$((...) )`, sudo's `VAR=value`,
+    `command export`, and `find -exec` and `| bash` (the wrapper list's).
+  - Q3: the oracle runs both shells; quoting applies to every word; a covering set, sized before the run.
+  - Q4: right in kind; the session's own environment, and stubs at every path.
+  - For the reviewer, through the builder: item 13's wrappers, now or in the next piece (recommended: name them in
+    README's Limits, and build them next).
 
 ## 3. The reviewer's decisions on its advice
 
