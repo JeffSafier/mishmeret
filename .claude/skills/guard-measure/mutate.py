@@ -18,7 +18,8 @@ import subprocess
 import sys
 
 DROP_ENV = ("MISHMERET_CONFIG", "MISHMERET_AS", "CLAUDE_PROJECT_DIR")
-COPIED = ("mishmeret", "tests", os.path.join(".claude", "skills"))
+# the shim is a file: 11 stored rows mutate it (the architect's mutation-drill condition 2, 2026-12-15)
+COPIED = ("mishmeret", "tests", os.path.join(".claude", "skills"), os.path.join(".claude", "mishmeret_shim.py"))
 
 
 def run(tree, scratch, pytest_args, rel=None, old=None, new=None):
@@ -28,6 +29,9 @@ def run(tree, scratch, pytest_args, rel=None, old=None, new=None):
     for d in COPIED:
         if os.path.isdir(os.path.join(tree, d)):
             shutil.copytree(os.path.join(tree, d), os.path.join(work, d))
+        elif os.path.isfile(os.path.join(tree, d)):
+            os.makedirs(os.path.dirname(os.path.join(work, d)), exist_ok=True)
+            shutil.copy2(os.path.join(tree, d), os.path.join(work, d))
     if rel:
         path = os.path.join(work, rel)
         src = open(path, encoding="utf-8").read()

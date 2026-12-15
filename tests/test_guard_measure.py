@@ -92,6 +92,18 @@ def test_mutate_says_red_green_and_not_found_and_probe_judges_on_placeholder_pat
     rc, lines = mutate(red, select=("tests", "-q", "-k", "nothing_has_this_name"))
     assert rc == 1 and len(lines) == 1 and lines[0].startswith("BASELINE EXIT 5"), lines
     assert (tree / "mishmeret" / "x.py").read_text().endswith("return 1  # the rule\n"), "the tree itself untouched"
+    # the shim, a file outside the copied folders, is copied too: a row mutating it is RED, not NOT FOUND or GREEN
+    # (the architect's mutation-drill condition 2: 11 stored rows name .claude/mishmeret_shim.py)
+    (tree / ".claude").mkdir()
+    (tree / ".claude" / "mishmeret_shim.py").write_text("SHIM = 1  # the shim's rule\n")
+    (tree / "tests" / "test_shim.py").write_text("import os\n\n\ndef test_shim():\n    p = os.path.join(os.path.dirname("
+                                                 "__file__), '..', '.claude', 'mishmeret_shim.py')\n"
+                                                 "    assert 'SHIM = 1' in open(p).read()\n")
+    mutations.write_text(json.dumps([["the shim's rule", "SHIM = 1", "SHIM = 2"]]))
+    r = run("mutate.py", str(tree), ".claude/mishmeret_shim.py", str(mutations), str(tmp_path / "scratch"), "--",
+            "tests/test_shim.py", "-q")
+    assert r.returncode == 0 and r.stdout.splitlines()[1].startswith("RED   the shim's rule"), r.stdout
+    (tree / "tests" / "test_shim.py").unlink()
     # the probe asks every Bash rule the hook runs (its LOW 1: a piped check had read as let through)
     cases = tmp_path / "cases.json"
     cases.write_text(json.dumps([["ex-builder", "/work/book-builder", "git -C /work -C book reset --hard"],
