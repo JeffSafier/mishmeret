@@ -280,6 +280,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   record: its watch rang #6846 into girsa-verifier at 03:49:20, done 03:49:28 - no relay needed; fix queued.
 - #74 A (10:08:51): the reading rule first (builder), checked by the architect, a generated grid, then build and
   check. Told the builder #552, the architect #553, the verifier #554.
+- #556 the builder: the fix committed as the rule's first draft, f6ade8e (383 passed); the rule R1-R8 and the grid's
+  design in notes/PLAN-WRAPPER-HOLE.md at 0436a7d (builder-wrapper-hole), to the architect as #555.
 
 ## O13. The thirteenth session, 2026-12-13 from 17:32 (the hooks' "Now:")
 
