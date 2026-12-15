@@ -208,8 +208,7 @@ Not yet on main. The plans are in `notes/`:
   `uv tool run` and `uv run --with`, which run packages outside the lockfile, are refused. Each runner's shell gets
   the project's environment folder, so a worktree never makes a second `.venv`, and a landing that changes the
   dependencies is refused while `uv.lock` is out of date. Mishmeret itself stays standard library only.
-- **Next, in order**: `land.py`'s gate run by the project's own Python, not the one that started it; a timeout
-  manager; then uv.
+- **Next, in order**: a timeout manager; then uv.
 
 ## Where it came from
 
@@ -223,6 +222,10 @@ supplies its roles and rules in one config file.
 
 To see it run with no model: `python3 mishmeret/demo.py`. It builds a throwaway project in a temporary folder and shows
 the guard refusing a builder's calls, a landing through the gate (that step needs pytest), and the Board.
+
+Mishmeret's own gate runs its tests on the Python its config names, `.venv/bin/python` in the main clone, holding
+pytest alone (the code needs only the standard library): `python3 -m venv .venv && .venv/bin/python -m pip install
+pytest==9.2.0`.
 
 To explore it with Claude Code: clone it, `cd mishmeret`, and run `claude`. In a clone with no Mishmeret set up (no
 `.pins/` in it), wherever it is, its hooks step aside for a session with no role, and the first session starts a

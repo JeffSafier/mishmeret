@@ -2,6 +2,7 @@
   "repository": "https://github.com/esafern/mishmeret.git",
   "mishmeret_commit": "c952da3050fc92199bbf252d8ea9b17a851744bb",
   "project": "Mishmeret",
+  "python": ".venv/bin/python",
   "roles": [
     {"name": "mishmeret-builder", "short": "builder", "colour": "#0891b2", "page_light": "#3d8590", "page_dark": "#73aab2", "corner": true, "tmux": true,
      "worktrees": ["~/work/mishmeret-builder"], "on_call": {"idle": 7200}},

@@ -48,8 +48,8 @@ message #N"; it reads #N on the Board. A role run by pi has no SendMessage: the 
 watch rings, `board.py send` says what does. To another project's role (`--to Girsa/<role>`), the copy send prints,
 until that project's pin rings. No keep-alives: nothing is sent to keep an idle role up, and the guard refuses one.
 
-COMMITS through `<a Python with pytest> .claude/land.py commit mishmeret-operator notes|code -F MSG FILES...` (on this
-machine the other project's clone has one: `~/work/sefer-digitization-pipeline/venv/bin/python`). Name each file; never
+COMMITS through `python3 .claude/land.py commit mishmeret-operator notes|code -F MSG FILES...` (the gate runs the
+config's `python`, the main clone's `.venv/bin/python`: Mishmeret's own, pytest alone). Name each file; never
 `git add -A`. `.claude/` is yours; another role's edit there needs the reviewer's words (`--because`). A change
 there is made in a worktree and landed, never edited in the main clone: every role's commit runs the main clone's
 `.claude/` at once (O13: a half-made lane check edit sat there until moved).

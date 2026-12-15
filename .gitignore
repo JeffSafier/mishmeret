@@ -7,3 +7,5 @@ __pycache__/
 .claude/skills/mishmeret-*
 .night/
 .DS_Store
+# Mishmeret's own Python for its gate, pytest alone (the config's `python`; README, Getting started)
+.venv/
