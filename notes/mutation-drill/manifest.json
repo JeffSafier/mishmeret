@@ -366,6 +366,19 @@
   ]
  },
  {
+  "file": "notes/norm-fix/mutations.json",
+  "default": "mishmeret/setup_project.py",
+  "selection": {
+   "mishmeret/setup_project.py": [
+    "tests/test_setup_project.py"
+   ],
+   "mishmeret/project_shim.py": [
+    "tests/test_setup_project.py"
+   ]
+  },
+  "how": "recorded: the Norm fix's own run of its 18 rows (notes/PLAN-NORM-FIX.md; the verifier's #647, #653)"
+ },
+ {
   "file": "notes/pi-first-class/mutations.json",
   "default": null,
   "selection": {

@@ -68,7 +68,7 @@ TO BE MET AT THE BUILD, the plan above read with them:
   as TREE (condition 3), their own `name: rc=N` lines read. overrides.json re-points or retires (condition 6; none
   yet). The result RUNS/<date>-<sha7>.json names main, Python, pytest, each row's target and selection
   (condition 5); the report compares it with the newest earlier one.
-- notes/mutation-drill/manifest.json: 28 entries - every tracked notes/*mutations* file and the drill's own. Each
+- notes/mutation-drill/manifest.json: 29 entries - every tracked notes/*mutations* file and the drill's own. Each
   JSON file's default target DERIVED (where its bare rows' `old` is found once today: unanimous in each file that
   has any), each target's selection the tests importing it or naming its file, its own test file first; recorded
   where a piece recorded one (downloads: `tests/test_guard.py -k hand_over`); keepalive_due.py's and
@@ -81,8 +81,9 @@ TO BE MET AT THE BUILD, the plan above read with them:
 - TIMED on a frozen clone of main fb37632, watch-ring and binary-f (12 rows), 3 workers: the first selections (every
   test naming the module's bare name) 955 s; with `-x` alone 709 s for 5 rows; the narrowed selections 285 s for
   12, all RED. So about 24 s a row: 456 rows about 3-4 hours, role_guard's rows the slowest (test_guard.py).
-- The first run waits for this to land (FROZEN must hold the manifest) and for the Norm fix's landing (its
-  mutations file needs an entry: added at the rebase).
+- The Norm fix's mutations file (landed 943c99a): its entry added at the rebase, recorded from its own run (both
+  targets, tests/test_setup_project.py) - the enumeration test red without it, as condition 4 meant. The first
+  run waits for this to land (FROZEN must hold the manifest).
 
 ## Asked
 
