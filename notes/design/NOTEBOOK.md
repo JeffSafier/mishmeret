@@ -373,6 +373,11 @@ At start read section 1 alone; the rest by section, on demand.
   rows name `.claude/mishmeret_shim.py`, which mutate.run's copy lacks; the two scripts default to the builder's
   live worktree. Conditions 1-8; who runs it monthly is the operator's with the reviewer (the verifier,
   recommended).
+- notes/design/board-read-2026-12-15.md - mishmeret-builder's #738 on notes/PLAN-BOARD-READ.md (baed00b, the audit's
+  Should fix 3): the kept parse in read_events or the server alone? read_events, the one reader (the audit's "server
+  alone" corrected); `board.py wait` is long-lived too; 35.2 MB kept for Girsa's record. Conditions 1-4: `_append`
+  reads through it under its lock; the kept prefix checked, not assumed from (inode, size); the shared rows tested on
+  wait's path; the answer cache's key holds Live's read.
 
 ## 3. The reviewer's decisions on its advice
 

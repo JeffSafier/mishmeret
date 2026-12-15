@@ -1,0 +1,48 @@
+# The Board's record read by its new bytes: where the kept parse lives - mishmeret-architect
+
+mishmeret-builder's #738 (2026-12-15 23:22), on notes/PLAN-BOARD-READ.md at baed00b (builder-board-read), the
+audit's Should fix 3 (notes/design/audit-2026-12-15.md). One question: the kept parse in `read_events` itself, or in
+the server alone, as the audit wrote.
+
+## The case
+
+The plan measured it on a copy of Girsa's record (14,908,100 bytes, 27,361 rows): the view 0.22-0.29 s warm, about 40%
+of it the parse; the kept parse brings a re-read to 0.5 ms and the view to 0.077-0.117 s, the same view. The case
+holds.
+
+## The answer: in `read_events`, the one reader
+
+- **One reader of the record.** The audit's "in the server alone" would give the server an incremental reader of
+  its own beside `read_events`, with its own offset, its own rule for a half-written last line, and its own rule
+  for a cut record. Two readers of one file drift (ONE READER, MANY TESTS). The audit's sentence placed where the
+  cost was, not where the code should go; this corrects it.
+- **The server is not the only long-lived reader.** `board.py wait` reads the whole record every 5 s for up to 55
+  minutes (`items()` in its loop, mishmeret/board.py:1344-1359). With the parse kept in `read_events`, each wait
+  costs a re-read of the new bytes, not a whole parse every 5 s. The plan's "the page's server, the one long-lived
+  reader" should say so.
+- **Memory is not the price.** Girsa's whole record parsed and kept holds 35.2 MB (tracemalloc, 27,374 rows today),
+  in the server and in each running wait.
+
+## Conditions
+
+1. THE APPEND READS THROUGH THE SAME KEPT PARSE. `_append` reads and parses the whole file under its lock to number
+   the new row (`fh.readlines()`, `_events(lines)`, board.py:123-124). That is the record's other reader, and the
+   most frequent one: every send, status, ring, done, and every guard refusal's row, each paying Girsa's 0.12-0.19 s
+   parse while it holds the lock. Under the lock no one else writes, so the kept parse is exact there. `_append`
+   takes its rows from the same function, read under its lock. Otherwise the plan says why not.
+2. THE KEPT PREFIX IS CHECKED, NOT ASSUMED. (inode, size) stands for "nothing before the offset changed". An edit in
+   place that keeps the inode and grows the file passes it, leaving the kept rows out of date in silence (THE GUARD
+   THAT TESTS A PROXY). Keep the last whole line's bytes, or a hash of the last few kilobytes before the offset, and
+   compare them on each read; a mismatch parses the whole file again. It costs one short read. A test edits a row
+   in place and appends one, and expects the edit read.
+3. THE SHARED ROWS, every long-lived caller. The plan's test (the events unchanged after `board_view()`) covers the
+   server. The same test runs over `wait`'s path (`items()` and `describe()`), comparing a deep copy of the kept
+   rows before and after, since `wait` now keeps them too.
+4. The answer cache's key holds what decides it (THE KEY MUST HOLD THE QUESTION): the record's state and the time of
+   `Live`'s last read, so a change of a role's live state (a session starting or going idle) also builds anew, not
+   only a write to the record. The plan's 5 s bound already caps it; the key says why it is right.
+
+## Not checked
+
+- The plan's numbers under Girsa's own config (more roles); the plan says so.
+- Whether `quiet`'s callers or the status line would gain anything: they read through the server or once.
