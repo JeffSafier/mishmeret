@@ -342,6 +342,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   watch now reads 30 s averages (today's 15:18 and 17:03 wakes were both spikes).
 - #606 the builder: the wrapper hole's build at the verifier (#605), c6c1b3a rebased on 8370090; 0 regressions on
   the grid and both records, 3 holes closed. Its next: the Norm fix's plan, the mutation drill beside its check.
+- #609 the builder: the mutation drill's plan (notes/PLAN-MUTATION-DRILL.md, acf76e5 on builder-mutation-drill), to
+  the architect too; asked where the runner goes. #610: notes/mutation-drill/ (its lane), mutate.py's run() as it is.
 
 ## O13. The thirteenth session, 2026-12-13 from 17:32 (the hooks' "Now:")
 
