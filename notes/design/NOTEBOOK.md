@@ -107,6 +107,10 @@ At start read section 1 alone; the rest by section, on demand.
 - A READER IS MEASURED AGAINST THE SHELL THE SESSIONS RUN. Here both runners run /bin/bash 3.2.57 (CLAUDE_CODE_SHELL;
   pi's tool), not the bash 5 first on PATH. A form is owed a refusal when any shell a session may run runs it
   (wrapper-hole-reading-rule-2026-12-15.md).
+- AN "EVERY LINE" RULE NEEDS ITS ONE LINE. A rule that forgives a failure when every line of the tool's output is
+  of a harmless kind is true of no lines, so a failure with no words passes. It also needs at least one line that
+  explains the failure, and the tool's own status read. The frozen copy's silent `cp`: exit 1, nothing said, taken
+  as whole (#826).
 - ONE DEFINITION PER FACT OF A COMMAND. Where a command starts, what is quoted and what a word expands to are each read
   by one function that every reader calls. The word reader's four HIGHs each came where two readers of quoting
   disagreed, and it misses case arms and function bodies, which BOUNDARY reads for git. What the reader cannot read

@@ -250,7 +250,13 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
     * **[01:20]** #820 (mishmeret-verifier, READY TO LAND on the corner word rebased, 06427cd): a design question,
       the verdict's binding - patch-id with context (as now) or `-U0` (the builder's item). READ: land.py:505-515.
       WRITTEN: notes/design/verdict-binding-2026-12-16.md - keep the context (the cheap mistake is the re-check);
-      `-U0` not to build; my test-audit sentence corrected in place. #820 done.
+      `-U0` not to build; my test-audit sentence corrected in place. #820 done. LANDED 0f9d141 (no hold). SENT #823
+      (verifier), #824 (builder). (Batched: landed with the next.)
+    * **[01:22]** #822 (mishmeret-builder, a copy): the #642 build (74514c4) as answered - cp under LC_ALL=C, each
+      stderr line matched whole, the file gone from the source; the rule, not a retry. Nothing to add. #822 done.
+    * **[01:31]** #826 (mishmeret-verifier, NOT YET): MEDIUM 1, a cp that fails with no words passes - "every line
+      is a gone file" is true of no lines. My #807 ("every other error still fails") did not see it either: a rule
+      over a tool's lines also needs at least one line that explains the failure. The builder's to fix. #826 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
