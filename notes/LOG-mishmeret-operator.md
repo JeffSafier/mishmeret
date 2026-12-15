@@ -309,6 +309,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   writes no root scripts (checked on main: true). Board #77 (when the builder fixes it, with the link step #510; A next
   after the wrapper hole, recommended); the builder #580; Norm's answer on the clipboard (sensitive_paths: its own
   secrets' folders and Claude Code's config, not Girsa's globs).
+- #76 A (15:13:00): the name in history left. #77 A (15:13:12): the Norm fix with the link step next after the wrapper
+  hole, before the mutation re-run. Told the builder #581, the architect #582, the verifier #583; Norm's note on the
+  clipboard updated.
 
 ## O13. The thirteenth session, 2026-12-13 from 17:32 (the hooks' "Now:")
 

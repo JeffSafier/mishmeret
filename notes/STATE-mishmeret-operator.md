@@ -58,7 +58,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
    board.jsonl (the page drops a message at done). The builder's build, girsa-ui-steward's look; turn not set.
    THE BOARD'S RECORD in a private repository: ~/work/mishmeret-board (git, no remote), committed hourly by
    launchd com.mishmeret.board-record (commit_record.py; errors to commit_record.log). Girsa's done (#519); Norm via clipboard.
-4. At each landing: the new head's pin at once; girsa-operator told what it brings. AT THE REVIEWER: #76 (history scan), #77 (Norm's agents.sh fix). #74 A
+4. At each landing: the new head's pin at once; girsa-operator told what it brings. Nothing at the reviewer. Next after the wrapper hole: Norm's --sh fix (#77 A). #74 A
    (12-15, #552-#554): the builder's reading rule -> architect -> grid -> build -> verifier. Then #71 A, #72 A (#550, #551).
 5. THE CPU (the reviewer, #431): I check CPU idle (top's 2nd sample), not the load average (it read 14 at 52% idle);
    idle < 15% twice a minute apart = LOW RESOURCE MODE to the roles and girsa-operator; off at > 30%. OFF since
