@@ -15,7 +15,7 @@ stays private and no role's tree carries it): an item, its answer, a withdrawal,
                                        # a decision about the page: one mock-up per option, labelled A, B ... on the
                                        # image, at the browser tests' two window sizes (WRITING.md, the steward's brief)
     python3 board.py status --role ROLE [--now "..."] [--done "..."] [--next "..."]
-            [--state working|idle|waiting-agent|waiting-reviewer] [--waiting-for ROLE]
+            [--state working|idle|waiting-agent|waiting-reviewer] [--waiting-for ROLE [--waiting-on N]]
                                        # the role's corner: what it works on, what just finished, what is next
     python3 board.py plan --role ROLE --effort "Step 5 - ..." [--note "..."]
             --step "done=..." --step "now=..." --step "next=..." [--step "next:1=..." (a sub-step)]...
@@ -152,9 +152,12 @@ STATUS_TEXT = ("now", "done", "next")
 WATCH_TIMEOUT = 55 * 60   # seconds: `wait` and `quiet` end within the prompt cache's hour (main's parser says why)
 
 
-def set_status(role, state=None, waiting_for=None, now=None, done=None, next_=None):
+def set_status(role, state=None, waiting_for=None, now=None, done=None, next_=None, waiting_on=None):
     """A role's corner (the reviewer, 2026-10-10: "each agent has it's own corner to report status - what it is working on,
-    what just finished and what is next"). Only the fields given change; the rest keep their last value."""
+    what just finished and what is next"). Only the fields given change; the rest keep their last value.
+    `waiting_on`: the message a wait is on (notes/PLAN-CORNER-WORD.md; the audit's Should fix 4) - one on this Board TO
+    the waited-for role, from any role: work is handed over by a message to it, and its done is that role's mark (the
+    verifier's MEDIUM 2, #775; the architect's #777)."""
     _check_role(role)
     if state is not None and state not in STATES:
         raise ValueError(f"a state is one of {', '.join(STATES)}, not {state!r}")
@@ -162,21 +165,35 @@ def set_status(role, state=None, waiting_for=None, now=None, done=None, next_=No
         raise ValueError("--waiting-for goes with --state waiting-agent, and only with it")
     if waiting_for is not None and (waiting_for not in ROLES or waiting_for == role):
         raise ValueError(f"--waiting-for is another role, not {waiting_for!r}")
+    if waiting_on is not None and waiting_for is None:
+        raise ValueError("--waiting-on goes with --waiting-for: the message the wait on that role is on")
     event = {"type": "status", "ts": _now(), "role": role}
     for key, value in (("now", now), ("done", done), ("next", next_)):
         if value is not None:
             event[key] = value.strip()
     if state is not None:
         event["state"], event["waiting_for"] = state, waiting_for
+    if waiting_on is not None:
+        event["waiting_on"] = waiting_on
     if len(event) == 3:
         raise ValueError("nothing to report: give --now, --done, --next or --state")
-    return _append(lambda events: event)
+
+    def make(events):
+        if waiting_on is not None:
+            m = messages(events).get(waiting_on)
+            if m is None:
+                raise ValueError(f"--waiting-on {waiting_on}: no message #{waiting_on} on this Board")
+            if m["to"] != waiting_for:
+                raise ValueError(f"--waiting-on {waiting_on}: message #{waiting_on} is to {m['to']}, not "
+                                 f"{waiting_for} - a wait is on a message to the role waited for")
+        return event
+    return _append(make)
 
 
 def statuses(events=None):
     """{role: its corner} - the last value of each field; `state_ts` is when the state was last reported."""
-    out = {r: {"now": "", "done": "", "next": "", "state": None, "waiting_for": None, "ts": None, "state_ts": None}
-           for r in ROLES}
+    out = {r: {"now": "", "done": "", "next": "", "state": None, "waiting_for": None, "waiting_on": None, "ts": None,
+               "state_ts": None} for r in ROLES}
     for e in events if events is not None else read_events():
         if e.get("type") != "status" or e.get("role") not in out:
             continue
@@ -186,6 +203,7 @@ def statuses(events=None):
                 st[key] = e[key]
         if "state" in e:
             st["state"], st["waiting_for"], st["state_ts"] = e["state"], e.get("waiting_for"), e["ts"]
+            st["waiting_on"] = e.get("waiting_on")      # cleared by a state row without it, as waiting_for is
         st["ts"] = e["ts"]
     return out
 
@@ -1274,6 +1292,7 @@ def parser():
     st.add_argument("--role", required=True)
     st.add_argument("--state", choices=STATES)
     st.add_argument("--waiting-for")
+    st.add_argument("--waiting-on", type=int, help="the message #N to the role waited for that the wait is on")
     st.add_argument("--now")
     st.add_argument("--done")
     st.add_argument("--next")
@@ -1412,7 +1431,7 @@ def main(argv=None):
             print(f"{args.role}'s finished session is on the Board ({_url()}): its corner says Finished until its "
                   f"next session starts; the page's Finished sessions keep it")
         elif args.cmd == "status":
-            set_status(args.role, args.state, args.waiting_for, args.now, args.done, args.next)
+            set_status(args.role, args.state, args.waiting_for, args.now, args.done, args.next, args.waiting_on)
             print(f"{args.role}'s corner updated ({_url()})")
         elif args.cmd == "plan":
             if args.end:

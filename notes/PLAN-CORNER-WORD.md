@@ -41,13 +41,36 @@ So the wait names its message in a field of its own, and the page shows that one
    not that the work is finished - the architect's own wait on #558, done 11:06 and worked on until 18:59, would have
    read as over for eight hours. The line states the message's state and draws no verdict.
    Where the wait names none: "No message named", plain grey - the look owner's words for the architect's "names no
-   message" (it would rather show nothing, and gave this form to push the briefs along), dropped once the briefs ask
-   each wait to name its message. Nothing on a corner not waiting-agent.
+   message" (it would rather show nothing, and gave this form to push the briefs along). IT STAYS (the architect's
+   #782): whether the page says a wait names nothing is content - that wait is the one the reviewer cannot check.
+   WHERE IT COMES DOWN, if the look's owner asks: on a count of waits that name no message (say, none in a week),
+   not on the briefs' change. Nothing on a corner not waiting-agent.
 4. docs/REFERENCE.md: the corner's paragraph and `status`'s options. The briefs' corner line - each wait names its
    message - is their owner's (mishmeret-operator); said to it with the landing.
 
 What it does not do: decide the wait is over, or change the corner. The claim stays the role's; the page shows the
 state of what it names.
+
+## BUILT (on READY ONCE REVISED, #775; MEDIUM 2 as the architect's #777 takes it)
+
+- board.py: `set_status(..., waiting_on=)` - refused without `--waiting-for`, for no such message, for one not to X
+  (checked in `_append`'s make, under the lock); `waiting_on` on the row; `statuses()` carries it and a later state
+  row clears it; `status --waiting-on N` (an int); the usage line.
+- board_server.py: `waits_on()`; board_view's `waits_on` on a corner shown waiting-agent alone - the message's msg,
+  from, to, ts, done and text. The page: `waitsOn(r)` under the head, `.tele waits-on`, plain grey; `SHORT` for the
+  short names (the template's `/^girsa-/` count 4 -> 5); `button.msglink`, no border, underlined on hover.
+- THE NUMBER'S CLICK, as built: an open message's number is a button that opens X's open messages, the counter's
+  own list (the page has no list of one message, nor of done ones); a done one's number is plain text. The
+  message's text is on the line's hover either way.
+- tests/test_board.py, test_a_waiting_corner_shows_the_message_its_wait_names: the four refusals and nothing written;
+  the command line; a message to X from a third role taken; a state row clears it; the view open then done; none
+  named; a busy corner with one named shows none. The page (Playwright): the three lines' words, the open one's
+  link opening X's messages, the line under `.chead`, `.tele`'s colour and weight 400 on all three, none on the
+  working corner.
+- notes/corner-word/mutations.json, 10 rows, `tests/test_board.py -k waiting_corner -q -x`: BASELINE passed, 10 RED
+  (w5 and w7 GREEN at first - the test named no message on the corner it cleared, nor on a busy one; both added).
+  Its manifest entry.
+- docs/REFERENCE.md: a paragraph after "Messages between roles". The briefs' line is the operator's, at the landing.
 
 ## The tests
 

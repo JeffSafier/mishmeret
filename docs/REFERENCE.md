@@ -454,6 +454,12 @@ size or mtime changed (role_usage's rule for transcripts); a record whose last r
 not kept. The server builds the page's answer once for every open tab, again when a row is written, the running
 sessions are read again, or 5 s pass (notes/PLAN-BOARD-READ.md).
 
+A wait names the message it is on: `board.py status --role ME --state waiting-agent --waiting-for X --waiting-on N`,
+N a message on this Board to X, from any role - refused for one to another role, or from X: a message's done is its
+receiver's mark. Under a waiting corner's head the page shows that message's state as a plain fact, "On #555:
+builder to architect, done at <time>" or "..., open" (the number then opens X's open messages), or "No message
+named"; done says X took it up, not that the work is finished, so nothing is drawn as over (notes/PLAN-CORNER-WORD.md).
+
 ONE TEXT AND ONE DOORBELL (#124, the reviewer: "mid-turn sendmess only when the message is marked URGENT:";
 notes/PLAN-WATCH-FAULTS.md). The receiver hears of a message from the watch, whatever runs either end:
 

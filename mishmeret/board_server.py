@@ -76,6 +76,7 @@ h1{font-size:14px;font-weight:600;margin:0;white-space:nowrap}
 /* THE MESSAGES' PILL AS A BUTTON (its list in the questions' place): the span's look to the pixel - a button drops the
    page's tabular figures - a thin ring for the keyboard's focus; a long path in a message broken anywhere (girsa-ui-steward) */
 button.stall{font-family:inherit;line-height:inherit;font-feature-settings:inherit;background:none;cursor:pointer}
+button.msglink{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}button.msglink:hover{text-decoration:underline}
 button.stall:focus-visible{outline:1px solid currentColor;outline-offset:2px}
 .msg .ans{overflow-wrap:anywhere}
 /* COPY ON SELECT'S SIGN: a muted word beside the pointer for a moment, over the page's ground - no toast, no colour
@@ -224,12 +225,24 @@ function drawNoCorner() {
 const notStarted = e => e && e.kind === "not-started"
   ? (e.hand ? `<span class="stall" title="Not restarted: ${esc(e.sentence)}">Not restarted: ${esc(e.words)}</span>`
             : `<div class="tele"><span title="Not restarted: ${esc(e.sentence)}">Not restarted: ${esc(e.words)}</span></div>`) : "";
+// THE MESSAGE THE WAIT IS ON (notes/PLAN-CORNER-WORD.md; girsa-ui-steward's look, Girsa #7033 and #7067): a line of
+// its own under a waiting corner's head, .tele's look, plain grey - the named message's state as a fact, no verdict
+// (the architect's #777: done is X's mark that it took it up, not that the work is finished). Its text on hover; an
+// open one's number opens X's open messages, as the counter does
+const SHORT = r => r.replace(/^girsa-/, "");
+const waitsOn = r => {
+  if (r.shown !== "waiting-agent") return "";
+  const m = r.waits_on;
+  if (!m) return `<div class="tele"><span>No message named</span></div>`;
+  const num = m.done ? `#${m.msg}` : `<button class="msglink" data-msgs="${esc(m.to)}">#${m.msg}</button>`;
+  return `<div class="tele waits-on"><span title="${esc(m.text || "")}">On ${num}: ${esc(SHORT(m.from))} to ${esc(SHORT(m.to))}, ${m.done ? "done at " + esc(when(m.done)) : "open"}</span></div>`;
+};
 function corner(short) {
   const r = data.roles["girsa-" + short] || {}, wide = short === "builder";
   const row = (label, text) => `<dt>${label}</dt><dd dir="auto" class="${text ? "" : "none"}" title="${esc(text)}">${text ? esc(text) : "not reported"}</dd>`;
   return `<div class="corner ${esc(r.shown || "")}${wide ? " wide" : ""}" style="--area:${short};--role:${ROLE_VAR(short)};--sc:var(--st-${esc(r.shown || "idle")})">
     <div class="chead"><span class="rname">girsa-${short}</span><span class="badge" title="${esc(r.shown_words)}">${esc(r.shown_words || "")}</span>${r.also_words ? `<span class="badge" style="--sc:var(--st-waiting-agent)" title="${esc(r.also_words)}">${esc(r.also_words)}</span>` : ""}
-      ${r.stall ? `<span class="stall" title="${esc(r.stall)}">${esc(r.stall)}</span>` : ""}${openPill(r.unacted || [])}${notStarted(r.ended) || tele(r.session || {})}${refused(r.refused)}${r.startable ? `<button class="change" data-start="${esc(r.name)}">Start</button>` : ""}<span class="age${r.ts && Date.now() - new Date(r.ts) > OLD_CORNER_H * 3600000 && r.shown !== "not-running" ? " old" : ""}">${esc(ago(r.ts))}${r.behind ? " - before its current work" : ""}</span></div>
+      ${r.stall ? `<span class="stall" title="${esc(r.stall)}">${esc(r.stall)}</span>` : ""}${openPill(r.unacted || [])}${notStarted(r.ended) || tele(r.session || {})}${refused(r.refused)}${r.startable ? `<button class="change" data-start="${esc(r.name)}">Start</button>` : ""}<span class="age${r.ts && Date.now() - new Date(r.ts) > OLD_CORNER_H * 3600000 && r.shown !== "not-running" ? " old" : ""}">${esc(ago(r.ts))}${r.behind ? " - before its current work" : ""}</span></div>${waitsOn(r)}
     ${r.landing ? `<div class="landed-sum" dir="auto" title="${esc(r.landing.summary)}">${esc(r.landing.summary)}${hist(r.name, r.landing.session)}</div>`
       : r.shown === "ended" ? `<dl class="rows">${row("Last words", (r.ended || {}).last)}${row("Working on", r.now)}${row("Next", r.next)}</dl>`
       : `<dl class="rows">${row("Working on", r.now)}${row("Just finished", r.done)}${row("Next", r.next)}</dl>`}</div>`;
@@ -594,7 +607,7 @@ def _rendered(cfg, icon):
             ('const ROLES = ["ui-steward", "architect", "operator", "verifier", "builder"];',
              "const ROLES = [" + ", ".join(json.dumps(s) for s in order) + "];", 1, "page"),
             ('short === "builder"', f'short === "{wide}"', 1, "page"),
-            ("/^girsa-/", "/^" + prefix + "/", 4, "page"), ('"girsa-" + short', f'"{prefix}" + short', 1, "page"),
+            ("/^girsa-/", "/^" + prefix + "/", 5, "page"), ('"girsa-" + short', f'"{prefix}" + short', 1, "page"),
             ("girsa-${short}", prefix + "${short}", 1, "page"), ('"girsa-mockups"', f'"{prefix}mockups"', 1, "page"),
             ("http://127.0.0.1:8450/#qa-N", f"http://127.0.0.1:{cfg['board_port']}/#qa-N", 1, "page"),
             ('href="/favicon.png"', linked, 1, "page"), ('href="/favicon.png"', linked, 1, "mock")):
@@ -820,12 +833,18 @@ def history_page(role, text):
             f"<body><pre>{html.escape(text)}</pre></body></html>")
 
 
+def waits_on(m):
+    return m and {"msg": m["msg"], "from": m["role"], "to": m["to"], "ts": m["ts"], "done": m["done"],
+                  "text": m.get("text", "")}
+
+
 def board_view():
     events = board.read_events()
     its = board.items(events)
     live = LIVE.get()
     panes = set(config.role_names(tmux=True))       # a role with a pane can be started from its corner
     refused = board.refusal_counts(events, board.datetime.now().astimezone())
+    msgs = board.messages(events)
     roles = {}
     for role, st in board.statuses(events).items():
         open_ids = sorted(i for i, it in its.items() if it["role"] == role and board.is_waiting(it))
@@ -859,6 +878,9 @@ def board_view():
                            startable=lv is None and role in panes,
                            stall=stalled(st, lv, shown, also_words),
                            also_words=also_words, unacted=board.unacted(role, events), refused=refused.get(role),
+                           # THE MESSAGE THE WAIT IS ON (notes/PLAN-CORNER-WORD.md): its state as a plain fact, or
+                           # None where the wait names none - shown on a waiting corner alone
+                           waits_on=(waits_on(msgs.get(st.get("waiting_on"))) if shown == "waiting-agent" else None),
                            behind=board.behind_its_work(st, lv and lv["status"], lv and lv["last_prompt"]),
                            session=board.session_record(lv["session_id"]) if lv and lv.get("session_id") else {})
     items = [dict(it, mockup_pages=len(board.mockup_pages(it))) for it in its.values()]

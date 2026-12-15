@@ -726,6 +726,84 @@ STRIP = """() => { const h = document.querySelector("header"), s = document.getE
             pill: p ? [p.scrollWidth, p.clientWidth] : [], text: p ? p.textContent : "", title: p ? p.title : ""}; }"""
 
 
+def test_a_waiting_corner_shows_the_message_its_wait_names(tmp_path, monkeypatch):
+    """The audit's Should fix 4 (notes/PLAN-CORNER-WORD.md): a corner "waiting for X" was a claim with nothing beside it
+    - on 12-15 the operator's waited on a message done hours before. The wait names its message, `--waiting-on N`, a
+    message TO X (its done is X's mark; the verifier's MEDIUM 2, #775), and the page shows that message's state as a
+    plain fact, no verdict (the architect's #777), or "No message named" (girsa-ui-steward's words, Girsa #7067).
+    Placeholder roles and messages; the page in a headless browser where Playwright is installed."""
+    import importlib.util
+    import threading
+    monkeypatch.setenv("MISHMERET_BOARD_DIR", str(tmp_path / "board"))
+    monkeypatch.syspath_prepend(PKG)
+    spec = importlib.util.spec_from_file_location("board_server", os.path.join(PKG, "board_server.py"))
+    bs = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bs)
+    bd = bs.board
+    to_x = bd.send("ex-builder", "ex-architect", "REQUEST the placeholder grid")["msg"]      # a third role's, to X
+    from_x = bd.send("ex-architect", "ex-operator", "ANSWER placeholder")["msg"]
+    elsewhere = bd.send("ex-operator", "ex-verifier", "a placeholder")["msg"]
+    rows = len(bd.read_events())
+    for bad, why in ((dict(waiting_on=to_x), "goes with --waiting-for"),
+                     (dict(waiting_on=99), "no message #99"),
+                     (dict(waiting_on=from_x), f"#{from_x} is to ex-operator, not ex-architect"),
+                     (dict(waiting_on=elsewhere), f"#{elsewhere} is to ex-verifier, not ex-architect")):
+        wait = {} if why.startswith("goes") else dict(state="waiting-agent", waiting_for="ex-architect")
+        with pytest.raises(ValueError, match=why):
+            bd.set_status("ex-operator", **wait, **bad)
+    assert len(bd.read_events()) == rows, "a refused status is not written"
+    assert bd.main(["status", "--role", "ex-operator", "--state", "waiting-agent", "--waiting-for", "ex-architect",
+                    "--waiting-on", str(to_x)]) in (0, None)
+    assert bd.statuses()["ex-operator"]["waiting_on"] == to_x
+    opened = bd.send("ex-verifier", "ex-operator", "REQUEST placeholder review")["msg"]
+    bd.set_status("ex-builder", "waiting-agent", "ex-operator", waiting_on=opened)
+    bd.set_status("ex-architect", "waiting-agent", "ex-builder")                       # names none
+    to_builder = bd.send("ex-operator", "ex-builder", "REQUEST placeholder build")["msg"]
+    bd.set_status("ex-verifier", "waiting-agent", "ex-builder", waiting_on=to_builder)
+    assert bd.statuses()["ex-verifier"]["waiting_on"] == to_builder
+    bd.set_status("ex-verifier", "working")                                         # a state row clears it
+    assert bd.statuses()["ex-verifier"]["waiting_on"] is None
+    # named again, its session busy: shown working, so no line (the look: a waiting corner alone)
+    bd.set_status("ex-verifier", "waiting-agent", "ex-builder", waiting_on=to_builder)
+    idle = {"status": "idle", "last_prompt": None, "session_id": None}
+    monkeypatch.setattr(bs.LIVE, "get", lambda: {"ex-operator": idle, "ex-builder": idle, "ex-architect": idle,
+                                                 "ex-verifier": dict(idle, status="busy")})
+    roles = bs.board_view()["roles"]
+    on = roles["ex-operator"]["waits_on"]
+    assert (on["msg"], on["from"], on["to"], on["done"]) == (to_x, "ex-builder", "ex-architect", None), on
+    assert roles["ex-architect"]["shown"] == "waiting-agent" and roles["ex-architect"]["waits_on"] is None
+    assert roles["ex-verifier"]["shown"] == "working" and roles["ex-verifier"]["waits_on"] is None
+    bd.done(to_x, "ex-architect")
+    assert bs.board_view()["roles"]["ex-operator"]["waits_on"]["done"]
+    sync_api = pytest.importorskip("playwright.sync_api")
+    server = bs.ThreadingHTTPServer(("127.0.0.1", 0), bs.Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    line = """c => { const t = c.querySelector(".waits-on") || [...c.querySelectorAll(".tele")].find(e =>
+        e.textContent === "No message named"); if (!t) return null; const s = t.querySelector("span");
+        return {text: s.textContent, weight: getComputedStyle(s).fontWeight, colour: getComputedStyle(s).color,
+                link: !!t.querySelector("button.msglink"),
+                under: t.previousElementSibling && t.previousElementSibling.className}; }"""
+    try:
+        with sync_api.sync_playwright() as p:
+            browser = p.chromium.launch()
+            page = browser.new_page(viewport={"width": 1229, "height": 673})
+            page.goto(f"http://127.0.0.1:{server.server_address[1]}/", timeout=PAGE_LOAD_MS)
+            corner = lambda r: page.locator(".corner", has=page.locator(".rname", has_text=r))
+            corner("ex-operator").locator(".waits-on").wait_for()
+            got = {r: corner(r).evaluate(line) for r in ("ex-operator", "ex-builder", "ex-architect", "ex-verifier")}
+            muted = page.evaluate("() => getComputedStyle(document.querySelector('.tele') || document.body).color")
+            corner("ex-builder").locator("button.msglink").click()
+            page.locator(".qa.msg", has_text=f"message #{opened}").wait_for()
+            browser.close()
+    finally:
+        server.shutdown()
+    assert got["ex-operator"]["text"].startswith(f"On #{to_x}: builder to architect, done at "), got
+    assert got["ex-builder"]["text"] == f"On #{opened}: verifier to operator, open" and got["ex-builder"]["link"], got
+    assert got["ex-architect"]["text"] == "No message named" and got["ex-verifier"] is None, got
+    assert all(g["weight"] == "400" and g["colour"] == muted and g["under"] == "chead"
+               for g in (got["ex-operator"], got["ex-builder"], got["ex-architect"])), (got, muted)
+
+
 def test_a_corners_name_and_state_stay_whole_beside_two_pills(tmp_path, monkeypatch):
     """The UI steward's measure of the mailbox's pill (2026-11-04), at the reviewer's smaller window, 1229x673: a stall
     pill and the messages' pill, each kept whole at up to 45% of the head, squeezed the state to 0 px and wrapped the

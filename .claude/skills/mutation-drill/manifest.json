@@ -76,6 +76,15 @@
   ]
  },
  {
+  "file": "notes/corner-word/mutations.json",
+  "default": "mishmeret/board.py",
+  "selection": {
+   "mishmeret/board.py": ["tests/test_board.py", "-k", "waiting_corner"],
+   "mishmeret/board_server.py": ["tests/test_board.py", "-k", "waiting_corner"]
+  },
+  "how": "recorded: the piece's own run (notes/PLAN-CORNER-WORD.md); its page part needs Playwright"
+ },
+ {
   "file": "notes/cross-send/mutations.json",
   "default": "mishmeret/role_guard.py",
   "selection": {
