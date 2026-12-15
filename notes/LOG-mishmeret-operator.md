@@ -274,6 +274,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   with the point (#546). The #71 wait timed out (3300 s), started again.
 - #60 B, the verifier's words (five: READY, READY ONCE REVISED, NOT READY; READY TO LAND, NOT YET): to the builder
   #386 and the verifier #387.
+- 2026-12-15: #71 A (10:06:45, second sessions before the showcase) and #72 A (10:07:06, stand-in claude on the
+  demo's PATH) to the builder #550 and the verifier #551. #74 still open (background check).
+- #548/#549 the builder: board.py's copy line for `--to Girsa/...` asks a SendMessage the guard refuses. Girsa's
+  record: its watch rang #6846 into girsa-verifier at 03:49:20, done 03:49:28 - no relay needed; fix queued.
 
 ## O13. The thirteenth session, 2026-12-13 from 17:32 (the hooks' "Now:")
 
