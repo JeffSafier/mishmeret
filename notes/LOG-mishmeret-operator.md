@@ -446,7 +446,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   config key; Girsa #7092. #84 names 68f4e21; on A I move there as asked unless the reviewer names 2c66993.
 - #810, #812 (copies): the builder's corner-word landing refused by the architect's notes landings in its hold
   (third tonight), then by the verdict's patch-id after land.py's rebase (its own finding). I suggested a hold check
-  in land.py (#813) - it is #66 A's hold fix (#815). Board #85: the hold fix next (A, recommended) or last. #816-#817. #632 V READY on the Norm fix's revised plan (e0bf43b):
+  in land.py (#813) - it is #66 A's hold fix (#815). Board #85: the hold fix next (A, recommended) or last. #816-#817.
+- #819 V READY TO LAND on the corner word's rebased head 06427cd. On the patch-id item: the lost id sent back a
+  combination never checked (the rebase crossed the same functions); which the verdict binds to is the architect's
+  design question - so #85 A's "with the verdict item" waits on that answer; the hold fix alone stands. #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
