@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V213.** 2026-12-15 21:07 (the hooks' "Now:") - #679: the operator's low resource mode on (no job of this role's
+  running). #681: Mishmeret's own pin move LANDED b8d9912..43c2b5c, `git range-diff` against f0a0e6f one `=`; this
+  worktree fast-forwarded to main (b0397f9), its config on 943c99a.
+
 - **V212.** 2026-12-15 20:49 (the hooks' "Now:") - #675, Mishmeret's own pin move c952da3 -> 943c99a (Board #83 B,
   operator-own-pin-943c99a at f0a0e6f): READY TO LAND (notes/reviews/own-pin-943c99a-2026-12-15.md). The pin clean at
   943c99a; only role_guard.py changes among what our sessions run, its two sides V206's. Rule 45 on the commands
