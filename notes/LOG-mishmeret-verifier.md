@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V232.** 2026-12-16 00:11 (the hooks' "Now:") - #770, the Board-read build at 16e69e2: READY TO LAND (#786, copy
+  #787). Measures re-run (a read again 0.24 ms); b1-b9 RED; probes p2, p3 RED; no reader writes a shared row; the
+  suite 389. NOTE 5: p1 GREEN, the answer key's inode untested, bounded by Live.EVERY.
+
 - **V231.** 2026-12-16 00:09 (the hooks' "Now:") - #735/#772, the drill's follow-up at 7ce4e48: READY TO LAND
   (#783, copies #784, #785). 28 rows RED (d28, d29 my LOWs); suite 388 at 339edc3 plus the changed test file at
   7ce4e48. #778: the architect drops the stale drawing for messages to X too - my "right for N to X" was wrong

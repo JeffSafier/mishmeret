@@ -63,7 +63,29 @@ test_board.py:497.
 The audit's "6-9% of a core per open tab, all day" is a tab polling every 5 s. Girsa's server averaged 4.7% over 55
 minutes, and used 0.9% in the minute sampled. It is real, and it varies.
 
+## The build (#770) at 16e69e2: READY TO LAND
+
+builder-board-read, head 16e69e2d4f4bc08a504efcb858057612aabb3daa: ce8826a (the offset version) and 16e69e2 (the
+architect's #748: read_events through `role_usage._parsed`, NOTE 1's wheel). Checked on `<scratch>/bb/c`.
+- The case, its measure re-run (`timing.py`, the build's code, a scratch copy of Girsa's record, 14,989,202 bytes,
+  LIVE empty): the first read 0.087 s; a read again 0.24 ms; board_view on the kept parse 0.081 s, after a row
+  appended (a whole parse) 0.178 s; board_answer twice in one Live read: 1 build. The builder's: 0.095 s, 0.21 ms,
+  0.064 s, 0.158 s.
+- notes/board-read/mutations.json by its manifest selection: BASELINE passed, b1-b9 RED.
+- My probes: p2, p3 (items() and messages() changing a kept row in place) RED - condition 3's test holds them.
+- No reader writes into a shared row: every `read_events()` caller read; the writes in board.py are to new rows,
+  the server's landings are `dict(landing, ...)` copies.
+- The cache key is the stat before the read, and the record only grows: a row appended during a read is parsed
+  again at the next call. `import role_usage` in read_events: 1-5 ms once (`-X importtime`); the guard has it.
+- The suite: 389 passed (420 s). `git merge-tree --write-tree main 16e69e2`: rc 0.
+
+NOTE 5. The answer's key carries the record's inode, untested: probe p1 (the key without it) is GREEN. A record
+replaced by another of the same size within 5 s and one Live read would be served from the old build; Live.EVERY
+bounds that at 5 s, and the record is only appended to. No fix asked.
+
 ## Scratch
 
+`<scratch>/bb/`: c/ (16e69e2), probe.json, probe.out, mut.out, timing.py, timing.out, suite.out; the record's copy
+deleted after the run.
 `<scratch>/br/`: timing.py, timing.out, mine.txt (my read before #740). The copy of Girsa's record was deleted after
 the run.
