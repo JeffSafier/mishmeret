@@ -428,7 +428,9 @@ def role_names(**only):
 
 def other_project(name):
     """Another project's Board, as this project's `projects` names it (notes/PLAN-RELATIONSHIPS.md step 4, #336 B):
-    {"board_dir": its folder, "accept": the roles of THIS project it accepts, "roles": its roles' names}. ITS CONFIG IS
+    {"board_dir": its folder, "accept": the roles of THIS project it accepts, "roles": its roles' names, "rings": its
+    watch's rings.txt or None (notes/PLAN-CROSS-SEND.md: a relative state_dir under its root, the folder holding its
+    `.mishmeret/` or `.claude/`, as its own board.ringing() reads it under its main clone)}. ITS CONFIG IS
     READ RAW, for those alone, never through load() (girsa-architect's D4): load() puts this process's MISHMERET_<FIELD>
     over the file, so a sender's MISHMERET_BOARD_DIR would put the message on the sender's own Board; and it refuses a
     key its pin does not know, so a project on an older pin could not read a newer one's. Raises ConfigError."""
@@ -443,9 +445,12 @@ def other_project(name):
         folder = os.path.expanduser(raw["board_dir"])   # as that project's own board.board_dir() reads it (#3791 LOW 1)
         accept = (raw.get("projects") or {}).get(mine["project"], {}).get("accept", [])
         roles = [r["name"] for r in raw["roles"]]
+        state = raw.get("state_dir")
+        rings = os.path.join(os.path.dirname(os.path.dirname(path)), os.path.expanduser(state), "rings.txt") \
+            if isinstance(state, str) and state else None
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
         raise ConfigError(f"{path}: {name}'s config could not be read for its Board ({type(e).__name__}: {e})") from None
-    return {"board_dir": folder, "accept": [r for r in accept if isinstance(r, str)], "roles": roles}
+    return {"board_dir": folder, "accept": [r for r in accept if isinstance(r, str)], "roles": roles, "rings": rings}
 
 
 # The shell scripts' names for the fields they read: field, its variable, how its value is written.

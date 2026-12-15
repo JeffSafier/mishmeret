@@ -1,0 +1,11 @@
+[
+ ["c1 the other project's watch not read", "        if not (other[\"rings\"] and board.ringing(path=other[\"rings\"])):\n            return None", "        if True:\n            return None"],
+ ["c2 an URGENT #N read on this project's Board", "        events = board.read_events(other[\"board_dir\"])", "        events = None"],
+ ["c3 the sender not named as the other Board writes it", "where, sender = f\"{project}'s Board\", f\"{_CFG['project']}/{role}\"", "where, sender = f\"{project}'s Board\", role"],
+ ["c4 an unreadable project's copy refused (#690)", "        if unread and name not in ROLE_NAMES:", "        if False:"],
+ ["c5 an unreadable project lets this project's roles pass", "        if unread and name not in ROLE_NAMES:", "        if unread:"],
+ ["c6 a relative state_dir not under that project's root", "rings = os.path.join(os.path.dirname(os.path.dirname(path)), os.path.expanduser(state), \"rings.txt\")", "rings = os.path.join(os.path.expanduser(state), \"rings.txt\")", "mishmeret/config.py"],
+ ["c7 ringing() given a path reads this project's", "    if path is None:\n        cfg = config.load()", "    if True:\n        cfg = config.load()", "mishmeret/board.py"],
+ ["c8 the print copies whether that project rings or not", "                if bell and ringing(path=bell):", "                if False:", "mishmeret/board.py"],
+ ["c9 read_events given a folder reads this Board", "open(os.path.join(folder, \"board.jsonl\") if folder else _path(), encoding=\"utf-8\")", "open(_path(), encoding=\"utf-8\")", "mishmeret/board.py"]
+]

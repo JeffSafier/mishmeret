@@ -464,10 +464,12 @@ notes/PLAN-WATCH-FAULTS.md). The receiver hears of a message from the watch, wha
 The role guard holds roles to this while the watch rings - its `<state_dir>/rings.txt` (the main clone's), which it
 moves into place only after `board.py rings` succeeds, younger than 180 seconds. Then a role's SendMessage is refused
 but an urgent message's pointer: N on the Board, the role's own, to that receiver by its name, not done, its text
-beginning "URGENT:". One passes besides: a message to another project's role by its exact name - a scaffold, until
-each project in `projects` pins a commit that rings every message. A keep-alive is refused first, ringing or not (A
-role on call, above). Where nothing rings (no sessions part, the watch down), SendMessage passes,
-and `board.py send` says the copy, headed "message #N", is the doorbell.
+beginning "URGENT:". To another project's role, by its name in `projects`, THAT project's watch decides
+(notes/PLAN-CROSS-SEND.md): where its `rings.txt` is fresh, the same rule, N read on its Board; where not, the copy
+passes; and while a project in `projects` cannot be read, an address none of this project's roles passes. A
+keep-alive is refused first, ringing or not (A role on call, above). Where nothing rings (no sessions part, the watch
+down), SendMessage passes, and `board.py send` says the copy, headed "message #N", is the doorbell - for another
+project's role, by that project's watch.
 
 Its costs: a ring waits for the receiver's turn to end. `tmux send-keys` into another role's pane has no guard rule,
 a keep-alive typed there included. A subagent's

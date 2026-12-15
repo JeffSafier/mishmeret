@@ -3414,21 +3414,27 @@ def tool_refusal(tool, role):
 # rings, it passes: the copy by hand is then the doorbell.
 # KEEP-ALIVES ARE RETIRED (Mishmeret's Board #38 A; notes/PLAN-IDLE-LIMIT.md, mishmeret-architect's condition 7): a
 # role's message beginning KEEPALIVE (role_usage.PING) is refused first, as [keepalive], for every role, ringing or
-# not, to any address - an idle role is finished at its limit and started again by its work. One pass besides:
-# - ANOTHER PROJECT'S ROLE, by its exact name in `projects` (condition 9): A SCAFFOLD - its pin rings no Claude Code
-#   role yet (Girsa's 93798aa has no rings()). It comes down, a line and its test, when each project in `projects`
-#   pins this piece; every other address (uds:, a session id, bridge:, a prefix, an unknown name) is this project's.
+# not, to any address - an idle role is finished at its limit and started again by its work.
+# ANOTHER PROJECT'S ROLE, by its exact name in `projects` (notes/PLAN-CROSS-SEND.md; the audit's Should fix 1, as
+# amended by the architect's 5c19dda - the scaffold that passed every copy came down): ONE DOORBELL PER RECEIVER.
+# Where THAT project's watch rings (its rings.txt, config.other_project's "rings", by ringing()'s rule), the same
+# rule as here, its URGENT #N read on ITS Board; where it does not, the copy passes - the doorbell by hand. While a
+# project in `projects` cannot be read, its watch is not known to ring and its roles' names are unknown: an address
+# that is none of this project's roles passes (the architect's #690; a refused copy would wait forever). Every other
+# address (uds:, a session id, bridge:, a prefix, an unknown name) is this project's.
 URGENT = re.compile(r"URGENT: message #(\d+)\b")
 
 
-def _other_projects_roles():
-    names = set()
+def _other_projects():
+    """({another project's role: (its project, config.other_project's dict)}, True when one could not be read)."""
+    out, unread = {}, False
     for name in _CFG.get("projects") or {}:
         try:
-            names |= set(config.other_project(name)["roles"])
+            other = config.other_project(name)
+            out.update({r: (name, other) for r in other["roles"]})
         except (config.ConfigError, KeyError):
-            continue
-    return names
+            unread = True
+    return out, unread
 
 
 def message_refusal(role, tool_input):
@@ -3444,27 +3450,38 @@ def message_refusal(role, tool_input):
     if not BOARD:
         return None
     import board
-    if not board.ringing():
-        return None
-    if to in _other_projects_roles():
-        return None
-    # the Board's stand-in by its place, never MISHMERET_AS: a hook inherits the session's (agents.sh) or its own (#160);
-    # the project's own layout - .mishmeret/board.py beside .mishmeret/config.json, else .claude/board/ (V106 LOW 1)
-    stand_in = next((p for p in (".mishmeret/board.py", ".claude/board/board.py")
-                     if os.path.exists(os.path.join(config.root(), p))), ".claude/board/board.py")
-    send = f"`python3 {stand_in} send --role {role} --to <role> --text-file F`"
-    head = (f"refused by the role guard [urgent-only]: the watch rings this project's roles, so a message goes on the "
-            f"Board alone - {send}, and the watch rings it into the receiver's session when it is idle (#124). A "
-            "SendMessage cuts into its turn, for what cannot wait: send the Board message with its text beginning "
-            "\"URGENT:\", then SendMessage the receiver, by its role's name, \"URGENT: message #N\". ")
+    name = re.sub(r" \[[^\]]*\]$", "", to)    # "name [ref]": ListAgents' form when two sessions share a name (V103 LOW 1)
+    others, unread = _other_projects()
+    project, other = others.get(name, (None, None))
+    if project:                                # another project's role: that project's watch decides (PLAN-CROSS-SEND)
+        if not (other["rings"] and board.ringing(path=other["rings"])):
+            return None
+        where, sender = f"{project}'s Board", f"{_CFG['project']}/{role}"
+        events = board.read_events(other["board_dir"])
+        send = f"`python3 <this project's board.py> send --role {role} --to {project}/{name} --text-file F`"
+    else:
+        if unread and name not in ROLE_NAMES:  # another project unreadable: its roles unknown, its watch too (#690)
+            return None
+        if not board.ringing():
+            return None
+        # the Board's stand-in by its place, never MISHMERET_AS: a hook inherits the session's (agents.sh) or its own
+        # (#160); the project's own layout - .mishmeret/board.py beside .mishmeret/config.json, else .claude/board/
+        # (V106 LOW 1)
+        stand_in = next((p for p in (".mishmeret/board.py", ".claude/board/board.py")
+                         if os.path.exists(os.path.join(config.root(), p))), ".claude/board/board.py")
+        where, sender, events = "the Board", role, None
+        send = f"`python3 {stand_in} send --role {role} --to <role> --text-file F`"
+    whose = f"{project}'s" if project else "this project's"
+    head = (f"refused by the role guard [urgent-only]: the watch rings {whose} roles, so a message goes on {where} alone - {send}, and the watch rings it into the receiver's session "
+            "when it is idle (#124). A SendMessage cuts into its turn, for what cannot wait: send the Board message with "
+            "its text beginning \"URGENT:\", then SendMessage the receiver, by its role's name, \"URGENT: message #N\". ")
     m = URGENT.match(text)
     if not m:
         return head + "This one does not begin \"URGENT: message #N\"."
     n = int(m.group(1))
-    msg = board.messages().get(n)
-    name = re.sub(r" \[[^\]]*\]$", "", to)    # "name [ref]": ListAgents' form when two sessions share a name (V103 LOW 1)
-    failed = ("there is no message #{n} on the Board" if msg is None
-              else "message #{n} is not this role's" if msg.get("role") != role
+    msg = board.messages(events).get(n)
+    failed = ("there is no message #{n} on " + where if msg is None
+              else "message #{n} is not this role's" if msg.get("role") != sender
               else "message #{n} went to {to_n}, not {to}" if msg.get("to") != name
               else "message #{n} is already marked done" if msg.get("done")
               else "message #{n}'s own text does not begin \"URGENT:\"" if not msg.get("text", "").lstrip().startswith("URGENT:")

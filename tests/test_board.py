@@ -518,7 +518,25 @@ def test_a_message_to_another_projects_role_goes_on_its_board_when_it_accepts_th
         bd.send("ex-builder", "Bproj/b-operator", "x", "READY TO LAND", "0" * 40)
     assert len((b_root / "board-b" / "board.jsonl").read_text(encoding="utf-8").splitlines()) == 2, "none refused written"
     assert bd.main(["send", "--role", "ex-builder", "--to", "Bproj/b-operator", "--text", "a second"]) == 0
-    assert "message #7 to Bproj/b-operator kept on Bproj's Board" in capsys.readouterr().out
+    out = capsys.readouterr().out                    # Bproj has no state_dir: its watch does not ring - the copy
+    assert "message #7 to Bproj/b-operator kept on Bproj's Board - Bproj's watch does not ring: now send it" in out, out
+    # ONE DOORBELL PER RECEIVER (notes/PLAN-CROSS-SEND.md; the audit's Should fix 1): Bproj's watch ringing - its
+    # rings.txt under a relative state_dir, fresh - the ring is the doorbell, a SendMessage only an urgent pointer
+    raw = json.loads(b_path.read_text(encoding="utf-8"))
+    b_path.write_text(json.dumps(dict(raw, state_dir="scratch/watch")), encoding="utf-8")
+    rings = b_root / "scratch" / "watch" / "rings.txt"
+    rings.parent.mkdir(parents=True)
+    rings.write_text("", encoding="utf-8")
+    assert bd.config.other_project("Bproj")["rings"] == str(rings)
+    assert bd.main(["send", "--role", "ex-builder", "--to", "Bproj/b-operator", "--text", "a third"]) == 0
+    out = capsys.readouterr().out
+    assert "kept on Bproj's Board - send nothing more: Bproj's watch rings it into b-operator's session" in out, out
+    assert bd.main(["send", "--role", "ex-builder", "--to", "Bproj/b-operator", "--text", "URGENT: a fourth"]) == 0
+    assert "urgent: now SendMessage b-operator \"URGENT: message #9 on Bproj's Board\"" in capsys.readouterr().out
+    os.utime(rings, (0, 0))                          # a watch long stopped: the copy again
+    assert bd.main(["send", "--role", "ex-builder", "--to", "Bproj/b-operator", "--text", "a fifth"]) == 0
+    assert "Bproj's watch does not ring: now send it" in capsys.readouterr().out
+    b_path.write_text(json.dumps(raw), encoding="utf-8")
     # THE RECEIVER'S INBOX: the rule beside it
     bd.send("ex-builder", "ex-operator", "a local one")
     bd._append(lambda events: {"type": "message", "msg": 2, "ts": bd._now(), "role": "Bproj/b-operator",

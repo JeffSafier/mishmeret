@@ -2891,10 +2891,13 @@ def test_where_the_watch_rings_a_sendmessage_is_an_urgent_messages_pointer_alone
     notes/PLAN-WATCH-FAULTS.md item 12, mishmeret-architect's conditions 1-11, V98 MEDIUM 1. Run as the hook runs, on a
     placeholder project with a Board and another project in `projects`: while its rings.txt is fresh, a role's
     SendMessage passes as `URGENT: message #N` alone - N on the Board, this role's, to that receiver by name, not done,
-    its own text marked "URGENT:" - each check refused by name; to another project's role by its exact name it passes
-    (the scaffold), any other address is this project's. With no fresh rings.txt (no watch ringing) it passes, as does
-    a session with no role. A KEEP-ALIVE is refused first, as [keepalive], from every role, ringing or not, to any
-    address (notes/PLAN-IDLE-LIMIT.md item 7; condition 7, Board #38 A) - a session with no role is unchanged."""
+    its own text marked "URGENT:" - each check refused by name; any address but another project's role is this
+    project's. With no fresh rings.txt (no watch ringing) it passes, as does a session with no role. A KEEP-ALIVE is
+    refused first, as [keepalive], from every role, ringing or not, to any address (notes/PLAN-IDLE-LIMIT.md item 7;
+    condition 7, Board #38 A) - a session with no role is unchanged.
+    ANOTHER PROJECT'S ROLE (notes/PLAN-CROSS-SEND.md; the audit's Should fix 1, the scaffold down): THAT project's
+    watch decides - not ringing, the copy passes; ringing, its URGENT #N is read on ITS Board; and while a project in
+    `projects` cannot be read, an address none of this project's roles passes (the architect's #690)."""
     import subprocess
     import time as _time
     from conftest import project_config, write_project
@@ -2903,9 +2906,8 @@ def test_where_the_watch_rings_a_sendmessage_is_an_urgent_messages_pointer_alone
     b_cfg.write_text(json.dumps({"project": "Bproj", "board_dir": str(tmp_path / "b" / "board"),
                                  "roles": [{"name": "b-operator"}],
                                  "projects": {"Example": {"config": "x", "accept": ["ex-builder"]}}}), encoding="utf-8")
-    # Cproj's config cannot be read (V103 LOW 2, v5): every message is still judged, never the guard failing closed
-    cfg = write_project(tmp_path / "a", projects={"Bproj": {"config": str(b_cfg), "accept": ["b-operator"]},
-                                                  "Cproj": {"config": str(tmp_path / "gone.json"), "accept": []}})
+    projects = {"Bproj": {"config": str(b_cfg), "accept": ["b-operator"]}}
+    cfg = write_project(tmp_path / "a", projects=projects)
     board_dir = tmp_path / "a" / "board"
     board_dir.mkdir()
     rows = [{"type": "message", "msg": 1, "role": "ex-builder", "to": "ex-verifier", "text": "URGENT: stop the landing"},
@@ -2960,7 +2962,6 @@ def test_where_the_watch_rings_a_sendmessage_is_an_urgent_messages_pointer_alone
         ("ex-verifier [a1] [b2]", "URGENT: message #1"): "went to ex-verifier, not ex-verifier [a1] [b2]",
         ("ex-operator [a1]", "URGENT: message #1"): "went to ex-verifier, not ex-operator [a1]",
         ("[a1]", "URGENT: message #1"): "went to ex-verifier, not [a1]",
-        ("b-operator [a1]", "a note"): "does not begin",                            # the scaffold: the exact name alone
     }
     for (to, message), said in refused.items():
         rc, why = run(to, message)
@@ -2969,9 +2970,36 @@ def test_where_the_watch_rings_a_sendmessage_is_an_urgent_messages_pointer_alone
     for to, message, role in (("ex-verifier", "URGENT: message #1", "ex-builder"),
                               ("ex-verifier", "URGENT: message #1 - stop: a gist", "ex-builder"),
                               ("ex-verifier [a1]", "URGENT: message #1", "ex-builder"),    # ListAgents' name [ref]
-                              ("b-operator", "a note to another project's role", "ex-builder"),
+                              ("b-operator", "a note to another project's role", "ex-builder"),   # Bproj not ringing
+                              ("b-operator [a1]", "a note", "ex-builder"),                         # [ref] as here
                               ("ex-verifier", "a session with no role", None)):
         assert run(to, message, role) == (0, ""), (to, message, role)
+    # BPROJ'S WATCH RINGS (its relative state_dir's rings.txt, fresh): its rule is this project's, read on ITS Board
+    b_board = tmp_path / "b" / "board"
+    b_board.mkdir()
+    b_rows = [{"type": "message", "msg": 7, "role": "Example/ex-builder", "to": "b-operator", "text": "URGENT: halt"},
+              {"type": "message", "msg": 8, "role": "Example/ex-builder", "to": "b-operator", "text": "a plain one"}]
+    (b_board / "board.jsonl").write_text("".join(json.dumps(dict(r, ts="2030-01-01T00:00:00+00:00")) + "\n"
+                                                 for r in b_rows), encoding="utf-8")
+    b_cfg.write_text(json.dumps(dict(json.loads(b_cfg.read_text(encoding="utf-8")), state_dir="watch")), encoding="utf-8")
+    (tmp_path / "b" / "watch").mkdir()
+    (tmp_path / "b" / "watch" / "rings.txt").write_text("", encoding="utf-8")
+    for message, said in (("a note", "does not begin \"URGENT: message #N\""),
+                          ("URGENT: message #1", "there is no message #1 on Bproj's Board"),   # this Board's #1
+                          ("URGENT: message #8", "message #8's own text does not begin")):
+        rc, why = run("b-operator", message)
+        assert rc == 2 and why.startswith("refused by the role guard [urgent-only]: the watch rings Bproj's roles") \
+            and said in why and "--to Bproj/b-operator" in why, (message, why)
+    assert run("b-operator", "URGENT: message #7") == (0, "")
+    assert run("b-operator", "URGENT: message #7", "ex-operator")[1].find("message #7 is not this role's") > 0
+    # CPROJ'S CONFIG CANNOT BE READ (V103 LOW 2, v5; the architect's #690): its watch not known to ring, its roles'
+    # names unknown - an address none of this project's roles passes; this project's own are judged as before
+    write_project(tmp_path / "a", projects=dict(projects, Cproj={"config": str(tmp_path / "gone.json"), "accept": []}))
+    assert run("c-builder", "a copy to Cproj's role") == (0, "")
+    rc, why = run("ex-verifier", "a routine note")
+    assert rc == 2 and "does not begin" in why, why
+    assert run("b-operator", "a note")[0] == 2, "Bproj's own rule still read"
+    write_project(tmp_path / "a", projects=projects)
     # V106 LOW 1: a project whose Board stand-in is .mishmeret/board.py (the first project's layout) is taught that one
     (tmp_path / "a" / ".mishmeret").mkdir()
     (tmp_path / "a" / ".mishmeret" / "board.py").write_text("", encoding="utf-8")

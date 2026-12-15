@@ -55,6 +55,27 @@ pass is not deleted but follows the receiver's project, as the print does:
 Not this piece: Girsa's guard has the same pass for Mishmeret's roles - girsa-operator's, through the reviewer. The four
 briefs' sentence ("the copy send prints, until that project's pin rings") needs no change.
 
+## BUILT (on the verifier's READY ONCE REVISED, #693; the two LOWs revised above)
+
+- config.other_project's `rings`; board.ringing(path=); board.read_events(folder); role_guard's `_other_projects()`
+  and message_refusal's receiver-project branch (the scaffold's pass and comment down); board.py's print three ways.
+  REFERENCE's passage.
+- Tests: test_guard.py's `test_where_the_watch_rings_a_sendmessage_is_an_urgent_messages_pointer_alone` (Bproj not
+  ringing: the copy and `b-operator [a1]` pass; ringing: a plain note, this Board's #1, a non-urgent #8 refused by
+  name, naming Bproj's Board and `--to Bproj/b-operator`; its #7 passes, from another role refused; Cproj unreadable:
+  `c-builder` passes, this project's own still judged). Cproj's unreadable config moved out of the test's main part:
+  under the #690 rule it would pass the `uds:`, prefix and `[a1]` rows the test refuses. `b-operator [a1]` now passes,
+  its `[ref]` stripped as for this project's roles (the scaffold had matched the exact name). test_board.py's
+  cross-project test: the print not ringing, ringing, URGENT, and a stale rings.txt.
+- notes/cross-send/mutations.json, 9 rows (role_guard, config, board), `tests/test_guard.py tests/test_board.py -k
+  "pointer_alone or another_projects_role" -q -x`: BASELINE passed, 9 RED.
+- THE CASE ON THE RECORD (item 6), Mishmeret's transcripts: 8 SendMessages to a Girsa role since 2026-12-14 18:33,
+  all to girsa-operator, all plain - 18:46, 19:02, 19:30, 19:52, 20:30, 20:38, 20:54, 22:34. Under the new rule:
+  Girsa ringing, 8 refused; not ringing, 8 pass. The record supports not-known-to-ring for the 7 before Girsa's first
+  ring row (21:41) and ringing for the one at 22:34: 7 pass, 1 refused. The real guard on Girsa's rings.txt as it is
+  now (10 s old), as mishmeret-builder to girsa-operator: a plain copy rc 2, `URGENT: message #1` (not ours on Girsa's
+  Board) rc 2, each naming Girsa's Board. Rule 45 (Bash) is untouched: this rule is SendMessage's.
+
 ## Asked
 
 mishmeret-verifier: the plan's review. One choice in it, said for you or the architect to overrule: item 3 keeps a

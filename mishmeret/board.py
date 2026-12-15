@@ -97,9 +97,11 @@ def _events(lines):
     return out
 
 
-def read_events():
+def read_events(folder=None):
+    """This Board's events, or `folder`'s - another project's Board (notes/PLAN-CROSS-SEND.md: an URGENT pointer to a
+    message on it)."""
     try:
-        with open(_path(), encoding="utf-8") as fh:
+        with open(os.path.join(folder, "board.jsonl") if folder else _path(), encoding="utf-8") as fh:
             return _events(fh)
     except FileNotFoundError:
         return []
@@ -785,15 +787,17 @@ def _new_work(role, events, last_start, rung=()):
 RINGING_WITHIN = 180   # seconds: three of the watch's 60-second passes (mishmeret-architect's condition 5)
 
 
-def ringing(now=None):
+def ringing(now=None, path=None):
     """True while this project's watch rings: its `<state_dir>/rings.txt`, which the watch moves into place only after
     `board.py rings` succeeds, modified within RINGING_WITHIN (the architect's Q2: an installed watch is not a ringing
     one). A relative state_dir is the main clone's, where agents.sh runs the watch, so a session in a worktree reads the
-    same file. False with no sessions part, or the file unread: then nothing rings, and SendMessage is the doorbell."""
-    cfg = config.load()
-    if "state_dir" not in cfg:
-        return False
-    path = os.path.join(config.expand(cfg["state_dir"], config.main_clone(config.root())), "rings.txt")
+    same file. False with no sessions part, or the file unread: then nothing rings, and SendMessage is the doorbell.
+    `path`: another project's rings.txt (config.other_project's "rings"), by the same rule (notes/PLAN-CROSS-SEND.md)."""
+    if path is None:
+        cfg = config.load()
+        if "state_dir" not in cfg:
+            return False
+        path = os.path.join(config.expand(cfg["state_dir"], config.main_clone(config.root())), "rings.txt")
     try:
         return (now or time.time()) - os.path.getmtime(path) < RINGING_WITHIN
     except OSError:
@@ -1465,9 +1469,21 @@ def main(argv=None):
             text = open(args.text_file, encoding="utf-8").read() if args.text_file else args.text
             m = send(args.role, args.to, text, args.verdict, args.head)
             if "/" in args.to:
-                print(f"message #{m['msg']} to {args.to} kept on {args.to.split('/')[0]}'s Board - now send it to "
-                      f"{m['to']}'s session as well, headed \"message #{m['msg']} on {args.to.split('/')[0]}'s Board\"; "
-                      f"{m['to']} marks it done there")
+                # one doorbell per receiver (notes/PLAN-CROSS-SEND.md): where THAT project's watch rings, the ring;
+                # where it does not, the copy by hand - the guard's rule, read the same way
+                project = args.to.split("/")[0]
+                kept = f"message #{m['msg']} to {args.to} kept on {project}'s Board"
+                bell = config.other_project(project)["rings"]     # not `rings`: main() calls rings() too
+                if bell and ringing(path=bell):
+                    if m["text"].lstrip().startswith("URGENT:"):
+                        print(f"{kept} - urgent: now SendMessage {m['to']} \"URGENT: message #{m['msg']} on {project}'s "
+                              f"Board\"; {m['to']} marks it done there")
+                    else:
+                        print(f"{kept} - send nothing more: {project}'s watch rings it into {m['to']}'s session when "
+                              f"idle (#124); {m['to']} marks it done there")
+                else:
+                    print(f"{kept} - {project}'s watch does not ring: now send it to {m['to']}'s session as well, "
+                          f"headed \"message #{m['msg']} on {project}'s Board\"; {m['to']} marks it done there")
             else:
                 # ONE TEXT AND ONE DOORBELL (#124): where the watch rings (ringing(), the guard's own signal - the
                 # architect's condition 8), the ring is the doorbell and a SendMessage only an urgent message's pointer;
