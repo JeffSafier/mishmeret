@@ -3,6 +3,17 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
+M66. **[2026-12-15, the mutation drill (notes/PLAN-MUTATION-DRILL.md; #576, #587; conditions 1-8)]**
+    * Build NOT YET (#656): HIGH 1, mutate.py's copy missed files 9 of 25 selections read (176 rows never run), and
+      derived selections missed visitor's catching test (v14, v17, v18 false GREEN). My build derived all but two
+      selections although the plan said copy each from its record, and condition 2's baseline test was not built.
+      LESSON: a check the design names ("its test: each selection passes its baseline") is built, not assumed.
+    * The architect settled the copy (#659: the tree whole less .git, the operator's, landed 4529a28) and chose
+      narrow selections with each GREEN rerun on the whole suite and a clone (#665 A, after my #664's measures).
+    * Found on the way (the verifier's NOTE 2, #667): an order dependence in tests/test_setup_project.py since
+      67aa5cc (a checkout's link_skills left in sys.modules), hidden by the full suite's order. Fixed in 73d1f33.
+    * Board #80 A: a skill, .claude/skills/mutation-drill/, committed with --because; #81 A, the verifier runs it.
+
 M65. **[2026-12-15, the Norm fix (notes/PLAN-NORM-FIX.md; Board #77 A; #580, #510)]**
     * Plan READY ONCE REVISED (#624): HIGH 1, agents.sh refuses a config with no sessions part - my planned test ran a
       stand-in agents.sh that read no config, so it would have passed with the case still open. LESSON: a test of a

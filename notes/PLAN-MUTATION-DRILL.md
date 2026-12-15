@@ -119,6 +119,9 @@ TO BE MET AT THE BUILD, the plan above read with them:
   not found once, v12 v13 not run here). `--baselines` over the whole manifest: 29 selections (the whole suite and
   the clone's among them), red 1 - config.py's, NOTE 2's order dependence; at 73d1f33 (its fix) its three files'
   selections: 6, red 0.
+- AT THE ROUND'S HEAD (rebased on main 43c2b5c, mutate.py 4529a28's): the drill's own 19 rows through main's
+  mutate.py on a `git clone -s`, the placeholder test's selection: BASELINE passed, 19 RED. The suite, serial: 387
+  passed.
 - The drill's own rows run now (notes/ is copied): their selection leaves out the manifest's test. d1-d20, 19 rows
   (d11 dropped with the mutate.py change it named).
 

@@ -2,33 +2,31 @@
 
 Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
-## Built, on main (main 3297dfd)
+## Built, on main (main 43c2b5c)
 
-- M01-M63, LANDED (ranges in the log; the test audit c952da3, pinned). Open from them: V47 NIT 1, NOTES 2-3; Board
-  #25's NOTE 1; time-corners' NOTE 1 and item 7's week-after measure; #79 wezterm live; M53's history-link clicks;
-  R50 (M58, the audit) not run.
+- M01-M65, LANDED (ranges in the log; the wrapper hole d9659a5, the Norm fix 943c99a, pinned). Open: V47 NIT 1,
+  NOTES 2-3; #25's NOTE 1; time-corners' NOTE 1, item 7; #79; M53's clicks; R50 not run; #530 LOW 1, NOTE 1;
+  REFERENCE.md's 157-wide line (from d9659a5, #653), rewrap when next touched.
 
 ## In flight
 
-- The wrapper hole: READY TO LAND (#644), landing. Its notes 1-3 in the plan's end. Queued: #530 LOW 1, NOTE 1.
-- The Norm fix (#580, #510): `builder-norm-fix` 14fee39, its round at the verifier (#643).
-- The mutation drill: `builder-mutation-drill` (plan 38ea4ab, conditions 1-8 #611/#619/#630); built, uncommitted
-  (notes/mutation-drill/, tests/test_mutation_drill.py); timing trials in scratch drill/. Board #80, #81 open.
+- The mutation drill (M66): `builder-mutation-drill`, its round (#656, #659, #665, #667) at the verifier; a skill,
+  .claude/skills/mutation-drill/ (#80 A); the verifier runs it monthly (#81 A).
 - The showcase: notes/PLAN-DEMO-SHOWCASE.md on `builder-demo-showcase` (7577bf3), READY ONCE REVISED (#532; Board
   #72 A: a stub `claude` first on the demo's PATH, no `--demo`; NOTE 1, another architect question).
 - Tmux servers (#424, #426): notes/PLAN-TMUX-SERVERS.md on `builder-tmux-servers` (d4c6d87); after job slots.
   `builder-no-tmux` (3b522c3): HELD.
 
-## Next, in order (#581, #592)
+## Next, in order (the operator's #674, Board #82 A)
 
-0. The Norm fix landed, then the drill's run. Then notes/design/audit-2026-12-15.md Should fix 1, 3, 4 (#592), and
-   beside them: check.py's EPERM (#633, #637: killpg's PermissionError taken as ProcessLookupError; :56's except
-   narrowed; a stub test; the suite's check-*.log left in the temp folder); land.py's frozen gate copy failing on a
-   file gone mid-copy (#642: _frozen_gate :802, `cp -c -R`; a test). 1 = #548, the double delivery
-   (role_guard.py:2974's scaffold pass, _send_out's print); 3 the Board's incremental read; 4 the corner's newest
-   message. Then second sessions (#515, #71 A; cases #567 same-role `--for`, #592 a `-<n>` session neither blocks
-   nor is resumed as its role), the showcase, #480 (#66 A), job slots (#520, #68 A).
-   Small, turn not set: #521 land.py:573's refusal lines; #547 the frozen gate's copy keeps its dates.
+0. check.py's 126 (#82 A; #633, #637): killpg's PermissionError on an exiting group read as 126 - the kills take
+   PermissionError too, 126 kept for a command that cannot start, a test. Then audit-2026-12-15.md Should fix 1
+   (#548, the double delivery: role_guard.py:2974's scaffold pass, _send_out's print), 3 (the Board's incremental
+   read), 4 (the corner's newest message); then #642 (land.py's frozen gate copy failing on a file gone mid-copy:
+   _frozen_gate :802; a test). Then second sessions (#515, #71 A; #567, #590, #592), the showcase, #480 (#66 A),
+   job slots (#520, #68 A).
+   Small, turn not set: #521 land.py's refusal lines - and #683: the index, not the files, disagrees a moment
+   after a commit; re-read `git status` once a second later before refusing; #547 the frozen gate's dates.
 - A plan only, turn the reviewer's (#445): notes/PLAN-ACTION-JOURNAL.md, history first.
 1. The timeout manager (notes/design/timeout-manager-2026-12-07.md, conditions 1-14; #244). V122 (#249, #251 kept
    open): a killed call must give non-zero and its own line.
