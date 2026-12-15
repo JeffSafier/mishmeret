@@ -200,7 +200,7 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       MEDIUM 1 shows MY audit fix 4 wrong on its own incident - "the newest message between the two" would show
       #565 (the operator's own, open) for a wait on #555 (builder-architect). WRITTEN:
       notes/design/corner-word-2026-12-15.md - show each #N the corner names, its kind and state; none named, say
-      so. The audit's finding 4 amended. #752 done.
+      so. The audit's finding 4 amended. #752 done. LANDED 78c0cfe. SENT #755 (builder) and #756 (verifier).
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked

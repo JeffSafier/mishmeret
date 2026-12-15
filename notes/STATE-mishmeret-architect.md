@@ -41,8 +41,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   condition 10. The verifier's review of the plan is unread.
 - ESCAPES.md begun (776e773). Audit 12-15 (#593): 1 LANDED (68f4e21, live at the next pin move); 3, 4 the
   builder's; 8 (#637) unset. Monthly audits from 2027-01-15 (#79 A; the briefs' lines, 422d3a6).
-- The mutation drill (#608): mutation-drill-2026-12-15.md; #80 A, #81 A (the verifier, monthly). Its round at
-  the verifier; the first run's re-pointed and retired rows come to me (condition 6).
+- The drill (#608): #80 A, #81 A; the first run's re-pointed/retired rows to me (6). Answered too: board-read
+  (#738/#747, reuse _parsed), corner-word (#752: the named #N); plans at the builder.
 - check.py's EPERM (audit's 8, #637): /tmp/arch-probe kept until the fix is checked.
 - mishmeret-builder: the secrets piece (conditions 1-6; its turn not set).
 
