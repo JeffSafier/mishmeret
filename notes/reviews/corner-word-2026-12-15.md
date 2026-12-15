@@ -129,6 +129,15 @@ NIT 1. The link shares the pill's click handler (board_server.py:474-480), which
 button naming X after the redraw. The named message is open and to X, so X's corner has a pill: where X's corner is
 drawn before the waiting one, the keyboard's focus leaves the waiting corner for X's. Read, not run.
 
+## The round (#798) at 4bf6c18: READY TO LAND
+
+One commit on 5daf5ca, head 4bf6c18b157afa5704025101c737391cad5383d8: tests/test_board.py, the rows, the plan; no
+code (`git diff --stat`). LOW 1: the done line's `link` asserted false; LOW 2: the line's title asserted on the done
+and the open line. My q3 and q2 as rows w11, w12. On `<scratch>/cb2/c`: notes/corner-word/mutations.json by its
+manifest selection, BASELINE passed, w1-w12 RED; tests/test_board.py, 46 passed (the suite, 389, at 5daf5ca: the
+code is the same). merge-tree with main: rc 0. NIT 1 left as is, by the builder's word: the link shares the
+counter's handler by design.
+
 ## Scratch
 
 `<scratch>/cb/`: c/ (5daf5ca), probe.json, probe2.json, mut.out, probe.out, probe2.out, case.py, case.out,

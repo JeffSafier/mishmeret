@@ -5,15 +5,14 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V236 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- This role's notes through V237 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - Landed as checked, ESCAPES rows written (the log has each): the wrapper hole, the Norm fix, operator-mutate-whole,
   the drill (d1ab62c), the cross-send (68f4e21), check.py's EPERM (3fb5dcb), the drill's follow-up (6f4c55b), the
   Board read (2c66993), own pin 943c99a (this worktree on it).
 - The drill's results: notes/reviews/mutation-drill/ (V221-V222); the monthly run's `<runs>` is the frozen clone's
   copy of it, the new file copied here to commit.
-- The corner-word build at 5daf5ca (Should fix 4): READY TO LAND (V233, #790), LOW 1-2 (test asserts):
-  their round read once (#794 says it comes), then its landing's range-diff.
+- The corner-word build (Should fix 4): its round at 4bf6c18 READY TO LAND (V237, #799): its landing's range-diff.
 - Board #80 A: the drill moves to `.claude/skills/mutation-drill/`. #81 A: this role runs it each month, on the
   operator's REQUEST on the 15th, after its word on the CPU (the brief's WHEN YOU RUN, 78d5425).
 - operator-mutate-shim and operator-shim-v10 landed as checked (V204), their ESCAPES rows written. Open, the
@@ -39,7 +38,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at 2aa21b8 (V14); the reviewer did not
    approve it at 62d8d6d (Board #6: refine first). **Waiting on the reviewer:** the route, once asked again; it
    blocks step 1's build. A revised plan that changes step 1 is read again here before its build.
-Done and on main through V236 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
+Done and on main through V237 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
 
 ## Scratch
 

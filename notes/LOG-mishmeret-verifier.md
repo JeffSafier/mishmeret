@@ -4,6 +4,9 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V237.** 2026-12-16 01:00 (the hooks' "Now:") - #798, the corner word's round at 4bf6c18 (tests and notes): READY
+  TO LAND (#799, copy #800). w1-w12 RED (w11, w12 my q3, q2); test_board.py 46. #796 read (the Board read landed).
+
 - **V236.** 2026-12-16 00:58 (the hooks' "Now:") - the Board read landed 2bf59c0..2c66993 as checked (four `=`).
   #794 read (the drill follow-up's landing, three tries: main moved under two).
 
