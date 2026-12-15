@@ -4,6 +4,18 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V209.** 2026-12-15 19:52 (the hooks' "Now:") - The Norm fix LANDED 3caf1dc..943c99a: `git range-diff` against
+  365de9d's branch, five `=`. #651/#655, the mutation drill's build at 195ee01 (a0be26e rebased, five `=`, and the
+  Norm fix's manifest entry): NOT YET (notes/reviews/mutation-drill-2026-12-15.md). Its plan reached this role
+  with the build (the architect's conditions stood for the review), so its case was read here first.
+  - HIGH 1: on the visitor file, the one with recorded results (#622), the drill gives none of its nine REDs:
+    v14 v17 v18 GREEN (their derived selections lack tests/test_visitor.py; RED with it), v5 v7 v9 v10 v11 v15 apart.
+    9 of the 25 selections fail unmutated in mutate.py's copy (test_own_project.py reads a brief and agents.sh;
+    test_readme_counts.py reads README.md): 176 of 511 rows never run.
+  - LOW 1: a row on a file outside the copy ends the run with a traceback, no result written. LOW 2: the
+    enumeration test passes without .git. NOTE 1: the briefs' line waits on Board #80, #81. NIT 1: 456 rows now 531.
+  - Passed: d1-d10 RED; the Norm fix's 18, watch-ring's and binary-f's 12, and the scripts' 21 RED through the drill.
+
 - **V208.** 2026-12-15 19:19 (the hooks' "Now:") - The wrapper hole LANDED 16e85ed..d9659a5 (operator's cd512f4
   pinned it): `git range-diff` against c6c1b3a, twelve `=`, and d9659a5 notes only (the plan's NIT 1 counts, the
   builder's state). ESCAPES.md gains its two rows (V173 HIGH 1; #562), the "Due" line gone. The r45/ extracts of
