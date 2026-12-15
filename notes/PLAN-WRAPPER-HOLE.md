@@ -281,6 +281,26 @@ MEASURED BY: owed refusals let through (a HIGH each, 0 wanted), owed passes refu
 faults (0 wanted), the counts per axis; main's decisions beside them, so a regression shows apart from an old hole.
 Its script and outputs stay in the scratch folder; the plan gets the counts and placeholder forms.
 
+THE PROTOTYPE (.../248617224598/scratchpad/grid/grid.py; the stubs `python3`, `sudo`, `doas`; `env -i` left out: it
+resets PATH, so the stub cannot record). The product is 11,697,600 commands; a seeded sample of 2,000 ran (bash 5 s on
+4 workers, the judge about 5 s a guard), judged at f6ade8e and at main 2db0b9c. OWED, THE FIX, MAIN:
+- refusal: 393 refused by both, 175 newly refused (the hole closed), 5 let through by both, 0 let through by the fix
+  alone.
+- pass (python3 ran, nothing owed): 164 let through by both, 3 newly refused, 23 refused by both.
+- inert (bash ran no python3 - a quoted `"X=1"` or `$'X=1'` as the first word is a command's name to bash, and
+  `nohup X=1 ...` runs a program so named): 411 let through by both, 366 newly refused, 460 refused by both. The guard
+  reads them as assignments (R2); a refusal of a command that runs nothing is on the safe side.
+- THE 5, an old hole of the class: each inside `bash -c '...'` with a quote written `'\''` inside. SHELL_C takes the
+  argument only to its first `'`, so the rest is never read; each of the five is refused as a command of its own. The
+  argument is one word of several quoted parts: R7's reading would fix it (R9 below, if the architect agrees).
+- THE 3 newly refused, and the 23 refused by both, are on the safe side: a word after `env -S`'s string read as env's
+  assignment (an argument to bash); `env X+=1` (env sets a variable named `X+`); `echo x | export X=1;` (a pipe's
+  subshell). Each is refused for a role variable or the token it does not in fact set.
+R9 (proposed): SHELL_C's argument to `bash -c`, `sh -c` and eval is the whole word as R7 reads it, its quoted parts
+joined, not its first quoted string.
+THE RUN, proposed: a seeded sample of 100,000 of the product, every pair of two axes' values in it at least once
+(checked at generation); about 5 minutes of bash on 4 workers and 5 of the judge each guard.
+
 ## Files
 
 - mishmeret/role_guard.py: the give-back, NAMES, SHELL_C, the word reader, `_sets_agent`, PREFIX's comment, item 6.
