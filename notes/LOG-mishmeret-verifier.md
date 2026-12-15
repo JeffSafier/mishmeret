@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V201.** 2026-12-15 17:44 (the hooks' "Now:") - #607, the Norm fix's plan at b345507: READY ONCE REVISED
+  (notes/reviews/norm-fix-2026-12-15.md). HIGH 1: agents-lib.sh:17's `config.py --shell` refuses a config with no
+  sessions part, and setup writes none; Norm's config, rc 1 on main's and its pin's config.py; with the seven fields,
+  rc 0 (and MM_ROLES empty: Norm's roles are `tmux: false`). MEDIUM 1: an old shim given `--sh` exits 0 silently.
+  NOTE 1 (R5), NIT 1. Taken beside #605, as #607 allowed.
+
 - **V200.** 2026-12-15 17:37 (the hooks' "Now:") - #614, operator-mutate-shim at 51ac067: NOT YET
   (notes/reviews/mutate-shim-2026-12-15.md). MEDIUM 1: the shim alone in the copy leaves the 11 rows' test file,
   tests/test_visitor.py, failing its baseline (FileNotFoundError, `.claude/mishmeret.json`); `.claude/` whole: 9 of
