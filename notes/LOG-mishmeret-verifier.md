@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V212.** 2026-12-15 20:49 (the hooks' "Now:") - #675, Mishmeret's own pin move c952da3 -> 943c99a (Board #83 B,
+  operator-own-pin-943c99a at f0a0e6f): READY TO LAND (notes/reviews/own-pin-943c99a-2026-12-15.md). The pin clean at
+  943c99a; only role_guard.py changes among what our sessions run, its two sides V206's. Rule 45 on the commands
+  since 18:00 (3,690): 0 newly refused, 1 newly let through (a quoted git option), 0 faults. The private extract
+  deleted.
+
 - **V211.** 2026-12-15 20:45 (the hooks' "Now:") - #669: operator-mutate-whole LANDED c656167..4529a28, `git
   range-diff` against 14b3cd4 one `=`. Its ESCAPES row kept: the copy still missed root and notes/ files after
   37e5567, through this role's check of #621 (the visitor rows alone). #672, the reviewer's answers: Board #80 A
