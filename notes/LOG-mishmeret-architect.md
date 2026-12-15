@@ -53,6 +53,9 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
     * **[15:44]** #593 (mishmeret-operator): both lines on operator-own-python (422d3a6), at the verifier with finding
       2's fix (c51f9bc). The reviewer, in its pane at 15:39: "a 1-4 go in that order"; 1, 3, 4 to the builder after
       the Norm fix; 5-7 not taken. Recorded in the audit's "## The reviewer's answer" and the notebook. #593 done.
+    * **[16:05]** #596 (mishmeret-operator): once operator-own-python lands, commits run as `python3
+      .claude/land.py`, on the config's .venv; not on main yet (`git merge-base --is-ancestor c51f9bc main`: no).
+      The state's commit line names the change for then. #596 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked

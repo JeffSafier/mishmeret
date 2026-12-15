@@ -23,7 +23,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - RUN BY pi (claude-opus-5-5, xhigh): the role is `$MISHMERET_ROLE`; no ListAgents or SendMessage, send by
   `board.py send`; turns billed per token; a tracked file changed through Edit, never `cat >>` (A17).
 - Commits: `~/work/sefer-digitization-pipeline/venv/bin/python .claude/land.py commit|land mishmeret-architect notes`,
-  run from `~/work/mishmeret-architect`. Bring main in first with `git merge --ff-only main`.
+  from `~/work/mishmeret-architect`, main merged first (`git merge --ff-only main`). Once c51f9bc is on main:
+  `python3 .claude/land.py ...` (the config's .venv, #596).
 - THE DESIGN ANSWERS IN FORCE (notes/design/, the notebook's section 2): job slots, wrapper hole, tmux servers,
   session addresses, secrets homes, test-audit code, fresh-clone lockout, A12 gaps, guard keys, idle limit (+ m4),
   pi package, watch faults, visitor, timeout manager, pi piece 2, pi first-class, uv, one live reader, and older.
