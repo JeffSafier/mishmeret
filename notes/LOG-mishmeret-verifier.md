@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V205.** 2026-12-15 18:28 (the hooks' "Now:") - #636, the Norm fix's build at a0073f8: NOT YET. Suite 382
+  passed; 15 rows RED; the case run (a scratch project's `agents.sh --watch` through the shim to `board.py due`).
+  HIGH 1: on a copy of Norm, setup's step "set tmux true" leaves `colour: ""`, and the config is unreadable. The
+  pinned guard then refuses a Read (rc 2), so every session is locked out, and setup still writes agents.sh.
+  LOW 1: a project named Mishmeret gets com.mishmeret.
+
 - **V204.** 2026-12-15 18:18 (the hooks' "Now:") - #634: operator-shim-v10 landed 2d28bef..b7f87cd, and
   operator-mutate-shim 0c6ff08..37e5567 (d3353e8, 37e5567), as checked (`git range-diff`: all `=`). ESCAPES.md gains
   their two rows. The second is this role's own miss: the lockout's check ran its 13 rows, not the visitor's. The
