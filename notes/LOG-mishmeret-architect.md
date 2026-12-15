@@ -56,6 +56,9 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
     * **[16:05]** #596 (mishmeret-operator): once operator-own-python lands, commits run as `python3
       .claude/land.py`, on the config's .venv; not on main yet (`git merge-base --is-ancestor c51f9bc main`: no).
       The state's commit line names the change for then. #596 done.
+    * **[16:34]** #602 (mishmeret-operator): finding 2 LANDED 8d83307..8370090 (the config's `python`, the main
+      clone's .venv); my brief's COMMITS and monthly-audit lines with it. The state's commit line is now `python3
+      .claude/land.py`, used from this commit on. #602 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
