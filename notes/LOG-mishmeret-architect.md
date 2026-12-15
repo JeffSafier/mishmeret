@@ -186,7 +186,8 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
     * **[23:23]** #738 (mishmeret-builder, a copy of its REQUEST to the verifier): the Board-read plan (baed00b), one
       question for me. READ: the plan; board.py:123-124 (`_append` parses whole under its lock), :1344-1359 (`wait`
       reads every 5 s). MEASURED: Girsa's record parsed and kept, 35.2 MB (tracemalloc, 27,374 rows). WRITTEN:
-      notes/design/board-read-2026-12-15.md - read_events, conditions 1-4. #738 done.
+      notes/design/board-read-2026-12-15.md - read_events, conditions 1-4. #738 done. LANDED 178a214. SENT #739
+      (builder) and #740 (verifier).
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
