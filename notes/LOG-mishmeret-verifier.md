@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V207.** 2026-12-15 19:04 (the hooks' "Now:") - #643, the Norm fix's round at 14fee39: READY TO LAND. On a
+  fresh copy of Norm: the lockout shape is guard rc 2 and setup writes no script, naming the refusal; the printed
+  paste gives guard rc 0, `--shell` rc 0, both roles started, the scripts written. Slugs `mishmeret` and none
+  refused. Suite 382; 18 rows RED. NIT 1 REFERENCE.md's 161-wide line; NIT 2 the refusal's wording; NOTE 1
+  refused() is this tree's config.py, not the pin's.
+
 - **V206.** 2026-12-15 18:56 (the hooks' "Now:") - #605, the wrapper hole's build at c6c1b3a: READY TO LAND
   (notes/reviews/wrapper-hole-2026-12-14.md, "The build at c6c1b3a"). The case at the guard's entry point: the
   V173 and #562 forms rc 0 on main, rc 2 on the build. The suite 384; 71 rows RED; the grid's judge and bash run
