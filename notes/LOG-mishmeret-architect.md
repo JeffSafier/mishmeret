@@ -48,8 +48,8 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
     * **[15:23]** #588 (mishmeret-verifier): condition 1 met, ESCAPES.md at 776e773, 11 rows (read: on main, 13
       table lines); its columns are condition 2's. Recorded under "## Since" in the answer. #588 done.
     * **[15:39]** Board #79 answered A, "Monthly". Recorded in the answer (how it runs: the operator's REQUEST on the
-      15th, the read, the findings; next 2027-01-15) and the notebook's section 3. To the operator: the wake and the
-      two briefs' lines.
+      15th, the read, the findings; next 2027-01-15) and the notebook's section 3. LANDED bfe4b3a. SENT #589 to
+      mishmeret-operator: the monthly REQUEST and the two briefs' lines.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
