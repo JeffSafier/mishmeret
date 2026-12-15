@@ -19,6 +19,14 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
     unquoted heredoc's substitutions, an empty word first, a leading redirection, `$((...) )`, function bodies and
     case arms, `find -exec`, `echo ... | bash`). Its probes /tmp/arch-wh/p1-p4.json (with p1, p2 keys) copied by
     `cp -c` to `wh/arch/`. Not run here: nothing is asked till the build. Marked done.
+  - mishmeret-architect's #561, a copy of its #560 on the builder's #557 (the grid's prototype, a0c1c49): the
+    answer amended at 3c96fee, conditions 12-14. Condition 12: the pinned guard (c952da3, its role_guard.py the
+    same as 3297dfd's) lets a builder's `git push origin main` through inside a shell string when the shell is
+    called as `bash -lc`, `sh -ec`, `bash -xc`, `bash -o pipefail -c`, `bash --norc -c`, `bash -c --`,
+    `bash -c $'...'`, `bash -c git\ push\ origin\ main`, or with a joined quote (`'\''`) in bash -c, trap or after
+    `<<<`; plain `bash -c '...'` is refused. On the record: a cluster with c 0 and 1 times, the others 0. The piece
+    closes them; whether that is soon enough is the reviewer's call, and no Board item asks it (`board.py list`, to
+    #74). Not probed here. Marked done.
 
 - **V193.** 2026-12-15 03:34 (the hooks' "Now:") - the session's finish (`/finish-and-exit`).
   - Since V192: the operator's #542 held the wrapper hole for Board #73 (state at 3bba720). #73 was withdrawn and

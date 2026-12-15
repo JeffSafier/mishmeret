@@ -7,12 +7,11 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 - This role's notes through V194 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - Board #64's piece, the wrapper hole: the round at 001aafa is NOT YET (V190), and its fix at 32dc9f1 is NOT YET
-  (V192, #539; Fix HIGH 1 reopens #517 HIGH 1). Board #74 answered A (10:08:51, board.jsonl): the builder
-  writes the reading rule (quotes, $(...), backticks) first, mishmeret-architect checks it, the probes become a
-  generated grid over the class; then build, then this role's check. The rule's draft is 0436a7d; the architect's
-  answer (#558, b87a79e, notes/design/wrapper-hole-reading-rule-2026-12-15.md) sets conditions 1-11 and finds
-  `env -- "MISHMERET_LANDING=1" python3 x.py` a regression (#559; probes copied to `wh/arch/`). The check: e1-e10,
-  that form, conditions 1-11, the grid, the suite, the mutations, rule 45 whole.
+  (V192, #539). Board #74 A: the builder writes the reading rule first, mishmeret-architect checks it, the probes
+  become a generated grid; then build, then this role's check. The rule's draft is 0436a7d; the architect's answer
+  (notes/design/wrapper-hole-reading-rule-2026-12-15.md, 3c96fee) sets conditions 1-14 (12: `bash -lc`-like forms
+  the pin passes, #561) and finds `env -- "MISHMERET_LANDING=1" python3 x.py` a regression (#559; probes copied to
+  `wh/arch/`). The check: e1-e10, that form, conditions 1-14, the grid, the suite, the mutations, rule 45 whole.
 - The showcase plan (7577bf3): READY ONCE REVISED (V191, #532); #72 A takes MEDIUM 1's stand-in `claude`
   (#551). Its revision is not re-read; its build is checked once.
 - The own pin is c952da3: 08dd3fd landed as b9dcf53, matched by patch-id (V182-V184). Every code landing needs
