@@ -14,6 +14,7 @@ A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-build
       (`${X:-"..."}`). Only a stub python3 in /tmp ran. The guard refused the next run, and I renamed the variable.
     * **[10:43]** WRITTEN: notes/design/wrapper-hole-reading-rule-2026-12-15.md, conditions 1-11, with one question for
       the reviewer, which the builder puts. The verifier's review of the plan is not read.
+    * **[10:47]** LANDED b87a79e. SENT #558 to mishmeret-builder, and copy #559 to mishmeret-verifier; #555 done.
 
 A24. **[2026-12-14, slots for heavy jobs (the reviewer, in this pane)]**
     * **[21:34]** The reviewer: an idle check looks only at a job's start; a lock with a fixed number of slots closes
