@@ -231,50 +231,63 @@ def _segments(command, masked):
     keyword is not a word, `$'...'` is decoded. Its first word starts BEFORE A QUOTE OR A BACKSLASH THE GIVE-BACK BLANKED
     (mishmeret-verifier's #517 HIGH 1: `"env" "MISHMERET_ROLE=x"` read from after its opening quote left the closing
     one open, and every later word kept its quotes). Kept for the command's other readers (#517 MEDIUM 3: five read
-    each statement). The words are not expanded: a reader expands what it reads (`_expand`, with the text before)."""
-    text, joined = _joined(command, masked)
+    each statement). The words are not expanded: a reader expands what it reads (`_expand`, with the text before).
+    A COMMAND SUBSTITUTION'S BODY IS A STATEMENT OF ITS OWN, and in the statement around it the substitution is one
+    run of `_`, its quotes left whole (mishmeret-verifier's #530 HIGH 1: shlex read `echo "$(env "X=1" python3
+    board.py send ...)"` from the first `"` to the next as one word, and the call inside was not found; its #539 HIGH 1:
+    cutting the statement at the `$(` left `env "X=1" python3 x.py "` with a quote unpaired, and every word kept its
+    quotes). Each statement as (its start, where its first word starts, its end, its words, its text and its mask as
+    read - the substitutions in it as `_`)."""
+    text, joined = command.replace("\\\n", "  "), masked.replace("\\\n", "  ")
+    subs = _substitutions(joined)
     out = []
-    for seg in re.finditer(r"[^;&|\n]+", joined):
-        at = seg.start() + LEAD.match(seg.group(0)).end()       # a line the mask blanked whole: LEAD's to its end
-        while seg.start() < at < seg.end() and joined[at - 1] == " " and text[at - 1] in "\"'\\":
-            at -= 1
-        out.append((seg.start(), at, seg.end(), tuple(_shell_words(text[at:seg.end()], joined[at:seg.end()]))))
-    return tuple(out)
+    for a, b in [(0, len(joined))] + [(body, close) for _, body, close, _ in subs]:
+        tx, jn = list(text[a:b]), list(joined[a:b])
+        for o, _, _, c in subs:
+            if a <= o and c <= b:
+                tx[o - a:c - a] = jn[o - a:c - a] = "_" * (c - o)
+        tx, jn = "".join(tx), "".join(jn)
+        for seg in re.finditer(r"[^;&|\n]+", jn):
+            s, e = seg.start(), seg.end()
+            at = s + LEAD.match(seg.group(0)).end()      # a line the mask blanked whole: LEAD's to its end
+            while s < at < e and jn[at - 1] == " " and tx[at - 1] in "\"'\\":
+                at -= 1
+            out.append((a + s, a + at, a + e, tuple(_shell_words(tx[at:e], jn[at:e])), tx[s:e], jn[s:e]))
+    return tuple(sorted(out))
 
 
-def _joined(command, masked):
-    """The command text and its mask as the word reader splits them: a continuation is two spaces, and A COMMAND
-    SUBSTITUTION'S BODY IS A STATEMENT OF ITS OWN - its `$(` and its `)`, or its backticks, are separators in the mask
-    (mishmeret-verifier's #530 HIGH 1: shlex read `echo "$(env "X=1" python3 board.py send ...)"` from the first `"`
-    to the next as one word, and the call inside was not found; main had found it by a pattern over the mask, which
-    shows such a body as commands). Each `$(`, `)` or backtick seen in the mask is the shell's: a quote's inside is
-    blank there. `$((` is arithmetic, not a body."""
-    text, joined = command.replace("\\\n", "  "), list(masked.replace("\\\n", "  "))
-    opened = []                             # each open `$(`'s count of `(` inside it
-    i = 0
+def _substitutions(joined):
+    """Each command substitution the mask shows, as (where it opens, its body's start, its body's end, where it ends):
+    a `$(` to its own `)`, counting the `(` inside, or a backtick to the next. Each seen in the mask is the shell's: a
+    quote's inside is blank there. `$((` is arithmetic, not a body."""
+    out, opened, tick, i = [], [], None, 0
     while i < len(joined):
         c = joined[i]
-        if c == "$" and joined[i + 1:i + 2] == ["("] and joined[i + 2:i + 3] != ["("]:
-            joined[i:i + 2], i = [";", ";"], i + 2
-            opened.append(0)
+        if c == "$" and joined.startswith("(", i + 1) and not joined.startswith("((", i + 1):
+            opened.append([i, 0])               # where it opens, its count of `(` inside
+            i += 2
             continue
         if opened and c == "(":
-            opened[-1] += 1
+            opened[-1][1] += 1
         elif opened and c == ")":
-            if opened[-1]:
-                opened[-1] -= 1
+            if opened[-1][1]:
+                opened[-1][1] -= 1
             else:
-                opened.pop()
-                joined[i] = ";"
+                o = opened.pop()[0]
+                out.append((o, o + 2, i, i + 1))
         elif c == "`":
-            joined[i] = ";"
+            if tick is None:
+                tick = i
+            else:
+                out.append((tick, tick + 1, i, i + 1))
+                tick = None
         i += 1
-    return text, "".join(joined)
+    return out
 
 
 def _statements(command, masked):
     """Each statement as (its start, its words): `_segments`'."""
-    return [(start, words) for start, _, _, words in _segments(command, masked)]
+    return [(start, words) for start, _, _, words, _, _ in _segments(command, masked)]
 
 
 def _env_words(words, j):
@@ -368,17 +381,17 @@ def _leads(command, masked):
     env -S's text or None, the words they run or None). Each env or sudo is found in PREFIX's own match of the
     statement's lead, so a wrapper before it with its options (`nice -n 5 env -C`, `nohup "env" "X=1"`) is stepped over
     as every rule steps over it; its words from there by the word reader."""
-    text, joined = _joined(command, masked)
-    for start, at, end, words in _segments(command, masked):
-        k = at + len(joined[at:end]) - len(joined[at:end].lstrip())
-        lead = re.match(PREFIX, joined[k:end]).group(0)
+    for start, at, _, words, tx, jn in _segments(command, masked):
+        at -= start                             # tx and jn begin at the statement's start
+        k = at + len(jn[at:]) - len(jn[at:].lstrip())
+        lead = re.match(PREFIX, jn[k:]).group(0)
         chdir, split, rest = [], None, None
         sets = [w for w in itertools.takewhile(ASSIGNS.match, words)]
         for w in re.finditer(r"(?<!\S)(?:\S*/)?(env|sudo)(?![^\s;&|()<>])", lead):
             i = k + w.start()
-            while i > at and joined[i - 1] == " " and text[i - 1] in "\"'\\":
+            while i > at and jn[i - 1] == " " and tx[i - 1] in "\"'\\":
                 i -= 1
-            said = _shell_words(text[i:end], joined[i:end])
+            said = _shell_words(tx[i:], jn[i:])
             if w.group(1) == "env":
                 c, s, j = _env_words(said, 1)
                 split = s if s is not None else split

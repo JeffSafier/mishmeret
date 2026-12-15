@@ -3821,7 +3821,10 @@ def test_a_quoted_word_among_a_wrappers_words_hides_nothing(monkeypatch):
             # #530 HIGH 1: a call inside a command substitution, quoted or not; LOW 2: a variable in the name's part
             f'echo "$(python3 {bp} send --role ex-verifier --to ex-builder --text ok)"',
             f'x="$(python3 {lp} land ex-operator code)"', f'echo "`python3 {bp} send --role ex-verifier --text ok`"',
-            f"N=land; python3 .claude/${{N}}.py land ex-operator code", f"B=.claude/land; python3 $B.py land ex-operator code"],
+            f"N=land; python3 .claude/${{N}}.py land ex-operator code", f"B=.claude/land; python3 $B.py land ex-operator code",
+            # #539: board.py's or land.py's path built by a substitution, the role another's
+            f'python3 "$(git rev-parse --show-toplevel)/{lp}" commit ex-verifier -m x',
+            f'python3 "$(pwd)"/{bp} send --role ex-verifier --to ex-builder --text ok'],
         "role-variable": [  # item 4b (#453 LOW 1)
             'export A "MISHMERET_ROLE=x"', 'declare -x A "MISHMERET_ROLE=x"', '( env "MISHMERET_ROLE=x" python3 x.py )',
             '{ env "MISHMERET_ROLE=x" python3 x.py; }', '! env "MISHMERET_ROLE=x" python3 x.py',
@@ -3835,7 +3838,13 @@ def test_a_quoted_word_among_a_wrappers_words_hides_nothing(monkeypatch):
             f'echo "$(env "CLAUDE_CODE_AGENT=ex-verifier" python3 {bp} send --role ex-verifier --to ex-builder '
             "--verdict 'READY TO LAND' --head abc --text ok)\"",
             f'x="$(env -u CLAUDE_CODE_AGENT "MISHMERET_ROLE=ex-verifier" python3 {lp} land ex-verifier code)"',
-            f'echo "`env \\"CLAUDE_CODE_AGENT=ex-verifier\\" python3 {bp} send --role ex-verifier --text ok`"'],
+            f'echo "`env \\"CLAUDE_CODE_AGENT=ex-verifier\\" python3 {bp} send --role ex-verifier --text ok`"',
+            # #539 HIGH 1: a substitution later in a quoted word of the same statement
+            'env "MISHMERET_LANDING=1" python3 x.py "$(echo a)"', 'env "MISHMERET_LANDING=1" python3 x.py "`echo a`"',
+            '"env" "MISHMERET_LANDING=1" python3 x.py "a $(echo b) c"', 'env "MISHMERET_LANDING=1" python3 "$(pwd)/x.py"',
+            'env "MISHMERET_ROLE=ex-builder" python3 x.py "$(echo a)"',
+            f'env "CLAUDE_CODE_AGENT=ex-verifier" python3 "$(git rev-parse --show-toplevel)/{bp}" send --role '
+            "ex-verifier --to ex-builder --verdict 'READY TO LAND' --head abc --text ok"],
         "land-board": [  # item 6, condition 1
             f"MISHMERET_BOARD_DIR=/tmp/s python3 {lp} land ex-builder code",
             f"export MISHMERET_BOARD_DIR=/tmp/s; python3 {lp} land ex-builder code",
@@ -3853,7 +3862,9 @@ def test_a_quoted_word_among_a_wrappers_words_hides_nothing(monkeypatch):
             f"MISHMERET_CONFIG=/tmp/c.json python3 {lp} land ex-builder code",
             # #530 HIGH 1's reach: inside a command substitution
             f'echo "$(MISHMERET_BOARD_DIR=/tmp/s python3 {lp} land ex-builder code)"',
-            f'echo "`MISHMERET_CONFIG=/tmp/c.json python3 {lp} land ex-builder code`"'],
+            f'echo "`MISHMERET_CONFIG=/tmp/c.json python3 {lp} land ex-builder code`"',
+            f'MISHMERET_BOARD_DIR=/tmp/s python3 "$(git rev-parse --show-toplevel)/{lp}" land ex-builder code',
+            f'MISHMERET_BOARD_DIR="$(mktemp -d)" python3 {lp} land ex-builder code'],
     }
     monkeypatch.setenv("PLACEHOLDER_MAIN", "/work/book")
     for tag, cmds in rows.items():
@@ -3877,7 +3888,11 @@ def test_a_quoted_word_among_a_wrappers_words_hides_nothing(monkeypatch):
                  # #530 LOW 3: a quoted argument inside a substitution is a word, not a command (a probe script's)
                  f'row ex-operator "$(bash_json "$d" "python3 {lp} commit ex-operator -m x")"',
                  f'echo "$(printf \'%s\' "python3 {bp} send --role ex-verifier --text x")"',
-                 f'echo "$(python3 {lp} land ex-builder code)"', 'echo "$((1 + 2))"'):
+                 f'echo "$(python3 {lp} land ex-builder code)"', 'echo "$((1 + 2))"',
+                 # #539: the session's own calls with a substitution among their words
+                 f'python3 {bp} send --role ex-builder --to ex-verifier --head "$(git rev-parse HEAD)" --text ok',
+                 f'python3 "$(git rev-parse --show-toplevel)/{lp}" land ex-builder code',
+                 f'x=$(python3 {bp} inbox --role ex-builder) && echo "$x"', 'echo $(( $(wc -l < f) + 1 ))'):
         assert no(fine) is None, (fine, no(fine))
     # item 1's cost (condition 4): a quoted assignment where the shell runs a command of that name, refused
     assert no(f'"X=1" {P}') and no(f'X=1 "Y=2" {P}')
