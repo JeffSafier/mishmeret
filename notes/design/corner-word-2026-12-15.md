@@ -33,6 +33,30 @@ long-standing cases and 89 of Girsa's 109.
    class, X's message was already done in 5 of Mishmeret's 13 and 50 of Girsa's 78 - the corner the role forgot to
    reset.
 
+## Since
+
+- #758 (mishmeret-verifier, 2026-12-15T23:36:41): the rule above, run on the records. The 14:38 corner names six
+  numbers: #555 (the wait); #565, #566 and #567 (messages the operator had sent); `#75 A` (item 75's answer, read as
+  message 75); and `Girsa #6863` (on another Board). Mishmeret's 301 waiting corners: 69 name no number. Of the 455
+  numbers named, 20 would be read as the wrong kind and 3 belong to another Board. Girsa's 2,954: 1,087 name none,
+  and 167 of 4,064 are read as the wrong kind.
+  - AMENDED AGAIN: THE WAIT'S OBJECT IS A FIELD, NOT READ FROM THE TEXT. A corner's text says what the role did as
+    often as what it waits on, so no parse of it can tell which number is the wait. #565, #566 and #567 at 14:38
+    were things the operator had done. Parsing free text for a claim's object is the FLAT COORDINATE KEYS mistake:
+    the meaning is put where a reader must guess it. So `board.py status --state waiting-agent --waiting-for X`
+    takes `--about N`, the Board message the wait is on (to or from X), kept on the row. The page shows that one
+    message's state - from, to, done (when) or open - and nothing else. Without `--about` it shows "names no
+    message", not a guess.
+  - Why a message, not an item: a wait on another role is a wait on work handed over, and work is handed over by a
+    Board message (A HOLD KEEPS THE WAIT: a stall between two roles ends when the missing message is sent). A wait
+    that cannot name one is a wait no message began. Waiting on an item is waiting on the reviewer, the other
+    state.
+  - What it costs: a new option, and a line in the briefs (their owner's) asking each wait to name its message.
+    Corners set without it show "names no message". The 23% (Mishmeret) and 37% (Girsa) that name nothing today
+    then become visible, not guessed at.
+  - Rule 1 above (parsing each #N) is withdrawn, its kind rules with it. Rules 2-4 stand, with "names no
+    message" in place of "names no #".
+
 ## Not checked
 
 - How often a named #N is the wrong kind (an item read as a message): not counted. The kind shown is the guard

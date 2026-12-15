@@ -383,6 +383,8 @@ At start read section 1 alone; the rest by section, on demand.
 - notes/design/corner-word-2026-12-15.md - on the verifier's #752 (the corner-word plan, 8762ffc; the audit's Should
   fix 4): the audit's "newest message between the two" is a proxy, wrong on its own incident (#565 shown for #555).
   Shown instead: each #N the corner names, its kind and state; none named, "names no #", nothing guessed.
+  - Amended on #758 (the verifier's counts: six numbers at 14:38, wrong-kind readings): the wait's object is a
+    field, `status --waiting-for X --about N` (a message), shown alone; no parse of the text.
 
 ## 3. The reviewer's decisions on its advice
 

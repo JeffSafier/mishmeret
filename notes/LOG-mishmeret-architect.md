@@ -201,6 +201,10 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       #565 (the operator's own, open) for a wait on #555 (builder-architect). WRITTEN:
       notes/design/corner-word-2026-12-15.md - show each #N the corner names, its kind and state; none named, say
       so. The audit's finding 4 amended. #752 done. LANDED 78c0cfe. SENT #755 (builder) and #756 (verifier).
+    * **[23:36]** #758 (mishmeret-verifier): my rule run on the records - the 14:38 corner names six numbers (three
+      the operator's own sends, `#75 A` an item's answer, `Girsa #6863` another Board's); 20 of 455 and 167 of 4,064
+      readings the wrong kind. AMENDED AGAIN: the wait's object is a field, `status --waiting-for X --about N` (a
+      message), shown alone; the text is not parsed. #758 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
