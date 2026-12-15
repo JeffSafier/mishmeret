@@ -126,7 +126,7 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       (notes/PLAN-CROSS-SEND.md, 8b35a21) keeps the guard's pass, following the receiver's project's watch, and
       says my fix deleted it wrongly (its copy line refused while this watch rings; an URGENT #N looked up on the
       wrong Board). AGREED: written as "Finding 1's fix, amended" in the audit, one point added (an unreadable
-      other config keeps the copy open). #689 done.
+      other config keeps the copy open). #689 done. LANDED 5c19dda. SENT #690 (builder) and #691 (verifier).
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
