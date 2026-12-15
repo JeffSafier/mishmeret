@@ -314,11 +314,27 @@ def test_sessions_give_the_project_an_agents_sh_it_can_run(tmp_path):
     (norm / ".mishmeret" / "config.json").write_text(json.dumps(pasted))
     assert shell(norm / ".mishmeret" / "config.json").returncode == 0
     assert "agents.sh starts no role" not in out.stdout                    # no role had `tmux: false`
+    # a `tmux: false` role (Norm's, its colour ""): its keys printed - `tmux: true` with a colour - so the paste reads
     pasted["roles"][0]["tmux"], pasted["roles"][0]["colour"] = False, ""
     (norm / ".mishmeret" / "config.json").write_text(json.dumps(pasted))
     out = setup(tmp_path, norm, "--project", "Norm", "--operator", "norm-operator", "--sessions", "--write")
-    assert 'agents.sh starts no role with "tmux": false - norm-operator' in out.stdout, out.stdout
+    said = json.JSONDecoder().raw_decode(out.stdout.split("to start one, give it these keys:\n", 1)[1])[0]
+    assert said == {"norm-operator": {"tmux": True, "colour": keys["norm-operator"]["colour"]}}, said
     assert "wrote      agents.sh" in out.stdout, out.stdout                  # with the part, written
+    # THE HIGH 1 ON a0073f8: `tmux: true` set without a colour is a config the pin refuses - every hook fails closed on
+    # it; no script is written beside it, and why is said
+    for name in ("agents.sh", "agents-morning.sh"):
+        os.remove(norm / name)
+    pasted["roles"][0]["tmux"] = True
+    (norm / ".mishmeret" / "config.json").write_text(json.dumps(pasted))
+    assert shell(norm / ".mishmeret" / "config.json").returncode == 1
+    out = setup(tmp_path, norm, "--project", "Norm", "--operator", "norm-operator", "--sessions", "--write")
+    assert "not written agents.sh - the config the project keeps is refused: " in out.stdout and \
+        "roles[0].colour must be a colour" in out.stdout and not (norm / "agents.sh").exists(), out.stdout
+    # LOW 1: a name giving Mishmeret's own label, or none, is refused
+    for name in ("Mishmeret", "!!"):
+        out = setup(tmp_path, tmp_path / "other", "--project", name, "--operator", "ex-operator", "--sessions")
+        assert out.returncode != 0 and "give --project a name of its own" in out.stderr, (name, out.stderr)
 
     # a pin without the scripts writes neither, and the agent files name no link step where it has no linker
     older = subprocess.run(["git", "-C", os.path.dirname(os.path.dirname(checkout(tmp_path)[0])), "rev-parse", "HEAD~1"],

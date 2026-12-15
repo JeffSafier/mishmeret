@@ -163,8 +163,10 @@ role, naming the start line it prints (the link step first); without `--write` i
 project's name, its launchd prefix `com.<that name>` - and each role a tmux pane (no Board corner), the state folder
 `.night/` its `.gitignore` line, and the root gains `agents.sh` and `agents-morning.sh`, which run the pin's through
 the shim's `--sh`. They are written only where they can run: the pin has them, the config the project keeps has the
-sessions part, and its shim is `project_shim.py`'s - else the reason is said; for a kept config with no sessions
-part, the part to paste is printed. No Board part is written, so the watch (`agents.sh --watch`) needs one added by
+sessions part the pin reads, and its shim is `project_shim.py`'s - else the reason is said; for a kept config with
+no sessions part, the part to paste is printed, and for a role with `"tmux": false` its keys (`tmux` true and a
+colour: a tmux role without one is a config the pin refuses, and every hook fails closed on it). A name that gives
+`com.mishmeret`, Mishmeret's own watch's label, or no letters at all, is refused. No Board part is written, so the watch (`agents.sh --watch`) needs one added by
 hand, which it says. Every path under the home folder is written `~/...`. It
 never replaces a project's file - a second run writes nothing, and one that differs is kept and said - and runs no
 git: it prints git's steps, each a command, in order - the pin (when absent), the files' add, their commit, each

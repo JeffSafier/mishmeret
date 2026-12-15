@@ -88,13 +88,26 @@ Norm's b330abc is its pin, a Mishmeret commit, and the base is 2718217.
 - Checked by hand on a scratch project: `--sessions --write` writes both scripts executable, the real `config.py
   --shell` on its config rc 0 (MM_SESSION=norm, MM_LAUNCHD_PREFIX=com.norm).
 
+## The round (mishmeret-verifier's NOT YET on a0073f8, #639; notes/reviews/norm-fix-2026-12-15.md)
+
+- HIGH 1, the printed step locked the project out: Norm's roles have `colour: ""`; `tmux: true` set as said gave a
+  config the pin refuses, every hook failing closed, and the next run still wrote agents.sh. Now: (1) each
+  `tmux: false` role's keys are printed - `tmux: true` and a colour (its own, else the list's); (2) root_scripts()
+  reads the kept config with refused() and writes neither script on a refusal, saying it; (3) the test runs that
+  config (refused, `roles[0].colour must be a colour`, no script) and the printed keys; (4) the operator's steps
+  above name the colour and the check outside the guard.
+- LOW 1: a project's name giving `com.mishmeret` or no letters at all is refused with `--sessions`, said; test rows.
+- Mutations: 18 rows, all RED (n9 re-pointed to the printed keys; n2, n14 moved; n16-n18 new).
+
 ## Left, said
 
 - A project set up before this keeps its shim, its agent files and any root scripts of its own: setup_project.py
   never replaces a project's file. Its rerun says KEPT for the shim ("it differs from mishmeret/project_shim.py")
   and the agent files. Norm's operator: copies the new project_shim.py over `.claude/mishmeret_shim.py`; pastes the
-  sessions part setup prints (`--sessions`) into its config, and sets `tmux: true` on each role agents.sh should
-  start; reruns setup with `--sessions --write` for the two scripts; fixes the agent files' start lines by hand (or
+  sessions part setup prints (`--sessions`) into its config, and each role's keys it prints - `tmux: true` WITH A
+  COLOUR (a tmux role with `colour: ""` is a config the pin refuses, and every hook fails closed on it); checks the
+  edited config with `config.py --shell` from the reviewer's terminal, outside the guard, before any session runs on
+  it; reruns setup with `--sessions --write` for the two scripts; fixes the agent files' start lines by hand (or
   removes them and reruns). The notice to the operator names each step; none is automated.
 - The Board part (board_dir, board_port, page_order, budget) is not written: agents.sh does not need it. A project
   that wants the page adds it, and its roles' corners, by hand.

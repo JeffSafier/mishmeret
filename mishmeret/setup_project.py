@@ -88,7 +88,10 @@ NIGHT = {"check_every": 1800, "you_idle": 900, "role_idle": 900, "landed_quiet":
 def sessions_part(project, names, pi):
     """The sessions part's fields, and each role's drawing keys by its name: a tmux pane each, no Board corner (no
     Board part is written) - `names` the roles' names in order, `pi` whether any runs under pi."""
-    slug = re.sub(r"[^a-z0-9]+", "-", project.lower()).strip("-") or "project"      # a tmux name, a launchd label
+    slug = re.sub(r"[^a-z0-9]+", "-", project.lower()).strip("-")      # a tmux name, a launchd label
+    if slug in ("", "mishmeret"):       # the verifier's LOW 1: com.mishmeret is Mishmeret's own watch's plist
+        raise SystemExit(f"--sessions: the project's name {project!r} gives the tmux session and launchd label "
+                         f"{slug or '(none)'!r} - Mishmeret's own, or none; give --project a name of its own")
     fields = {"tmux_session": slug, "tmux_conf": "~/.tmux-agents.conf",
               "transcripts": {"claude": "~/.claude/projects", **({"pi": "~/.pi/agent/sessions"} if pi else {})},
               "agent_files": ".claude/agents/{role}.md", "launchd_prefix": f"com.{slug}", "state_dir": ".night",
@@ -178,18 +181,29 @@ def root_scripts(root, project, cfg, made, has):
     shim with no --sh exits 0 and does nothing. `cfg` is the config the project keeps after this run, `made` this
     run's files; a kept config with no sessions part is never replaced: the part to paste is printed."""
     why = []
+    fields, drawn = sessions_part(project, [r["name"] for r in cfg["roles"]],
+                                  any(r.get("runner") == "pi" for r in cfg["roles"]))
+    # EACH ROLE'S KEYS TO PASTE (the verifier's HIGH 1 on a0073f8): a role with none gets them all; one with
+    # `tmux: false` gets `tmux: true` AND a colour - a tmux role with `colour: ""` is a config the pin refuses, and
+    # every hook fails closed on it
+    keys = {}
+    for r in cfg["roles"]:
+        if any(k not in r for k in drawn[r["name"]]):
+            keys[r["name"]] = drawn[r["name"]]
+        elif r.get("tmux") is False:
+            keys[r["name"]] = {"tmux": True, "colour": r.get("colour") or drawn[r["name"]]["colour"]}
+    said = ("\n" + json.dumps(keys, indent=2)) if keys else ""
     if "tmux_session" not in cfg:
-        fields, drawn = sessions_part(project, [r["name"] for r in cfg["roles"]],
-                                      any(r.get("runner") == "pi" for r in cfg["roles"]))
-        named = {r["name"]: r for r in cfg["roles"]}
-        keys = {n: d for n, d in drawn.items() if any(k not in named[n] for k in d)}     # a role with none of its own
         print("the project's .mishmeret/config.json is kept, and has no sessions part: agents.sh reads it first. Add "
-              "these fields to it" + (", and to each role named below its keys" if keys else "") + ", then run this "
-              "again:\n" + json.dumps(fields, indent=2) + ("\n" + json.dumps(keys, indent=2) if keys else ""))
+              "these fields to it" + (", and to each role named below its keys, for each role agents.sh should start"
+                                      if keys else "") + ", then run this again:\n" + json.dumps(fields, indent=2) + said)
         why.append("the config has no sessions part")
-    off = [r["name"] for r in cfg["roles"] if r.get("tmux") is False]
-    if off:
-        print(f"agents.sh starts no role with \"tmux\": false - {', '.join(off)}: set it true for each it should start")
+    elif keys:
+        print("agents.sh starts no role with \"tmux\": false; to start one, give it these keys:" + said)
+    # A KEPT CONFIG THE PIN REFUSES (the verifier's HIGH 1): every hook would fail closed on it - no script beside it
+    refusal = refused(json.dumps(cfg))
+    if refusal:
+        why.append(f"the config the project keeps is refused: {refusal}")
     if "tmux_session" in cfg and "board_dir" not in cfg:     # the verifier's LOW 1: the watch runs `board.py due`
         print("the config has no Board part (board_dir, board_port, page_order, budget): agents.sh starts the roles, "
               "but the watch (agents.sh --watch, agents-morning.sh --install-watch) needs it - add it to run them")

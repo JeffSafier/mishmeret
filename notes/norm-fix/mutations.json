@@ -1,17 +1,20 @@
 [
  ["n1 the shim's --sh runs nothing", "    os.execv(\"/bin/bash\", [\"/bin/bash\", os.path.join(pkg, script)] + argv[3:])", "    return 0", "mishmeret/project_shim.py"],
- ["n2 a kept config with no sessions part not read", "    if \"tmux_session\" not in cfg:\n        fields, drawn", "    if False:\n        fields, drawn"],
+ ["n2 a kept config with no sessions part not read", "    if \"tmux_session\" not in cfg:\n        print(", "    if False:\n        print("],
  ["n3 a kept old shim not read (MEDIUM 1)", "    if os.path.exists(path) and open(path, encoding=\"utf-8\").read() != made[SHIM]:", "    if False:"],
  ["n4 a pin without the script not read", "        if not has(cfg[\"mishmeret_commit\"], f\"mishmeret/{name}\"):", "        if False:"],
  ["n5 Mishmeret's own launchd prefix", "\"launchd_prefix\": f\"com.{slug}\"", "\"launchd_prefix\": \"com.mishmeret\""],
  ["n6 the state folder not ignored (LOW 2)", "[IGNORED] + ([cfg[\"state_dir\"] + \"/\"] if sessions else [])", "[IGNORED]"],
  ["n7 the agent file's line without the link step (#510)", "if pi else start(role)", "if pi else f\"claude --agent {role} --name {role}\""],
  ["n8 the missing Board part not said (LOW 1)", "    if \"tmux_session\" in cfg and \"board_dir\" not in cfg:", "    if False:"],
- ["n9 a tmux-false role not said", "    if off:\n", "    if False:\n"],
+ ["n9 a tmux-false role's keys not printed", "        elif r.get(\"tmux\") is False:\n", "        elif False:\n"],
  ["n10 no sessions part written", "        cfg.update(fields)\n", "        pass\n"],
  ["n11 no drawing keys", "            r.update(drawn[r[\"name\"]])\n", "            pass\n"],
  ["n12 the short name not past the prefix", "\"short\": n[len(prefix):] if n.lower().startswith(prefix) else n", "\"short\": n"],
  ["n13 the scripts not executable", "            if rel.endswith((\".py\", \".sh\")):", "            if rel.endswith(\".py\"):"],
- ["n14 the project's name as it is", "    slug = re.sub(r\"[^a-z0-9]+\", \"-\", project.lower()).strip(\"-\") or \"project\"", "    slug = project"],
- ["n15 the linker from this run's commit, not the kept pin", "    pinned = json.load(open(kept, encoding=\"utf-8\"))[\"mishmeret_commit\"] if os.path.exists(kept) else commit", "    pinned = commit"]
+ ["n14 the project's name as it is", "    slug = re.sub(r\"[^a-z0-9]+\", \"-\", project.lower()).strip(\"-\")      # a tmux name", "    slug = project      # a tmux name"],
+ ["n15 the linker from this run's commit, not the kept pin", "    pinned = json.load(open(kept, encoding=\"utf-8\"))[\"mishmeret_commit\"] if os.path.exists(kept) else commit", "    pinned = commit"],
+ ["n16 a kept config the pin refuses not read (#639 HIGH 1)", "    refusal = refused(json.dumps(cfg))\n", "    refusal = None\n"],
+ ["n17 tmux true printed without a colour (#639 HIGH 1)", "{\"tmux\": True, \"colour\": r.get(\"colour\") or drawn[r[\"name\"]][\"colour\"]}", "{\"tmux\": True}"],
+ ["n18 Mishmeret's own label given (#639 LOW 1)", "    if slug in (\"\", \"mishmeret\"):", "    if False:"]
 ]
