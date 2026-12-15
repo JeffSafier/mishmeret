@@ -4,10 +4,15 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V199.** 2026-12-15 16:34 (the hooks' "Now:") - #601: operator-own-python LANDED, 8d83307..8370090, pinned.
+  `git range-diff 12b9d5f..ad215ee 8d83307..8370090`: three `=`, and 8370090 after the verdict, finish.md rewrapped
+  (`--word-diff=porcelain`: no word changed; no line over 120). ESCAPES.md gains the audit's finding 2 (R61):
+  stage plan review (PLAN-GATE-PYTHON.md:27 left Mishmeret's own config without a `python`), test none.
+
 - **V198.** 2026-12-15 16:05 (the hooks' "Now:") - #595, the operator's round at ad215ee: READY TO LAND (the
   review's section "The round (#595)"). The suite on the venv with playwright: 381 passed, 0 skipped. NIT 1's
   finish.md line is still 149 wide; not holding. #598 (low resource mode) read; the suite began before it. V197's
-  verdict was #594.
+  verdict was #594; this one is #599.
 
 - **V197.** 2026-12-15 15:44 (the hooks' "Now:") - #591, mishmeret-operator's check before a landing:
   operator-own-python at 422d3a6 (the audit's finding 2, the config's `python`; the monthly audit's lines).

@@ -23,6 +23,7 @@ named here was collected on main f9510ea (`pytest --collect-only`).
 | 2026-12-14 | the test methodology audit, 2026-12-13 (1e, 1f) | role_guard.py's docstring said a role lands with `git merge --ff-only`, which the guard refuses; land.py's named `tools/land.py`, the first project's roles and its venv | document | none | f756eda |
 | 2026-12-14 | the test methodology audit, 2026-12-13 (1d) | R7's escapes record had no home here: the review skill named only "the file the project's own skill names" | document | none | 6d67023 |
 | 2026-12-15 | mishmeret-architect, notes/design/test-audit-leftovers-2026-12-15.md, condition 1 | The rows above were due when the test audit landed (12-14) and were not written, so this record, the control for an escape, held nothing | build check (this role's check of the landing) | none | the commit that adds this file |
+| 2026-12-15 | mishmeret-architect's whole-repository audit, notes/design/audit-2026-12-15.md (2) | Mishmeret's own config named no `python`, so its gate ran on whichever Python started land.py: by the briefs, the first project's venv | plan review (notes/PLAN-GATE-PYTHON.md:27 called it "today's behavior" and left it; this role's read of its pin move, V114, sent nothing) | none | 5c293f5; round ad13220 (operator-own-python, notes/reviews/own-python-2026-12-15.md) |
 
 Not rows:
 - The audit's 1c (the brief's "rule 45" against the review skill's R45): no fix has landed. The brief says "rule 45
