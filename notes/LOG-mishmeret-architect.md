@@ -233,6 +233,10 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       TO LAND. #797 done.
     * **[01:02]** #800 (mishmeret-verifier, a copy): the corner word's round READY TO LAND (4bf6c18; tests only,
       w1-w12 RED). #800 done.
+    * **[01:03]** #802 (mishmeret-builder, a copy): the frozen copy's plan (acf7b84; #642: `cp -c -R` failing on a
+      temp gone mid-copy, 22 of 100). No design question: a vanished untracked file is the same copy a moment later.
+      One point, SENT #803 (builder), #804 (verifier): run that cp with LC_ALL=C, since the rule reads its words.
+      #802 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
