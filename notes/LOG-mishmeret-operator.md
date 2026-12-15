@@ -305,6 +305,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #578/#579 the builder: yes to #576's turn (after the wrapper hole goes to the verifier, before second sessions);
   2-4 hours, 3 workers after the CPU check, a measured estimate after the first file. The build's mutations.json:
   58 rows added, 2 removed (i3, k1); main's head runs main's rows if the build has not landed.
+- NORM'S ANSWER (12-14, pasted in my pane 15:11): agents.sh not started - project_shim.py has no --sh, setup_project.py
+  writes no root scripts (checked on main: true). Board #77 (when the builder fixes it, with the link step #510; A next
+  after the wrapper hole, recommended); the builder #580; Norm's answer on the clipboard (sensitive_paths: its own
+  secrets' folders and Claude Code's config, not Girsa's globs).
 
 ## O13. The thirteenth session, 2026-12-13 from 17:32 (the hooks' "Now:")
 
