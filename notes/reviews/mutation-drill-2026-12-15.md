@@ -197,8 +197,33 @@ holds the venv's absolute path and pytest's temporary folder, named for the logi
 result is committed only after a hand edit, or not at all, and the next month has nothing to compare against. A fix:
 drill.py writes `line` with the home folder as `~` and the temporary folder as a placeholder. The builder's.
 
+## operator-drill-folder (#717) at 487c836: READY TO LAND
+
+The round's LOW 2, the architect's way (#700, #702): the monthly results go to notes/reviews/mutation-drill/, already
+this role's lane; no lane changes. Head 487c8369cf2643ea7270df2e5067ff559d16f170, two commits on f1e08c9: SKILL.md
+step 4 and the plan's THE RESULT, one line each. Checked on a `git clone -s` (`<scratch>/df/`).
+- `git grep 'mutation-drill/runs'` at the head: what is left is the record (logs, the design notebook, this review)
+  and the plan's follow-up section. Nothing in .claude/skills/mutation-drill/ or tests/.
+- drill.py takes the folder as RUNS and reads "the last" as the newest `*.json` there (drill.py:231-236). A folder of
+  results alone suits it.
+- lane_check.lane() on the current lanes.txt: `notes/reviews/mutation-drill/2027-01-15-abcdef0.json` is
+  mishmeret-verifier's.
+- tests/test_mutation_drill.py: 2 passed. Both changed lines are within 120; the one longer line, SKILL.md:3, is the
+  frontmatter's description, unchanged. `git merge-tree --write-tree main 487c836`: rc 0.
+
+NOTE 1. Step 4 names `<runs>` and the folder apart. The comparison reads `<runs>` alone, so it finds last month's
+result only when `<runs>` is a copy of notes/reviews/mutation-drill/ (the frozen clone's has it, committed). This was
+so with runs/ too. For the monthly run: `<runs>` is `<scratch>/frozen/notes/reviews/mutation-drill`, and the new
+file is copied to this role's worktree to commit.
+
+NIT 1. The plan's "At READY TO LAND (#697), left for a follow-up" still lists LOW 2 as open, naming runs/.
+
+LOW 3 still blocks a result's commit in this folder: notes/reviews/* passes the lane rule, but every added line is
+scanned all the same.
+
 ## Scratch
 
+`<scratch>/df/`: c/ (487c836), t.out.
 `<scratch>/rd/`: frozen/ and frozen2/ (6bcfbde; frozen2's probe uncommitted), round.sh, drows.out, case.out,
 baselines.out, suite.out, runs/.
 `<scratch>/mw/`: c/ and m/ (clones of 14b3cd4), m2/ (main's mutate.py), at-*/ (the pairs), bases2.out, mrows.out.

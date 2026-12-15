@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V221.** 2026-12-15 22:31 (the hooks' "Now:") - #717, operator-drill-folder at 487c836: READY TO LAND
+  (notes/reviews/mutation-drill-2026-12-15.md): the monthly results in notes/reviews/mutation-drill/, this role's
+  lane; test_mutation_drill 2 passed; merge-tree rc 0. NOTE 1 (`<runs>` for the comparison), NIT 1 (the plan's
+  follow-up still lists LOW 2). #716 read: the drill's LANDED copy, diffed at V220.
+
 - **V220.** 2026-12-15 22:29 (the hooks' "Now:") - the mutation drill LANDED 4b373dd..d1ab62c as checked: `git
   range-diff 43c2b5c..6bcfbde 4b373dd..d1ab62c`, ten `=`; d1ab62c adds 12 lines to notes/PLAN-MUTATION-DRILL.md
   alone. This role's V216-V219 landed be692e8f..5007f0f9 after the builder's hold.
