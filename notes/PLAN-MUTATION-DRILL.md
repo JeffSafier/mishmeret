@@ -156,6 +156,10 @@ TO BE MET AT THE BUILD, the plan above read with them:
 - Mutations: d21-d27 in notes/mutation-drill/mutations.json; d15 re-pointed at its line's new text. All 26 rows (d1-d27
   less d11) through main's mutate.py, `tests/test_mutation_drill.py -k runs_each_row -q -x`: BASELINE passed, 26 RED.
   The suite serial: 388 passed.
+- The round (the verifier's #767, its probes x1, x2 GREEN): LOW 1, the test's script prints the home folder after
+  `rc=1`, as check-wrapper's does; LOW 2, a passing test before the failing one in the test's file, as a real `-x`
+  report lists it. d28, d29 (the probes as rows): BASELINE passed, 2 RED. The suite not run again: low resource mode
+  (#765); the change is the test's own placeholder files.
 - NOTE 1 stays as said.
 
 ## Asked

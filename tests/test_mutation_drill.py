@@ -46,7 +46,9 @@ def test_the_drill_runs_each_row_on_the_frozen_head_and_compares_with_the_last(t
     imp = "import os\nimport sys\n\nsys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'mishmeret'))\n" \
           "import m  # noqa: E402\n\n\n"
     # a1's failure prints the home folder, as a venv's path or pytest's temporary folder does (#705 LOW 3)
-    put(frozen, "tests/test_m.py", imp + "def test_f():\n    assert m.f(1) == 2, os.path.expanduser('~')\n\n\n"
+    # a passing test before it: with -x the report lists it first, and the failing one is named (#767 LOW 2)
+    put(frozen, "tests/test_m.py", imp + "def test_e():\n    assert m.w()\n\n\n"
+        "def test_f():\n    assert m.f(1) == 2, os.path.expanduser('~')\n\n\n"
         "def test_w():\n    assert m.w()\n")
     # a test that needs the repository's git, as the demo needs a clone: CLONE's, run once on a clone (#665 (a))
     put(frozen, "tests/test_git.py", "import os\nimport subprocess\n\n\ndef test_git():\n    head = subprocess.run(["
@@ -68,7 +70,8 @@ def test_the_drill_runs_each_row_on_the_frozen_head_and_compares_with_the_last(t
                                            ["a10 v's word", "return 'v'", "return 'u'"],
                                            ["a11 w loops", "return 'w'", "while True:\n        pass"]])
     # a script given the frozen tree as its TREE (condition 3: bare, it would test the builder's live worktree)
-    put(frozen, "notes/b/mutations.sh", '[ -d "$3/notes" ] && rc=1 || rc=0\necho "s1: rc=$rc FAILED x | E boom"\n'
+    # its rest the failure's words, the home folder among them, as check-wrapper's mutations.sh prints (#767 LOW 1)
+    put(frozen, "notes/b/mutations.sh", '[ -d "$3/notes" ] && rc=1 || rc=0\necho "s1: rc=$rc FAILED x | E boom $HOME"\n'
         'echo "s2: NOT APPLIED"\n')
     put(frozen, "mishmeret/n.py", "def h():\n    return 1\n")
     put(frozen, "extra/test_n.py", "def test_h():\n    assert False\n")          # red unmutated, outside tests/

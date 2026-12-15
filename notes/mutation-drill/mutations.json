@@ -24,5 +24,7 @@
  ["d24 the node id without its file (#707)", "                    return \"::\".join([\"/\".join(parts[:k]) + \".py\", *parts[k:], case.get(\"name\") or \"\"])", "                    return case.get(\"name\") or \"\""],
  ["d25 a script entry with no limit (#697 LOW 1)", "        stdout, stderr = p.communicate(timeout=SCRIPT_LIMIT)", "        stdout, stderr = p.communicate()"],
  ["d26 the script alone killed, its runs left (#697 LOW 1)", "            os.killpg(p.pid, signal.SIGKILL)", "            p.kill()"],
- ["d27 the script not its own group (#697 LOW 1)", "stderr=subprocess.PIPE, text=True, start_new_session=True)", "stderr=subprocess.PIPE, text=True)"]
+ ["d27 the script not its own group (#697 LOW 1)", "stderr=subprocess.PIPE, text=True, start_new_session=True)", "stderr=subprocess.PIPE, text=True)"],
+ ["d28 a script row's words kept as its line (#767 LOW 1)", "line=said or \"\",", "line=said or rest.strip(),"],
+ ["d29 the report's first case named, failing or not (#767 LOW 2)", "        if case.find(\"failure\") is not None or case.find(\"error\") is not None:", "        if True:"]
 ]
