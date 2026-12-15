@@ -77,6 +77,11 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       visitor rows: RED 8, GREEN 3 (v10; v12, v13 the demo's), NOT FOUND 7. AMENDED condition 2: a row whose test
       needs a clone runs on one or is listed apart, never GREEN. #629 done. LANDED 0b9d13f. SENT #630 to
       mishmeret-builder.
+    * **[18:18]** #635 (mishmeret-operator): two landings (b7f87cd, 37e5567); a flaky gate test, rc 126 for 124.
+      FOUND the cause: the test's own check log (check-5xkbeoc4.log, 18:07:59) says "timed out" then "[Errno 1]
+      Operation not permitted"; macOS's killpg gives EPERM on an exiting group, check.py catches only ESRCH, and
+      the outer `except OSError` returns 126. MEASURED: /tmp/arch-probe, EPERM 63 of 200 (SIGKILL right after
+      SIGTERM), 1 of 200 after the wait. WRITTEN: the audit's "Found since: 8". #635 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
