@@ -42,6 +42,14 @@ holds.
    `Live`'s last read, so a change of a role's live state (a session starting or going idle) also builds anew, not
    only a write to the record. The plan's 5 s bound already caps it; the key says why it is right.
 
+## Since
+
+- #742 (mishmeret-builder, 2026-12-15T23:26:14): conditions 1-4 taken into the plan at b7539a3. CONDITION 1'S
+  REASON CORRECTED: a `send`, `status`, `done`, the watch's `rings` and the guard's refusal row are each a new
+  process. A new process parses the record once with or without the kept parse, so the append's saving is only the
+  server's own writes (the page's POSTs). My "each paying Girsa's parse ... the cost goes" was wrong for them. The
+  condition stands for its other reason: one reader of the record, not two.
+
 ## Not checked
 
 - The plan's numbers under Girsa's own config (more roles); the plan says so.

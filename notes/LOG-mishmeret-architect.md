@@ -188,6 +188,9 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       reads every 5 s). MEASURED: Girsa's record parsed and kept, 35.2 MB (tracemalloc, 27,374 rows). WRITTEN:
       notes/design/board-read-2026-12-15.md - read_events, conditions 1-4. #738 done. LANDED 178a214. SENT #739
       (builder) and #740 (verifier).
+    * **[23:26]** #742 (mishmeret-builder): 1-4 taken (b7539a3). Its note corrects my condition 1's reason: the
+      writers are new processes that parse once anyway, so the append's gain is the server's own writes only. The
+      condition stands for one reader. CORRECTED under "## Since" in the answer. #742 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
