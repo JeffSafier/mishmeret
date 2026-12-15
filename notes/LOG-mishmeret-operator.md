@@ -350,6 +350,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   runs the drill monthly - Board #81 (A the verifier, recommended). #615 the architect, #616 the builder.
 - #613 the builder (crossed #616): the place put to the reviewer as its Board #80 (A .claude/skills/mutation-drill/,
   B notes/); the shim's copy asked of me - already on operator-mutate-shim. Nothing more to send.
+- #617 V NOT YET at 51ac067: MEDIUM 1 test_visitor.py reads .claude/mishmeret.json too; the demo needs a clone. Round
+  c6c9d90: COPIED takes .claude/ whole, the file branch removed, docstring (NIT 1); test RED with main's COPIED; the
+  visitor rows -k "not demo": baseline passes, every row RED/GREEN/NOT FOUND. The verifier #621; the builder #622
+  (the manifest leaves the demo out; v10 GREEN and 7 not found are the drill's first findings).
 
 ## O13. The thirteenth session, 2026-12-13 from 17:32 (the hooks' "Now:")
 
