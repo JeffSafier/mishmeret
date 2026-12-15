@@ -58,8 +58,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
    THE BOARD'S RECORD in a private repository: ~/work/mishmeret-board (git, no remote), committed hourly by
    launchd com.mishmeret.board-record (commit_record.py; errors to commit_record.log). Girsa's done (#519); Norm via clipboard.
 4. At each landing: the new head's pin at once; girsa-operator told what it brings. Nothing at the reviewer.
-   MINE AT THE VERIFIER (#591): operator-own-python 422d3a6 (~/work/mishmeret-operator-python) - audit finding 2,
-   the config's python .venv/bin/python (the venv made in the main clone), and the monthly audit's brief lines.
+   MINE AT THE VERIFIER (#595): operator-own-python ad215ee (~/work/mishmeret-operator-python) - audit finding 2,
+   the config's python .venv (pytest, playwright), the monthly audit's lines. Landing notice: old branches rebase.
    THE MONTHLY AUDIT (#79 A): a REQUEST to the architect on the 15th; NEXT 2027-01-15.
 5. THE CPU (the reviewer, #431): I check CPU idle (top's 2nd sample), not the load average (it read 14 at 52% idle);
    idle < 15% twice a minute apart = LOW RESOURCE MODE to the roles and girsa-operator; off at > 30%. OFF since

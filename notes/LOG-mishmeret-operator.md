@@ -327,6 +327,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #589 the architect: Board #79 A, monthly audits - 422d3a6 on the same branch (my brief, the architect's WHEN YOU
   RUN). Next 2027-01-15. The branch to the verifier #591; the architect #593; Girsa #6877 (no SendMessage copy: its
   watch rings, and finding 1 removes the copy).
+- #594 V NOT YET at 422d3a6: MEDIUM 1 the venv without playwright skips test_board.py's 8 page tests on both sides
+  of the compare. Round ad215ee: playwright==1.65.2 into .venv (test_board.py 45 passed, 0 skipped; the commit's gate
+  68 passed); README and briefs "pytest and playwright"; NOTE 2 the verifier's, architect's briefs and finish.md;
+  NIT 1. LOW 1 goes in the landing's notice (an old branch: rebase first). To the verifier #595; the architect #596.
 
 ## O13. The thirteenth session, 2026-12-13 from 17:32 (the hooks' "Now:")
 
