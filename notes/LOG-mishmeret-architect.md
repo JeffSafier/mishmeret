@@ -231,6 +231,8 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
     * **[00:58]** #797 (mishmeret-builder, a copy): the Board read LANDED 2bf59c0c..2c66993f (the audit's 3, by #748),
       live at each page server's restart after its pin moves. Of the 12-15 audit's 1-4, 1-3 are on main; 4 is READY
       TO LAND. #797 done.
+    * **[01:02]** #800 (mishmeret-verifier, a copy): the corner word's round READY TO LAND (4bf6c18; tests only,
+      w1-w12 RED). #800 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
