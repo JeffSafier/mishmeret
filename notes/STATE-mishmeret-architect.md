@@ -42,6 +42,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   condition 10. The verifier's review of the plan is unread.
 - ESCAPES.md begun (776e773). Audit 12-15 (#593): 1-4 go in order; 2 the operator's (c51f9bc, at the verifier);
   1, 3, 4 the builder's after the Norm fix. Monthly audits from 2027-01-15 (#79 A; the briefs' lines, 422d3a6).
+- The mutation drill (#608): mutation-drill-2026-12-15.md, 1-8; the first run's not-found rows come to me (6).
 - mishmeret-builder: the secrets piece (conditions 1-6; its turn not set).
 
 ## The reviewer's

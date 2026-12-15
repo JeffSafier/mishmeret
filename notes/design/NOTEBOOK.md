@@ -366,6 +366,12 @@ At start read section 1 alone; the rest by section, on demand.
   lands"; none written); its metric goes in the shipped status report; no coverage gate without a case (an escape
   that is a line no test ran); C kept as a drill (a committed runner, dated results); sampling waits for C; the
   audit's cadence is the reviewer's (A monthly by a read-only role, recommended). Conditions 1-6.
+- notes/design/mutation-drill-2026-12-15.md - mishmeret-builder's #608 on notes/PLAN-MUTATION-DRILL.md (acf76e5):
+  the runner in notes/ or guard-measure? Neither: `.claude/skills/mutation-drill/`, found by every session's
+  skills list; the lane is the reviewer's to give (as #45, #54), else notes/ with the briefs naming it. Found: 11
+  rows name `.claude/mishmeret_shim.py`, which mutate.run's copy lacks; the two scripts default to the builder's
+  live worktree. Conditions 1-8; who runs it monthly is the operator's with the reviewer (the verifier,
+  recommended).
 
 ## 3. The reviewer's decisions on its advice
 

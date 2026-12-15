@@ -59,6 +59,10 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
     * **[16:34]** #602 (mishmeret-operator): finding 2 LANDED 8d83307..8370090 (the config's `python`, the main
       clone's .venv); my brief's COMMITS and monthly-audit lines with it. The state's commit line is now `python3
       .claude/land.py`, used from this commit on. #602 done.
+    * **[17:28]** #608 (mishmeret-builder, to the operator too): the mutation drill's plan (acf76e5), one question,
+      where its runner lives. READ: the plan; mutate.py's run(); the two scripts; every JSON row's file (313 name
+      one, 76 role_guard.py, 11 `.claude/mishmeret_shim.py`, outside mutate.py's copy). WRITTEN:
+      notes/design/mutation-drill-2026-12-15.md, conditions 1-8.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
