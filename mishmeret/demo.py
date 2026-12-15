@@ -21,6 +21,9 @@ import tempfile
 import time
 import urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import plat  # noqa: E402
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OPERATOR, BUILDER = "operator", "builder"
@@ -78,10 +81,13 @@ def build(tmp):
            "TMPDIR": tmp, "GIT_AUTHOR_NAME": "demo", "GIT_AUTHOR_EMAIL": "placeholder@example.org",
            "GIT_COMMITTER_NAME": "demo", "GIT_COMMITTER_EMAIL": "placeholder@example.org", "GIT_CONFIG_NOSYSTEM": "1",
            "PYTHONDONTWRITEBYTECODE": "1"}       # the pin links the clone's mishmeret/: no __pycache__ there (V84 NIT 1)
+    if os.name == "nt":     # Windows starts no Winsock (a test's socket: WinError 10106) without SYSTEMROOT and its kin
+        env.update({k: os.environ[k] for k in ("SYSTEMROOT", "SYSTEMDRIVE", "COMSPEC", "PATHEXT") if k in os.environ},
+                   TEMP=tmp, TMP=tmp)
     sha = must(["git", "-C", ROOT, "rev-parse", "HEAD"], env)
     # the pin: this checkout's own mishmeret/ - a link, so the clone's .git records no worktree (condition 7)
     os.makedirs(os.path.join(checkout, ".pins", sha))
-    os.symlink(HERE, os.path.join(checkout, ".pins", sha, "mishmeret"))
+    plat.make_link(HERE, os.path.join(checkout, ".pins", sha, "mishmeret"))
     os.makedirs(os.path.join(main, "tests"))
     with open(os.path.join(main, "app.py"), "w", encoding="utf-8") as fh:
         fh.write('def greeting():\n    return "hello"\n')

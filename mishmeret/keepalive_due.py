@@ -16,6 +16,7 @@ import argparse, datetime, json, os, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import config  # noqa: E402  (reads no config at import; `board` does, so it is imported in _main, inside main's catch)
+import plat  # noqa: E402
 import role_usage  # noqa: E402
 
 MIN_AGE, MAX_AGE, MIN_CTX = 45, 58, 20_000
@@ -48,11 +49,9 @@ def landed_tonight(role, last):
 
 def has_background_run(pid):
     """A Bash tool shell (sourced from a shell snapshot) still alive under the role's process: its own run."""
-    out = subprocess.run(["ps", "-axo", "pid=,ppid=,command="], capture_output=True, text=True).stdout
     kids, cmd = {}, {}
-    for line in out.splitlines():
-        p, pp, c = line.strip().split(None, 2) + [""] * (3 - len(line.strip().split(None, 2)))
-        kids.setdefault(int(pp), []).append(int(p)); cmd[int(p)] = c
+    for p, pp, c in plat.processes():
+        kids.setdefault(pp, []).append(p); cmd[p] = c
     todo = list(kids.get(pid, []))
     while todo:
         p = todo.pop()

@@ -811,8 +811,11 @@ def test_the_stop_hook_hands_a_finished_roles_pane_to_agents_sh_next(monkeypatch
         assert calls == [], case
     else:
         (args, kw), = calls
-        assert args == ["bash", os.path.join(PKG, "agents.sh"), "--next"] + started, case
-        assert kw["start_new_session"] is True, "detached: it outlives the session it exits"
+        assert args == [hook.plat.bash(), os.path.join(PKG, "agents.sh"), "--next"] + started, case
+        if hook.plat.IS_WIN:                        # plat.spawn_detached: a detached process in a group of its own
+            assert kw["creationflags"] & subprocess.DETACHED_PROCESS, "detached: it outlives the session it exits"
+        else:
+            assert kw["start_new_session"] is True, "detached: it outlives the session it exits"
     monkeypatch.setattr(sys, "stdin", io.StringIO("not json"))
     assert hook.main() is None and len(calls) == (started is not None)
     if started is not None:                         # the role by Mishmeret's own name (config.session_role)
@@ -847,7 +850,7 @@ def test_the_stop_hook_reads_the_pane_of_the_configs_terminal(monkeypatch, tmp_p
         calls.clear()
         monkeypatch.setattr(sys, "stdin", io.StringIO(data))
         hook.main()
-        want = [] if started is None else [["bash", os.path.join(PKG, "agents.sh"), "--next", "ex-builder", started]]
+        want = [] if started is None else [[hook.plat.bash(), os.path.join(PKG, "agents.sh"), "--next", "ex-builder", started]]
         assert calls == want, (terminal, env, calls)
 
 

@@ -7,6 +7,7 @@ real extension, is tests/test_pi_role.py's."""
 import importlib.util
 import json
 import os
+import shutil
 import subprocess
 import sys
 import threading
@@ -47,10 +48,16 @@ def proj(tmp_path, monkeypatch):
 
 @pytest.fixture
 def fake_pi(tmp_path):
-    """A process `ps` names pi (a link to sleep), started now: the role's pi session."""
+    """A process `ps` names pi (a link to sleep), started now: the role's pi session. On Windows, where a process's name
+    is its program's file name, a copy of ping.exe named pi.exe, pinging 300 times."""
     (tmp_path / "pibin").mkdir()
-    os.symlink("/bin/sleep", tmp_path / "pibin" / "pi")
-    p = subprocess.Popen([str(tmp_path / "pibin" / "pi"), "300"])
+    if sys.platform == "win32":
+        pi = tmp_path / "pibin" / "pi.exe"
+        shutil.copy(os.path.join(os.environ["SystemRoot"], "System32", "PING.EXE"), pi)
+        p = subprocess.Popen([str(pi), "-n", "300", "127.0.0.1"], stdout=subprocess.DEVNULL)
+    else:
+        os.symlink("/bin/sleep", tmp_path / "pibin" / "pi")
+        p = subprocess.Popen([str(tmp_path / "pibin" / "pi"), "300"])
     time.sleep(0.3)
     yield p
     p.kill()
