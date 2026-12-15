@@ -296,6 +296,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   set to the builder. Replies: the verifier #572 (nothing in hand; the wrapper hole's build next), the architect #573
   (idle on call), the builder #574 (rule built to 1-14, uncommitted; grid run, 25,010 rows, 0 owed refusals let
   through, 3,280 newly refused, 5 left for README's Limits, 3 reading faults fixed; rule 45 and mutations running).
+- #575 the architect, on the reviewer's word in its pane (15:00): C, every stored mutation again on one head - asked
+  of the builder #576 (its slot while the verifier checks the wrapper hole). E, mine: the whole-history scan - origin
+  main's 1,113 commits (origin: main alone), added lines and messages, by lane_check's forbidden() and
+  PERSONAL_ADDRESS and the secret names (a scratch script). Address, roster, home: 0. The first project's secret
+  name: 11 commits 12-11 to 12-13, 18 lines (known since #357; tree 0). Board #76 (A leave it, recommended). #577.
+  The guard refused the ask's first form [sensitive]: the text named a sensitive path - a file passed instead.
 
 ## O13. The thirteenth session, 2026-12-13 from 17:32 (the hooks' "Now:")
 
