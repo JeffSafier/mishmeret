@@ -8,5 +8,7 @@
  ["w7 the view carries it on a corner not waiting", " if shown == \"waiting-agent\" else None),", " if True else None),", "mishmeret/board_server.py"],
  ["w8 the page draws it on a corner not waiting", "  if (r.shown !== \"waiting-agent\") return \"\";", "  if (false) return \"\";", "mishmeret/board_server.py"],
  ["w9 no words where the wait names none", "  if (!m) return `<div class=\"tele\"><span>No message named</span></div>`;", "  if (!m) return \"\";", "mishmeret/board_server.py"],
- ["w10 an open message's number not a link", "  const num = m.done ? `#${m.msg}` : `<button class=\"msglink\" data-msgs=\"${esc(m.to)}\">#${m.msg}</button>`;", "  const num = `#${m.msg}`;", "mishmeret/board_server.py"]
+ ["w10 an open message's number not a link", "  const num = m.done ? `#${m.msg}` : `<button class=\"msglink\" data-msgs=\"${esc(m.to)}\">#${m.msg}</button>`;", "  const num = `#${m.msg}`;", "mishmeret/board_server.py"],
+ ["w11 a done message's number a link too (#790 LOW 1, its probe q3)", "  const num = m.done ? `#${m.msg}` : `<button", "  const num = false ? `#${m.msg}` : `<button", "mishmeret/board_server.py"],
+ ["w12 the message's text not carried (#790 LOW 2, its probe q2)", "                  \"text\": m.get(\"text\", \"\")}", "                  \"text\": \"\"}", "mishmeret/board_server.py"]
 ]

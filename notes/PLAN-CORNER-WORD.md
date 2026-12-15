@@ -71,6 +71,9 @@ state of what it names.
   (w5 and w7 GREEN at first - the test named no message on the corner it cleared, nor on a busy one; both added).
   Its manifest entry.
 - docs/REFERENCE.md: a paragraph after "Messages between roles". The briefs' line is the operator's, at the landing.
+- THE ROUND (#790, READY TO LAND with two LOWs): the test asserts a done message's number is no link (LOW 1) and
+  reads each line's title, the message's text (LOW 2); the verifier's probes as rows w11 (q3) and w12 (q2). The 12
+  rows: BASELINE passed, 12 RED.
 
 ## The tests
 

@@ -780,7 +780,8 @@ def test_a_waiting_corner_shows_the_message_its_wait_names(tmp_path, monkeypatch
     threading.Thread(target=server.serve_forever, daemon=True).start()
     line = """c => { const t = c.querySelector(".waits-on") || [...c.querySelectorAll(".tele")].find(e =>
         e.textContent === "No message named"); if (!t) return null; const s = t.querySelector("span");
-        return {text: s.textContent, weight: getComputedStyle(s).fontWeight, colour: getComputedStyle(s).color,
+        return {text: s.textContent, title: s.title, weight: getComputedStyle(s).fontWeight,
+                colour: getComputedStyle(s).color,
                 link: !!t.querySelector("button.msglink"),
                 under: t.previousElementSibling && t.previousElementSibling.className}; }"""
     try:
@@ -798,6 +799,9 @@ def test_a_waiting_corner_shows_the_message_its_wait_names(tmp_path, monkeypatch
     finally:
         server.shutdown()
     assert got["ex-operator"]["text"].startswith(f"On #{to_x}: builder to architect, done at "), got
+    # a done one's number is no link (X's open messages no longer hold it); the text on hover (#790's LOW 1, 2)
+    assert not got["ex-operator"]["link"] and got["ex-operator"]["title"] == "REQUEST the placeholder grid", got
+    assert got["ex-builder"]["title"] == "REQUEST placeholder review", got
     assert got["ex-builder"]["text"] == f"On #{opened}: verifier to operator, open" and got["ex-builder"]["link"], got
     assert got["ex-architect"]["text"] == "No message named" and got["ex-verifier"] is None, got
     assert all(g["weight"] == "400" and g["colour"] == muted and g["under"] == "chead"
