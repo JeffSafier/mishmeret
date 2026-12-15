@@ -15,8 +15,8 @@ folded in after it, below.
 - The running servers (`ps`): Girsa's page (port 8450) 157.65 s of CPU in 55:31, about 4.7% of a core; in the minute
   23:25:41-23:26:41, 0.54 s (0.9%). Mishmeret's (8451) 19.77 s in 2:18:54 (0.24%); 0.04 s in that minute.
 - The plan's measures, re-run on a scratch copy of Girsa's record under Mishmeret's config, LIVE stubbed empty, with
-  idle at 30% before and 8% after (`<scratch>/br/timing.py`): `read_events()` 0.096-0.117 s, `board_view()` warm 0.182-0.198 s (medians of
-  5, three rounds). The plan's 0.115-0.191 and 0.22-0.29 s were taken under other load; the parse is 50-60% of the
+  idle at 30% before and 8% after (`<scratch>/br/timing.py`): `read_events()` 0.096-0.117 s, `board_view()` warm
+  0.182-0.198 s (medians of 5, three rounds). The plan's 0.115-0.191 and 0.22-0.29 s were taken under other load; the parse is 50-60% of the
   view here.
 - `board.py wait` calls `items()`, a whole read, every 5 s (board.py:1343-1359), as the architect says.
 
