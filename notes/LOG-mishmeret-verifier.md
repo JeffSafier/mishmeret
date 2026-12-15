@@ -8,6 +8,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
   reviewer answered Board #72 A (the showcase's running roles faked with a stand-in `claude` on the demo's PATH, as
   V191's MEDIUM 1 asked; the builder revises the plan to it) and #71 A (Girsa's second sessions before the
   showcase). The wrapper hole stays held on #74 (open). Nothing to check yet; #551 marked done. No message sent.
+  - After the landing (a085eba), `board.py list` showed #74 answered A, "Rule first, then a grid"
+    (board.jsonl's answer row, 10:08:51): the builder's reading rule, the architect's check of it, a generated grid,
+    then the build and this role's check. The state now waits on the builder, not on #74.
 
 - **V193.** 2026-12-15 03:34 (the hooks' "Now:") - the session's finish (`/finish-and-exit`).
   - Since V192: the operator's #542 held the wrapper hole for Board #73 (state at 3bba720). #73 was withdrawn and

@@ -7,12 +7,12 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 - This role's notes through V194 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - Board #64's piece, the wrapper hole: the round at 001aafa is NOT YET (V190), and its fix at 32dc9f1 is NOT YET
-  (V192, #539; Fix HIGH 1 reopens #517 HIGH 1). Held on Board #74 (#73 asked again, the builder agreeing with A).
-  The builder's later fix is uncommitted, not read here. Any next check: e1-e10, the suite, the mutations, rule 45
-  whole.
-- The showcase plan (7577bf3): READY ONCE REVISED (V191, #532). The reviewer answered #72 A (MEDIUM 1's
-  stub `claude` on the demo's PATH; the builder revises to it) and #71 A (Girsa's second sessions first), #551. Its
-  revision is not re-read; its build is checked once.
+  (V192, #539; Fix HIGH 1 reopens #517 HIGH 1). Board #74 answered A (10:08:51, board.jsonl): the builder
+  writes the reading rule (quotes, $(...), backticks) first, mishmeret-architect checks it, the probes become a
+  generated grid over the class; then build, then this role's check. The builder's later fix, uncommitted, is the
+  rule's first draft. The check: e1-e10, the grid, the suite, the mutations, rule 45 whole.
+- The showcase plan (7577bf3): READY ONCE REVISED (V191, #532); #72 A takes MEDIUM 1's stand-in `claude`
+  (#551). Its revision is not re-read; its build is checked once.
 - The own pin is c952da3: 08dd3fd landed as b9dcf53, matched by patch-id (V182-V184). Every code landing needs
   this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`), sent from this worktree.
 - The tmux-servers plan: READY ONCE REVISED (V174), revised at d4c6d87. Its build is checked once.
@@ -33,7 +33,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 0a. The uv plan (notes/PLAN-UV-SUPPORT.md, 1419fc6): NOT READY (V37, 93b5829). The case is the
    reviewer's #19 A; the plan goes against #20 A and #21 A and is to be written again on them. Its rewrite is read
    here once.
-0b. Board #64's piece: held till the reviewer answers Board #74 (#542). Then the tmux-servers and showcase builds.
+0b. Board #64's piece, by #74 A: its build's check when the builder sends it. Then by #71 A Girsa's second
+   sessions, then the showcase; the tmux-servers build when it comes.
 1. pi piece 2's idle-limit step is read at the architect's first start after a means run (V51). Everything through
    V157 is landed and matched (the log has each). A12's NOTE 2 is in the builder's Open. V131 LOW 1's code half is
    the builder's, with no turn set.
@@ -61,7 +62,7 @@ reviewer's tab shows Girsa's icon, not this role's to run.
   and the watch rings it; SendMessage carries only "URGENT: message #N" after a Board text beginning "URGENT:".
 - The watch starts this role while mishmeret-builder runs, and finishes it once the builder is down.
 - First: the inbox. Then Board #64's piece (Next 0b), and any other plan, build or round as it comes.
-- Waiting on the reviewer: Board #74 (blocks the wrapper hole), the no-tmux route (Next 2), the lessons' suggestions.
+- Waiting on mishmeret-builder: the wrapper hole's build under #74 A. Waiting on the reviewer: the no-tmux route (Next 2), the lessons' suggestions.
 - Before a notes landing: `board.held()` read, and wait while another role holds main (V186; a notes landing takes
   no hold, Board #66). A landing refused "it moves only forward" has already rebased: land again (V182 LOW 1).
 - Since 39cf04a, Mishmeret's own shim finds its checkout from the clone's own main clone, not `~/work/mishmeret`. A
