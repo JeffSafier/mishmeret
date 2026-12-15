@@ -201,7 +201,7 @@ def root_scripts(root, project, cfg, made, has):
     elif keys:
         print("agents.sh starts no role with \"tmux\": false; to start one, give it these keys:" + said)
     # A KEPT CONFIG THE PIN REFUSES (the verifier's HIGH 1): every hook would fail closed on it - no script beside it
-    refusal = refused(json.dumps(cfg))
+    refusal = refused(json.dumps(cfg), "the kept config")
     if refusal:
         why.append(f"the config the project keeps is refused: {refusal}")
     if "tmux_session" in cfg and "board_dir" not in cfg:     # the verifier's LOW 1: the watch runs `board.py due`
@@ -222,7 +222,7 @@ def root_scripts(root, project, cfg, made, has):
     return out
 
 
-def refused(text):
+def refused(text, said="the config it would write"):
     """config.py's refusal of the config `text`, or None: it is loaded as this tree reads it before it is written
     (girsa-architect's Q1), so a config the pin would refuse is never written."""
     with tempfile.TemporaryDirectory() as d:
@@ -235,7 +235,7 @@ def refused(text):
         try:
             config.load()
         except config.ConfigError as e:
-            return str(e).replace(p, "the config it would write")
+            return str(e).replace(p, said)
         finally:
             os.environ.pop("MISHMERET_CONFIG") if was is None else os.environ.update(MISHMERET_CONFIG=was)
     return None

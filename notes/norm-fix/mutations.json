@@ -14,7 +14,7 @@
  ["n13 the scripts not executable", "            if rel.endswith((\".py\", \".sh\")):", "            if rel.endswith(\".py\"):"],
  ["n14 the project's name as it is", "    slug = re.sub(r\"[^a-z0-9]+\", \"-\", project.lower()).strip(\"-\")      # a tmux name", "    slug = project      # a tmux name"],
  ["n15 the linker from this run's commit, not the kept pin", "    pinned = json.load(open(kept, encoding=\"utf-8\"))[\"mishmeret_commit\"] if os.path.exists(kept) else commit", "    pinned = commit"],
- ["n16 a kept config the pin refuses not read (#639 HIGH 1)", "    refusal = refused(json.dumps(cfg))\n", "    refusal = None\n"],
+ ["n16 a kept config the pin refuses not read (#639 HIGH 1)", "    refusal = refused(json.dumps(cfg), \"the kept config\")\n", "    refusal = None\n"],
  ["n17 tmux true printed without a colour (#639 HIGH 1)", "{\"tmux\": True, \"colour\": r.get(\"colour\") or drawn[r[\"name\"]][\"colour\"]}", "{\"tmux\": True}"],
  ["n18 Mishmeret's own label given (#639 LOW 1)", "    if slug in (\"\", \"mishmeret\"):", "    if False:"]
 ]

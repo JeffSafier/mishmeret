@@ -329,7 +329,7 @@ def test_sessions_give_the_project_an_agents_sh_it_can_run(tmp_path):
     (norm / ".mishmeret" / "config.json").write_text(json.dumps(pasted))
     assert shell(norm / ".mishmeret" / "config.json").returncode == 1
     out = setup(tmp_path, norm, "--project", "Norm", "--operator", "norm-operator", "--sessions", "--write")
-    assert "not written agents.sh - the config the project keeps is refused: " in out.stdout and \
+    assert "not written agents.sh - the config the project keeps is refused: the kept config: " in out.stdout and \
         "roles[0].colour must be a colour" in out.stdout and not (norm / "agents.sh").exists(), out.stdout
     # LOW 1: a name giving Mishmeret's own label, or none, is refused
     for name in ("Mishmeret", "!!"):

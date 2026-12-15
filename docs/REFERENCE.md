@@ -153,7 +153,8 @@ ONE COMMAND WRITES IT (notes/PLAN-PROJECT-SETUP.md), run once from a Mishmeret c
 operator, in their own terminal:
 
     python3 ~/work/mishmeret/mishmeret/setup_project.py <the main clone> --project NAME --operator ROLE \
-        --role ROLE=WORKTREE[:pi] ... [--foreign PATH ...] [--protect REF_GLOB ...] [--commit SHA] [--sessions] [--write]
+        --role ROLE=WORKTREE[:pi] ... [--foreign PATH ...] [--protect REF_GLOB ...] [--commit SHA] [--sessions] \
+        [--write]
 
 It writes the six-field config (checked by its own tree's config.py first), the shim's helper (`project_shim.py`'s
 text), the hooks' shims and `link_skills.py`'s, the `PreToolUse` hook beside what `.claude/settings.json` holds, the
@@ -166,8 +167,9 @@ the shim's `--sh`. They are written only where they can run: the pin has them, t
 sessions part the pin reads, and its shim is `project_shim.py`'s - else the reason is said; for a kept config with
 no sessions part, the part to paste is printed, and for a role with `"tmux": false` its keys (`tmux` true and a
 colour: a tmux role without one is a config the pin refuses, and every hook fails closed on it). A name that gives
-`com.mishmeret`, Mishmeret's own watch's label, or no letters at all, is refused. No Board part is written, so the watch (`agents.sh --watch`) needs one added by
-hand, which it says. Every path under the home folder is written `~/...`. It
+`com.mishmeret`, Mishmeret's own watch's label, or no letters at all, is refused. No Board part is written, so the
+watch (`agents.sh --watch`) needs one added by hand, which it says. Every path under the home folder is written
+`~/...`. It
 never replaces a project's file - a second run writes nothing, and one that differs is kept and said - and runs no
 git: it prints git's steps, each a command, in order - the pin (when absent), the files' add, their commit, each
 worktree, the ref hook's install (after the pin and the commit: the hook fails closed), each role's start. A pi role

@@ -3,7 +3,18 @@
 Findings, decisions and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per run of work, newest first (`M01.`, `M02.` ...); what git records (what each commit did) is not repeated here.
 
+M65. **[2026-12-15, the Norm fix (notes/PLAN-NORM-FIX.md; Board #77 A; #580, #510)]**
+    * Plan READY ONCE REVISED (#624): HIGH 1, agents.sh refuses a config with no sessions part - my planned test ran a
+      stand-in agents.sh that read no config, so it would have passed with the case still open. LESSON: a test of a
+      script that hands off to another must run the real reader of what it writes (here config.py --shell).
+    * Build NOT YET (#639): HIGH 1, the printed step locked the project out - `tmux: true` on a role with `colour: ""`
+      is a config the pin refuses, and every hook fails closed on it. Found by the verifier following the steps as a
+      user would, on a copy of Norm. LESSON: a step printed for a person to follow is run as written, on a copy.
+    * READY TO LAND (#647), its NIT 1-2 fixed before the landing.
+
 M64. **[2026-12-14, the wrapper hole (notes/PLAN-WRAPPER-HOLE.md; Board #64 A; #499, #501, #504, #517)]**
+    * LANDED 16e85edb..d9659a56 (READY TO LAND #644); the gate 386 on the branch, 384 on the frozen main. The first
+      try refused: main moved by two notes commits while the gate ran.
     * Built at 31f9b3d; mishmeret-verifier's #517 NOT YET: HIGH 1, a quoted wrapper at a statement's start hid the
       statement (`"env" "MISHMERET_ROLE=x"`) - a regression the build's own give-back made: LEAD stepped over the
       blanked opening quote; MEDIUM 1-3 (land-board across `bash -c`, MISHMERET_CONFIG, a 1,700-line script past the
