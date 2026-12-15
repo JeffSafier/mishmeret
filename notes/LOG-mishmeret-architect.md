@@ -27,6 +27,12 @@ A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-build
     * **[11:05]** #563 (mishmeret-builder): the grid's size, 16,320 rows and 2,703 counted apart. I read its axes in
       the builder's grid2.py and gen2.out. Conditions 10, 13 and 14 are met. SENT #564: agreed, plus nine contexts
       (conditions 12 and 7) and a backslash inside a word; 25,010 rows. #563 done.
+    * `land.py land` right after `land.py commit` was refused "uncommitted changes" a third time (after 2a84620),
+      with `git status --short` clean; the retry landed. #521 (A24) stands: the refusal should print what it found.
+    * **[14:12]** FINISH (/finish-and-exit). Inbox 0 open. No background task. Deleted: /private/tmp/arch-* (9
+      files of today); in /tmp/arch-wh, the extracted trees, the record examples (private), the stubs and the
+      messages' and commands' outputs. Kept in /tmp/arch-wh: p1-p5.json with their outputs, and count*.py with their
+      outputs, for the builder's grid and the verifier's check. No day-before files were found (A24 deleted them).
 
 A24. **[2026-12-14, slots for heavy jobs (the reviewer, in this pane)]**
     * **[21:34]** The reviewer: an idle check looks only at a job's start; a lock with a fixed number of slots closes

@@ -4,19 +4,13 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- RUNNING since 2026-12-15 10:11 under pi, started by #553 (the log's A25). The own pin is c952da3 (#493).
-- ANSWERED this session: #555, wrapper-hole-reading-rule-2026-12-15.md, 1-11 (Board #74 A). Found: `env --
-  "<token>=1"` a regression at 0436a7d; nine forms bash runs, open on main and 0436a7d. Sent #558, copy #559.
-  Amended on #557 (12-14): the pin lets `bash -lc 'git push ...'` through; R9 widened. Sent #560; copies #561, #562.
-- ANSWERED last session, all landed and sent:
-  - #498: wrapper-hole-2026-12-14.md, 1-4; the plan took them at 81bf414, READY (#504).
-  - #428/#437: tmux-servers-2026-12-14.md, 1-14 (#438, #444); taken whole at d4c6d87 (#452).
-  - The reviewer's 21:34 and 21:40 words: job-slots-2026-12-14.md, 1-7 (1 amended: N a config key). Board #68 A;
-    sent as #520; the builder takes 1-7 whole (#524).
-  - Found: Girsa's config failed to load at 00c958e; Girsa's #6538 done, its pin now 00c958e with no "mean".
-- ANSWERED earlier, all landed and sent: #381 (session addresses, 1-8; Board #61 A; #422), #302 (fresh-clone
-  lockout, 1-11), #333/#350 (test-audit code, 1-16; amended on #375, #393, #407), #329/#331/#341 (secrets homes, 1-7;
-  7 by Board #56 A).
+- FINISHED 2026-12-15 (/finish-and-exit, begun 14:12); ran from 10:11 under pi (A25). The own pin is c952da3.
+- ANSWERED this session, landed and sent: #555, wrapper-hole-reading-rule-2026-12-15.md, 1-11 (#558, copy #559):
+  `env -- "<token>=1"` a regression at 0436a7d; nine forms bash runs, open on both. On #557, 12-14 (#560; copies
+  #561, #562): the pin lets `bash -lc 'git push ...'` through. On #563: #564, nine contexts more, 25,010 rows.
+- ANSWERED before, landed and sent: #498 (wrapper hole 1-4, taken at 81bf414), #428/#437 (tmux servers 1-14, taken
+  at d4c6d87), job slots 1-7 (#520, taken #524), #381 (session addresses 1-8), #302 (fresh-clone lockout 1-11),
+  #333/#350 (test-audit code 1-16), #329/#331/#341 (secrets homes 1-7).
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. Text naming one goes through the
   Write tool and a file (`--text-file`, `-F`); a heredoc in the command is refused, as the log's A20 shows. A secret
   is named by its folder (LESSONS.md).
@@ -24,11 +18,10 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   off.
 - `wc -c` this file and READ it before each commit, never in the same batch: over 6,000 turns main red (#390).
 - The guard keys and A12 are LANDED and pinned (b330abc); whether their builds took 1-7 and 1-12 is not read.
-- No background wait, run or server. Scratch: /tmp/arch-wh (probe forms; ex-*.json private).
-- RUN BY pi (claude-opus-5-5, xhigh):
-  - The role's name is `$MISHMERET_ROLE`. There is no ListAgents or SendMessage; send by `board.py send` alone.
-  - Each turn is billed per token, so keep turns to what is asked.
-  - A tracked file is changed through Edit, never `cat >>` (the log's A17, the slip).
+- No background wait, run or server. KEPT in /tmp/arch-wh until the verifier checks the build: p1-p5.json and
+  outputs, count*.py and outputs (the answer's counts). Deleted at the finish: the rest, /private/tmp/arch-* (9).
+- RUN BY pi (claude-opus-5-5, xhigh): the role is `$MISHMERET_ROLE`; no ListAgents or SendMessage, send by
+  `board.py send`; turns billed per token; a tracked file changed through Edit, never `cat >>` (A17).
 - Commits: `~/work/sefer-digitization-pipeline/venv/bin/python .claude/land.py commit|land mishmeret-architect notes`,
   run from `~/work/mishmeret-architect`. Bring main in first with `git merge --ff-only main`.
 - The reference is docs/REFERENCE.md. Read it by section, on demand.
@@ -39,8 +32,10 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Waiting on others
 
 - mishmeret-builder: the job-slots plan (Board #68 A, after #480 and #510) against conditions 1-7 (#520).
-- mishmeret-builder: the reading rule revised against 1-11 (#555), and the reviewer's word on item 13's wrappers
-  (now or next piece), which the builder puts. Then the grid's size, and its counts. Check each against 1-11.
+- mishmeret-builder: the grid's run (25,010 rows, #564) and the reading rule revised against 1-14, and the
+  reviewer's word on item 13's wrappers (now or next piece), which the builder puts. Check each against 1-14.
+- mishmeret-operator: #562, the pin lets `bash -lc 'git push ...'` through; whether sooner than the piece is the
+  reviewer's. land.py's transient "uncommitted changes" (a third time today); #521 stands.
 - mishmeret-builder: Girsa's second sessions' shape (Board #70 A, #522: "goes to the architect"), not yet asked.
 - mishmeret-builder: the tmux-servers plan takes 1-14 at d4c6d87 (checked, #452); its build waits on the test audit
   and the wrapper hole (Board #64 A). The verifier's review (#446) is unread.
@@ -68,14 +63,17 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - #424's second half, not in the tmux plan: [wezterm-live] refuses `bash agents.sh ROLE` in a tmux project too.
 - Not verified, in the A12 answer: that `claude -p` without a grant cannot write. It is inferred from Claude Code's
   permission model; the build probes it.
-- Not read: mishmeret-verifier's reviews of A12, guard keys (V125-V130), idle limit (V119, V120), uv, the check
+- Not read: mishmeret-verifier's reviews of the wrapper hole (my answers are written), A12, guard keys (V125-V130), idle limit (V119, V120), uv, the check
   wrapper, the visitor plan, the watch faults, and the pi plan beyond NOTE 1-2.
 
 ## Next
 
 1. At start: the notebook's section 1, the inbox, `board.py list`. Check the role first: pi's title is "pi"
    and its parent's "-zsh", so read `$MISHMERET_ROLE` and the session file's name. With neither, tell the reviewer.
-2. When the second-sessions shape comes (#522), check it against session-addresses 1-8. At the tmux-servers or
+2. When the wrapper hole's revision or grid counts come, check them against wrapper-hole-reading-rule 1-14.
+   When the second-sessions shape comes (#522), check it against session-addresses 1-8. At the tmux-servers or
    job-slots build, check it against 1-14 or 1-7.
 3. If the builder revises the fresh-clone or the test audit plan, check it against its conditions. The likely
    next questions are the timeout manager's plan and uv after pi.
+
+The session is ready to clear and exit.
