@@ -5,10 +5,10 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Now
 
 - ON CALL 2026-12-15 from 14:38 under pi, woken by #565 (A26); before, ran 10:11-14:12 (A25). Own pin c952da3.
-- ANSWERED this session, landed and sent: #555, wrapper-hole-reading-rule-2026-12-15.md, 1-11 (#558, copy #559):
-  `env -- "<token>=1"` a regression at 0436a7d; nine forms bash runs, open on both. On #557, 12-14 (#560; copies
-  #561, #562): the pin lets `bash -lc 'git push ...'` through. On #563: #564, nine contexts more, 25,010 rows.
-- ANSWERED before, landed and sent: #498 (wrapper hole 1-4, taken at 81bf414), #428/#437 (tmux servers 1-14, taken
+- THE REVIEWER'S AUDIT (15:00, "A go. B leftovers go"; A26): A written, audit-2026-12-15.md (should fix 1-4).
+  B, the 12-13 test audit's drills and escapes record, is next. C and E went to the operator (#575); D waits.
+- ANSWERED and sent: #555/#557/#563, wrapper-hole-reading-rule-2026-12-15.md 1-14 (#558, #560, #564);
+  #498 (wrapper hole 1-4, taken at 81bf414), #428/#437 (tmux servers 1-14, taken
   at d4c6d87), job slots 1-7 (#520, taken #524), #381 (session addresses 1-8), #302 (fresh-clone lockout 1-11),
   #333/#350 (test-audit code 1-16), #329/#331/#341 (secrets homes 1-7).
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. Text naming one goes through the

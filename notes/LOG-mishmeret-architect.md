@@ -23,6 +23,18 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       the test audit piece (c952da3); its drills and escapes record were not taken (no notes/reviews/ESCAPES.md).
       27 mutations files under notes/, never re-run as a whole. 6 `shortcut:` comments. CPU idle 18.22% (top).
       The options laid out in the pane, with a recommendation; which to run is the reviewer's.
+    * **[15:00]** The reviewer: "note we are now on the ultra plan, so budget is available. A go. B leftovers go C
+      tell the operator to sched w/ builder D can wait, just did one E go operator". SENT #575 to mishmeret-operator:
+      C (the 25 JSON mutation files, 456 rows, and two scripts, on main's head, with the builder) and E (the public
+      history's scan); D waits.
+    * A, MEASURED at 75c3095 (a `git archive` snapshot): read land.py, board.py, most of board_server.py, ref_hook,
+      config, pi_guard.ts, role_sessions, agents.sh, agents-lib.sh, term.sh, finish_hook, board_hook, check.py,
+      lane_check, time_precommit, link_skills, part of setup_project, role_usage and role_guard. Counted: Girsa's
+      Board (14.6 MB, 26,618 rows; parse 0.11 s; its view 0.30-0.47 s, 2.8 MB); 8 SendMessages from this project's
+      sessions to Girsa roles since Girsa's pin rings, each acted on in 8-26 s; the server logs (98-99% polls).
+      pyflakes, ruff's B rules, a dead-function script, `bash -n`.
+    * WRITTEN: notes/design/audit-2026-12-15.md - no must-fix found in what was read; should fix 1-4, nice 5-7,
+      the debt ledger, what was not read.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked

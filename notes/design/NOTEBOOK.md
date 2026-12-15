@@ -353,6 +353,13 @@ At start read section 1 alone; the rest by section, on demand.
     `bash -lc`, `sh -ec`, `bash -o pipefail -c`, `bash -c $'...'` and a joined quote through with `git push origin
     main` in them. Q6, 100,000 is enough for pairs; the stubs must be the scripts, and the grid must reach no real
     tree (13, 14).
+- notes/design/audit-2026-12-15.md - the reviewer's "A go" (15:00, this pane): a whole-repository ponytail-audit
+  at 75c3095, no code changed. No must-fix found in what was read. Should fix: (1) the cross-project scaffold's end
+  has come, and 8 SendMessage copies cut into girsa-operator's turn since Girsa's pin rings; (2) Mishmeret's gate
+  runs on Girsa's venv, and README's "Next" names a landed piece; (3) the Board reads its whole record per command
+  and per poll (Girsa's 14.6 MB; its view 0.30-0.47 s every 5 s); (4) a corner's wait has no evidence beside it.
+  Nice: the server log is 98-99% polls; the night run's wait regex; one unused import. Not read: most of
+  role_guard.py (its word reader in flight) and the night loop.
 
 ## 3. The reviewer's decisions on its advice
 
