@@ -443,7 +443,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   LANDED it, 854dcd7..6f4c55b; pinned 6f4c55b2...; .claude/ only; Girsa #7084. CPU 31.9% idle (30 s): the drill's
   full run (3 workers, 3-4 h) not yet - the builder's two landings' gates run next.
 - The builder LANDED the Board read (audit 3), main 2c66993; pinned 2c66993f...; board.py, board_server.py, no
-  config key; Girsa #7092. #84 names 68f4e21; on A I move there as asked unless the reviewer names 2c66993. #632 V READY on the Norm fix's revised plan (e0bf43b):
+  config key; Girsa #7092. #84 names 68f4e21; on A I move there as asked unless the reviewer names 2c66993.
+- #810, #812 (copies): the builder's corner-word landing refused by the architect's notes landings in its hold
+  (third tonight), then by the verdict's patch-id after land.py's rebase (its own finding). I suggested a hold check
+  in land.py (#813) - it is #66 A's hold fix (#815). Board #85: the hold fix next (A, recommended) or last. #816-#817. #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
