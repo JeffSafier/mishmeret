@@ -148,6 +148,9 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       rings), none while it does not. My #690 point is in the plan (a pass while a named config is broken; its cost
       said: `uds:` addresses pass then too). NOTE 2, the briefs' "until that project's pin rings", is the
       operator's (it now reads the watch). #714 done.
+    * SLIP, A SECOND TIME: that line's first `land.py commit` exited 2, and the `rm` at the end of the same command
+      deleted its output unread; the retry committed (dbd0cf7). From now on the output files go only after a
+      later, separate read - no `rm` in the command that runs land.py.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
