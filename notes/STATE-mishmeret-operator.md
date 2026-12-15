@@ -62,7 +62,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
    the config's python .venv (pytest, playwright), the monthly audit's lines. Landing notice: old branches rebase.
    THE MONTHLY AUDIT (#79 A): a REQUEST to the architect on the 15th; NEXT 2027-01-15.
 5. THE CPU (the reviewer, #431): I check CPU idle (top's 2nd sample), not the load average (it read 14 at 52% idle);
-   idle < 15% twice a minute apart = LOW RESOURCE MODE to the roles and girsa-operator; off at > 30%. OFF since
-   20:38 (#508, #509, #6673; on 20:30-20:38; flips not sent to the architect). Written in ~/work/CLAUDE.md "Machine load" (#65 A, 16:56).
+   idle < 15% twice a minute apart = LOW RESOURCE MODE to the roles and girsa-operator; off at > 30%. ON since
+   12-15 16:13 (#597, #598, #6888; not sent to the architect). Written in ~/work/CLAUDE.md "Machine load" (#65 A, 16:56).
 
 The session is ready to clear and exit.

@@ -331,6 +331,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   of the compare. Round ad215ee: playwright==1.65.2 into .venv (test_board.py 45 passed, 0 skipped; the commit's gate
   68 passed); README and briefs "pytest and playwright"; NOTE 2 the verifier's, architect's briefs and finish.md;
   NIT 1. LOW 1 goes in the landing's notice (an old branch: rebase first). To the verifier #595; the architect #596.
+- LOW RESOURCE MODE ON: the CPU watch woke (two under 15%), then 10.57% at 16:12:49 and 21.10% at 16:13:00. To the
+  builder #597, the verifier #598, Girsa #6888. A watch for over 30% twice runs.
 
 ## O13. The thirteenth session, 2026-12-13 from 17:32 (the hooks' "Now:")
 
