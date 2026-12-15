@@ -56,8 +56,8 @@ Done and on main through V213 (the log has each). The tab icon (V17-V23) is done
 
 - The start reads, then the inbox. Every message goes on the Board alone and the watch rings it; SendMessage carries
   only "URGENT: message #N" after a Board text beginning "URGENT:".
-- Waiting on mishmeret-builder: the mutation drill's round, in its new folder. Its heavy runs wait while the
-  operator's low resource mode (#679) is on.
+- Waiting on mishmeret-builder: the mutation drill's round, in its new folder. Its check's heavy runs after a CPU
+  check; the drill's full run waits on the operator's word (#685).
   On the reviewer: the no-tmux route (Next 2), the lessons' suggestions.
 - Before a notes landing: `board.held()` read, and wait while another role holds main (V186).
 - A `git clone` copy is its own checkout, with no pin: run shimmed commands from a worktree, or set MISHMERET_DIR.
