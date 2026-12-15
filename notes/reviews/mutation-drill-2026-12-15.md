@@ -171,6 +171,27 @@ NOTE 1 (round). A GREEN's re-run on the whole suite stops at its first failing t
 "only the whole suite sees it". The listing names the test, and widening the selection on it shows the truth at the
 next run.
 
+## operator-drill-lane (#701) at ebbfe79: READY TO LAND
+
+The round's LOW 2, answered by its second option: .claude/lanes.txt gains `mishmeret-verifier may
+notes/mutation-drill/runs/*`. Head ebbfe79ae650dc5c8606f06a52078b9471ecebd8, one commit on 8218d3b. Checked on a
+`git clone -s` (`<scratch>/ln/`).
+- tests/test_own_project.py: 11 passed. Only it and .claude/lane_check.py read lanes.txt (grep over tests/ and
+  .claude/), so the suite was not run.
+- Mutations (mutate.py, the same selection): BASELINE passed; l1, the row taken out, RED ("assert 1 == 0"); l2, the
+  row widened to `notes/mutation-drill/*`, RED (the README staged passes).
+- lane_check.lane() on the row: runs/<date>.json and runs/x/y.json the verifier's; manifest.json and mutations.json
+  not. A subfolder of runs/ is the verifier's too, as the operator says.
+- `git merge-tree --write-tree main ebbfe79`: rc 0.
+
+LOW 3 (round), found here and missed at the round's check. Under this row the verifier's result is refused anyway.
+Staged on a probe clone at ebbfe79, the round's own result (`<scratch>/rd/runs/2026-12-15-6bcfbde.json`) gave
+`lane_check.py mishmeret-verifier` rc 1: "1 added line carries a personal address, a roster name or this machine's
+home folder". That line is row v5's `line`, the first failing line of its test (drill.py:146, `said[:200]`). It
+holds the venv's absolute path and pytest's temporary folder, named for the login. If never fixed: each month's
+result is committed only after a hand edit, or not at all, and the next month has nothing to compare against. A fix:
+drill.py writes `line` with the home folder as `~` and the temporary folder as a placeholder. The builder's.
+
 ## Scratch
 
 `<scratch>/rd/`: frozen/ and frozen2/ (6bcfbde; frozen2's probe uncommitted), round.sh, drows.out, case.out,

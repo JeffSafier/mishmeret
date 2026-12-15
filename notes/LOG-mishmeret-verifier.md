@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V216.** 2026-12-15 22:09 (the hooks' "Now:") - #701, operator-drill-lane at ebbfe79: READY TO LAND
+  (notes/reviews/mutation-drill-2026-12-15.md). test_own_project 11 passed; l1-l2 RED; merge-tree rc 0. LOW 3 of the
+  drill's round, missed at its check: the dated result carries the home folder in v5's `line`, and lane_check refuses
+  it - the builder's.
+
 - **V215.** 2026-12-15 22:05 (the hooks' "Now:") - #686, the drill's round at 6bcfbde: READY TO LAND
   (notes/reviews/mutation-drill-2026-12-15.md, "The round"). The visitor file's nine REDs through the drill; a v14
   probe on its old derived selection caught by the whole suite; `--baselines` 29, red 0; 19 rows RED; the suite 387.

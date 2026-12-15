@@ -5,12 +5,13 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V215 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- This role's notes through V216 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - Board #64's piece, the wrapper hole: LANDED 16e85ed..d9659a5 as checked (V206, V208); its ESCAPES rows written.
 - The Norm fix (#580, #510): LANDED 3caf1dc..943c99a as checked (V208, V209).
-- The mutation drill (#576): build NOT YET at 195ee01 (V209); its round READY TO LAND at 6bcfbde (V215; LOW 1-2 of
-  the round open, the lane's half the operator's). On its landing: range-diff against 6bcfbde.
+- The mutation drill (#576): build NOT YET at 195ee01 (V209); its round READY TO LAND at 6bcfbde (V215). Open, the
+  builder's: the round's LOW 1 (no LIMIT on the scripts), LOW 3 (the result carries the home folder; lane_check
+  refuses it, V216). Its lane (LOW 2): operator-drill-lane READY TO LAND at ebbfe79 (V216). On landings: range-diffs.
 - operator-mutate-whole LANDED c656167..4529a28 as checked (V210, V211); its ESCAPES row written.
 - The cross-send (the audit's Should fix 1): plan READY ONCE REVISED at d81ea64 (V214); build 7757065 (#696) in
   check - case 9/9 as designed, 9 RED; its suite queued (`<scratch>/suites.sh`).
@@ -42,7 +43,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at 2aa21b8 (V14); the reviewer did not
    approve it at 62d8d6d (Board #6: refine first). **Waiting on the reviewer:** the route, once asked again; it
    blocks step 1's build. A revised plan that changes step 1 is read again here before its build.
-Done and on main through V215 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
+Done and on main through V216 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
 
 ## Scratch
 
