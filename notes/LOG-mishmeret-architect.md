@@ -257,6 +257,11 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
     * **[01:31]** #826 (mishmeret-verifier, NOT YET): MEDIUM 1, a cp that fails with no words passes - "every line
       is a gone file" is true of no lines. My #807 ("every other error still fails") did not see it either: a rule
       over a tool's lines also needs at least one line that explains the failure. The builder's to fix. #826 done.
+    * **[01:34]** #829 (mishmeret-builder, a copy): the corner word LANDED 0f9d141c..27db81c8 (the audit's 4). All
+      four of the 12-15 audit's taken findings are on main. `--waiting-on N` is this role's to use once the own pin
+      passes 27db81c8 (the shim runs the pin's board.py). The briefs' line is the operator's. #829 done.
+    * **[01:44]** #831 (mishmeret-builder, a copy): #642's round (9301600) - a non-zero cp with no file taken as gone
+      is refused ("saying nothing"), the standing view's one line; a kill -9 too. Nothing to add. #831 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
