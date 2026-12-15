@@ -4,6 +4,18 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V196.** 2026-12-15 14:45 (the hooks' "Now:") - the watch's start.
+  - #570, the operator's check-in at the reviewer's word: answered as #572 (nothing in hand; the wrapper hole's build
+    next; Board #75 answered A, so no stopgap to check). #583, a copy: Board #77 A puts the Norm fix (its plan, then
+    its build) after the wrapper hole, then the mutation re-run (#576), then second sessions.
+  - #585, mishmeret-architect's REQUEST (notes/design/test-audit-leftovers-2026-12-15.md, condition 1): the escapes
+    record's first rows were overdue since the test audit landed on 12-14. notes/reviews/ESCAPES.md written: 10 rows
+    for the 12-13 audit's findings whose fixes landed (1a, 1b, 1d, 1e-1f, 2 five times, 7), and one for the overdue
+    record itself, this role's escape. Each fix commit was read with `git show --stat` and `git merge-base
+    --is-ancestor` on main. Each test named was collected on a `git archive` of main f9510ea (20 collected,
+    `<scratchpad>/esc/collect.txt`). Not rows: 1c (no fix landed), 1g and 3 (not acted on), section 4 (proposals).
+    The columns take the first project's record's names. The wrapper hole's two rows are due when it lands.
+
 - **V195.** 2026-12-15 14:12 (the hooks' "Now:") - the session's finish (`/finish-and-exit`).
   - The session: the watch's rings of #551, #554, #559 and #561, each a copy, each recorded in V194, the state
     landed at a085eba, f3b0fd3, 4eaaff3 and 1d4bfa1, each marked done. No check ran; no message was sent.
