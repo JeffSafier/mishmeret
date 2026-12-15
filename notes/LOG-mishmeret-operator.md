@@ -302,6 +302,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   PERSONAL_ADDRESS and the secret names (a scratch script). Address, roster, home: 0. The first project's secret
   name: 11 commits 12-11 to 12-13, 18 lines (known since #357; tree 0). Board #76 (A leave it, recommended). #577.
   The guard refused the ask's first form [sensitive]: the text named a sensitive path - a file passed instead.
+- #578/#579 the builder: yes to #576's turn (after the wrapper hole goes to the verifier, before second sessions);
+  2-4 hours, 3 workers after the CPU check, a measured estimate after the first file. The build's mutations.json:
+  58 rows added, 2 removed (i3, k1); main's head runs main's rows if the build has not landed.
 
 ## O13. The thirteenth session, 2026-12-13 from 17:32 (the hooks' "Now:")
 
