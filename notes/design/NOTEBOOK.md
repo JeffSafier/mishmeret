@@ -349,6 +349,10 @@ At start read section 1 alone; the rest by section, on demand.
   - Q4: right in kind; the session's own environment, and stubs at every path.
   - For the reviewer, through the builder: item 13's wrappers, now or in the next piece (recommended: name them in
     README's Limits, and build them next).
+  - Amended on #557 (the prototype, a0c1c49): Q5, R9 in this piece and wider (condition 12). The pinned guard lets
+    `bash -lc`, `sh -ec`, `bash -o pipefail -c`, `bash -c $'...'` and a joined quote through with `git push origin
+    main` in them. Q6, 100,000 is enough for pairs; the stubs must be the scripts, and the grid must reach no real
+    tree (13, 14).
 
 ## 3. The reviewer's decisions on its advice
 

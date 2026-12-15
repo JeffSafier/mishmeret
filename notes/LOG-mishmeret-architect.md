@@ -15,6 +15,14 @@ A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-build
     * **[10:43]** WRITTEN: notes/design/wrapper-hole-reading-rule-2026-12-15.md, conditions 1-11, with one question for
       the reviewer, which the builder puts. The verifier's review of the plan is not read.
     * **[10:47]** LANDED b87a79e. SENT #558 to mishmeret-builder, and copy #559 to mishmeret-verifier; #555 done.
+    * **[10:49]** #557 (mishmeret-builder, sent 10:30, before #558): the grid's prototype at a0c1c49; Q5 (R9) and Q6
+      (the run).
+    * MEASURED: p5.json, 15 shell forms on main and 0436a7d. The pinned guard lets `bash -lc 'git push origin main'`
+      and seven other SHELL_C forms through (the pin's role_guard.py is 3297dfd's). Counts by count3.py.
+    * SLIP: my `bash -lc` probe ran the real git, because a login shell resets PATH past the stub. It ran in
+      /tmp/arch-wh, which is no repository, and git said "not a git repository". Nothing was pushed. That is why
+      condition 13 exists.
+    * WRITTEN: the answer's amendment, conditions 12-14.
 
 A24. **[2026-12-14, slots for heavy jobs (the reviewer, in this pane)]**
     * **[21:34]** The reviewer: an idle check looks only at a job's start; a lock with a fixed number of slots closes

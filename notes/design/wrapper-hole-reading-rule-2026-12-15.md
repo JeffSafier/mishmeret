@@ -220,6 +220,52 @@ and in `$((...) )`. That is this piece's rule doing its job, not added scope. Tw
 (`find -exec`, `echo ... | bash`) let a push through on main today. My recommendation is to name them in README's
 Limits now and make them the next piece, since they are the wrapper list's and not the reading rule's.
 
+## Amended on #557 (the grid's prototype, a0c1c49): Q5 and Q6
+
+Q5, R9, IN THIS PIECE: YES, AND WIDER. The prototype found the five rows by a joined quote (`'\''`). Reading that one
+form leaves SHELL_C's other ways to miss the argument open. Each of these is let through on main 3297dfd, which is the
+pinned guard (`git diff c952da3 3297dfd -- mishmeret/role_guard.py` is empty), and on 0436a7d, as ex-builder
+(/tmp/arch-wh/p5.json):
+- `bash -lc 'git push origin main'`, `sh -ec '...'`, `bash -xc '...'`: a cluster holding `c`. SHELL_C reads only
+  `-\w+` options and then a separate `-c`.
+- `bash -o pipefail -c '...'` and `bash --norc -c '...'`: an option with an argument, or a long option, before `-c`.
+- `bash -c -- '...'`, `bash -c $'...'`, `bash -c git\ push\ origin\ main`.
+- `bash -c 'echo '\''a'\''; git push origin main'` and `bash -c "echo a"'; git push origin main'`.
+- trap's string and `bash <<< '...'`, each with a joined quote.
+
+`bash -c 'git push origin main'` is refused, and so is eval's joined form, because SHELL_C's group 3 reads eval's
+words joined. Each of the forms above runs under /bin/bash 3.2.57 with a `git` stub; `-lc` ran the real git, because a
+login shell resets PATH (see Q6). On the record (/tmp/arch-wh/count3.py), they are rarely typed:
+- a cluster holding `c` other than `-c`: 0 and 1;
+- `-o` or a long option before `-c`: 0 and 0;
+- a joined quote after `-c`: 0 and 0;
+- `-c` followed by `$'` or an unquoted word (mostly a variable): at most 11 and 7.
+
+Q6, THE RUN: 100,000 seeded rows, with every pair of two axes' values checked at generation, is enough for the pairs.
+With conditions 10 and 11, the product's axes grow, both shells run, and the triples are checked; conditions 13 and
+14 below add what the prototype showed. The 26 false refusals it found are on the safe side, and no session types
+them: `env X+=1` sets a variable named `X+`, and an export after a pipe stays in the pipe's subshell. Agreed. Its 366
+inert commands newly refused are #499's named cost (condition 4 there).
+
+12. SHELL_C'S ARGUMENT, BY THE WORD READER (R9, widened). For a statement whose command, after the wrappers, is bash,
+    sh, zsh, dash or ksh, the options are read as bash reads them:
+    - `c` anywhere in a cluster;
+    - `-o`, `+o`, `-O` and `+O` with their argument;
+    - the long options, `--rcfile` and `--init-file` with their argument;
+    - `--`.
+    The command string is the next word, as R7 reads it: joined quoted parts, `$'...'`, escaped or bare. The same holds
+    for trap's string and `<<<`'s word. One reader of a shell's words, like `_env_words` and `_sudo_words`. Rows:
+    p5.json's forms, each red with the fix out.
+13. THE GRID'S STUBS ARE THE SCRIPTS, NOT ONLY THE INTERPRETER. The prototype stubs python3 by PATH. `env -i` and a
+    login shell (`bash -l`) reset PATH, and the real program runs: `-lc` ran the real git here, in a folder that was no
+    repository. So x.py, board.py and land.py are recording scripts in the scratch folder, recording whichever python
+    runs them. `env -i` and `bash -lc` come back into the grid.
+14. THE GRID CANNOT REACH A REAL TREE OR BOARD. HOME, MISHMERET_BOARD_DIR and MISHMERET_CONFIG point into the scratch
+    folder, set in the oracle's environment and not in a row. The scratch folder is a git repository of its own, with
+    no remote, so `$(git rev-parse --show-toplevel)` resolves there. Before the run, a check fails if any row names a
+    path outside the scratch folder (`~` resolves to it). The machine-load rule holds: a CPU reading first, and 4
+    workers.
+
 NOT VERIFIED: what bash 4.x does apart from 3.2 and 5.3 (I ran only those two). zsh: no session here runs it
 (CLAUDE_CODE_SHELL). The record's counts from count2.py are upper bounds on the raw text. The fix's time cost under
 conditions 3-5.

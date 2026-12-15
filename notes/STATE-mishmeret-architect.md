@@ -7,6 +7,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - RUNNING since 2026-12-15 10:11 under pi, started by #553 (the log's A25). The own pin is c952da3 (#493).
 - ANSWERED this session: #555, wrapper-hole-reading-rule-2026-12-15.md, 1-11 (Board #74 A). Found: `env --
   "<token>=1"` a regression at 0436a7d; nine forms bash runs, open on main and 0436a7d. Sent #558, copy #559.
+  Amended on #557 (12-14): the pin lets `bash -lc 'git push ...'` through; R9 widened.
 - ANSWERED last session, all landed and sent:
   - #498: wrapper-hole-2026-12-14.md, 1-4; the plan took them at 81bf414, READY (#504).
   - #428/#437: tmux-servers-2026-12-14.md, 1-14 (#438, #444); taken whole at d4c6d87 (#452).
@@ -23,8 +24,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   off.
 - `wc -c` this file and READ it before each commit, never in the same batch: over 6,000 turns main red (#390).
 - The guard keys and A12 are LANDED and pinned (b330abc); whether their builds took 1-7 and 1-12 is not read.
-- No background wait, run or server. Scratch: /tmp/arch-wh (the probe forms the builder may read; ex-*.json hold
-  record text, private).
+- No background wait, run or server. Scratch: /tmp/arch-wh (probe forms; ex-*.json private).
 - RUN BY pi (claude-opus-5-5, xhigh):
   - The role's name is `$MISHMERET_ROLE`. There is no ListAgents or SendMessage; send by `board.py send` alone.
   - Each turn is billed per token, so keep turns to what is asked.
