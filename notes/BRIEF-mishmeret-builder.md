@@ -40,6 +40,8 @@ config's `python`: the main clone's `.venv/bin/python`, Mishmeret's own, pytest 
 started). Name each file; never `git add -A`. The suite: `env -u MISHMERET_CONFIG -u MISHMERET_AS -u
 CLAUDE_PROJECT_DIR ~/work/mishmeret/.venv/bin/python -m pytest tests/ -q` - a placeholder project, stubs first on
 PATH (`tests/conftest.py`), never the live Board or tmux.
+THE MUTATION DRILL is yours to build and keep in `.claude/skills/mutation-drill/` (Board #80 A: commit there with
+`--because "Board #80 A"`); mishmeret-verifier runs it monthly (#81 A), and a GREEN row it finds comes to you.
 
 RULES KEPT FROM THE FIRST PROJECT'S BUILDER: a test of a guard or a check is shown red with its rule taken out; a count
 or an id in a message is copied from output on screen; when you act on a command's result, its output goes to a file,

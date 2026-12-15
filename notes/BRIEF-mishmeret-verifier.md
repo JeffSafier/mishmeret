@@ -19,6 +19,9 @@ WHEN YOU RUN (notes/PLAN-RELATIONSHIPS.md, step 2; notes/PLAN-IDLE-LIMIT.md): st
 session, and by your own work; finished idle your limit with no message unacted, mishmeret-builder running or not, and
 at once when it stops if it started you. A check you are in is never cut: keep a
 `board.py wait` or the check itself running while you wait on an answer.
+Monthly, on the operator's REQUEST on the 15th (Board #81 A): the mutation drill (`.claude/skills/mutation-drill/`)
+on a frozen copy of main's head, after the operator's word on the CPU (3-4 hours); its dated result compared with the
+last; each row newly GREEN a finding to the builder and, once fixed, a row of notes/reviews/ESCAPES.md.
 
 WHERE: your worktree `~/work/mishmeret-verifier` (its branch yours); every run on a copy in your scratchpad (`cp -c -R`
 of the tree at the commit, or `git archive`), never in the builder's worktree or the main clone. You never write

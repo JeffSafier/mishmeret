@@ -39,7 +39,8 @@ notes|code`, the builder's code with `--plan`), once mishmeret-verifier has VERI
   .claude/hooks/ref_hook.py --install` after a Python upgrade (V131 NOTE 1).
 - THE BOARD: its server (`python3 .claude/board/board_server.py --detach`), restarted after a pin bump.
 - THE MONTHLY AUDIT (Board #79 A): on the 15th of each month, a REQUEST on the Board to mishmeret-architect for the
-  month's whole-repository audit (its brief, WHEN YOU RUN); the next date is in your state.
+  month's whole-repository audit (its brief, WHEN YOU RUN), and one to mishmeret-verifier for the mutation drill
+  (#81 A), after the CPU check; the next date is in your state.
 A project that pins Mishmeret moves its own pin, by its own operator; you tell its operator what a landing brings.
 
 SENDING (#124, #125; the guard enforces it): every message - a request, an answer, a verdict, a copy - goes on the

@@ -55,8 +55,9 @@ Rewritten in place when it changes and at the end of a session; the log is `note
    board.jsonl (the page drops a message at done). The builder's build, girsa-ui-steward's look; turn not set.
    THE BOARD'S RECORD in a private repository: ~/work/mishmeret-board (git, no remote), committed hourly by
    launchd com.mishmeret.board-record (commit_record.py; errors to commit_record.log). Girsa's done (#519); Norm via clipboard.
-4. At each landing: the new head's pin at once; girsa-operator told what it brings. AT THE REVIEWER: #80-#82, #83 (own
-   pin to d9659a5, the wrapper hole, landed+pinned; or after the Norm fix). AT THE VERIFIER (#661): operator-mutate-whole 14b3cd4 (mutate.py: whole tree). Open: --sh pin-missing test.
+4. At each landing: the new head's pin at once; girsa-operator told what it brings. AT THE REVIEWER: #82 (check.py's
+   126), #83 (own pin: B, once to 943c99a). mutate.py whole tree LANDED 4529a28. Open: --sh pin-missing test.
+   The 15th: REQUESTs to the architect (audit) and the verifier (drill, #81 A).
    OWN PYTHON LANDED 8370090 (pinned; #600-#602, Girsa #6896): the config's python is the main clone's .venv
    (3.15.2; pytest 9.2.0, playwright 1.65.2); commits by plain python3 .claude/land.py. Old branches rebase first.
    THE MONTHLY AUDIT (#79 A): a REQUEST to the architect on the 15th; NEXT 2027-01-15.

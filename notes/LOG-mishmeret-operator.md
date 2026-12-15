@@ -384,7 +384,13 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   unmutated in mutate.py's copy (README, a brief, agents.sh read) - 176 of 511 rows apart. #660 the architect: the
   copy is the whole tree less .git. Branch operator-mutate-whole 14b3cd4: LEFT_OUT .git .pins .venv and a scratch
   inside; test RED with LEFT_OUT empty and on main's mutate.py; test_own_project + test_readme_counts baseline passes.
-  The verifier #661; the builder #662, the architect #663. #632 V READY on the Norm fix's revised plan (e0bf43b):
+  The verifier #661; the builder #662, the architect #663.
+- #666 V READY TO LAND (24 of 25 selections pass unmutated; .pins/.venv left out right; NOTE 2 an order dependence
+  test_setup_project/test_shipped_skills, the builder's). LANDED c656167..4529a28 (385 ×3); pinned 4529a282...;
+  #668-#670. Worktree and branch removed.
+- #80 A (20:44:23) the drill in .claude/skills/mutation-drill/, the builder with --because; #81 A (20:44:36) the
+  verifier runs it monthly on my 15th REQUEST. Briefs' lines: the builder's COMMITS, the verifier's WHEN YOU RUN,
+  mine THE MONTHLY AUDIT. Told #671-#673. #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
