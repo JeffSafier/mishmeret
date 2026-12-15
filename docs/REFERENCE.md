@@ -274,13 +274,11 @@ lines (20), `rc=<its status>` and LOG's path, and exits with that status. No she
 redirect is `-- bash -c '...'`. A signal reads 128 + its number; a program not found 127, one the OS cannot start 126.
 `land.py`'s gate and `commit --tests` run pytest through the same function, with a time limit (`land.gate_timeout`;
 past it the process group is killed and the status is 124 - a kill macOS refuses with EPERM while the group exits is
-taken as done) and a
-plugin of Mishmeret's own (`mishmeret/pytest_record/`) that records each test's outcome. `--tests` must pass a
-test in that record; a run that writes none is refused (`--version`, `--help`). A code landing runs main's gate beside
-the branch's, in parallel on a clone of main's tip, and refuses a branch that passes fewer tests than main or skips,
-xfails, deselects or no longer collects one that passed there (a test removed or renamed included), unless `--because`
-carries the reviewer's words. A LOG that cannot be
-written is said, nothing runs, exit 2. The guard reads `check.py ... -- <check>` as that check, and its piped-check and check-status
+taken as done) and a plugin of Mishmeret's own (`mishmeret/pytest_record/`) that records each test's outcome.
+`--tests` must pass a test in that record; a run that writes none is refused (`--version`, `--help`). A code landing
+runs main's gate beside the branch's, in parallel on a clone of main's tip, and refuses a branch that passes fewer
+tests than main or skips, xfails, deselects or no longer collects one that passed there (a test removed or renamed
+included), unless `--because` carries the reviewer's words. A LOG that cannot be written is said, nothing runs, exit 2. The guard reads `check.py ... -- <check>` as that check, and its piped-check and check-status
 refusals print the refused command up to the check as written (a `cd`, a variable), then the check as the wrapper's
 line - naming the project's shim where it has one, else the `check.py` beside the guard itself. Where that line would
 not parse (`bash -n`: the check inside a `for`, an `if` or a `( )`), the refusal names the check alone as the wrapper's

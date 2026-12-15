@@ -794,6 +794,18 @@
   ]
  },
  {
+  "file": "notes/check-eperm/mutations.json",
+  "default": "mishmeret/check.py",
+  "selection": {
+   "mishmeret/check.py": [
+    "tests/test_check.py",
+    "-k",
+    "eperm or time_limit or stop"
+   ]
+  },
+  "how": "recorded: the piece's own run (notes/PLAN-CHECK-EPERM.md; the verifier's #710)"
+ },
+ {
   "file": "notes/check-wrapper/mutations.sh",
   "script": true,
   "how": "the script's own runs, its TREE the frozen copy (condition 3)"
