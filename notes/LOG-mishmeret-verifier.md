@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V203.** 2026-12-15 17:51 (the hooks' "Now:") - #626, the Norm fix's plan revised at e0bf43b: READY. HIGH 1
+  and MEDIUM 1 met (a scratch config as item 2a gives it: `config.py --shell` rc 0). Two LOWs into the build: the
+  watch's `board.py due` needs the Board part (rc 1 without it), so "agents.sh does not need it" holds for the
+  start alone; state_dir `.night` not in the .gitignore setup writes.
+
 - **V202.** 2026-12-15 17:47 (the hooks' "Now:") - #621, the round at c6c9d90: READY TO LAND (`.claude/` whole;
   3 passed, red with main's COPIED; the 18 visitor rows as the operator counted, none on a missing file). #623,
   v10's test at b30393f: READY TO LAND (10 passed; v10 RED); NOTE 1, main()'s `--sh` missing pin (:236) untested.
