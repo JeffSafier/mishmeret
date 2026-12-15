@@ -286,6 +286,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   sh -ec, bash -o X -c, bash -c --, $'...', a joined quote; plain bash -c refused; on the record 0-1 times. Put to the
   reviewer as Board #75 (A wait for the wrapper-hole piece, recommended; B a coarse git-and-push stopgap first).
   Girsa's 00c958e and Norm's b330abc guards differ from c952da3 (+55 -8); not probed.
+- #75 A in my pane (14:37): wait for the piece. Withdrawn with --why; told Girsa #6863, the architect #565, the
+  builder #566; Norm's operator by the clipboard.
+- The reviewer (14:37), from a Girsa second session: girsa-builder-2 could not message girsa-builder-4 (board.py
+  refuses `to == role`). To the builder #567 as a case for the second-sessions piece; until then, through the reviewer.
 
 ## O13. The thirteenth session, 2026-12-13 from 17:32 (the hooks' "Now:")
 
