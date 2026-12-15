@@ -399,7 +399,13 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   8357, 21:06:36, page 200). Worktree and branch removed. Roles #680-#682, Girsa #6965 (nothing for Girsa).
 - #677 the builder: the drill's round first (bb3b738, in .claude/skills/mutation-drill/), then check.py's 126.
 - LOW RESOURCE MODE ON: the watch's 30 s averages, the second 11.27% at 21:01:45; fresh 15.72%. #678, #679, #6961.
-  OFF at 21:09:16 (54.55%, the second of two over 30%): #684, #685, #6967. The under-15% watch started again. #632 V READY on the Norm fix's revised plan (e0bf43b):
+  OFF at 21:09:16 (54.55%, the second of two over 30%): #684, #685, #6967. The under-15% watch started again.
+- norm-operator's QUESTION (pasted by the reviewer, 21:21): which pin, pushed?, what it brings, sensitive_paths.
+  Answered by the clipboard: 943c99a (mishmeret/ same at 43c2b5c), not pushed (origin e36510a; the local pin is
+  enough); new keys land.gate_timeout, land.verdict (Norm has no land part); Norm's config loads with 943c99a's
+  reader (checked); the guard's newly refused list (not measured on Norm's commands); setup's line with --project
+  as the config's name, tmux_session/launchd_prefix set to norm/com.norm when pasted; sensitive_paths: ~/.claude.json
+  and Norm's own folders, not Girsa's. #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
