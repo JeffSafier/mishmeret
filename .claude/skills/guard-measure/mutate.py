@@ -1,8 +1,8 @@
 """Each rule taken out, one at a time: for every [name, old, new] in MUTATIONS (a JSON list; a fourth element names the
 row's own file, else FILE), the file (a path inside TREE) with `old` replaced by `new` - exactly once - on a fresh copy
-of TREE's `mishmeret/`, `tests/` and `.claude/` (never the tree itself, and no .git: a worktree's copy would share its
-index), then pytest run there with PYTEST_ARGS. A test that needs a git repository or a clone (the visitor's demo)
-is left out of the rows' selection: the copy is neither.
+of TREE whole, less .git, .pins/ and .venv/ (never the tree itself; a worktree's .git would share its index), then
+pytest run there with PYTEST_ARGS. A test that needs a git repository or a clone (the visitor's demo) is left out of
+the rows' selection: the copy is neither.
 
 First the same run unmutated, which must pass: a selection that collects nothing, or a red suite, stops it there
 (girsa-verifier's LOW 2 on 59f84a2: an exit 5 or 2 had read as RED). Then each mutation is RED only on pytest's exit 1
@@ -19,18 +19,20 @@ import subprocess
 import sys
 
 DROP_ENV = ("MISHMERET_CONFIG", "MISHMERET_AS", "CLAUDE_PROJECT_DIR")
-# .claude/ whole: 11 stored rows mutate the shim, and their tests read the config beside it (the architect's
-# mutation-drill condition 2; the verifier's MEDIUM 1, notes/reviews/mutate-shim-2026-12-15.md)
-COPIED = ("mishmeret", "tests", ".claude")
+# THE WHOLE TREE, less these (the architect's mutation-drill condition 2 as settled, 8f334da): four folder lists in a
+# row missed the next file a test reads. .git would share a worktree's index; .pins/ and .venv/ are never tracked and
+# large, there only when TREE is the main clone itself.
+LEFT_OUT = (".git", ".pins", ".venv")
 
 
 def run(tree, scratch, pytest_args, rel=None, old=None, new=None):
     """pytest's exit and its first `E ` line, on a fresh copy of `tree` with `rel`'s `old` replaced by `new`."""
     work = os.path.join(scratch, "mutant")
     shutil.rmtree(work, ignore_errors=True)
-    for d in COPIED:
-        if os.path.isdir(os.path.join(tree, d)):
-            shutil.copytree(os.path.join(tree, d), os.path.join(work, d))
+    top, keep_out = os.path.abspath(tree), os.path.abspath(scratch)       # a scratch inside the tree is not copied
+    shutil.copytree(top, work, ignore=lambda d, names: [
+        n for n in names
+        if (os.path.abspath(d) == top and n in LEFT_OUT) or os.path.join(os.path.abspath(d), n) == keep_out])
     if rel:
         path = os.path.join(work, rel)
         src = open(path, encoding="utf-8").read()

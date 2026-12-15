@@ -107,6 +107,23 @@ def test_mutate_says_red_green_and_not_found_and_probe_judges_on_placeholder_pat
             "tests/test_shim.py", "-q")
     assert r.returncode == 0 and r.stdout.splitlines()[1].startswith("RED   the shim's rule"), r.stdout
     (tree / "tests" / "test_shim.py").unlink()
+    # the WHOLE tree is copied (condition 2 as settled, 8f334da): a root file and notes/ that a test reads (as
+    # test_readme_counts.py and test_own_project.py do) are there; .git, .pins/ and .venv/ are not; a scratch folder
+    # inside the tree is not copied into itself
+    (tree / "README.md").write_text("COUNT = 3\n")
+    (tree / "notes").mkdir()
+    (tree / "notes" / "BRIEF.md").write_text("a brief\n")
+    for left in (".git", ".pins", ".venv"):
+        (tree / left).mkdir()
+    (tree / "tests" / "test_root.py").write_text(
+        "import os\n\nROOT = os.path.join(os.path.dirname(__file__), '..')\n\n\ndef test_root():\n"
+        "    assert 'COUNT = 3' in open(os.path.join(ROOT, 'README.md')).read()\n"
+        "    assert open(os.path.join(ROOT, 'notes', 'BRIEF.md')).read()\n"
+        "    assert not [d for d in ('.git', '.pins', '.venv', 'scratch') if os.path.exists(os.path.join(ROOT, d))]\n")
+    mutations.write_text(json.dumps([["the readme's count", "COUNT = 3", "COUNT = 4"]]))
+    r = run("mutate.py", str(tree), "README.md", str(mutations), str(tree / "scratch"), "--", "tests/test_root.py", "-q")
+    assert r.returncode == 0 and r.stdout.splitlines()[1].startswith("RED   the readme's count"), r.stdout
+    (tree / "tests" / "test_root.py").unlink()
     # the probe asks every Bash rule the hook runs (its LOW 1: a piped check had read as let through)
     cases = tmp_path / "cases.json"
     cases.write_text(json.dumps([["ex-builder", "/work/book-builder", "git -C /work -C book reset --hard"],
