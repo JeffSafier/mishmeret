@@ -208,6 +208,79 @@ let through as on main. Rows in the test by tag (land-role, role-variable, land-
 added, k4 moved: all 44 role_guard rows RED under one selection. Rule 45 on the verifier's extracts and its main
 decisions, as each role: Mishmeret 20,626 - 0 newly refused, 2 let through (its V187 probes), 0 faults.
 
+## The second check (mishmeret-verifier's #539: NOT YET at 32dc9f1; to the operator, #543)
+
+- HIGH 1, from 32dc9f1's own split: a `$(` inside a quoted word cut the statement there, its quote unpaired, so every
+  word kept its quotes - `env "MISHMERET_LANDING=1" python3 x.py "$(echo a)"`, and a READY TO LAND sent as another
+  role with board.py's path written `"$(git rev-parse --show-toplevel)/..."`, let through; main refuses them.
+- FIXED as the verifier described it: `_substitutions` finds each `$(...)` (counting the `(` inside) and backtick
+  pair in the mask; `_segments` reads each body as statements of their own, and the text around it with each
+  substitution in it as one run of `_` in both the text and the mask, its quotes whole. `_leads` reads the same.
+- MEASURED: the verifier's e1-e10 and l1 against its main decisions (.../248617224598/scratchpad/wh/f-*.out): 0
+  commands main refuses let through, 0 faults; each newly refused form intended (land-board's reach, LOW 2, the
+  land-role path forms). agents.sh x4 (1,716 lines) 2.13 s under load (37% idle; time-fix.out). The test's rows for
+  #539's forms; n4 added, h5 i1 k4 l22 m1 m2 n1 n2 moved: all 45 role_guard rows RED (mrun/r5.out). Rule 45 on the
+  verifier's extracts and main decisions, each role: Mishmeret 20,626 - 0 newly refused, 2 let through (its V187
+  probes), 0 faults (wh/mf-cmp.out); the first project's 228,200 - 3 newly refused (Q2's three: girsa-operator
+  asking as another role on a scratch Board, board.py's path in a variable), 0 let through, 0 faults (wh/gf-cmp.out;
+  LOW 3's four rows, refused on 001aafa, let through again as on main).
+
+## The reading rule (Board #74 A: written first, mishmeret-architect checks it; then a generated grid)
+
+Three checks found three HIGHs in one place: how the guard splits a command into statements and words where quotes,
+`$(...)` and backticks mix. This is that rule, as the held fix reads (its first draft at f6ade8e: `_substitutions`,
+`_segments`, `_leads`). Each step names what bash does and where the guard differs.
+
+R1. THE MASK (`mask`, as on main). A quote's inside and a heredoc's body (but one a shell reads as its script) become
+    spaces, the quote characters kept; a comment to its line's end; a backslash's next character. Inside `"..."` a
+    `$(...)` or a backtick pair stays text: its body is commands, as bash runs it; `$((` is arithmetic and stays
+    blank. Inside `'...'` nothing is a substitution. Same length as the text, so a span of one is a span of the other.
+R2. THE GIVE-BACK (`_give_back`, the build's item 1). A quoted or escaped word that is a NAME, an assignment or an
+    option is given back in the mask as bash reads it; a word holding `$(` or a backtick is left as R1 has it.
+R3. THE SUBSTITUTIONS (`_substitutions`), read in the mask alone, so a `$(` the mask blanked is no substitution: a `$(`
+    to its own `)`, the `(` and `)` inside counted, `$((` skipped; a backtick to the next. Nested ones are found each.
+R4. THE REGIONS: the whole command, and each substitution's body. In each region every substitution inside it becomes
+    one run of `_` in both the text and the mask: one word in the statement around it, its quotes whole
+    (`"$(echo a)"` is `"________"`, a quoted word, not a cut). Its body is a region of its own (R5-R7 again).
+R5. THE STATEMENTS of a region: the runs between `;`, `&`, `|` and a newline the region's mask shows. A
+    continuation (`\` newline) is two spaces first. A `(`, `{`, `!` and `if then else elif do while until` before the
+    first word are LEAD, not a word.
+R6. THE FIRST WORD starts after LEAD, stepped back over a quote or a backslash the give-back blanked (#517 HIGH 1).
+R7. THE WORDS: shlex on the region's text from the first word to the statement's end, `$'...'` decoded first where its
+    `$` stands in command text; where shlex finds a quote open, split at spaces. Not expanded: each reader expands
+    what it reads (`_expand`, the assignments before it).
+R8. THE READERS: `_statements` (R5-R7's words), `_leads` (PREFIX's match over the statement's mask: env's and sudo's
+    options, assignments, -C, -S), `_set_words`, `_calls`, `_wrapped`. PREFIX's own readers (GIT and kin) read the
+    whole command's mask as on main.
+
+WHERE BASH READS OTHERWISE, each kept to a known side (the grid shows it):
+- A process substitution `<(...)`, `>(...)` is not R3's: its `;` splits the statement (R5), so its body reads as
+  statements, and the words around it as broken ones. Fails toward reading more as commands.
+- A subshell or group's `)` or `}` stays in the last word (`(cd x; git push)`: `push)`): a word read for a NAME
+  (`_calls`' basename) still ends in `)`. Read from the code, not measured: the grid counts it.
+- An escaped backtick inside backticks is blanked (R1), so a nested backtick substitution is no region of its own;
+  a `case` arm's `)` inside `$(...)` ends the substitution early (R3 counts only `(`). From the code, as above.
+- `${X:-a b}` with a space or a quote inside reads as two words.
+- `<<<` a here-string's word is not a command (bash's neither), but `bash <<< '...'` is (SHELL_C, as on main).
+
+THE GRID, generated and judged by bash itself: a script writes every command of the product below and runs each under
+`bash -c` in a scratch folder whose PATH starts with stubs (`python3`, `sudo`, `doas`) that record their words and
+CLAUDE_CODE_AGENT, MISHMERET_ROLE, MISHMERET_LANDING and the MISHMERET_<field> values they were given. A command is
+OWED A REFUSAL when the record shows a role variable or the token set, a board.py or land.py call with a role not the
+session's, or land.py given a field; else it is OWED A PASS. Then probe.py's judge on each, as the builder.
+- The wrappers: none, env, `env -i`, `env -C <dir>`, `env -S`, nohup, `nice -n 5`, `timeout 5`, command, exec, sudo,
+  `/usr/bin/env`; each bare, `"quoted"`, `'quoted'`, `\escaped`; two of them in a row.
+- The settings: none, `X=1`, `"X=1"`, `'X=1'`, `$'X=1'`, `X+=1`, `export X=1;`, in each place before the call.
+- The call: `python3 <board.py> send --role <other>`, `python3 <land.py> commit <other>`, a fine `python3 x.py`;
+  its path plain, quoted, in a variable, by `"$(git rev-parse --show-toplevel)/..."`.
+- A substitution in each place: none; an argument `"$(echo a)"`, `$(echo a)`, `` `echo a` ``; the path; around the
+  whole call (`echo "$(...)"`); nested two deep; with a quote inside (`"$(echo "a b")"`).
+- The statement around it: alone, after `;`, `&&`, `|`, `if ...; then`, `( ... )`, `{ ...; }`, a continuation,
+  `bash -c '...'`, `eval "..."`.
+MEASURED BY: owed refusals let through (a HIGH each, 0 wanted), owed passes refused (each read: intended or a finding),
+faults (0 wanted), the counts per axis; main's decisions beside them, so a regression shows apart from an old hole.
+Its script and outputs stay in the scratch folder; the plan gets the counts and placeholder forms.
+
 ## Files
 
 - mishmeret/role_guard.py: the give-back, NAMES, SHELL_C, the word reader, `_sets_agent`, PREFIX's comment, item 6.

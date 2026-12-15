@@ -14,6 +14,12 @@ M64. **[2026-12-14, the wrapper hole (notes/PLAN-WRAPPER-HOLE.md; Board #64 A; #
     * #530 NOT YET at 001aafa: a call inside `"$(...)"` not found - a regression the build held from 31f9b3d, missed
       by my probes and the verifier's (none held a substitution) and absent from Mishmeret's record; the first
       project's fresh extract held 4 rows of its kin. The word reader now splits at a substitution (`_joined`).
+    * #539 NOT YET at 32dc9f1: that fix cut the statement inside a quoted word (`"$(`), so a later substitution in a
+      quoted word unpaired its quote - a regression from main again, from the fix itself. LESSON: a split of the
+      text has to keep the words around the split whole; the fix replaces each substitution by one word instead.
+      Board #74 A: the reading rule written first (the plan's R1-R8) for the architect, then a generated grid
+      judged by bash itself; the fix is its first draft. The suite with `-n 6` failed two order-bound tests
+      (test_ref_hook, test_shipped_skills) that pass serially, as the brief runs it (383).
     * A slip of mine: a timing copy's `rm -rf build; mkdir build; cp -R` ran in the main clone, its cd left out
       (#527, #528); the operator removes it. Scratch commands name their folder in full.
 

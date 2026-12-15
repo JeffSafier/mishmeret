@@ -1,6 +1,6 @@
 # mishmeret-builder - current state
 
-Rewritten in place when a piece lands and at the end of a session; the log is `notes/LOG.md`, by item.
+Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## Built, on main (main 3297dfd)
 
@@ -10,23 +10,25 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## In flight
 
-- The wrapper hole (Board #64 A): `builder-wrapper-hole`, notes/PLAN-WRAPPER-HOLE.md; 31f9b3d and 001aafa NOT
-  YET (#517, #530); #530's fix to the verifier as one check (#535); then land. Queued: #530 LOW 1, NOTE 1.
-- The demo's showcase (the reviewer's request; order: after #64, before #480): notes/PLAN-DEMO-SHOWCASE.md on
-  `builder-demo-showcase` (7577bf3), READY ONCE REVISED (#532); Board #72 (a stub `claude`, or #69 A's
-  `--demo`) and #71 (before or after #515) at the reviewer.
-- #515 (the first project's second sessions not rung, not URGENT-reachable; shape #516): Board #70 A, next after
-  the wrapper hole, before #480 (#522, #523); the shape at the architect. Against the showcase: ask the operator.
+- The wrapper hole (Board #64 A): `builder-wrapper-hole`, notes/PLAN-WRAPPER-HOLE.md; NOT YET at 31f9b3d, 001aafa,
+  32dc9f1 (#517, #530, #539). Board #74 A: #539's fix f6ade8e is the reading rule's draft (the plan's R1-R8) at
+  the architect; then the grid, build, check. Queued: #530 LOW 1, NOTE 1.
+- #515 (the first project's second sessions not rung, not URGENT-reachable; shape #516): Board #70 A, then #71 A:
+  next after the wrapper hole; the shape at the architect.
+- The demo's showcase (the reviewer's request): notes/PLAN-DEMO-SHOWCASE.md on `builder-demo-showcase` (7577bf3),
+  READY ONCE REVISED (#532): Board #72 A - item 6 on a stub `claude` first on the demo's PATH, no `--demo`; NOTE 1,
+  another architect question for the push one.
 - A tmux server per project, #424, #426: notes/PLAN-TMUX-SERVERS.md on `builder-tmux-servers` (d4c6d87, the
-  architect's conditions 1-14); rebase before its build; after job slots.
-- `builder-no-tmux` (3b522c3): HELD; drop its M36, lesson at its rebase.
+  architect's conditions 1-14); rebase before its build; after job slots. `builder-no-tmux` (3b522c3): HELD,
+  its M36 and lesson dropped at its rebase.
 
-## Next, in order (the operator's #105, #109, on the reviewer's word)
+## Next, in order (#550: the wrapper hole, #515, the showcase, #480, #510)
 
-0. #480: land.py's main-tree commit refuses while another role holds main (board.held()); Board #66 A: after the
-   wrapper hole (and the showcase). Then #510: setup_project.py's agent file start line lacks LINK (#511). Then
+0. #480: land.py's main-tree commit refuses while another role holds main (board.held()); Board #66 A. Then #510: setup_project.py's agent file start line lacks LINK (#511). Then
    job slots (#520; Board #68 A; notes/design/job-slots-2026-12-14.md, conditions 1-7), before the tmux servers.
-   Small, turn not set: #521 - land.py:573's "uncommitted changes" refusal names no file: print its lines.
+   Small, turn not set: #521 - land.py:573's refusal to print its lines. #547 - the frozen gate's copy (land.py:581,
+   :802-804) keeps its source's dates, which dirhelper (03:35, 3 days) deletes: access time now after the copy.
+   #548: board.py:1468's copy vs [urgent-only].
 - A plan only, turn the reviewer's (#445): notes/PLAN-ACTION-JOURNAL.md, history first.
 1. The timeout manager (notes/design/timeout-manager-2026-12-07.md, conditions 1-14; #244). V122 (#249, #251 kept
    open): a killed call must give non-zero and its own line.
@@ -48,8 +50,7 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 
 ## The scratch
 
-- `.../453337444349/scratchpad/`: KEPT a12/, aud/r45/ (the 12-14 extracts), mut/run.py, run_docs.py.
-  `.../248617224598/scratchpad/`: r45/decide.py (the whole guard on a record), mrun/run.py (mutation rows).
+- `.../248617224598/scratchpad/`: mrun/run.py (mutation rows; the venv's Python), wh/ (probes, rule 45).
 - The lane check (#478): a pytest hook's name added in a .py wants the reviewer's words; a test spells it in pieces.
 
 ## Open
@@ -61,7 +62,7 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
   The time check reads no `git commit --file=` nor an attached `-F<f>` (V89 NOTE 3; none on the record). The
   hand-over rule reads no unzip -o, tar -x, ditto. ASSIGN cuts a `$(...)` value at its first space (M61). A listed
   sensitive file rewritten by rename between two stats matches neither (V150 NOTE 2; fails open, rare).
-  guard-measure's mutate.py copies no `.claude/` nor docs/ (M59; V172 NOTE 2). The demo with no `claude` CLI unmeasured. `--tools` reads no
+  mutate.py copies no `.claude/` nor docs/ (M59). The demo with no `claude` CLI unmeasured. `--tools` reads no
   user-scope agent file; a GIT_INDEX_FILE from a variable is taken as temporary; a branch checked out nowhere is no
   one's; a check's taught line keeps a retry loop's `while`/`until`/`{` (9 of 5,205). [worktree-copy] reads no
   `bash -c` (V148 NOTE 1).
@@ -70,8 +71,7 @@ Rewritten in place when a piece lands and at the end of a session; the log is `n
 - Under launchd the night run's layout start exits 1 (#3810 NOTE 1).
 - The page's list times are 12-hour with seconds. `--waiting-for` takes this config's roles alone. link_skills.py:
   a crash leaves a `.tmp`. At the next touch: mishmeret-landing's line 8; role_usage.py :3, :28, role_sessions.py :9.
-- The guard-measure skill is the operator's lane (rules.py only on the reviewer's words: #45 A, #54 A).
-  setup_project.py writes no finish parts. A project set up before the check wrapper has no `.claude/check.py`
+- guard-measure is the operator's lane (rules.py on the reviewer's words). setup_project.py writes no finish parts. A project set up before the check wrapper has no `.claude/check.py`
   (V44's NOTE 2).
 - land.py: a stop's signal during the release unmeasured. Not measured: pi, Windows, Linux; the night and morning
   runs past stubs. A `!` command bypasses the hook. A required config key cannot be added (M05); an optional one
