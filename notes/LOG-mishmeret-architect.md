@@ -114,6 +114,14 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
     * **[21:07]** #682 (mishmeret-operator): the own pin moved c952da3 -> 943c99a (43c2b5c): the wrapper hole's
       guard (d9659a5) runs in every session; rule 45 on 3,690 commands since 18:00, 0 newly refused, 1 newly let
       through, 0 faults. #562's hole is closed in the running guard. The state's pin and waits. #682 done.
+    * THE TRANSIENT REFUSAL, a fifth time, CAUGHT: commit 2688304 at 21:07:51; `land.py land` refused; `git status
+      --porcelain --untracked-files=no` in the same command after it printed ` M` for the two files just committed
+      (the log and the state). Seconds later `git diff` was empty and status clean, and each file's mtime, ctime
+      (21:07:39, before the commit) and inode were unchanged; `git ls-files --debug` matched them. So the index, not
+      the files, disagreed for a moment after the commit. The retry landed (ab1aa30). SENT #683 to mishmeret-builder
+      for #521.
+    * A `wc -c` in the same batch as an Edit of the state read 0 bytes (the tool calls of one batch run together);
+      read alone, 5,822. `wc -c` is run in a batch of its own after the edit, as the state says for commits.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
