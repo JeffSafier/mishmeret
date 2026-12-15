@@ -59,6 +59,31 @@ TO BE MET AT THE BUILD, the plan above read with them:
 7. Workers under the CPU check, then the job slots.
 8. Who runs it each month: Board #81 (the reviewer's).
 
+## BUILT
+
+- notes/mutation-drill/drill.py: `drill.py FROZEN RUNS SCRATCH [--workers N] [--only FILE ...]`, FROZEN a `git clone
+  -s` of main's head. Each JSON row through FROZEN's guard-measure mutate.py `run()`, as landed (37e5567: `.claude/`
+  whole), with `-q -x` after the row's selection; each selection run unmutated once first, a red one listing its
+  rows apart; a row not found once, marked not run here, or retired is listed apart, never GREEN. Scripts get FROZEN
+  as TREE (condition 3), their own `name: rc=N` lines read. overrides.json re-points or retires (condition 6; none
+  yet). The result RUNS/<date>-<sha7>.json names main, Python, pytest, each row's target and selection
+  (condition 5); the report compares it with the newest earlier one.
+- notes/mutation-drill/manifest.json: 28 entries - every tracked notes/*mutations* file and the drill's own. Each
+  JSON file's default target DERIVED (where its bare rows' `old` is found once today: unanimous in each file that
+  has any), each target's selection the tests importing it or naming its file, its own test file first; recorded
+  where a piece recorded one (downloads: `tests/test_guard.py -k hand_over`); keepalive_due.py's and
+  test_readme_counts.py's by hand. The demo's run deselected wherever tests/test_visitor.py is selected (it needs a
+  clone); visitor's v12, v13 not run here (#630).
+- tests/test_mutation_drill.py: the drill on a placeholder tree (RED, GREEN, not found, not run here, re-pointed,
+  retired, a red selection, a script with its TREE, the comparison) and condition 4's enumeration. 2 passed.
+- The drill's own rows, notes/mutation-drill/mutations.json: 10, all RED - run with notes/ copied, since mutate.py
+  copies no notes/ (in the manifest as not run here, with that reason).
+- TIMED on a frozen clone of main fb37632, watch-ring and binary-f (12 rows), 3 workers: the first selections (every
+  test naming the module's bare name) 955 s; with `-x` alone 709 s for 5 rows; the narrowed selections 285 s for
+  12, all RED. So about 24 s a row: 456 rows about 3-4 hours, role_guard's rows the slowest (test_guard.py).
+- The first run waits for this to land (FROZEN must hold the manifest) and for the Norm fix's landing (its
+  mutations file needs an entry: added at the rebase).
+
 ## Asked
 
 - The runner in `notes/mutation-drill/` (the builder's lane), not in .claude/skills/guard-measure/ (the operator's):

@@ -1,0 +1,12 @@
+[
+ ["d1 every row RED", "        result = \"RED\" if rc == 1 else \"GREEN\" if rc == 0 else f\"EXIT {rc}\"", "        result = \"RED\""],
+ ["d2 a row not found run anyway", "            if found != 1:", "            if False:"],
+ ["d3 a row not run here run anyway", "        apart = (entry.get(\"not_run_here\") or {}).get(key)", "        apart = None"],
+ ["d4 a retired row run anyway", "        if \"retired\" in o:", "        if False:"],
+ ["d5 a re-pointed row not re-pointed", "        old, new = o.get(\"old\", old), o.get(\"new\", new)", "        pass"],
+ ["d6 a red selection's rows run", "        ok = [j for j in jobs if baseline[tuple(j[4])][0] == 0]", "        ok = jobs"],
+ ["d7 a script's NOT APPLIED read as RED", "        result = said and \"APART\" or {\"1\": \"RED\", \"0\": \"GREEN\"}.get(rc, f\"EXIT {rc}\")", "        result = \"RED\""],
+ ["d8 nothing compared with the last", "            if k in before and before[k] != now[k]:", "            if False:"],
+ ["d9 the result names no sha", "    record = {\"main\": sha,", "    record = {\"main\": \"\","],
+ ["d10 a script run on its default TREE", "scratch, sys.executable, frozen],", "scratch, sys.executable],"]
+]

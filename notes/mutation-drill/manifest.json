@@ -1,0 +1,847 @@
+[
+ {
+  "file": "notes/a12-gaps/mutations.json",
+  "default": "mishmeret/role_guard.py",
+  "selection": {
+   "mishmeret/role_guard.py": [
+    "tests/test_config.py",
+    "tests/test_guard.py",
+    "tests/test_guard_measure.py",
+    "tests/test_pi_role.py",
+    "tests/test_setup_project.py",
+    "tests/test_term.py",
+    "tests/test_visitor.py"
+   ]
+  },
+  "how": "derived: the default by where each bare row's old is found once today; each target's tests those importing it or naming its file, its own test file first",
+  "pytest": [
+   "--deselect",
+   "tests/test_visitor.py::test_the_demo_runs_to_its_end_and_leaves_nothing_behind"
+  ]
+ },
+ {
+  "file": "notes/binary-f/mutations.json",
+  "default": "mishmeret/role_guard.py",
+  "selection": {
+   "mishmeret/role_guard.py": [
+    "tests/test_config.py",
+    "tests/test_guard.py",
+    "tests/test_guard_measure.py",
+    "tests/test_pi_role.py",
+    "tests/test_setup_project.py",
+    "tests/test_term.py",
+    "tests/test_visitor.py"
+   ]
+  },
+  "how": "derived: the default by where each bare row's old is found once today; each target's tests those importing it or naming its file, its own test file first",
+  "pytest": [
+   "--deselect",
+   "tests/test_visitor.py::test_the_demo_runs_to_its_end_and_leaves_nothing_behind"
+  ]
+ },
+ {
+  "file": "notes/check-wrapper/guard-mutations.json",
+  "default": "mishmeret/role_guard.py",
+  "selection": {
+   "mishmeret/role_guard.py": [
+    "tests/test_config.py",
+    "tests/test_guard.py",
+    "tests/test_guard_measure.py",
+    "tests/test_pi_role.py",
+    "tests/test_setup_project.py",
+    "tests/test_term.py",
+    "tests/test_visitor.py"
+   ]
+  },
+  "how": "derived: the default by where each bare row's old is found once today; each target's tests those importing it or naming its file, its own test file first",
+  "pytest": [
+   "--deselect",
+   "tests/test_visitor.py::test_the_demo_runs_to_its_end_and_leaves_nothing_behind"
+  ]
+ },
+ {
+  "file": "notes/downloads/mutations-setup.json",
+  "default": null,
+  "selection": {
+   "mishmeret/setup_project.py": [
+    "tests/test_setup_project.py",
+    "tests/test_pi_piece.py",
+    "tests/test_visitor.py"
+   ]
+  },
+  "how": "derived: the default by where each bare row's old is found once today; each target's tests those importing it or naming its file, its own test file first",
+  "pytest": [
+   "--deselect",
+   "tests/test_visitor.py::test_the_demo_runs_to_its_end_and_leaves_nothing_behind"
+  ]
+ },
+ {
+  "file": "notes/downloads/mutations.json",
+  "default": "mishmeret/role_guard.py",
+  "selection": {
+   "mishmeret/role_guard.py": [
+    "tests/test_guard.py",
+    "-k",
+    "hand_over"
+   ]
+  },
+  "how": "recorded: notes/PLAN-DOWNLOADS.md's run (-- tests/test_guard.py -q -k hand_over); the default derived"
+ },
+ {
+  "file": "notes/fresh-clone/mutations.json",
+  "default": ".claude/mishmeret_shim.py",
+  "selection": {
+   ".claude/mishmeret_shim.py": [
+    "tests/test_guard.py",
+    "tests/test_own_project.py",
+    "tests/test_ref_hook.py",
+    "tests/test_setup_project.py",
+    "tests/test_visitor.py"
+   ]
+  },
+  "how": "derived: the default by where each bare row's old is found once today; each target's tests those importing it or naming its file, its own test file first",
+  "pytest": [
+   "--deselect",
+   "tests/test_visitor.py::test_the_demo_runs_to_its_end_and_leaves_nothing_behind"
+  ]
+ },
+ {
+  "file": "notes/gate-python/mutations.json",
+  "default": null,
+  "selection": {
+   "mishmeret/land.py": [
+    "tests/test_board.py",
+    "tests/test_check.py",
+    "tests/test_config.py",
+    "tests/test_guard.py",
+    "tests/test_own_project.py",
+    "tests/test_ref_hook.py",
+    "tests/test_shipped_skills.py"
+   ]
+  },
+  "how": "derived: the default by where each bare row's old is found once today; each target's tests those importing it or naming its file, its own test file first",
+  "pytest": [
+   "--deselect",
+   "tests/test_visitor.py::test_the_demo_runs_to_its_end_and_leaves_nothing_behind"
+  ]
+ },
+ {
+  "file": "notes/guard-keys/mutations-pi.json",
+  "default": null,
+  "selection": {
+   "mishmeret/pi_guard.ts": [
+    "tests/test_pi_piece.py",
+    "tests/test_pi_role.py",
+    "tests/test_sessions.py",
+    "tests/test_setup_project.py"
+   ]
+  },
+  "how": "derived: the default by where each bare row's old is found once today; each target's tests those importing it or naming its file, its own test file first"
+ },
+ {
+  "file": "notes/guard-keys/mutations.json",
+  "default": null,
+  "selection": {
+   "mishmeret/config.py": [
+    "tests/test_config.py",
+    "tests/test_board.py",
+    "tests/test_check.py",
+    "tests/test_expiring.py",
+    "tests/test_guard.py",
+    "tests/test_own_project.py",
+    "tests/test_pi_piece2.py",
+    "tests/test_ref_hook.py",
+    "tests/test_sessions.py",
+    "tests/test_setup_project.py",
+    "tests/test_shipped_skills.py",
+    "tests/test_visitor.py"
+   ],
+   "mishmeret/role_guard.py": [
+    "tests/test_config.py",
+    "tests/test_guard.py",
+    "tests/test_guard_measure.py",
+    "tests/test_pi_role.py",
+    "tests/test_setup_project.py",
+    "tests/test_term.py",
+    "tests/test_visitor.py"
+   ]
+  },
+  "how": "derived: the default by where each bare row's old is found once today; each target's tests those importing it or naming its file, its own test file first",
+  "pytest": [
+   "--deselect",
+   "tests/test_visitor.py::test_the_demo_runs_to_its_end_and_leaves_nothing_behind"
+  ]
+ },
+ {
+  "file": "notes/guard-wrappers/mutations.json",
+  "default": "mishmeret/role_guard.py",
+  "selection": {
+   "mishmeret/role_guard.py": [
+    "tests/test_config.py",
+    "tests/test_guard.py",
+    "tests/test_guard_measure.py",
+    "tests/test_pi_role.py",
+    "tests/test_setup_project.py",
+    "tests/test_term.py",
+    "tests/test_visitor.py"
+   ]
+  },
+  "how": "derived: the default by where each bare row's old is found once today; each target's tests those importing it or naming its file, its own test file first",
+  "pytest": [
+   "--deselect",
+   "tests/test_visitor.py::test_the_demo_runs_to_its_end_and_leaves_nothing_behind"
+  ]
+ },
+ {
+  "file": "notes/help/mutations.json",
+  "default": null,
+  "selection": {
+   "mishmeret/role_usage.py": [
+    "tests/test_board.py",
+    "tests/test_own_project.py",
+    "tests/test_pi_piece.py",
+    "tests/test_pi_piece2.py",
+    "tests/test_sessions.py",
+    "tests/test_usage_help.py"
+   ],
+   "mishmeret/usage_tokens.py": [
+    "tests/test_usage_help.py"
+   ]
+  },
+  "how": "derived: the default by where each bare row's old is found once today; each target's tests those importing it or naming its file, its own test file first",
+  "pytest": [
+   "--deselect",
+   "tests/test_visitor.py::test_the_demo_runs_to_its_end_and_leaves_nothing_behind"
+  ]
+ },
+ {
+  "file": "notes/idle-limit/mutations.json",
+  "default": null,
+  "selection": {
+   "mishmeret/board.py": [
+    "tests/test_board.py",
+    "tests/test_config.py",
+    "tests/test_expiring.py",
+    "tests/test_guard.py",
+    "tests/test_own_project.py",
+    "tests/test_pi_piece.py",
+    "tests/test_sessions.py",
+    "tests/test_shipped_skills.py",
+    "tests/test_visitor.py"
+   ],
+   "mishmeret/config.py": [
+    "tests/test_config.py",
+    "tests/test_board.py",
+    "tests/test_check.py",
+    "tests/test_expiring.py",
+    "tests/test_guard.py",
+    "tests/test_own_project.py",
+    "tests/test_pi_piece2.py",
+    "tests/test_ref_hook.py",
+    "tests/test_sessions.py",
+    "tests/test_setup_project.py",
+    "tests/test_shipped_skills.py",
+    "tests/test_visitor.py"
+   ],
+   "mishmeret/role_guard.py": [
+    "tests/test_config.py",
+    "tests/test_guard.py",
+    "tests/test_guard_measure.py",
+    "tests/test_pi_role.py",
+    "tests/test_setup_project.py",
+    "tests/test_term.py",
+    "tests/test_visitor.py"
+   ],
+   "mishmeret/role_usage.py": [
+    "tests/test_board.py",
+    "tests/test_own_project.py",
+    "tests/test_pi_piece.py",
+    "tests/test_pi_piece2.py",
+    "tests/test_sessions.py",
+    "tests/test_usage_help.py"
+   ]
+  },
+  "how": "derived: the default by where each bare row's old is found once today; each target's tests those importing it or naming its file, its own test file first",
+  "pytest": [
+   "--deselect",
+   "tests/test_visitor.py::test_the_demo_runs_to_its_end_and_leaves_nothing_behind"
+  ]
+ },
+ {
+  "file": "notes/live-runner/mutations.json",
+  "default": null,
+  "selection": {
+   "mishmeret/agents-lib.sh": [
+    "tests/test_guard.py",
+    "tests/test_pi_piece.py",
+    "tests/test_sessions.py",
+    "tests/test_term.py"
+   ],
+   "mishmeret/agents.sh": [
+    "tests/test_board.py",
+    "tests/test_config.py",
+    "tests/test_guard.py",
+    "tests/test_own_project.py",
+    "tests/test_pi_piece.py",
+    "tests/test_pi_role.py",
+    "tests/test_sessions.py",
+    "tests/test_setup_project.py",
+    "tests/test_shipped_skills.py",
+    "tests/test_term.py"
+   ],
+   "mishmeret/board.py": [
+    "tests/test_board.py",
+    "tests/test_config.py",
+    "tests/test_expiring.py",
+    "tests/test_guard.py",
+    "tests/test_own_project.py",
+    "tests/test_pi_piece.py",
+    "tests/test_sessions.py",
+    "tests/test_shipped_skills.py",
+    "tests/test_visitor.py"
+   ],
+   "mishmeret/role_sessions.py": [
+    "tests/test_pi_piece.py",
+    "tests/test_sessions.py"
+   ]
+  },
+  "how": "derived: the default by where each bare row's old is found once today; each target's tests those importing it or naming its file, its own test file first",
+  "pytest": [
+   "--deselect",
+   "tests/test_visitor.py::test_the_demo_runs_to_its_end_and_leaves_nothing_behind"
+  ]
+ },
+ {
+  "file": "notes/one-live-reader/mutations.json",
+  "default": null,
+  "selection": {
+   "mishmeret/agents-morning.sh": [
+    "tests/test_guard.py",
+    "tests/test_own_project.py",
+    "tests/test_pi_piece.py",
+    "tests/test_sessions.py",
+    "tests/test_term.py"
+   ],
+   "mishmeret/agents.sh": [
+    "tests/test_board.py",
+    "tests/test_config.py",
+    "tests/test_guard.py",
+    "tests/test_own_project.py",
+    "tests/test_pi_piece.py",
+    "tests/test_pi_role.py",
+    "tests/test_sessions.py",
+    "tests/test_setup_project.py",
+    "tests/test_shipped_skills.py",
+    "tests/test_term.py"
+   ],
+   "mishmeret/board.py": [
+    "tests/test_board.py",
+    "tests/test_config.py",
+    "tests/test_expiring.py",
+    "tests/test_guard.py",
+    "tests/test_own_project.py",
+    "tests/test_pi_piece.py",
+    "tests/test_sessions.py",
+    "tests/test_shipped_skills.py",
+    "tests/test_visitor.py"
+   ],
+   "mishmeret/board_server.py": [
+    "tests/test_board.py",
+    "tests/test_expiring.py",
+    "tests/test_sessions.py"
+   ],
+   "mishmeret/keepalive_due.py": [
+    "tests/test_sessions.py",
+    "tests/test_board.py"
+   ],
+   "mishmeret/role_sessions.py": [
+    "tests/test_pi_piece.py",
+    "tests/test_sessions.py"
+   ]
+  },
+  "how": "derived: the default by where each bare row's old is found once today; each target's tests those importing it or naming its file, its own test file first; keepalive_due.py's by hand: no test imports it (test_sessions.py:1200 reads its calls)",
+  "pytest": [
+   "--deselect",
+   "tests/test_visitor.py::test_the_demo_runs_to_its_end_and_leaves_nothing_behind"
+  ]
+ },
+ {
+  "file": "notes/pi-first-class/mutations.json",
+  "default": null,
+  "selection": {
+   "mishmeret/agents-lib.sh": [
+    "tests/test_guard.py",
+    "tests/test_pi_piece.py",
+    "tests/test_sessions.py",
+    "tests/test_term.py"
+   ],
+   "mishmeret/agents-morning.sh": [
+    "tests/test_guard.py",
+    "tests/test_own_project.py",
+    "tests/test_pi_piece.py",
+    "tests/test_sessions.py",
+    "tests/test_term.py"
+   ],
+   "mishmeret/agents.sh": [
+    "tests/test_board.py",
+    "tests/test_config.py",
+    "tests/test_guard.py",
+    "tests/test_own_project.py",
+    "tests/test_pi_piece.py",
+    "tests/test_pi_role.py",
+    "tests/test_sessions.py",
+    "tests/test_setup_project.py",
+    "tests/test_shipped_skills.py",
+    "tests/test_term.py"
+   ],
+   "mishmeret/board.py": [
+    "tests/test_board.py",
+    "tests/test_config.py",
+    "tests/test_expiring.py",
+    "tests/test_guard.py",
+    "tests/test_own_project.py",
+    "tests/test_pi_piece.py",
+    "tests/test_sessions.py",
+    "tests/test_shipped_skills.py",
+    "tests/test_visitor.py"
+   ],
+   "mishmeret/board_hook.py": [
+    "tests/test_board.py",
+    "tests/test_pi_piece.py",
+    "tests/test_visitor.py"
+   ],
+   "mishmeret/pi_guard.ts": [
+    "tests/test_pi_piece.py",
+    "tests/test_pi_role.py",
+    "tests/test_sessions.py",
+    "tests/test_setup_project.py"
+   ],
+   "mishmeret/pi_start.py": [
+    "tests/test_pi_piece.py",
+    "tests/test_sessions.py",
+    "tests/test_setup_project.py"
+   ],
+   "mishmeret/role_sessions.py": [
+    "tests/test_pi_piece.py",
+    "tests/test_sessions.py"
+   ],
+   "mishmeret/role_usage.py": [
+    "tests/test_board.py",
+    "tests/test_own_project.py",
+    "tests/test_pi_piece.py",
+    "tests/test_pi_piece2.py",
+    "tests/test_sessions.py",
+    "tests/test_usage_help.py"
+   ]
+  },
+  "how": "derived: the default by where each bare row's old is found once today; each target's tests those importing it or naming its file, its own test file first",
+  "pytest": [
+   "--deselect",
+   "tests/test_visitor.py::test_the_demo_runs_to_its_end_and_leaves_nothing_behind"
+  ]
+ },
+ {
+  "file": "notes/pi-piece2/mutations.json",
+  "default": null,
+  "selection": {
+   "mishmeret/config.py": [
+    "tests/test_config.py",
+    "tests/test_board.py",
+    "tests/test_check.py",
+    "tests/test_expiring.py",
+    "tests/test_guard.py",
+    "tests/test_own_project.py",
+    "tests/test_pi_piece2.py",
+    "tests/test_ref_hook.py",
+    "tests/test_sessions.py",
+    "tests/test_setup_project.py",
+    "tests/test_shipped_skills.py",
+    "tests/test_visitor.py"
+   ],
+   "mishmeret/role_usage.py": [
+    "tests/test_board.py",
+    "tests/test_own_project.py",
+    "tests/test_pi_piece.py",
+    "tests/test_pi_piece2.py",
+    "tests/test_sessions.py",
+    "tests/test_usage_help.py"
+   ]
+  },
+  "how": "derived: the default by where each bare row's old is found once today; each target's tests those importing it or naming its file, its own test file first",
+  "pytest": [
+   "--deselect",
+   "tests/test_visitor.py::test_the_demo_runs_to_its_end_and_leaves_nothing_behind"
+  ]
+ },
+ {
+  "file": "notes/pi-posttool/mutations.json",
+  "default": null,
+  "selection": {
+   "mishmeret/pi_guard.ts": [
+    "tests/test_pi_piece.py",
+    "tests/test_pi_role.py",
+    "tests/test_sessions.py",
+    "tests/test_setup_project.py"
+   ]
+  },
+  "how": "derived: the default by where each bare row's old is found once today; each target's tests those importing it or naming its file, its own test file first"
+ },
+ {
+  "file": "notes/session-faults/mutations.json",
+  "default": "mishmeret/term.sh",
+  "selection": {
+   "mishmeret/agents.sh": [
+    "tests/test_board.py",
+    "tests/test_config.py",
+    "tests/test_guard.py",
+    "tests/test_own_project.py",
+    "tests/test_pi_piece.py",
+    "tests/test_pi_role.py",
+    "tests/test_sessions.py",
+    "tests/test_setup_project.py",
+    "tests/test_shipped_skills.py",
+    "tests/test_term.py"
+   ],
+   "mishmeret/term.sh": [
+    "tests/test_term.py",
+    "tests/test_config.py",
+    "tests/test_guard.py",
+    "tests/test_sessions.py"
+   ]
+  },
+  "how": "derived: the default by where each bare row's old is found once today; each target's tests those importing it or naming its file, its own test file first",
+  "pytest": [
+   "--deselect",
+   "tests/test_visitor.py::test_the_demo_runs_to_its_end_and_leaves_nothing_behind"
+  ]
+ },
+ {
+  "file": "notes/test-audit/mutations.json",
+  "default": "mishmeret/land.py",
+  "selection": {
+   "mishmeret/board.py": [
+    "tests/test_board.py",
+    "tests/test_config.py",
+    "tests/test_expiring.py",
+    "tests/test_guard.py",
+    "tests/test_own_project.py",
+    "tests/test_pi_piece.py",
+    "tests/test_sessions.py",
+    "tests/test_shipped_skills.py",
+    "tests/test_visitor.py"
+   ],
+   "mishmeret/check.py": [
+    "tests/test_check.py",
+    "tests/test_board.py",
+    "tests/test_config.py",
+    "tests/test_guard.py",
+    "tests/test_guard_measure.py",
+    "tests/test_setup_project.py"
+   ],
+   "mishmeret/land.py": [
+    "tests/test_board.py",
+    "tests/test_check.py",
+    "tests/test_config.py",
+    "tests/test_guard.py",
+    "tests/test_own_project.py",
+    "tests/test_ref_hook.py",
+    "tests/test_shipped_skills.py"
+   ],
+   "mishmeret/pytest_record/pytest_record.py": [
+    "tests/test_check.py"
+   ],
+   "mishmeret/ref_hook.py": [
+    "tests/test_ref_hook.py",
+    "tests/test_config.py",
+    "tests/test_setup_project.py",
+    "tests/test_visitor.py"
+   ],
+   "mishmeret/role_guard.py": [
+    "tests/test_config.py",
+    "tests/test_guard.py",
+    "tests/test_guard_measure.py",
+    "tests/test_pi_role.py",
+    "tests/test_setup_project.py",
+    "tests/test_term.py",
+    "tests/test_visitor.py"
+   ],
+   "tests/test_readme_counts.py": [
+    "tests/test_readme_counts.py"
+   ]
+  },
+  "how": "derived: the default by where each bare row's old is found once today; each target's tests those importing it or naming its file, its own test file first",
+  "pytest": [
+   "--deselect",
+   "tests/test_visitor.py::test_the_demo_runs_to_its_end_and_leaves_nothing_behind"
+  ]
+ },
+ {
+  "file": "notes/text-file/mutations.json",
+  "default": "mishmeret/role_guard.py",
+  "selection": {
+   "mishmeret/role_guard.py": [
+    "tests/test_config.py",
+    "tests/test_guard.py",
+    "tests/test_guard_measure.py",
+    "tests/test_pi_role.py",
+    "tests/test_setup_project.py",
+    "tests/test_term.py",
+    "tests/test_visitor.py"
+   ]
+  },
+  "how": "derived: the default by where each bare row's old is found once today; each target's tests those importing it or naming its file, its own test file first",
+  "pytest": [
+   "--deselect",
+   "tests/test_visitor.py::test_the_demo_runs_to_its_end_and_leaves_nothing_behind"
+  ]
+ },
+ {
+  "file": "notes/time-corners/mutations-v67.json",
+  "default": null,
+  "selection": {
+   "mishmeret/land.py": [
+    "tests/test_board.py",
+    "tests/test_check.py",
+    "tests/test_config.py",
+    "tests/test_guard.py",
+    "tests/test_own_project.py",
+    "tests/test_ref_hook.py",
+    "tests/test_shipped_skills.py"
+   ]
+  },
+  "how": "derived: the default by where each bare row's old is found once today; each target's tests those importing it or naming its file, its own test file first",
+  "pytest": [
+   "--deselect",
+   "tests/test_visitor.py::test_the_demo_runs_to_its_end_and_leaves_nothing_behind"
+  ]
+ },
+ {
+  "file": "notes/time-corners/mutations.json",
+  "default": null,
+  "selection": {
+   "mishmeret/agents.sh": [
+    "tests/test_board.py",
+    "tests/test_config.py",
+    "tests/test_guard.py",
+    "tests/test_own_project.py",
+    "tests/test_pi_piece.py",
+    "tests/test_pi_role.py",
+    "tests/test_sessions.py",
+    "tests/test_setup_project.py",
+    "tests/test_shipped_skills.py",
+    "tests/test_term.py"
+   ],
+   "mishmeret/board.py": [
+    "tests/test_board.py",
+    "tests/test_config.py",
+    "tests/test_expiring.py",
+    "tests/test_guard.py",
+    "tests/test_own_project.py",
+    "tests/test_pi_piece.py",
+    "tests/test_sessions.py",
+    "tests/test_shipped_skills.py",
+    "tests/test_visitor.py"
+   ],
+   "mishmeret/board_hook.py": [
+    "tests/test_board.py",
+    "tests/test_pi_piece.py",
+    "tests/test_visitor.py"
+   ],
+   "mishmeret/board_server.py": [
+    "tests/test_board.py",
+    "tests/test_expiring.py",
+    "tests/test_sessions.py"
+   ],
+   "mishmeret/finish_hook.py": [
+    "tests/test_own_project.py",
+    "tests/test_sessions.py",
+    "tests/test_visitor.py"
+   ],
+   "mishmeret/land.py": [
+    "tests/test_board.py",
+    "tests/test_check.py",
+    "tests/test_config.py",
+    "tests/test_guard.py",
+    "tests/test_own_project.py",
+    "tests/test_ref_hook.py",
+    "tests/test_shipped_skills.py"
+   ],
+   "mishmeret/pi_guard.ts": [
+    "tests/test_pi_piece.py",
+    "tests/test_pi_role.py",
+    "tests/test_sessions.py",
+    "tests/test_setup_project.py"
+   ]
+  },
+  "how": "derived: the default by where each bare row's old is found once today; each target's tests those importing it or naming its file, its own test file first",
+  "pytest": [
+   "--deselect",
+   "tests/test_visitor.py::test_the_demo_runs_to_its_end_and_leaves_nothing_behind"
+  ]
+ },
+ {
+  "file": "notes/visitor/mutations.json",
+  "default": null,
+  "selection": {
+   ".claude/mishmeret_shim.py": [
+    "tests/test_guard.py",
+    "tests/test_own_project.py",
+    "tests/test_ref_hook.py",
+    "tests/test_setup_project.py",
+    "tests/test_visitor.py"
+   ],
+   "mishmeret/demo.py": [
+    "tests/test_board.py",
+    "tests/test_own_project.py",
+    "tests/test_visitor.py"
+   ],
+   "mishmeret/finish_hook.py": [
+    "tests/test_own_project.py",
+    "tests/test_sessions.py",
+    "tests/test_visitor.py"
+   ],
+   "mishmeret/pi_start.py": [
+    "tests/test_pi_piece.py",
+    "tests/test_sessions.py",
+    "tests/test_setup_project.py"
+   ],
+   "mishmeret/role_sessions.py": [
+    "tests/test_pi_piece.py",
+    "tests/test_sessions.py"
+   ],
+   "mishmeret/role_usage.py": [
+    "tests/test_board.py",
+    "tests/test_own_project.py",
+    "tests/test_pi_piece.py",
+    "tests/test_pi_piece2.py",
+    "tests/test_sessions.py",
+    "tests/test_usage_help.py"
+   ]
+  },
+  "how": "derived: the default by where each bare row's old is found once today; each target's tests those importing it or naming its file, its own test file first; the demo's run deselected and v12, v13 apart (the operator's #622, the architect's #630)",
+  "pytest": [
+   "--deselect",
+   "tests/test_visitor.py::test_the_demo_runs_to_its_end_and_leaves_nothing_behind"
+  ],
+  "not_run_here": {
+   "v12": "its catching test, the demo's, needs a clone with an origin (#630)",
+   "v13": "its catching test, the demo's, needs a clone with an origin (#630)"
+  }
+ },
+ {
+  "file": "notes/watch-faults/mutations.json",
+  "default": null,
+  "selection": {
+   "mishmeret/agents.sh": [
+    "tests/test_board.py",
+    "tests/test_config.py",
+    "tests/test_guard.py",
+    "tests/test_own_project.py",
+    "tests/test_pi_piece.py",
+    "tests/test_pi_role.py",
+    "tests/test_sessions.py",
+    "tests/test_setup_project.py",
+    "tests/test_shipped_skills.py",
+    "tests/test_term.py"
+   ],
+   "mishmeret/board.py": [
+    "tests/test_board.py",
+    "tests/test_config.py",
+    "tests/test_expiring.py",
+    "tests/test_guard.py",
+    "tests/test_own_project.py",
+    "tests/test_pi_piece.py",
+    "tests/test_sessions.py",
+    "tests/test_shipped_skills.py",
+    "tests/test_visitor.py"
+   ],
+   "mishmeret/board_server.py": [
+    "tests/test_board.py",
+    "tests/test_expiring.py",
+    "tests/test_sessions.py"
+   ],
+   "mishmeret/finish_hook.py": [
+    "tests/test_own_project.py",
+    "tests/test_sessions.py",
+    "tests/test_visitor.py"
+   ],
+   "mishmeret/role_guard.py": [
+    "tests/test_config.py",
+    "tests/test_guard.py",
+    "tests/test_guard_measure.py",
+    "tests/test_pi_role.py",
+    "tests/test_setup_project.py",
+    "tests/test_term.py",
+    "tests/test_visitor.py"
+   ],
+   "mishmeret/role_usage.py": [
+    "tests/test_board.py",
+    "tests/test_own_project.py",
+    "tests/test_pi_piece.py",
+    "tests/test_pi_piece2.py",
+    "tests/test_sessions.py",
+    "tests/test_usage_help.py"
+   ],
+   "mishmeret/term.sh": [
+    "tests/test_term.py",
+    "tests/test_config.py",
+    "tests/test_guard.py",
+    "tests/test_sessions.py"
+   ]
+  },
+  "how": "derived: the default by where each bare row's old is found once today; each target's tests those importing it or naming its file, its own test file first",
+  "pytest": [
+   "--deselect",
+   "tests/test_visitor.py::test_the_demo_runs_to_its_end_and_leaves_nothing_behind"
+  ]
+ },
+ {
+  "file": "notes/watch-ring/mutations.json",
+  "default": null,
+  "selection": {
+   "mishmeret/term.sh": [
+    "tests/test_term.py",
+    "tests/test_config.py",
+    "tests/test_guard.py",
+    "tests/test_sessions.py"
+   ]
+  },
+  "how": "derived: the default by where each bare row's old is found once today; each target's tests those importing it or naming its file, its own test file first",
+  "pytest": [
+   "--deselect",
+   "tests/test_visitor.py::test_the_demo_runs_to_its_end_and_leaves_nothing_behind"
+  ]
+ },
+ {
+  "file": "notes/check-wrapper/mutations.sh",
+  "script": true,
+  "how": "the script's own runs, its TREE the frozen copy (condition 3)"
+ },
+ {
+  "file": "notes/review-skill/mutations.sh",
+  "script": true,
+  "how": "the script's own runs, its TREE the frozen copy (condition 3)"
+ },
+ {
+  "file": "notes/mutation-drill/mutations.json",
+  "default": "notes/mutation-drill/drill.py",
+  "selection": {
+   "notes/mutation-drill/drill.py": [
+    "tests/test_mutation_drill.py"
+   ]
+  },
+  "not_run_here": {
+   "d1": "mutate.py copies no notes/, where drill.py lives: run with notes/ copied, notes/PLAN-MUTATION-DRILL.md's BUILT",
+   "d2": "mutate.py copies no notes/, where drill.py lives: run with notes/ copied, notes/PLAN-MUTATION-DRILL.md's BUILT",
+   "d3": "mutate.py copies no notes/, where drill.py lives: run with notes/ copied, notes/PLAN-MUTATION-DRILL.md's BUILT",
+   "d4": "mutate.py copies no notes/, where drill.py lives: run with notes/ copied, notes/PLAN-MUTATION-DRILL.md's BUILT",
+   "d5": "mutate.py copies no notes/, where drill.py lives: run with notes/ copied, notes/PLAN-MUTATION-DRILL.md's BUILT",
+   "d6": "mutate.py copies no notes/, where drill.py lives: run with notes/ copied, notes/PLAN-MUTATION-DRILL.md's BUILT",
+   "d7": "mutate.py copies no notes/, where drill.py lives: run with notes/ copied, notes/PLAN-MUTATION-DRILL.md's BUILT",
+   "d8": "mutate.py copies no notes/, where drill.py lives: run with notes/ copied, notes/PLAN-MUTATION-DRILL.md's BUILT",
+   "d9": "mutate.py copies no notes/, where drill.py lives: run with notes/ copied, notes/PLAN-MUTATION-DRILL.md's BUILT",
+   "d10": "mutate.py copies no notes/, where drill.py lives: run with notes/ copied, notes/PLAN-MUTATION-DRILL.md's BUILT"
+  },
+  "how": "the drill's own rows"
+ }
+]
