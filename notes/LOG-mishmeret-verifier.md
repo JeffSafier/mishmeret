@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V202.** 2026-12-15 17:47 (the hooks' "Now:") - #621, the round at c6c9d90: READY TO LAND (`.claude/` whole;
+  3 passed, red with main's COPIED; the 18 visitor rows as the operator counted, none on a missing file). #623,
+  v10's test at b30393f: READY TO LAND (10 passed; v10 RED); NOTE 1, main()'s `--sh` missing pin (:236) untested.
+  Its ESCAPES row is mine when it lands. Both in notes/reviews/mutate-shim-2026-12-15.md.
+
 - **V201.** 2026-12-15 17:44 (the hooks' "Now:") - #607, the Norm fix's plan at b345507: READY ONCE REVISED
   (notes/reviews/norm-fix-2026-12-15.md). HIGH 1: agents-lib.sh:17's `config.py --shell` refuses a config with no
   sessions part, and setup writes none; Norm's config, rc 1 on main's and its pin's config.py; with the seven fields,

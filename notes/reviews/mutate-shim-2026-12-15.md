@@ -61,3 +61,34 @@ the test's TUTORIAL.md check reaches `:210`. These counts come from my run, not 
 - tests/test_guard_measure.py on the copy: 3 passed. With the file branch taken out (`elif False and ...`): 1
   failed, the baseline's FileNotFoundError on the shim, as the operator said.
 - The change is the operator's lane (`.claude/*`).
+
+## The round (#621) at c6c9d909d51b: READY TO LAND
+
+COPIED is now `mishmeret/`, `tests/` and `.claude/` whole, and the file branch is gone. The docstring names
+`.claude/` and says a test needing a git repository or a clone (the visitor's demo) is left out of a row's
+selection. Each run below was on a `git archive` of c6c9d90.
+
+- tests/test_guard_measure.py: 3 passed. With COPIED back at main's three folders: rc 1, the baseline's
+  FileNotFoundError (the test's placeholder reads `.claude/mishmeret.json` first, so 51ac067's form fails it too).
+- All 18 rows of notes/visitor/mutations.json, over `tests/test_visitor.py -q -k "not demo"`: BASELINE passed; RED
+  v5 v7 v9 v11 v14 v15 v17 v18; GREEN v10 v12 v13; NOT FOUND ONCE v1-v4 v6 v8, v16 (found twice). As the operator
+  counted, and none on a missing file. v12 and v13 are the demo's, GREEN with it left out. v10 and the not-found
+  rows are the drill's (NOTE 1).
+- What `.claude/` adds to a copy: 208-276K in the main clone and two worktrees; the main clone's extras are the
+  shipped skills' links (copied before, under `.claude/skills/`), caches and a local roster file, into the scratch
+  copy only.
+
+## Row v10's test (#623, operator-shim-v10 at b30393f8407d): READY TO LAND
+
+One assertion in tests/test_visitor.py: board_hook with MISHMERET_ROLE in a clone with no pin gives rc 1, the
+missing pin's sentence, and the tutorial's line last before "(... did not run.)", not the guard's "still pass". That
+is the shim's `:211`: board_hook isn't the guard, so `:203-210` don't take it.
+
+- tests/test_visitor.py on a `git clone -s` of b30393f: 10 passed (the demo included).
+- Row v10 alone through c6c9d90's mutate.py on an archive of b30393f, `-k "not demo"`: BASELINE passed, RED
+  (AssertionError, rc 1 without the tutorial's line).
+- NOTE 1: the commit calls `:211` "the shim's last Missing path". main()'s `--sh` with the pin missing (`:236`,
+  `_fail(old, "command", str(e) + VISITOR_HINT)`) has no test either. tests/test_own_project.py:120-136 runs `--sh`
+  and its usage line, not a missing pin. No row mutates it.
+- Its escape row (ESCAPES.md) is this role's when it lands: v10 was RED at the visitor's build
+  (notes/reviews/visitor-2026-12-08.md:129) and GREEN by 51ac067.
