@@ -143,6 +143,11 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       row's `line`, so the lane check refuses its commit. READ: drill.py's script rows write `(said or rest)[:200]`
       (builder-mutation-drill 6f9a914). AMENDED condition 5: no free text committed - the failing test's node id;
       the text in the run's own log. SENT #707 (builder), copy #708 (verifier). #706 done.
+    * **[22:27]** #714 (mishmeret-verifier, a copy): the cross-send build (audit finding 1) READY TO LAND at
+      7757065 - 794 recorded SendMessages through both guards, 351 change (all to a Girsa role, while its watch
+      rings), none while it does not. My #690 point is in the plan (a pass while a named config is broken; its cost
+      said: `uds:` addresses pass then too). NOTE 2, the briefs' "until that project's pin rings", is the
+      operator's (it now reads the watch). #714 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
