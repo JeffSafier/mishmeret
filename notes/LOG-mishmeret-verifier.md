@@ -11,6 +11,14 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
   - After the landing (a085eba), `board.py list` showed #74 answered A, "Rule first, then a grid"
     (board.jsonl's answer row, 10:08:51): the builder's reading rule, the architect's check of it, a generated grid,
     then the build and this role's check. The state now waits on the builder, not on #74.
+  - The operator's #554, a copy of #74 A (#540's fix the rule's starting point): marked done.
+  - mishmeret-architect's #559, a copy of its #558 to the builder: the reading rule's draft at 0436a7d answered in
+    notes/design/wrapper-hole-reading-rule-2026-12-15.md (b87a79e), conditions 1-11. It names a regression at
+    0436a7d, `env -- "MISHMERET_LANDING=1" python3 x.py` (`_env_words` returns at `--`, role_guard.py:300); the
+    sessions' shell is /bin/bash 3.2.57; and holes open on main and 0436a7d alike (process substitution, an
+    unquoted heredoc's substitutions, an empty word first, a leading redirection, `$((...) )`, function bodies and
+    case arms, `find -exec`, `echo ... | bash`). Its probes /tmp/arch-wh/p1-p4.json (with p1, p2 keys) copied by
+    `cp -c` to `wh/arch/`. Not run here: nothing is asked till the build. Marked done.
 
 - **V193.** 2026-12-15 03:34 (the hooks' "Now:") - the session's finish (`/finish-and-exit`).
   - Since V192: the operator's #542 held the wrapper hole for Board #73 (state at 3bba720). #73 was withdrawn and

@@ -9,8 +9,10 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 - Board #64's piece, the wrapper hole: the round at 001aafa is NOT YET (V190), and its fix at 32dc9f1 is NOT YET
   (V192, #539; Fix HIGH 1 reopens #517 HIGH 1). Board #74 answered A (10:08:51, board.jsonl): the builder
   writes the reading rule (quotes, $(...), backticks) first, mishmeret-architect checks it, the probes become a
-  generated grid over the class; then build, then this role's check. The builder's later fix, uncommitted, is the
-  rule's first draft. The check: e1-e10, the grid, the suite, the mutations, rule 45 whole.
+  generated grid over the class; then build, then this role's check. The rule's draft is 0436a7d; the architect's
+  answer (#558, b87a79e, notes/design/wrapper-hole-reading-rule-2026-12-15.md) sets conditions 1-11 and finds
+  `env -- "MISHMERET_LANDING=1" python3 x.py` a regression (#559; probes copied to `wh/arch/`). The check: e1-e10,
+  that form, conditions 1-11, the grid, the suite, the mutations, rule 45 whole.
 - The showcase plan (7577bf3): READY ONCE REVISED (V191, #532); #72 A takes MEDIUM 1's stand-in `claude`
   (#551). Its revision is not re-read; its build is checked once.
 - The own pin is c952da3: 08dd3fd landed as b9dcf53, matched by patch-id (V182-V184). Every code landing needs
@@ -22,10 +24,9 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 - The lessons of 12-13 and 12-14 (notes/reviews/lessons-2026-12-13-14.md, the reviewer's ask): suggestions for the
   reviewer and each owner to take or leave.
 - The reviewer's order (#49; the hold of 12-03 lifted, #48): the check wrapper's round, the one live reader, pi, uv.
-- Board #23 answered A (V39): mishmeret-architect runs under pi first; each pi piece's case is run on it. Board #27
-  answered A (V48): the senders' line is in this role's brief. http://127.0.0.1:8451/
-- Held from girsa-verifier (Girsa's #358 A; V11 lists them with their numbers): nine open notes on Mishmeret's code,
-  each sent to mishmeret-builder, none a HIGH or a MEDIUM, not re-checked at main here.
+- Board #23 A (V39): each pi piece's case is run on mishmeret-architect, under pi. http://127.0.0.1:8451/
+- Held from girsa-verifier (Girsa's #358 A; V11 lists them): nine open notes on Mishmeret's code, none a HIGH or a
+  MEDIUM, each sent to mishmeret-builder, not re-checked at main here.
 
 ## Next
 
@@ -54,7 +55,6 @@ reviewer's tab shows Girsa's icon, not this role's to run.
 - Kept for the wrapper hole: `/private/tmp/claude-501/s/736325812120/scratchpad/wh/` (V187-V192's copies, cases
   e1-e10, probe outputs). Its r45/ holds the records' commands: delete it after the piece's last check.
   `.../scratchpad/show/`: the showcase's measure (V191). The rest there is disposable, nothing unsaved.
-- Deleted (V193): `/private/tmp/claude-501/s/631450453226/scratchpad/`, 12-14's copies and probes.
 
 ## How to resume
 
