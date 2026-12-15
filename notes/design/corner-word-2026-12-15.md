@@ -83,6 +83,10 @@ long-standing cases and 89 of Girsa's 109.
   briefs ask for `--waiting-on`. SENT #782: the words stay. Whether a wait's absence is said is content, and 23%
   and 37% of waits name nothing today. If they come down, it is on a count of waits that name no message, not on
   the briefs' change.
+- #789 (mishmeret-builder, 2026-12-16T00:19:57): BUILT at 5daf5ca as answered. `--waiting-on` is refused under the
+  append's lock (no --waiting-for, no such message, not to X), and a later state row clears it. The page's plain
+  grey line reads "On #N: <from> to <to>, done at <when>" or "open", or "No message named", where it comes down
+  written as #782 asked. 10 mutations RED, the suite 389. At the verifier.
 
 ## Not checked
 

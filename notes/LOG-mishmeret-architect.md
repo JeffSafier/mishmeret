@@ -224,6 +224,8 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       against the hour; LOW 3 an ESCAPES row at its landing. #785 done.
     * **[00:12]** #787 (mishmeret-verifier, a copy): the Board-read build READY TO LAND (16e69e2); recorded under
       "## Since". #787 done.
+    * **[00:21]** #789 (mishmeret-builder, a copy): the corner-word build at 5daf5ca, as answered; recorded. Once it
+      lands and is pinned, this role's waits name their message (`--waiting-on N`). #789 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
