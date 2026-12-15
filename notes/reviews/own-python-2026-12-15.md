@@ -104,3 +104,21 @@ the main clone's `.venv/bin/python`. The copy also holds `.venv/` (`cp -c -R` of
 
 (3) Other readers of `python` at the pin (`grep -rn` over mishmeret/ and .claude/, tests left out): config.py:47 (the
 field), :94 (OPTIONAL), :453 (SHELL), land.py:170-180 (project_python), agents-lib.sh:23 (PY). No other.
+
+# The round (#595) at ad215eec22e3 - checked once
+
+One commit on 422d3a6 (`git log`), notes and docs only: README, the four briefs, .claude/commands/finish.md. The
+MEDIUM's fix is in the main clone's untracked venv. Checked on a `git clone -s` copy, `<scratchpad>/c595/`, at ad215ee
+(`git rev-parse HEAD`).
+
+VERDICT: READY TO LAND at ad215ee.
+
+- MEDIUM 1, closed. The venv holds playwright 1.65.2 and greenlet 3.5.6 beside pytest 9.2.0 (`pip list`). THE SUITE at
+  ad215ee on it, as the builder's brief runs it, with `-rs`: **381 passed**, 0 skipped, rc 0, in 537.64 s (422d3a6's
+  run: 373 passed, 8 skipped). README's line installs both and `playwright install chromium`.
+- NOTE 2, closed: the verifier's and the architect's briefs and finish.md say `python3 .claude/land.py commit` with
+  the gate on the config's `python`. The architect's state is its own (told, the operator says).
+- LOW 1: words in the landing's notice to every role, as #595 says; not seen here until it is sent.
+- NIT 1: the builder's brief is wrapped. finish.md's new line is 149 characters wide (`git diff -U0` of the round,
+  `awk length`), though #595 says it was wrapped. It does not hold the landing.
+- Run in low resource mode (#598, 16:13): the suite was started at 16:05, before it, and was let finish.

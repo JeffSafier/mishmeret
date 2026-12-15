@@ -4,9 +4,9 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- operator-own-python at 422d3a6 (#591; the audit's finding 2): NOT YET (V197, MEDIUM 1: the page tests skip).
-  Its round comes back once; when it lands, ESCAPES.md gains finding 2's row (R61).
-- This role's notes through V197 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- operator-own-python (the audit's finding 2): READY TO LAND at ad215ee (V198). When it lands, ESCAPES.md gains
+  finding 2's row (R61), with the landed commit.
+- This role's notes through V198 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - Board #64's piece, the wrapper hole: the round at 001aafa is NOT YET (V190), and its fix at 32dc9f1 is NOT YET
   (V192, #539). Board #74 A: the builder writes the reading rule first, mishmeret-architect checks it, the probes
@@ -44,7 +44,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    questions, and has not yet revised the proposal (step 1 gains a window of all roles) or asked the route again.
    **Waiting on the reviewer:** the route, once asked again; it blocks step 1's build. A revised plan that changes
    step 1 is read again here before its build.
-Done and on main through V197 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
+Done and on main through V198 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
 
 ## Scratch
 

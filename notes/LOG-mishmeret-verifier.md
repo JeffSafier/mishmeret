@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V198.** 2026-12-15 16:05 (the hooks' "Now:") - #595, the operator's round at ad215ee: READY TO LAND (the
+  review's section "The round (#595)"). The suite on the venv with playwright: 381 passed, 0 skipped. NIT 1's
+  finish.md line is still 149 wide; not holding. #598 (low resource mode) read; the suite began before it. V197's
+  verdict was #594.
+
 - **V197.** 2026-12-15 15:44 (the hooks' "Now:") - #591, mishmeret-operator's check before a landing:
   operator-own-python at 422d3a6 (the audit's finding 2, the config's `python`; the monthly audit's lines).
   NOT YET (notes/reviews/own-python-2026-12-15.md). MEDIUM 1: the venv holds pytest alone, so the Board page's 8
