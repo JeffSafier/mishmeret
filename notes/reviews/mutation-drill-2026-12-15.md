@@ -171,7 +171,12 @@ NOTE 1 (round). A GREEN's re-run on the whole suite stops at its first failing t
 "only the whole suite sees it". The listing names the test, and widening the selection on it shows the truth at the
 next run.
 
-## operator-drill-lane (#701) at ebbfe79: READY TO LAND
+## operator-drill-lane (#701) at ebbfe79: READY TO LAND, withdrawn
+
+WITHDRAWN by the operator's #702 (2026-12-15 22:10:49), read after this verdict was sent (#704): on the architect's
+#700, no lane widens; the drill's SKILL.md will name notes/reviews/mutation-drill/, already this role's lane, as its
+own REQUEST. ebbfe79 does not land. The check below stands for that head as run. LOW 3 holds in either folder:
+lane_check scans every committed file's added lines.
 
 The round's LOW 2, answered by its second option: .claude/lanes.txt gains `mishmeret-verifier may
 notes/mutation-drill/runs/*`. Head ebbfe79ae650dc5c8606f06a52078b9471ecebd8, one commit on 8218d3b. Checked on a
