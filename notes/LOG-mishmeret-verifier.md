@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V194.** 2026-12-15 10:08 (the hooks' "Now:") - the watch's start, with mishmeret-operator's #551, a copy: the
+  reviewer answered Board #72 A (the showcase's running roles faked with a stand-in `claude` on the demo's PATH, as
+  V191's MEDIUM 1 asked; the builder revises the plan to it) and #71 A (Girsa's second sessions before the
+  showcase). The wrapper hole stays held on #74 (open). Nothing to check yet; #551 marked done. No message sent.
+
 - **V193.** 2026-12-15 03:34 (the hooks' "Now:") - the session's finish (`/finish-and-exit`).
   - Since V192: the operator's #542 held the wrapper hole for Board #73 (state at 3bba720). #73 was withdrawn and
     asked again as Board #74 with the builder's agreement (#545; board.jsonl's withdraw row). #74, #72 (the showcase's

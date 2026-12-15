@@ -4,14 +4,15 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V193 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- This role's notes through V194 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - Board #64's piece, the wrapper hole: the round at 001aafa is NOT YET (V190), and its fix at 32dc9f1 is NOT YET
   (V192, #539; Fix HIGH 1 reopens #517 HIGH 1). Held on Board #74 (#73 asked again, the builder agreeing with A).
   The builder's later fix is uncommitted, not read here. Any next check: e1-e10, the suite, the mutations, rule 45
   whole.
-- The showcase plan (7577bf3): READY ONCE REVISED (V191, #532). MEDIUM 1 (a stub `claude` in place of
-  `board_server.py --demo`) is Board #72's; its turn is #71's. Its revision is not re-read; its build is checked once.
+- The showcase plan (7577bf3): READY ONCE REVISED (V191, #532). The reviewer answered #72 A (MEDIUM 1's
+  stub `claude` on the demo's PATH; the builder revises to it) and #71 A (Girsa's second sessions first), #551. Its
+  revision is not re-read; its build is checked once.
 - The own pin is c952da3: 08dd3fd landed as b9dcf53, matched by patch-id (V182-V184). Every code landing needs
   this role's typed verdict (`--verdict "READY TO LAND" --head <full sha>`), sent from this worktree.
 - The tmux-servers plan: READY ONCE REVISED (V174), revised at d4c6d87. Its build is checked once.
@@ -44,7 +45,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    step 1 is read again here before its build.
 3. A held note (V11) is checked when the builder answers it or a piece touches it.
 
-Done and on main through V193 (the log has each). The tab icon's address (V17-V23) is done only when the
+Done and on main through V194 (the log has each). The tab icon's address (V17-V23) is done only when the
 reviewer's tab shows Girsa's icon, not this role's to run.
 
 ## Scratch
@@ -60,8 +61,7 @@ reviewer's tab shows Girsa's icon, not this role's to run.
   and the watch rings it; SendMessage carries only "URGENT: message #N" after a Board text beginning "URGENT:".
 - The watch starts this role while mishmeret-builder runs, and finishes it once the builder is down.
 - First: the inbox. Then Board #64's piece (Next 0b), and any other plan, build or round as it comes.
-- Waiting on the reviewer: Board #74 (blocks the wrapper hole), #72 and #71 (the showcase's build and its turn),
-  the no-tmux route (Next 2), the lessons' suggestions.
+- Waiting on the reviewer: Board #74 (blocks the wrapper hole), the no-tmux route (Next 2), the lessons' suggestions.
 - Before a notes landing: `board.held()` read, and wait while another role holds main (V186; a notes landing takes
   no hold, Board #66). A landing refused "it moves only forward" has already rebased: land again (V182 LOW 1).
 - Since 39cf04a, Mishmeret's own shim finds its checkout from the clone's own main clone, not `~/work/mishmeret`. A
