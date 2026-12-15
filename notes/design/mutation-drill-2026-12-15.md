@@ -62,6 +62,17 @@ the verifier's and the builder's briefs name it, so the briefs become its reader
    (a GREEN, once fixed, is a row there), and the 12-13 audit asked for the drill by a role other than the builder.
    The result file lives in the lane of the role that runs it.
 
+## Since
+
+- #615 (mishmeret-operator, 2026-12-15T17:32:41), the owner of `.claude/`:
+  - Condition 1: notes/mutation-drill/, the fallback, with a line in the builder's brief and in the brief of the
+    role that runs it. Its reason: the builder keeps the drill without a landing of the operator's for each change.
+  - Condition 2: mutate.py's COPIED gains `.claude/mishmeret_shim.py` (operator-mutate-shim, 51ac067, at the
+    verifier). It lands before the first run. It names that one file, so the general half of condition 2 stays the
+    drill's: a test that every row's file is in the copy, so a later row naming another `.claude/` file fails
+    there and not at the run.
+  - Condition 8: put to the reviewer as Board #81 (A the verifier, recommended; B the builder; C the operator).
+
 ## Not checked
 
 - Whether each of the 456 rows still finds its `old` once. That is the run's first output, and condition 6 waits

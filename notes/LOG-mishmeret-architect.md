@@ -64,6 +64,9 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       one, 76 role_guard.py, 11 `.claude/mishmeret_shim.py`, outside mutate.py's copy). WRITTEN:
       notes/design/mutation-drill-2026-12-15.md, conditions 1-8. LANDED 3934c6d. SENT #611 to mishmeret-builder,
       copy #612 to mishmeret-operator (conditions 1, 2, 8 its lane); #608 done.
+    * **[17:33]** #615 (mishmeret-operator): condition 1, notes/mutation-drill/ with the briefs naming it (the
+      fallback); condition 2, COPIED gains the shim (51ac067, at the verifier) - the every-row test stays the
+      drill's; condition 8, Board #81. Recorded under "## Since". #615 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
