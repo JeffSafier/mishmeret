@@ -55,7 +55,6 @@ import json
 import os
 import re
 import sys
-import threading
 import time
 from datetime import datetime, timedelta, timezone
 
@@ -85,11 +84,11 @@ def _now():
     return datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
 
 
-def _events(lines, path=None, first=1):
+def _events(lines, path=None):
     """The record's events; a line that is not whole (a write cut off by power loss or a full disk) is skipped and named,
     so one stops no Board command (the audit's item 7). The record stays append-only: nothing is rewritten."""
     out = []
-    for n, line in enumerate(lines, first):
+    for n, line in enumerate(lines, 1):
         if line.strip():
             try:
                 out.append(json.loads(line))
@@ -98,46 +97,33 @@ def _events(lines, path=None, first=1):
     return out
 
 
-# THE KEPT PARSE (notes/PLAN-BOARD-READ.md; the audit's Should fix 3; the architect's #739): {path: (inode, offset,
-# the bytes of the last whole line before it, lines read, events)} - a long-lived reader (the page's server, `wait`)
-# parses the record once, then only the bytes written since
-_KEPT, _KEPT_LOCK = {}, threading.Lock()
+def _whole(path):
+    with open(path, encoding="utf-8") as fh:
+        return _events(fh, path)
 
 
-def _kept(fh, path):
-    """The events of the record open in `fh` (binary), from the kept parse plus the whole lines after its offset; the
-    whole file again when it is another file (its inode), or its bytes before the offset are not the kept last line's
-    (an edit in place - condition 2 - or a record cut shorter, where they are missing). A last line with no newline yet is left for the next
-    read: a reader without _append's lock can see a row half written. A new list each call: the rows are shared."""
-    st = os.fstat(fh.fileno())
-    ino, at, tail, count, events = _KEPT.get(path, (None, 0, b"", 0, []))
-    if ino != st.st_ino:
-        at, tail, count, events = 0, b"", 0, []
-    elif tail:
-        fh.seek(at - len(tail))
-        if fh.read(len(tail)) != tail:
-            at, tail, count, events = 0, b"", 0, []
-    fh.seek(at)
-    data = fh.read()
-    end = data.rfind(b"\n") + 1
-    if end:
-        lines = data[:end].decode("utf-8").split("\n")[:-1]     # not splitlines(): a text may hold U+2028
-        events = events + _events(lines, path, count + 1)
-        tail = data[data.rfind(b"\n", 0, end - 1) + 1:end]
-        at, count = at + end, count + len(lines)
-    _KEPT[path] = (st.st_ino, at, tail, count, events)
-    return list(events)
+def _last_byte(path):
+    """The record's last byte, b"" for an empty one: not b"\\n", its last line is not whole."""
+    with open(path, "rb") as fh:
+        fh.seek(max(fh.seek(0, os.SEEK_END) - 1, 0))
+        return fh.read(1)
 
 
 def read_events(folder=None):
     """This Board's events, or `folder`'s - another project's Board (notes/PLAN-CROSS-SEND.md: an URGENT pointer to a
-    message on it)."""
+    message on it). KEPT BY role_usage._parsed's RULE (notes/PLAN-BOARD-READ.md; the audit's Should fix 3; the
+    architect's #748): a long-lived reader - the page's server, `wait` - parses the record again only when its size or
+    mtime changed. A record whose last line is not whole yet (a row half written, seen without _append's lock) is
+    parsed but not kept. A new list each call: the rows themselves are shared, and no reader changes one."""
+    import role_usage
     path = os.path.join(folder, "board.jsonl") if folder else _path()
     try:
-        with open(path, "rb") as fh, _KEPT_LOCK:
-            return _kept(fh, path)
+        events = role_usage._parsed(path, _whole)
+        if _last_byte(path) not in (b"", b"\n"):
+            role_usage._CACHE.pop(path, None)
     except FileNotFoundError:
         return []
+    return list(events)
 
 
 def _next(events, kind, key):
@@ -151,17 +137,11 @@ def _append(make, folder=None):
     folder = folder or board_dir()
     os.makedirs(folder, exist_ok=True)
     path = os.path.join(folder, "board.jsonl")
-    with open(path, "a+b") as fh:
+    with open(path, "a", encoding="utf-8", newline="\n") as fh:
         fcntl.flock(fh, fcntl.LOCK_EX)
-        with _KEPT_LOCK:                  # numbered from the kept parse, exact under the lock (condition 1)
-            events = _kept(fh, path)
-        event = make(events)
-        cut = False                       # a cut-off last line: the new event on a line of its own
-        size = fh.seek(0, os.SEEK_END)
-        if size:
-            fh.seek(size - 1)
-            cut = fh.read(1) != b"\n"
-        fh.write((("\n" if cut else "") + json.dumps(event, ensure_ascii=False) + "\n").encode("utf-8"))
+        event = make(read_events(folder))     # the kept parse, exact under the lock (condition 1)
+        cut = _last_byte(path) not in (b"", b"\n")       # a cut-off last line: the new event on a line of its own
+        fh.write(("\n" if cut else "") + json.dumps(event, ensure_ascii=False) + "\n")
         fh.flush()
         os.fsync(fh.fileno())
         return event

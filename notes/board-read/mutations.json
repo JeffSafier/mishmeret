@@ -1,13 +1,11 @@
 [
- ["b1 a replaced record (another inode) read on from the offset", "    if ino != st.st_ino:\n", "    if False:\n"],
- ["b2 the kept prefix not checked (condition 2; a cut record too)", "        if fh.read(len(tail)) != tail:", "        if False:"],
- ["b3 the kept last line not kept (condition 2)", "        tail = data[data.rfind(b\"\\n\", 0, end - 1) + 1:end]", "        tail = b\"\""],
- ["b4 a half-written row taken", "    end = data.rfind(b\"\\n\") + 1", "    end = len(data)"],
- ["b5 the kept list given out", "    return list(events)", "    return events"],
- ["b6 the parse not kept: each read whole", "    _KEPT[path] = (st.st_ino, at, tail, count, events)", "    pass"],
- ["b7 a row split at U+2028", ".decode(\"utf-8\").split(\"\\n\")[:-1]", ".decode(\"utf-8\").splitlines()"],
- ["b8 the answer kept across a new read of the sessions (condition 4)", "        key = (st.st_ino, st.st_size, LIVE.at)", "        key = (st.st_ino, st.st_size)", "mishmeret/board_server.py"],
- ["b9 the answer kept across a row written", "        key = (st.st_ino, st.st_size, LIVE.at)", "        key = (st.st_ino, LIVE.at)", "mishmeret/board_server.py"],
- ["b10 the answer kept past Live.EVERY", " and time.monotonic() - ANSWER[\"at\"] < Live.EVERY:", ":", "mishmeret/board_server.py"],
- ["b11 the answer not shared", "            return ANSWER[\"body\"], ANSWER[\"tag\"]", "            pass", "mishmeret/board_server.py"]
+ ["b1 the parse not kept: each read whole", "        events = role_usage._parsed(path, _whole)", "        events = _whole(path)"],
+ ["b2 a half-written last row kept (#748)", "            role_usage._CACHE.pop(path, None)", "            pass"],
+ ["b3 the kept list given out", "    return list(events)\n", "    return events\n"],
+ ["b4 _append numbered from a stale parse (condition 1)", "        event = make(read_events(folder))", "        event = make(list(__import__(\"role_usage\")._CACHE.get(path, (0, []))[1]))"],
+ ["b5 a cut-off last line not ended before the new row", "        cut = _last_byte(path) not in (b\"\", b\"\\n\")", "        cut = False"],
+ ["b6 the answer kept across a new read of the sessions (condition 4)", "        key = (st.st_ino, st.st_size, LIVE.at)", "        key = (st.st_ino, st.st_size)", "mishmeret/board_server.py"],
+ ["b7 the answer kept across a row written", "        key = (st.st_ino, st.st_size, LIVE.at)", "        key = (st.st_ino, LIVE.at)", "mishmeret/board_server.py"],
+ ["b8 the answer kept past Live.EVERY", " and time.monotonic() - ANSWER[\"at\"] < Live.EVERY:", ":", "mishmeret/board_server.py"],
+ ["b9 the answer not shared", "            return ANSWER[\"body\"], ANSWER[\"tag\"]", "            pass", "mishmeret/board_server.py"]
 ]

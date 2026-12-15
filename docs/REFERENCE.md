@@ -449,9 +449,9 @@ A role's message to another goes on the Board: `board.py send --role ME --to ROL
 it, numbered ("message #N"), until its receiver marks it done with `board.py done N --role ROLE`. A role reads what
 waits for it with `board.py inbox --role ROLE`, and waits for an answer with `board.py wait N`. A session writes only
 as its own role. The page shows each corner's open messages. These commands need only the Board's record, not its
-page's server. A long-lived reader (the server, `wait`) keeps the record parsed and reads only the whole lines
-written since, by the file's inode and the last kept line's bytes; another file or a changed line is parsed whole
-again. The server builds the page's answer once for every open tab, again when a row is written, the running
+page's server. A long-lived reader (the server, `wait`) keeps the record parsed and parses it again only when its
+size or mtime changed (role_usage's rule for transcripts); a record whose last row is half written is parsed but
+not kept. The server builds the page's answer once for every open tab, again when a row is written, the running
 sessions are read again, or 5 s pass (notes/PLAN-BOARD-READ.md).
 
 ONE TEXT AND ONE DOORBELL (#124, the reviewer: "mid-turn sendmess only when the message is marked URGENT:";

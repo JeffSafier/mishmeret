@@ -437,22 +437,20 @@ def test_a_cut_off_line_in_the_record_stops_no_board_command(tmp_path, monkeypat
     one = bd.ask("ex-builder", "Placeholder question")
     with open(bd._path(), "a", encoding="utf-8") as fh:
         fh.write('{"type": "item", "id"')
-    # a last line with no newline is left for the next read, unnamed - a row half written looks the same
-    # (notes/PLAN-BOARD-READ.md, item 1); once the next row follows it, it is skipped and named
     assert [e["id"] for e in bd.read_events()] == [one["id"]]
-    assert "line 2 of" not in capsys.readouterr().err
+    assert "line 2 of" in capsys.readouterr().err
     two = bd.ask("ex-verifier", "Another placeholder question")
     lines = open(bd._path(), encoding="utf-8").read().splitlines()
     assert lines[1] == '{"type": "item", "id"' and json.loads(lines[2])["id"] == two["id"]
     assert [e["id"] for e in bd.read_events()] == [one["id"], two["id"]]
-    assert "line 2 of" in capsys.readouterr().err
 
 
-def test_a_long_lived_reader_keeps_the_record_parsed_and_reads_its_new_bytes_alone(tmp_path, monkeypatch):
-    """The audit's Should fix 3 (notes/PLAN-BOARD-READ.md; the architect's #739): the page's server and `wait` read the
-    record again every 5 s; the parse is kept and only the bytes after its last whole line read - the same events as a
-    whole parse, a half-written row taken once whole, a record replaced, cut or edited in place parsed anew, and the
-    rows unchanged by the view and wait's reads. A temporary board, placeholder roles."""
+def test_a_long_lived_reader_parses_the_record_again_only_when_it_changed(tmp_path, monkeypatch):
+    """The audit's Should fix 3 (notes/PLAN-BOARD-READ.md; the architect's #739, #748): the page's server and `wait`
+    read the record again every 5 s; the parse is kept by role_usage._parsed's rule and done again only when the file's
+    size or mtime changed - a record with a half-written last row parsed but not kept, a row another process wrote
+    counted by _append, a record edited, replaced or cut parsed anew, and the rows unchanged by the view and wait's
+    reads. A temporary board, placeholder roles."""
     import importlib.util
     monkeypatch.setenv("MISHMERET_BOARD_DIR", str(tmp_path / "board"))
     monkeypatch.syspath_prepend(PKG)
@@ -464,23 +462,26 @@ def test_a_long_lived_reader_keeps_the_record_parsed_and_reads_its_new_bytes_alo
     whole = lambda: [json.loads(ln) for ln in open(path, encoding="utf-8") if ln.strip()]
     parsed = []
     real = bd._events
-    monkeypatch.setattr(bd, "_events", lambda lines, *a: parsed.append(len(lines)) or real(lines, *a))
+    monkeypatch.setattr(bd, "_events", lambda lines, *a: parsed.append(1) or real(lines, *a))
     one = bd.ask("ex-builder", "Placeholder question   with a line separator")
     bd.send("ex-builder", "ex-verifier", "a placeholder message")
     assert bd.read_events() == whole() and len(whole()) == 2
     parsed.clear()
+    bd.read_events()
+    assert parsed == [], "unchanged: not parsed again"
     bd.send("ex-verifier", "ex-builder", "an answer")
-    assert bd.read_events() == whole() and parsed == [1], "_append's read: nothing new; this one: the new row alone"
+    assert bd.read_events() == whole() and parsed == [1], "_append's read: kept; the read after its row: once"
     # a caller's change to the list it was given does not reach the next read
     bd.read_events().append({"type": "x"})
     assert bd.read_events() == whole()
-    # a row half written is left, then read once whole
+    # a row half written: the record parsed, the half skipped, and not kept - the next read parses it again
     row = json.dumps({"type": "message", "msg": 9, "ts": "2026-12-15T23:00:00+02:00", "role": "ex-builder",
                       "to": "ex-verifier", "text": "half"})
     held = bd.read_events()
     with open(path, "a", encoding="utf-8") as fh:
         fh.write(row[:20])
-    assert bd.read_events() == held and len(held) == 3
+    parsed.clear()
+    assert bd.read_events() == held and len(held) == 3 and bd.read_events() == held and parsed == [1, 1]
     with open(path, "a", encoding="utf-8") as fh:
         fh.write(row[20:] + "\n")
     assert bd.read_events() == whole() and bd.read_events()[-1]["text"] == "half"
@@ -488,28 +489,19 @@ def test_a_long_lived_reader_keeps_the_record_parsed_and_reads_its_new_bytes_alo
     with open(path, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(dict(json.loads(row), msg=10, text="another process's")) + "\n")
     assert bd.send("ex-builder", "ex-verifier", "next")["msg"] == 11
-    # an edit in place of a row already kept, that also grows the file: parsed anew, the edit read (condition 2)
+    # an edit in place of a row already kept: parsed anew, the edit read
     assert bd.read_events()[-1]["text"] == "next"
     text = open(path, encoding="utf-8").read()
     with open(path, "r+", encoding="utf-8") as fh:
         fh.write(text.replace('"next"', '"edited and longer"'))
     assert bd.read_events() == whole() and bd.read_events()[-1]["text"] == "edited and longer"
-    # a record replaced (another inode) or cut: parsed anew - the replacement as long as the kept parse, its last row
-    # the same, its first changed: only the inode tells it
-    assert bd.read_events()[-1]["text"] == "edited and longer"
+    # a record replaced, its size the same, or cut: parsed anew
     text = open(path, encoding="utf-8").read()
     with open(path + ".new", "w", encoding="utf-8") as fh:
         fh.write(text.replace("Placeholder question", "Placeholder answerer"))
     os.replace(path + ".new", path)
     assert bd.read_events() == whole() and "Placeholder answerer" in json.dumps(bd.read_events())
     rows = open(path, encoding="utf-8").read().split("\n")      # not splitlines(): row 1 holds U+2028
-    os.replace(path, path + ".old")
-    with open(path, "w", encoding="utf-8") as fh:
-        fh.write(rows[0] + "\n")
-    assert bd.read_events() == whole() and len(bd.read_events()) == 1
-    with open(path, "w", encoding="utf-8") as fh:
-        fh.write("\n".join(rows))
-    assert len(bd.read_events()) == len(rows) - 1
     with open(path, "r+", encoding="utf-8") as fh:
         fh.truncate(len((rows[0] + "\n" + rows[1] + "\n").encode("utf-8")))
     assert bd.read_events() == whole() and len(bd.read_events()) == 2
@@ -519,7 +511,7 @@ def test_a_long_lived_reader_keeps_the_record_parsed_and_reads_its_new_bytes_alo
     view = bs.board_view()
     bd.describe(bd.items()[one["id"]])
     assert json.dumps(bd.read_events(), sort_keys=True) == before
-    bd._KEPT.clear()                                   # a fresh process's read
+    bs.role_usage._CACHE.pop(path)                     # a fresh process's read
     assert json.dumps(bs.board_view(), sort_keys=True) == json.dumps(view, sort_keys=True)
 
 
