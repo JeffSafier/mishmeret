@@ -23,7 +23,7 @@ FILE) nor the tests its piece ran it with: each piece gave them on the command l
    unmutated first; the two scripts run as they are, their `rc=` lines read (1 RED, 0 GREEN, `NOT APPLIED` not
    found, else EXIT). N workers (default 3), each its own scratch; the CPU check is the operator's rule, before it.
    A row whose `old` is not found exactly once is listed apart, not run.
-3. THE RESULT, `notes/mutation-drill/runs/<date>-<main's short sha>.json`, committed: each row's file, name and
+3. THE RESULT, `notes/reviews/mutation-drill/<date>-<main's short sha>.json` (#700), committed: each row's file, name and
    result. The run compares itself with the newest earlier result and prints: rows run, RED, GREEN (file and row),
    not found (apart), EXIT, faults; then what changed since the last run (newly GREEN, newly not found, rows added
    or gone).
