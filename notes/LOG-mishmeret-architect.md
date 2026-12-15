@@ -94,6 +94,9 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       89. AMENDED: condition 2 settled - the copy is the whole tree less .git (the fourth list of folders that
       missed a reader); a derived selection errs wide. #658 done. LANDED 8f334da. SENT #659 (mishmeret-builder) and
       #660 (mishmeret-operator, mutate.py's owner), the same text.
+    * **[20:03]** #663 (mishmeret-operator): mutate.run copies the tree whole less .git, .pins/, .venv/ and a scratch
+      inside it (operator-mutate-whole 14b3cd4, at the verifier); the two root-reading tests pass unmutated there.
+      Condition 2 as settled; the exclusions are what a `git archive` lacks anyway. #663 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
