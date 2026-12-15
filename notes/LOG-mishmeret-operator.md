@@ -429,7 +429,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #715 the builder LANDED the drill (third try); it thought #701 covered LOW 2 - corrected #718. Branch
   operator-drill-folder 487c836 (SKILL.md step 4, the plan's THE RESULT) to the verifier #717; READY TO LAND #720
   (NOTE 1: <runs> the frozen clone's folder; NIT 1 the plan's follow-up list - fixed a49fba8). LANDED notes
-  f1e17c3..e4220d2; not pinned (doc lines). #722-#724. #632 V READY on the Norm fix's revised plan (e0bf43b):
+  f1e17c3..e4220d2; not pinned (doc lines). #722-#724.
+- #729 V READY TO LAND on both new heads (check-eperm cdbd53f, cross-send 3d68319). #730 the builder LANDED
+  check.py's 126, 5d55b4e..3fb5dcb; pinned 3fb5dcbf...; only mishmeret/check.py changed; Girsa #7001.
+- #732 the builder LANDED cross-send, 3fb5dcb..68f4e21; pinned 68f4e21f...; role_guard.py, board.py, config.py (no
+  key); Girsa #7014. It reaches our sessions only at our own pin move: Board #84 (A move now to 68f4e21, with the
+  four briefs' SENDING line in the same commit; recommended). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.

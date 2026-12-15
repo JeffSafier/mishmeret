@@ -9,7 +9,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   landing already runs the new land.py. Keep .pins/b330abc while a branch or server names it.
 - THE REF HOOK runs in this repository (Board #42 A; LANDED 4b76ab9, V131; installed 12-11 16:21). Its risks and the
   recovery line are in the brief (THE REF HOOK). guard.main is "main".
-- Pins by the full sha; every code landing pinned (newest 43c2b5c own pin, 4529a28, 943c99a Norm fix, d9659a5, 37e5567, b7f87cd);
+- Pins by the full sha; every code landing pinned (newest 3fb5dcb check.py, d1ab62c drill, 43c2b5c own pin, 943c99a Norm fix);
   notes-only heads are not. Girsa told of each (latest #6935).
 - origin main 559a21a (pushed on the reviewer's "push" in my pane, 12-15 21:31; 114 commits; scan PASS 41 paths;
   read back). Every pin up to 43c2b5c (943c99a, the Norm fix) is pushed. Before writing that a push makes something public, grep origin for it.
@@ -55,7 +55,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
    launchd com.mishmeret.board-record (commit_record.py; errors to commit_record.log). Girsa's done (#519); Norm via clipboard.
 4. At each landing: the new head's pin at once; girsa-operator told what it brings. The drill READY TO LAND (#698);
    LANDED d1ab62c (pinned); results folder notes/reviews/mutation-drill/ LANDED e4220d2; run waits my CPU word.
-   When cross-send (7757065, #713) lands: four briefs' SENDING "until that project's pin rings" -> its watch. Open: --sh pin-missing test.
+   AT THE REVIEWER #84: own pin to 68f4e21 (cross-send, landed+pinned) + four briefs' SENDING line, one commit. Open: --sh pin-missing test.
    The 15th: REQUESTs to the architect (audit) and the verifier (drill, #81 A).
    OWN PYTHON LANDED 8370090 (pinned; #600-#602, Girsa #6896): the config's python is the main clone's .venv
    (3.15.2; pytest 9.2.0, playwright 1.65.2); commits by plain python3 .claude/land.py. Old branches rebase first.
