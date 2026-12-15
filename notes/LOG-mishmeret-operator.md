@@ -290,6 +290,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   builder #566; Norm's operator by the clipboard.
 - The reviewer (14:37), from a Girsa second session: girsa-builder-2 could not message girsa-builder-4 (board.py
   refuses `to == role`). To the builder #567 as a case for the second-sessions piece; until then, through the reviewer.
+- PUSH (the reviewer's "push", 14:44): 3ba5945..e36510a, 28 commits, 11 paths, notes only; scan PASS; secret name,
+  home path 0 in added lines and messages; ls-remote reads e36510a. Check-ins at the reviewer's word: the builder
+  #569, the verifier #570, the architect #571. The architect (#568, crossed): nothing open with it; my corner's wait
+  set to the builder.
 
 ## O13. The thirteenth session, 2026-12-13 from 17:32 (the hooks' "Now:")
 
