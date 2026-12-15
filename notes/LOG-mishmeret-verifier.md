@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V206.** 2026-12-15 18:56 (the hooks' "Now:") - #605, the wrapper hole's build at c6c1b3a: READY TO LAND
+  (notes/reviews/wrapper-hole-2026-12-14.md, "The build at c6c1b3a"). The case at the guard's entry point: the
+  V173 and #562 forms rc 0 on main, rc 2 on the build. The suite 384; 71 rows RED; the grid's judge and bash run
+  equal the builder's, row for row. Rule 45 on today's extracts (22,433; 232,863): no regression, 0 faults.
+  NIT 1 the plan's final counts; NOTEs: two safe-side false refusals, Round LOW 1 left, the time.
+
 - **V205.** 2026-12-15 18:28 (the hooks' "Now:") - #636, the Norm fix's build at a0073f8: NOT YET. Suite 382
   passed; 15 rows RED; the case run (a scratch project's `agents.sh --watch` through the shim to `board.py due`).
   HIGH 1: on a copy of Norm, setup's step "set tmux true" leaves `colour: ""`, and the config is unreadable. The

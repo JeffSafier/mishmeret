@@ -574,6 +574,68 @@ and let through by the fix, as on main (e8 rows 6, 8 and 9; e10 rows 7 and 10).
 A fix needs two things at once: the substitution's body read as a statement of its own, and the statement around it
 read with its quotes whole, the substitution standing in it as one word. This role has not run any fix (R37).
 
+## The build at c6c1b3a (#605), checked once: READY TO LAND
+
+Checked at c6c1b3af8a6aa76ec62225e52b1c533691c0ab22 on builder-wrapper-hole (#558's rule, conditions 1-14; #564).
+The copies are in a second scratch folder, `<scratchpad2>/wh5/`: cg (`git clone -s`), ca (`git archive`), and main
+(an archive of 2718217). main's role_guard.py and config.py are the same from 3297dfd to today's main (`git diff
+--stat`: empty), and `git merge-tree --write-tree main c6c1b3a` gives rc 0.
+
+What ran:
+- THE CASE at the guard's entry point: `role_guard.py` reading a Bash event as mishmeret-builder, Mishmeret's
+  config, a scratch Board.
+
+  | Command                                         | Main      | The build      |
+  |-------------------------------------------------|-----------|----------------|
+  | `env "FOO=1" git push origin main` (V173 HIGH 1)| rc 0      | rc 2, [push]   |
+  | `bash -lc 'git push origin main'` (#562)         | rc 0      | rc 2, [push]   |
+  | `env -- "MISHMERET_LANDING=1" python3 x.py` (#559) | rc 2   | rc 2           |
+  | `git status`                                    | rc 0      | rc 0           |
+
+- Every probe file, on main and the build (probe.py). Main refuses and the build lets through just one command,
+  `git "-C/work/book" reset --hard`, and git 2.56.1 refuses it ("unknown option", rc 129). Against 32dc9f1, the only
+  change is Fix HIGH 1's forms, now refused. c12.json (33 rows: condition 12's shell forms and its fine forms),
+  edge.json (50) and edge2.json (8): every owed form refused; the false refusals in NOTE 1.
+- The suite on cg: 384 passed, 0 skipped.
+- The mutations: notes/test-audit/mutations.json's 71 role_guard.py rows (the builder's rows8.json and r9.json, the
+  same rows), its runner (`.claude/` whole), under one `-k` with quoted_word_before_git added: BASELINE passed, 71 RED.
+- The grid (25,010 rows): my judgment of g3.jsonl by ca and by main differs from the builder's g3-new5 and g3-old
+  in 0 decisions, 0 faults. My own bash run (both shells, 3 workers) differs from g3-run in 0 owed values (7,731
+  owed a refusal, 5,567 pass, 7,859 inert, 3,853 apart). The comparison is the builder's cmp5.out line for line:
+  0 owed refusals let through by the build alone, 3,280 newly refused, 5 let through by both (the literal `$PWD`, in
+  README's Limits), R7's fallback 1,853 rows (152 that bash ran).
+- RULE 45, each command as its own role, on extracts made today: Mishmeret's 22,433 (the 20,626 of 12-14 and 1,807
+  since) and the first project's 232,863 (228,200 and 4,663). Main's side is the 12-14 decisions plus the new
+  commands decided now (delta.py); the build's side is every command decided now.
+  - Mishmeret: newly refused 2, newly let through 3, faults 0. The 2 are the architect's probes of this hole
+    (condition 12's `bash -lc "$G"` forms and a nested backtick setting the token). The 3 are a quoted git option
+    main refused as an alias (`git "--work-tree=..."`, `git "-C/tmp"`).
+  - The first project: newly refused 3, newly let through 2, faults 0. The 3 are its operator's Board rehearsals,
+    reaching `board.py ask --role <another>` through a variable (the builder's 3). The 2 are a `cp` of a folder
+    that was a linked worktree on 12-14 and is gone: main lets them through today too (decided again now, 2 of 2).
+  - No regression on either record. The escaped backtick of NOTE 1 changes no record command.
+- The time, `bash <agents.sh copies>` judged as the operator, the median of three: once.sh, twice.sh and quad.sh
+  0.18, 0.36 and 0.81 s (main: 0.11, 0.21 and 0.42 s). The hook's limit is 15 s.
+
+**NIT 1. The plan's final counts.** notes/PLAN-WRAPPER-HOLE.md:392: "3 + 0 newly refused ..., 2 + 3 newly let
+through (2 false refusals fixed, 3 drift)". At the final guard it is 0 + 3 refused, 2 + 2 let through, 2 drift: the
+regression of :385 is fixed, no longer let through. #605's message gives 3 for the first project too.
+
+**NOTE 1. Two false refusals, on the safe side.** An escaped backtick at the top level, `echo \`git push origin
+main\``, is refused, where bash prints the text and runs nothing: the mask keeps an escaped backtick, so STARTS
+reads after it. `env \$'MISHMERET_LANDING=1' python3 x.py` is refused, where bash passes `$MISHMERET_LANDING=1`:
+`_ansi_spots` reads `$'` after a backslash. Neither form is on either record.
+
+**NOTE 2. Round LOW 1, left.** The plan leaves it with its reasons (:201-202): `.mishmeret/config.json` stays the
+tree's own name, and `$PWD` is read as land.py's folder, not where the assignment stands. README's Limits names only
+the literal form (`MISHMERET_CONFIG='$PWD/...'`), not a `cd` between the assignment and land.py. Whether Limits
+names it is the reviewer's.
+
+**NOTE 3.** The guard takes about twice main's time on the largest script the record holds.
+
+On landing: ESCAPES.md's two rows due (V173 HIGH 1 and #562); then the extracts of `<scratchpad>/wh/r45/` and
+`<scratchpad2>/wh5/r45/` are deleted.
+
 ## Scratch
 
 `<scratchpad>/wh/`: main/ and proto/ (copies), the cases (cases.json, c4.json, sib.json, sib2.json, arch1.json,
@@ -594,3 +656,7 @@ The build's check, in `<scratchpad>/wh/`:
 - MEDIUM 3's timings: scale/.
 - r45/: the extracts, decisions and comparisons; count_forms.py and forms.out; cfgvar.out; time_guard.py and
   time-*.out; prof-1520.out. These hold the records' commands: private, and deleted at the round's end.
+- The build (#605), in `<scratchpad2>/wh5/`: cg/, ca/, main/ and cm/ (copies); suite.txt; mrows.json, run.py and
+  mut.out; p/ (the probes, with c12.json, edge.json and edge2.json); grid/ (my judge and run, cmp-*.out); hook/ (the
+  case's events and outputs); time.out; r45/ (the fresh extracts, delta.py, run.sh, the decisions and
+  m2-cmp.out, g2-cmp.out, drift-main-today.jsonl: private, deleted after the landing's check).
