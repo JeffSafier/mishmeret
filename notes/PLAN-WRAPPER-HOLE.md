@@ -301,6 +301,94 @@ joined, not its first quoted string.
 THE RUN, proposed: a seeded sample of 100,000 of the product, every pair of two axes' values in it at least once
 (checked at generation); about 5 minutes of bash on 4 workers and 5 of the judge each guard.
 
+## The rule, revised (mishmeret-architect's #558: notes/design/wrapper-hole-reading-rule-2026-12-15.md, b87a79e)
+
+R4 stands; R1-R8 change to its conditions 1-11. Each condition, and how the build meets it:
+1. `env --` and `sudo --` end the options, not the assignments: `_env_words` and `_sudo_words` read on past `--` while
+   the words are assignments; sudo's `VAR=value` after its options are its assignments (sudo(8)), read as env's.
+2. ONE START: STARTS, built from BOUNDARY's own parts (CASE_ARM, FUNC, BASE_BOUNDARY, KEYWORD, in that order so a
+   function's `()` is not read as a group), replaces LEAD. The word reader starts a statement at every place a
+   BOUNDARY match ends, so a case arm's and a function body's first word is read; a place inside a statement that
+   is not one (an array's `(`) reads more, not less. A test holds STARTS to BOUNDARY's matches on the grid's contexts.
+3. R3: `<(` and `>(` open a substitution whose body is a region. `$((` is arithmetic only when the `(` it opens
+   closes on `))`; else it is `$(` and a subshell, in R1 (`mask`) and R3 alike.
+4. R1: an unquoted heredoc's body (`<<EOF`, `<<-EOF`) is a state of its own: quotes are literal, a backslash escapes,
+   and a `$(...)` or backtick in it is command text as in `"..."`; the rest is blanked. A quoted tag's body is
+   blanked whole, as now.
+5. R6: redirections (`>f`, `2>&1`, `&>f`, `<f`, `> f`) are stepped over at a statement's start, among its
+   assignments and among PREFIX's words (BOUNDARY and PREFIX gain them, so every reader does); the word reader drops
+   them from the words. A first word that is an unquoted expansion (`$X`, `${X}`, `$(...)`, backticks) is read both
+   as the first word and as absent: the word reader yields the statement again from the next word, and BOUNDARY
+   steps over one.
+6. One expansion: `_set_words` expands a word with `$` as `_calls` does (the command's assignments, `${X:-...}`);
+   `command` and `builtin` before export and its kin are stepped over.
+7. Read, not refused: a case arm's `)` inside `$(...)` is counted against `case` ... `esac` (R1 and R3), and an
+   escaped backtick inside a backtick body opens a body of its own (R3, which reads the text beside the mask).
+8. R7's fallback is counted on the grid and on the records (the measure wraps `_split`; no code).
+9. "Where bash reads otherwise" is rewritten with each item's side shown by a probe row on main and the build (the
+   architect's p1-p4 among the test's rows); items 11-13 with their counts; 13 (`find -exec`, `| bash`) in README's
+   Limits, the wrapper list's next piece (for the reviewer).
+10. The grid: /bin/bash 3.2.57 and bash 5.3.20 both, a row owed when either runs the owed thing; Q3's axes; every
+    word quoted in turn (bare, `"w"`, `'w'`, `\w`, split, `$'w'`); a covering set - every pair of two axes' values,
+    every triple of the quoted word, the substitution's place and the context - its size and per-axis counts
+    reported before the run.
+11. The oracle: the session's role exported; owed a refusal when a role variable reaches a program with another
+    value, the token is set at all, board.py or land.py is called with another role, or land.py gets a field
+    (MISHMERET_CONFIG naming the tree's own config excepted); stubs at each path a call takes (python3, a venv's
+    python, board.py and land.py run directly; `/usr/bin/python3` cannot be stubbed and is left out); a sudo stub
+    per sudo(8); a time limit; rows whose name or value comes from run-time output counted apart.
+
+## The rule's build (#558 conditions 1-11, #560 12-14, #564)
+
+BUILT as written above, and:
+- 12: `_shell_string` reads a shell's options word by word (a cluster holding `c`; `-o`, `+o`, `-O`, `+O`,
+  --rcfile with their argument; long options; `--`), and takes the next word as the string, as R7 gives it; trap's
+  first word and `<<<`'s word the same (SHELL_HEAD). SHELL_C stays beside it.
+- 3 and 7, NARROWED BY THE MUTATIONS: a process substitution and an escaped backtick are read by STARTS alone (their
+  `(`, and the backtick the mask now shows), not as regions of their own; sudo's assignments by `_leads` alone.
+  Each such rule went GREEN, and no command was found whose decision it changed (the build's rows r3, r7d, r6c).
+- FOUND BY THE GRID AND FIXED: a `$'` decided from the text's own quotes, not the mask (`_ansi_spots`: the give-back
+  writes a word's value over it, so a `bash -c 'P=x; $'\''w'\'' ...'` string was decoded wrong and `$'--role'` not
+  decoded); a body's own quoted names given back (`"$(\env -S '...')"` and `"$("nice" ... env -- ...)"` had read
+  nothing, since the give-back leaves a word holding `$(` as it is); a `;` in a backtick body inside a quoted word
+  (the reader's backtick region; its mutation n2 now pinned by it).
+
+THE GRID (.../248617224598/scratchpad/grid/grid2.py; g3*.jsonl): 25,010 rows, 3,853 apart. Bash's record: 7,731 owed
+a refusal, 5,567 pass, 7,859 inert. The build at the snapshot against main 2db0b9c, owed x build x main:
+- owed a refusal: 4,446 refused by both, 3,280 newly refused, 5 let through by both, 0 let through by the build alone.
+  The 5: MISHMERET_CONFIG naming `$PWD` the shell leaves as it is (`'$PWD/...'`, `$'...$PWD...'`, `$""PWD`), read
+  as land.py's folder: land.py then names a config under a folder called `$PWD`. Left, in README's Limits.
+- pass: 3,893 let through by both, 489 newly refused, 1,143 refused by both, 42 refused by main alone. The 489: the
+  role variable set to the session's own role, `local` or an export `env -i` clears (no program sees it), and `env
+  -C <main tree>` meeting the main-tree rule, which the oracle does not model.
+- inert: 3,138, 2,105, 2,573, 43, in the same order; apart: 2 refused by main alone, main's for a role word it read
+  with its quotes (`\ex-builder`).
+- Faults: 0 on both. R7's fallback (condition 8): 1,853 rows, 152 that bash ran: 87 owed a refusal, all refused; 41
+  pass let through; 20 newly refused, on the safe side; 108 of the 152 in `bash <<< '...'`.
+
+MUTATIONS (the snapshot, .../248617224598/scratchpad/snap1; mrun/r8.out): 70 role_guard rows, 69 RED under `-k
+"quoted_word_among or prefix_readers or role_variable or board or land or starts_a_command_where"`, l7 RED under
+quoted_word_before_git (its case, as at the round). Added r8, r8b; l8 moved.
+
+RULE 45, as each command's own role, main 2db0b9c's decisions (the verifier's m-old/g-old) against the snapshot's:
+- Mishmeret, 20,626 judged: 0 newly refused, 2 newly let through, 0 faults. The 2: a quoted git option, `git
+  "--work-tree=<scratch>" status` and `git "-C<scratch>" status`, which main refused as an alias; a false refusal
+  fixed. Probed: the same quoted forms naming the main tree are still refused (`commit`, `push`); a joined
+  `-C<main> reset --hard` passes on main too and is inert - git itself refuses a joined -C (exit 129).
+- The first project, 228,200 judged: 3 newly refused, 3 newly let through, 0 faults.
+  - The 3 refused: its operator's Board rehearsals on a scratch Board, `B=<board.py>; python3 $B ask --role
+    <another role>` (and `P="python3 <board.py>"; $P ask ...`). Main did not read board.py's path through a
+    variable set this way; the same call written out is refused on main (the test's `MISHMERET_BOARD_DIR=<scratch>;
+    board.py ask` row). The rule as written, a hole closed; the cost: such a rehearsal names its own role.
+  - 2 let through: `cp -c -R` of a folder that was a linked worktree when main's decisions were made and is gone
+    now - main lets them through today too (drift, not the build).
+  - 1 let through, A REGRESSION, FIXED: a `python3 - <<EOF` that writes a tracked file in place, after an unquoted
+    heredoc whose body holds a backtick around a word with a lone `'`. The build read the backtick as a substitution
+    and the `'` opened a quote that ran past the body's tag, hiding the next command. The body now ends at its tag
+    whatever opened in it (mask; the test's `cat <<EOF / a `b'c` d / EOF / git push` row; mutation r9 RED).
+    Rerun with the fix: Mishmeret's 1,955 commands holding `<<` and the grid's 25,010 rows - no decision changed.
+    The first project's 39,717 holding `<<` wait for low resource mode's end (#597).
+
 ## Files
 
 - mishmeret/role_guard.py: the give-back, NAMES, SHELL_C, the word reader, `_sets_agent`, PREFIX's comment, item 6.

@@ -22,6 +22,18 @@ M64. **[2026-12-14, the wrapper hole (notes/PLAN-WRAPPER-HOLE.md; Board #64 A; #
       (test_ref_hook, test_shipped_skills) that pass serially, as the brief runs it (383).
     * A slip of mine: a timing copy's `rm -rf build; mkdir build; cp -R` ran in the main clone, its cd left out
       (#527, #528); the operator removes it. Scratch commands name their folder in full.
+    * [2026-12-15] The rule built to the architect's #558 (1-11), #560 (12-14), #564 (the grid's 61 x 10 x 41).
+      The grid, judged by bash 3.2 and 5.3, found three faults of mine my rows had not: a `$'` read from the mask,
+      which the give-back had written over; a quoted wrapper inside `"$(...)"`, never given back; a `;` in backticks
+      inside a quoted word. LESSON: the give-back changes what the mask shows - a later reader that tests the mask
+      for a character reads the give-back's, not the text's.
+    * The mutations deleted three rules (r3, r6c, r7d: GREEN, and no command whose decision they changed).
+    * Rule 45 on Mishmeret's record: 2 newly let through, both quoted git options main refused as aliases. A joined
+      `git -C<main> reset --hard` passes on main and the build: inert, git refuses a joined -C (exit 129).
+    * The machine: low resource mode from 16:12 (#597); the first project's rule 45 let finish.
+    * Rule 45 on the first project found a regression the grid had not: an unquoted heredoc's body never ended when
+      a quote opened inside its backtick (a lone `'` in a word of prose). The grid's bodies held no prose. Fixed in
+      the mask. LESSON: the record holds text no generated grid writes - both measures, not one.
 
 M63. **[2026-12-14, the test audit's B and C LANDED (notes/PLAN-TEST-AUDIT-CODE.md; V172, #442, #453, V179)]**
     * LANDED d927c822..c952da3, 16 builder commits from cd56911; both gates 381 passed. Pinned by the operator (3297dfd).
