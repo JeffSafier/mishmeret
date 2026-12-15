@@ -76,6 +76,16 @@
   ]
  },
  {
+  "file": "notes/cross-send/mutations.json",
+  "default": "mishmeret/role_guard.py",
+  "selection": {
+   "mishmeret/role_guard.py": ["tests/test_guard.py", "tests/test_board.py", "-k", "pointer_alone or another_projects_role"],
+   "mishmeret/config.py": ["tests/test_guard.py", "tests/test_board.py", "-k", "pointer_alone or another_projects_role"],
+   "mishmeret/board.py": ["tests/test_guard.py", "tests/test_board.py", "-k", "pointer_alone or another_projects_role"]
+  },
+  "how": "recorded: the piece's own run (notes/PLAN-CROSS-SEND.md; the verifier's #712)"
+ },
+ {
   "file": "notes/downloads/mutations.json",
   "default": "mishmeret/role_guard.py",
   "selection": {
