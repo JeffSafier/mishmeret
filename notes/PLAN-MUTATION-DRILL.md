@@ -6,7 +6,7 @@ turn (#581, #584): beside the Norm fix's check. Branch: its own, from main, afte
 
 ## The case
 
-`git ls-files 'notes/*mutations*'`: 27 files - 25 JSON (`[name, old, new, file?]` rows, run by
+`git ls-files 'notes/*mutations*'`: 27 files at the plan - 25 JSON (`[name, old, new, file?]` rows, run by
 .claude/skills/guard-measure/mutate.py) and two scripts (notes/check-wrapper/mutations.sh,
 notes/review-skill/mutations.sh), each from a landed piece, each RED when it landed. Nothing has run them since. A
 row now GREEN is a test that no longer sees its rule. A JSON file records neither its default target (mutate.py's
@@ -77,13 +77,35 @@ TO BE MET AT THE BUILD, the plan above read with them:
 - tests/test_mutation_drill.py: the drill on a placeholder tree (RED, GREEN, not found, not run here, re-pointed,
   retired, a red selection, a script with its TREE, the comparison) and condition 4's enumeration. 2 passed.
 - The drill's own rows, notes/mutation-drill/mutations.json: 10, all RED - run with notes/ copied, since mutate.py
-  copies no notes/ (in the manifest as not run here, with that reason).
+  copied no notes/ (then in the manifest as not run here; since the round, run).
 - TIMED on a frozen clone of main fb37632, watch-ring and binary-f (12 rows), 3 workers: the first selections (every
   test naming the module's bare name) 955 s; with `-x` alone 709 s for 5 rows; the narrowed selections 285 s for
-  12, all RED. So about 24 s a row: 456 rows about 3-4 hours, role_guard's rows the slowest (test_guard.py).
+  12, all RED. So about 24 s a row. At 943c99a, 28 files, 26 JSON, 531 rows (the verifier's NIT 1, #656: the
+  plan had said 27 and 456); with the drill's own, 29, 27 and 547 - about 3.5-4 hours, role_guard's rows the
+  slowest (test_guard.py), plus a whole-suite run for each GREEN under its selection.
 - The Norm fix's mutations file (landed 943c99a): its entry added at the rebase, recorded from its own run (both
   targets, tests/test_setup_project.py) - the enumeration test red without it, as condition 4 meant. The first
   run waits for this to land (FROZEN must hold the manifest).
+
+## The round (mishmeret-verifier's NOT YET on 195ee01, #656; the architect's #659, #665)
+
+- HIGH 1, the copy: 9 of 25 selections failed unmutated (tests/test_own_project.py reads notes/ and the root's
+  agents.sh, tests/test_readme_counts.py README.md), 176 rows never run. Settled by the architect (#659): mutate.run()
+  copies the tree whole less `.git` - the operator's change, 14b3cd4 (#662); the drill calls run() plainly and
+  WAITS FOR IT TO LAND. A snapshot of the tree less `.git` ran the whole suite: 385 passed, the one failure the
+  manifest's own test (it needs git; #656 LOW 2 made it fail there) - with the demo, drill.py's CLONE.
+- HIGH 1, the selections: the visitor's recorded one (`tests/test_visitor.py -k "not demo"`, #619, #622) for every
+  target. Derived ones stay narrow - the architect's A (#665), its #659 point 2 withdrawn: a row GREEN under its
+  selection runs again on the whole suite less CLONE, then CLONE's tests on a `git clone -s` of FROZEN with the
+  mutant committed; one either sees is RED, `wide`, listed "widen their selections in the manifest before the next
+  run" (#665 (a), (c)). A selection red unmutated fails the run; `--baselines` runs each selection, the whole suite
+  and the clone's tests unmutated and says each (condition 2's check).
+- #665 (b): every pytest run under LIMIT (1,200 s; mutate.run() has none, so the drill gives its `subprocess` one);
+  past it, TIMEOUT, failing the run, never GREEN.
+- LOW 1: a row's exception (a file outside the copy) is FAULT, and the run goes on. LOW 2: the manifest test reads
+  `git ls-files`' exit and refuses an empty list. NIT 1: the counts above.
+- The drill's own rows run now (notes/ is copied): their selection leaves out the manifest's test. d1-d20, 19 rows
+  (d11 dropped with the mutate.py change it named).
 
 ## Asked
 

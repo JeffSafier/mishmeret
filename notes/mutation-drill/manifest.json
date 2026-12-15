@@ -696,46 +696,14 @@
   "file": "notes/visitor/mutations.json",
   "default": null,
   "selection": {
-   ".claude/mishmeret_shim.py": [
-    "tests/test_guard.py",
-    "tests/test_own_project.py",
-    "tests/test_ref_hook.py",
-    "tests/test_setup_project.py",
-    "tests/test_visitor.py"
-   ],
-   "mishmeret/demo.py": [
-    "tests/test_board.py",
-    "tests/test_own_project.py",
-    "tests/test_visitor.py"
-   ],
-   "mishmeret/finish_hook.py": [
-    "tests/test_own_project.py",
-    "tests/test_sessions.py",
-    "tests/test_visitor.py"
-   ],
-   "mishmeret/pi_start.py": [
-    "tests/test_pi_piece.py",
-    "tests/test_sessions.py",
-    "tests/test_setup_project.py"
-   ],
-   "mishmeret/role_sessions.py": [
-    "tests/test_pi_piece.py",
-    "tests/test_sessions.py"
-   ],
-   "mishmeret/role_usage.py": [
-    "tests/test_board.py",
-    "tests/test_own_project.py",
-    "tests/test_pi_piece.py",
-    "tests/test_pi_piece2.py",
-    "tests/test_sessions.py",
-    "tests/test_usage_help.py"
-   ]
+   ".claude/mishmeret_shim.py": ["tests/test_visitor.py", "-k", "not demo"],
+   "mishmeret/demo.py": ["tests/test_visitor.py", "-k", "not demo"],
+   "mishmeret/finish_hook.py": ["tests/test_visitor.py", "-k", "not demo"],
+   "mishmeret/pi_start.py": ["tests/test_visitor.py", "-k", "not demo"],
+   "mishmeret/role_sessions.py": ["tests/test_visitor.py", "-k", "not demo"],
+   "mishmeret/role_usage.py": ["tests/test_visitor.py", "-k", "not demo"]
   },
-  "how": "derived: the default by where each bare row's old is found once today; each target's tests those importing it or naming its file, its own test file first; the demo's run deselected and v12, v13 apart (the operator's #622, the architect's #630)",
-  "pytest": [
-   "--deselect",
-   "tests/test_visitor.py::test_the_demo_runs_to_its_end_and_leaves_nothing_behind"
-  ],
+  "how": "recorded: the operator's run (#622) and condition 2 (#619), `tests/test_visitor.py -k \"not demo\"` for every target; v12, v13 apart (the architect's #630)",
   "not_run_here": {
    "v12": "its catching test, the demo's, needs a clone with an origin (#630)",
    "v13": "its catching test, the demo's, needs a clone with an origin (#630)"
@@ -840,21 +808,11 @@
   "default": "notes/mutation-drill/drill.py",
   "selection": {
    "notes/mutation-drill/drill.py": [
-    "tests/test_mutation_drill.py"
+    "tests/test_mutation_drill.py",
+    "--deselect",
+    "tests/test_mutation_drill.py::test_the_manifest_names_every_stored_mutations_file"
    ]
   },
-  "not_run_here": {
-   "d1": "mutate.py copies no notes/, where drill.py lives: run with notes/ copied, notes/PLAN-MUTATION-DRILL.md's BUILT",
-   "d2": "mutate.py copies no notes/, where drill.py lives: run with notes/ copied, notes/PLAN-MUTATION-DRILL.md's BUILT",
-   "d3": "mutate.py copies no notes/, where drill.py lives: run with notes/ copied, notes/PLAN-MUTATION-DRILL.md's BUILT",
-   "d4": "mutate.py copies no notes/, where drill.py lives: run with notes/ copied, notes/PLAN-MUTATION-DRILL.md's BUILT",
-   "d5": "mutate.py copies no notes/, where drill.py lives: run with notes/ copied, notes/PLAN-MUTATION-DRILL.md's BUILT",
-   "d6": "mutate.py copies no notes/, where drill.py lives: run with notes/ copied, notes/PLAN-MUTATION-DRILL.md's BUILT",
-   "d7": "mutate.py copies no notes/, where drill.py lives: run with notes/ copied, notes/PLAN-MUTATION-DRILL.md's BUILT",
-   "d8": "mutate.py copies no notes/, where drill.py lives: run with notes/ copied, notes/PLAN-MUTATION-DRILL.md's BUILT",
-   "d9": "mutate.py copies no notes/, where drill.py lives: run with notes/ copied, notes/PLAN-MUTATION-DRILL.md's BUILT",
-   "d10": "mutate.py copies no notes/, where drill.py lives: run with notes/ copied, notes/PLAN-MUTATION-DRILL.md's BUILT"
-  },
-  "how": "the drill's own rows"
+  "how": "the drill's own rows; the manifest's test left out (it needs git; drill.py's CLONE)"
  }
 ]
