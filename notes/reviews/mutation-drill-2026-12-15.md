@@ -259,7 +259,9 @@ builder-drill-followup, head 7ce4e4849961f5e570462ec5e7a39de1cea9af2e: one code 
 - The suite: 388 passed at 339edc3 (397 s, after #769); tests/test_mutation_drill.py at 7ce4e48, 2 passed, the one
   test file changed. The builder's own serial run at 7ce4e48 (#779): 388 passed.
 
-LOW 3 of the round (#704) is fixed here. It passed the round's check (#697): an ESCAPES row once this lands.
+LOW 3 of the round (#704) is fixed here. It passed the round's check (#697): its ESCAPES row is written.
+
+Landed 854dcd7..6f4c55b as checked: `git range-diff` of the four commits, each `=`.
 
 ## Scratch
 

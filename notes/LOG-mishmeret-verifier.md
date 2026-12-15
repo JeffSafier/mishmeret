@@ -4,6 +4,9 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V235.** 2026-12-16 00:45 (the hooks' "Now:") - the drill's follow-up landed 854dcd7..6f4c55b as checked (four
+  `=`); LOW 3's ESCAPES row (passed my round check #697; fix 4b5c84c). V234 landed after the builder's hold.
+
 - **V234.** 2026-12-16 00:33 (the hooks' "Now:") - V233's landing (f82440a, 00:32:03) went in inside the builder's
   hold of the drill follow-up (since 00:26:36): the hold was read in the same command but only printed, and a notes
   landing takes no hold. Told to the builder (#792). The check is now a gate: the landing stops while another holds.
