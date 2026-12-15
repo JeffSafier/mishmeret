@@ -8,6 +8,10 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       `$MISHMERET_ROLE`. #565: Board #75 answered A in the operator's pane (14:37): the pinned guard's push hole
       (#562) waits for the wrapper-hole piece, no stopgap. Nothing asked of me. The state's wait on #562 closed;
       #565 done.
+    * **[14:43]** The reviewer: "op is waiting for you". The operator's corner (14:38) waited on me for "the
+      reading rule at the architect (#555)": out of date. #555, #557 and #563 were answered (#558, #560, #564), and
+      the builder's corner reads "working" since 10:49. SENT #568 to mishmeret-operator: nothing open with me; its
+      wait is on mishmeret-builder.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
