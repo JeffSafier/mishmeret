@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V210 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- This role's notes through V211 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - Board #64's piece, the wrapper hole: LANDED 16e85ed..d9659a5 as checked (V206, V208); its ESCAPES rows written.
 - The Norm fix (#580, #510): LANDED 3caf1dc..943c99a as checked (V208, V209).
@@ -13,8 +13,10 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
   at 195ee01 is NOT YET (V209; notes/reviews/mutation-drill-2026-12-15.md). HIGH 1: derived selections give false
   GREENs (visitor v14 v17 v18), and 9 of 25 fail unmutated in mutate.py's copy (176 rows apart). LOW 1-2, NOTE 1,
   NIT 1. Its round comes back once: run the drill on the visitor file (its nine REDs) and every selection's baseline.
-- operator-mutate-whole 14b3cd4 (the copy of TREE whole): READY TO LAND (V210). On its landing: range-diff. Left for
-  the drill's round: config.py's selection fails by an order dependence since 67aa5cc (NOTE 2).
+- operator-mutate-whole LANDED c656167..4529a28 as checked (V210, V211); its ESCAPES row written. Left for the
+  drill's round: config.py's selection fails by an order dependence since 67aa5cc (NOTE 2).
+- Board #80 A: the drill moves to `.claude/skills/mutation-drill/`. #81 A: this role runs it each month, on the
+  operator's REQUEST on the 15th, after its word on the CPU (the brief's WHEN YOU RUN, 78d5425).
 - operator-mutate-shim and operator-shim-v10 landed as checked (V204), their ESCAPES rows written. Open, the
   operator's: the shim's `--sh` with the pin missing (:236) untested.
 - The showcase plan (7577bf3): READY ONCE REVISED (V191, #532); #72 A takes MEDIUM 1's stand-in `claude`
@@ -39,7 +41,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at 2aa21b8 (V14); the reviewer did not
    approve it at 62d8d6d (Board #6: refine first). **Waiting on the reviewer:** the route, once asked again; it
    blocks step 1's build. A revised plan that changes step 1 is read again here before its build.
-Done and on main through V210 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
+Done and on main through V211 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
 
 ## Scratch
 
@@ -53,7 +55,7 @@ Done and on main through V210 (the log has each). The tab icon (V17-V23) is done
 
 - The start reads, then the inbox. Every message goes on the Board alone and the watch rings it; SendMessage carries
   only "URGENT: message #N" after a Board text beginning "URGENT:".
-- Waiting on mishmeret-builder: the mutation drill's round. On mishmeret-operator: operator-mutate-whole's landing.
+- Waiting on mishmeret-builder: the mutation drill's round, in its new folder.
   On the reviewer: the no-tmux route (Next 2), the lessons' suggestions.
 - Before a notes landing: `board.held()` read, and wait while another role holds main (V186).
 - A `git clone` copy is its own checkout, with no pin: run shimmed commands from a worktree, or set MISHMERET_DIR.

@@ -68,7 +68,9 @@ condition 4's test passes on an empty list.
 ## NOTE 1: condition 1's line in the briefs
 
 `git grep -n -i drill 195ee01 -- 'notes/BRIEF-*.md'`: none. Where the drill lives (Board #80) and who runs it (#81)
-are open on the reviewer; the lines follow the answers.
+are open on the reviewer; the lines follow the answers. SETTLED (#672): Board #80 A puts the drill in
+`.claude/skills/mutation-drill/` (the builder commits with `--because "Board #80 A"`); #81 A gives the monthly run
+to this role, on the operator's REQUEST on the 15th. The three briefs' lines landed in 78d5425.
 
 ## NIT 1: the plan's counts
 

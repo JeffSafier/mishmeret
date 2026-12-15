@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V211.** 2026-12-15 20:45 (the hooks' "Now:") - #669: operator-mutate-whole LANDED c656167..4529a28, `git
+  range-diff` against 14b3cd4 one `=`. Its ESCAPES row kept: the copy still missed root and notes/ files after
+  37e5567, through this role's check of #621 (the visitor rows alone). #672, the reviewer's answers: Board #80 A
+  (`.claude/skills/mutation-drill/`), #81 A (this role runs the drill monthly, on the operator's REQUEST on the
+  15th); the brief's line landed in 78d5425. The drill review's NOTE 1 settled.
+
 - **V210.** 2026-12-15 20:32 (the hooks' "Now:") - #661, operator-mutate-whole at 14b3cd4 (mutate.py copies TREE
   whole, less .git, .pins/, .venv/ and a scratch inside it): READY TO LAND (notes/reviews/mutation-drill-
   2026-12-15.md). Test 3 passed, red with main's mutate.py; w1-w3 RED, w4 GREEN (NOTE 1). The case: the 25
