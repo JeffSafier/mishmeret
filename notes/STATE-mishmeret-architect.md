@@ -4,7 +4,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- ON CALL 2026-12-15 from 14:38 under pi, woken by #565 (A26); before, ran 10:11-14:12 (A25). Own pin c952da3.
+- ON CALL 2026-12-15 from 14:38 under pi, woken by #565 (A26); before, ran 10:11-14:12 (A25). Own pin 943c99a (#682).
 - THE REVIEWER'S AUDIT (15:00; A26): audit-2026-12-15.md and test-audit-leftovers-2026-12-15.md (1-6), both
   answered. C after the Norm fix (#577, #582); E done.
 - ANSWERED and sent: #555/#557/#563, wrapper-hole-reading-rule-2026-12-15.md 1-14 (#558, #560, #564);
@@ -31,9 +31,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Waiting on others
 
 - mishmeret-builder: the job-slots plan (Board #68 A, after #480 and #510) against conditions 1-7 (#520).
-- The wrapper hole: READY TO LAND at c6c1b3a (#646; the verifier checked 1-14, the grid row for row, rule 45).
-  Its landing closes #562 and #64 (ESCAPES rows due). Read by me: STARTS from BOUNDARY's parts (condition 2).
-- land.py's transient "uncommitted changes" (three times); #521 stands. Audit 12-15 finding 2 is done (8370090).
+- The wrapper hole: LANDED (d9659a5) and PINNED (943c99a, #682): #562 and #64 closed in the running guard; their
+  ESCAPES rows are the verifier's. Checked against 1-14 by the verifier.
+- land.py's transient "uncommitted changes" (four times); #521 stands. Audit 12-15 finding 2 is done (8370090).
 - mishmeret-builder: Girsa's second sessions' shape (Board #70 A, #522: "goes to the architect"), not yet asked.
 - mishmeret-builder: the tmux-servers plan takes 1-14 at d4c6d87 (checked, #452); its build waits on the test audit
   and the wrapper hole (Board #64 A). The verifier's review (#446) is unread.

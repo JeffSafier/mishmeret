@@ -111,6 +111,9 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       written then too), the land in the next second; `git status --porcelain --untracked-files=no` and `git diff`
       read at 20:46:26: empty. The files were last written at 20:46:14-18. The retry landed (9403e0f). Always right
       after a commit, clean seconds later; the cause is still not read - the refusal prints no line it found.
+    * **[21:07]** #682 (mishmeret-operator): the own pin moved c952da3 -> 943c99a (43c2b5c): the wrapper hole's
+      guard (d9659a5) runs in every session; rule 45 on 3,690 commands since 18:00, 0 newly refused, 1 newly let
+      through, 0 faults. #562's hole is closed in the running guard. The state's pin and waits. #682 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
