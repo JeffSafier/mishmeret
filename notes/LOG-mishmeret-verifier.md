@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V223.** 2026-12-15 22:58 (the hooks' "Now:") - #731: check-eperm LANDED 5d55b4e..3fb5dcb as checked (`git
+  range-diff` of cdbd53f: two `=`). Its ESCAPES row (R61, the audit's "Found since: 8"): stage build check, the
+  gate's time limit 42021d8; test test_a_kill_refused_eperm_by_an_exiting_group_is_no_126; fix ee936d8.
+
 - **V222.** 2026-12-15 22:42 (the hooks' "Now:") - #719, the two new heads rebased on the drill's landing, each with
   its manifest entry: check-eperm cdbd53f and cross-send 3d68319, both READY TO LAND (their reviews' new sections).
   range-diffs `=`; drill.planned() gives the recorded jobs; e1-e5 and c1-c9 RED; the suites 388 and 387. NIT 2 and
