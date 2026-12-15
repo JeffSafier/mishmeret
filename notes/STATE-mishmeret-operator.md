@@ -19,7 +19,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - Girsa pins 00c958e (landed 02d539ce8, #512; it has 4e7f251). For its next move: #6649, #6655 (land.verdict false
   in that bump; the ref hook only after its land.py passes the token). Earlier notices #6094, #6101, #6164, #6291.
 - Norm (~/work/sefaria-citation-normalizer) pins b330abc; Board 8452. Its agents.sh waits on the builder's --sh fix
-  (#77 A); then its pin, setup --write, sessions/tmux/watch (norm-operator's, via the reviewer).
+  (#77 A); then pin, setup --write, sessions part (own launchd_prefix), tmux true, watch (#625).
 - MISHMERET-ARCHITECT RUNS UNDER PI, on call, Board messages only; the watch starts it in %13.
 
 ## The builder's queue (the reviewer's turns)

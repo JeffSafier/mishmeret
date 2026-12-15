@@ -357,6 +357,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #620 the architect: v10 GREEN - the shim's :211 (a non-guard hook's Missing path) untested; its condition 2
   amended to .claude/ whole. Branch operator-shim-v10 b30393f: test_visitor.py checks board_hook with a role and no
   pin (rc 1, the tutorial's line); v10 RED through c6c9d90's mutate.py. To the verifier #623.
+- #625 the verifier (copy of #624, READY ONCE REVISED on the Norm fix's plan b345507): for the notice to Norm -
+  config.py --shell refuses a config with no sessions part (seven fields); its launchd_prefix must be Norm's own (not
+  com.mishmeret: the same plist as our watch); its roles are tmux false, so agents.sh starts none until set true.
 
 ## O13. The thirteenth session, 2026-12-13 from 17:32 (the hooks' "Now:")
 
