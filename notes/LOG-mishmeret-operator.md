@@ -398,7 +398,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   faults). LANDED b8d9912..43c2b5c (385 x3); pinned 43c2b5c0...; the server stopped (pid 21466) and started (pid
   8357, 21:06:36, page 200). Worktree and branch removed. Roles #680-#682, Girsa #6965 (nothing for Girsa).
 - #677 the builder: the drill's round first (bb3b738, in .claude/skills/mutation-drill/), then check.py's 126.
-- LOW RESOURCE MODE ON: the watch's 30 s averages, the second 11.27% at 21:01:45; fresh 15.72%. #678, #679, #6961. #632 V READY on the Norm fix's revised plan (e0bf43b):
+- LOW RESOURCE MODE ON: the watch's 30 s averages, the second 11.27% at 21:01:45; fresh 15.72%. #678, #679, #6961.
+  OFF at 21:09:16 (54.55%, the second of two over 30%): #684, #685, #6967. The under-15% watch started again. #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
