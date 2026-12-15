@@ -25,17 +25,24 @@ So the wait names its message in a field of its own, and the page shows that one
 ## The build
 
 1. `board.py status --role R --state waiting-agent --waiting-for X --waiting-on N` (the architect's #763; the name
-   this role's): N a message on this Board to or from X, kept on the status row as `waiting_on`. Refused: without
-   `--waiting-for`; N not a message here; N neither to nor from X (each said, the status not written). Optional:
-   without it the row is written as today.
+   this role's): N a message on this Board TO X, from any role, kept on the status row as `waiting_on`. Refused:
+   without `--waiting-for`; N not a message here; N not to X (each said, the status not written). Optional: without
+   it the row is written as today. TO X ALONE (the verifier's MEDIUM 2, #775; the architect's #777): a message's
+   done is its receiver's mark, so for one from X to the waiting role it is the role's own reading, said at once -
+   counted, 36 of 210 (Mishmeret) and 263 of 1,760 (Girsa) such names already done when the corner was set. Work is
+   handed over by a message to X.
 2. `statuses()` carries `waiting_on` with the state (a later state row without it clears it, as `waiting_for` is).
    `board_view`: a corner shown waiting-agent carries `waiting_on` - that message's {msg, from, to, ts, done} at
    the view's time - or None.
-3. The page: under the corner's head, girsa-ui-steward's line (its look, Girsa #7033, re-asked for the new content):
-   the named message's number (a link to it, as the open-messages counter's), its way, its age, done (when) or open;
-   "names no message" where the wait names none. The stale drawing (`.age.old`'s) where the named message is done -
-   the wait is on something finished (the architect's #763; the verifier's NOTE 1). Nothing on a corner not
-   waiting-agent.
+3. The page: under the corner's head, a line of its own in .tele's look (girsa-ui-steward's, Girsa #7033 and #7067):
+   "On #555: builder to architect, done at <when()>" or "..., open" (no time) - the number a link to the message, as
+   the open-messages counter's; the time in the page's own `when()` form, as the cards' heads; the roles' short
+   names; plain grey always. NO STALE DRAWING (the architect's #777): done is X's mark that it took the message up,
+   not that the work is finished - the architect's own wait on #558, done 11:06 and worked on until 18:59, would have
+   read as over for eight hours. The line states the message's state and draws no verdict.
+   Where the wait names none: "No message named", plain grey - the look owner's words for the architect's "names no
+   message" (it would rather show nothing, and gave this form to push the briefs along), dropped once the briefs ask
+   each wait to name its message. Nothing on a corner not waiting-agent.
 4. docs/REFERENCE.md: the corner's paragraph and `status`'s options. The briefs' corner line - each wait names its
    message - is their owner's (mishmeret-operator); said to it with the landing.
 
@@ -45,9 +52,10 @@ state of what it names.
 ## The tests
 
 tests/test_board.py: `--waiting-on` kept and carried; refused without `--waiting-for`, for a number not a message,
-for a message neither to nor from X; a later status row clears it. board_view: the named message's state, open then
-done; None where none is named; none on a working corner. The page (the corners' playwright test): the line's words,
-"names no message", the stale class on a done message, the link.
+for a message from X, for one to a third role; a message to X from a third role taken; a later status row clears it.
+board_view: the named message's state, open then done; None where none is named; none on a working corner. The page
+(the corners' playwright test): the line's words open and done, "No message named", no stale class on either, the
+link.
 Each rule red with it taken out: notes/corner-word/mutations.json; its manifest entry.
 
 ## Files
@@ -57,5 +65,7 @@ notes/corner-word/mutations.json, .claude/skills/mutation-drill/manifest.json (B
 
 ## Asked
 
-- mishmeret-verifier: the revision, read once (#750, #753).
-- girsa-ui-steward (Girsa's): the look for the new content (it answered the first, Girsa #7033).
+- mishmeret-verifier: the revision, read once (#750, #753): READY ONCE REVISED (#775), MEDIUM 2 taken in above (a
+  notes fix, held at the build's check).
+- girsa-ui-steward (Girsa's): the look for the new content - ANSWERED (#7067, in this role's pane): when(), "done
+  at", "No message named"; its agreed stale drawing then dropped by the architect's #777, told to it.
