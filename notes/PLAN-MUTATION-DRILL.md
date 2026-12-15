@@ -51,7 +51,9 @@ TO BE MET AT THE BUILD, the plan above read with them:
 6. A not-found row is RE-POINTED when its rule still exists (by the rule's text today, found once, expected RED), or
    RETIRED with its reason when the rule was removed or another row takes it out. Both in the drill's own data; the
    piece's file stays as its record. The list, each with its reason, goes to the architect with the first report.
-   Known now: 6 of the visitor's 11 not found (v1, v2, v3, v4, v6, v8); v10 GREEN, a finding sent to the operator.
+   Known now (the operator's #622, mutate.py at c6c9d90, `tests/test_visitor.py -k "not demo"`): BASELINE passed;
+   RED v5 v7 v9 v11 v14 v15 v17 v18; GREEN v10 v12 v13 (v12, v13 demo rows, their test left out); NOT FOUND ONCE
+   v1-v4 v6 v8 v16. To read at the build.
 7. Workers under the CPU check, then the job slots.
 8. Who runs it each month: Board #81 (the reviewer's).
 
