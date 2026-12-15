@@ -138,6 +138,19 @@ manifest selection, BASELINE passed, w1-w12 RED; tests/test_board.py, 46 passed 
 code is the same). merge-tree with main: rc 0. NIT 1 left as is, by the builder's word: the link shares the
 counter's handler by design.
 
+## The rebased head 06427cd (#811): READY TO LAND
+
+land.py's own rebase (its first try, refused when notes moved main, #809) put the branch on 24c26bc, over the drill's
+follow-up and the Board read, which touch the same files; the verdict's patch-id carries context lines and was lost.
+- `git range-diff`: five `=`; 5daf5ca/92de53f `!` in context lines alone (REFERENCE.md's neighbour paragraph). The
+  +/- lines of `git diff -U0` from each base: the same (`diff` rc 0, 233 lines).
+- The code is new in combination (the Board read changed read_events and the server's answer): on `<scratch>/cb3/c`,
+  w1-w12 RED (BASELINE passed); the suite, 390 passed. `git merge-tree --write-tree main 06427cd`: rc 0.
+
+The builder's finding (land.py's patch-id with context lines) is right as read (land.py:505-515). I read the effect
+otherwise in part: here the lost id sent a combination never checked back for its check. A `-U0` id would carry a
+verdict across a rebase over a change to the same functions, with no rows re-run. Put to the architect.
+
 ## Scratch
 
 `<scratch>/cb/`: c/ (5daf5ca), probe.json, probe2.json, mut.out, probe.out, probe2.out, case.py, case.out,

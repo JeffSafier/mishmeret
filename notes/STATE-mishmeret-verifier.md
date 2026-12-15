@@ -5,14 +5,15 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V238 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- This role's notes through V239 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - Landed as checked, ESCAPES rows written (the log has each): the wrapper hole, the Norm fix, operator-mutate-whole,
   the drill (d1ab62c), the cross-send (68f4e21), check.py's EPERM (3fb5dcb), the drill's follow-up (6f4c55b), the
   Board read (2c66993), own pin 943c99a (this worktree on it).
 - The drill's results: notes/reviews/mutation-drill/ (V221-V222); the monthly run's `<runs>` is the frozen clone's
   copy of it, the new file copied here to commit.
-- The corner-word build (Should fix 4): its round at 4bf6c18 READY TO LAND (V237, #799): its landing's range-diff.
+- The corner-word build (Should fix 4): rebased at 06427cd, READY TO LAND (V239, #818): its landing's
+  range-diff. The patch-id question (#811) with the architect.
 - The frozen-copy plan (#642): READY at acf7b84 (V238, #805), LOW 1 held at its build (both cp forms in the test),
   and the architect's #804 (cp under `LC_ALL=C`); #808 settles NOTE 1 (the rule, not a retry).
 - Board #80 A: the drill moves to `.claude/skills/mutation-drill/`. #81 A: this role runs it each month, on the
@@ -40,12 +41,12 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at 2aa21b8 (V14); the reviewer did not
    approve it at 62d8d6d (Board #6: refine first). **Waiting on the reviewer:** the route, once asked again; it
    blocks step 1's build. A revised plan that changes step 1 is read again here before its build.
-Done and on main through V238 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
+Done and on main through V239 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
 
 ## Scratch
 
 - `<scratch>` is `/private/tmp/claude-501/s/920405470343/scratchpad/`: rd/ (the drill's round: frozen/ 6bcfbde,
-  round.sh, runs/), fu/ and fu2/ (#735, #772), bb/ (#770), cb/ cb2/ (#788, #798), fz/ (#801), br/ and cw/ (the
+  round.sh, runs/), fu/ and fu2/ (#735, #772), bb/ (#770), cb/ cb2/ cb3/ (#788-#811), fz/ (#801), br/ and cw/ (the
   two plans' counts); the rest disposable, no private file left (said.txt deleted).
 - `/private/tmp/claude-501/s/736325812120/scratchpad/show/`: the showcase's measure (V191). Its wh/ is disposable.
 - Disposable: `/private/tmp/claude-501/s/328772286082/scratchpad/` (V194-V195's).

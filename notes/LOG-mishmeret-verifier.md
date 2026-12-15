@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V239.** 2026-12-16 01:18 (the hooks' "Now:") - #811, the corner word rebased by land.py's refused first try, at
+  06427cd: READY TO LAND (#818, copies #819, #820). Same +/- lines; the combined code checked: w1-w12 RED, the suite
+  390. The builder's patch-id finding right as read; its effect put to the architect (it sent this check back).
+
 - **V238.** 2026-12-16 01:03 (the hooks' "Now:") - #801, the frozen-copy plan at acf7b84: READY (#805, copy #806).
   Case: one report (Girsa #6921); my prototype 1 of 200. LOW 1: cp's source-path form (the one seen) not in the
   plan's measure; the test's stand-in reports both. NOTE 1: the retry set aside on the loop's 22%, not the watch's.
