@@ -34,7 +34,12 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       sessions to Girsa roles since Girsa's pin rings, each acted on in 8-26 s; the server logs (98-99% polls).
       pyflakes, ruff's B rules, a dead-function script, `bash -n`.
     * WRITTEN: notes/design/audit-2026-12-15.md - no must-fix found in what was read; should fix 1-4, nice 5-7,
-      the debt ledger, what was not read.
+      the debt ledger, what was not read. LANDED 3e8fbde.
+    * B, READ: the audit's file in ~/Downloads (section 4) against main 3e8fbde. WRITTEN:
+      notes/design/test-audit-leftovers-2026-12-15.md, conditions 1-6. ASKED Board #79 (the audit's cadence: A
+      monthly, recommended; B at each own pin move with code; C on the reviewer's word).
+    * SLIP: #78, the same question, guessed the audit's cost ("about a day"); withdrawn, asked again as #79 with
+      today's (under half an hour).
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked

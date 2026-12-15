@@ -360,6 +360,12 @@ At start read section 1 alone; the rest by section, on demand.
   and per poll (Girsa's 14.6 MB; its view 0.30-0.47 s every 5 s); (4) a corner's wait has no evidence beside it.
   Nice: the server log is 98-99% polls; the night run's wait regex; one unused import. Not read: most of
   role_guard.py (its word reader in flight) and the night loop.
+- notes/design/test-audit-leftovers-2026-12-15.md - the reviewer's "B leftovers go" (15:00): what the 12-13 test
+  methodology audit proposed and nothing took. Taken already: the token, the verdict, the gate by id, `--tests`, the
+  lanes, the method's table, the attacks as tests. Left: ESCAPES.md's first rows are overdue (the plan said "as each
+  lands"; none written); its metric goes in the shipped status report; no coverage gate without a case (an escape
+  that is a line no test ran); C kept as a drill (a committed runner, dated results); sampling waits for C; the
+  audit's cadence is the reviewer's (A monthly by a read-only role, recommended). Conditions 1-6.
 
 ## 3. The reviewer's decisions on its advice
 

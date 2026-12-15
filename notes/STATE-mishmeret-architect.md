@@ -5,8 +5,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Now
 
 - ON CALL 2026-12-15 from 14:38 under pi, woken by #565 (A26); before, ran 10:11-14:12 (A25). Own pin c952da3.
-- THE REVIEWER'S AUDIT (15:00, "A go. B leftovers go"; A26): A written, audit-2026-12-15.md (should fix 1-4).
-  B, the 12-13 test audit's drills and escapes record, is next. C and E went to the operator (#575); D waits.
+- THE REVIEWER'S AUDIT (15:00, "A go. B leftovers go"; A26): A, audit-2026-12-15.md (should fix 1-4); B,
+  test-audit-leftovers-2026-12-15.md (1-6); Board #79 (the cadence). C and E with the operator (#575); D waits.
 - ANSWERED and sent: #555/#557/#563, wrapper-hole-reading-rule-2026-12-15.md 1-14 (#558, #560, #564);
   #498 (wrapper hole 1-4, taken at 81bf414), #428/#437 (tmux servers 1-14, taken
   at d4c6d87), job slots 1-7 (#520, taken #524), #381 (session addresses 1-8), #302 (fresh-clone lockout 1-11),
@@ -41,7 +41,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   and the wrapper hole (Board #64 A). The verifier's review (#446) is unread.
 - mishmeret-builder: the fresh-clone lockout plan revised against conditions 1-11, and the reviewer's word on
   condition 10. The verifier's review of the plan is unread.
-- The test audit's B and C landed (c952da3); whether they took 1-16 (less 10) is not read.
+- mishmeret-verifier: ESCAPES.md's first rows (test-audit 14; leftovers condition 1), overdue; not yet sent.
 - mishmeret-builder: the secrets piece (conditions 1-6; its turn not set).
 
 ## The reviewer's
@@ -49,6 +49,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - The fresh-clone lockout's condition 10: whether to depart from the reviewer's pasted report (no-role allow,
   repair). The builder asks; it blocks that build.
 - mishmeret-builder: whether the visitor plan took conditions 1-10 (#85). Not yet read.
+- Board #79: the audit's cadence. And which of audit-2026-12-15.md's findings (1-7) to fix: asked in the pane.
 
 ## Open, not the reviewer's
 
