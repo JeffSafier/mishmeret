@@ -196,6 +196,11 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       MISSED BY ME (DON'T REINVENT THE WHEEL). AMENDED: read_events reuses `_parsed`'s rule, the offset and
       condition 2 go, a half-written last line is not kept; 1, 3, 4 stand. #747 done. LANDED 7c7e136. SENT #748
       (builder) and #749 (verifier).
+    * **[23:33]** #752 (mishmeret-verifier, a copy of its READY ONCE REVISED on the corner-word plan, 8762ffc): its
+      MEDIUM 1 shows MY audit fix 4 wrong on its own incident - "the newest message between the two" would show
+      #565 (the operator's own, open) for a wait on #555 (builder-architect). WRITTEN:
+      notes/design/corner-word-2026-12-15.md - show each #N the corner names, its kind and state; none named, say
+      so. The audit's finding 4 amended. #752 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked

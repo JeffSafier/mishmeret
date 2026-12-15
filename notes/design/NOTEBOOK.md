@@ -380,6 +380,9 @@ At start read section 1 alone; the rest by section, on demand.
   wait's path; the answer cache's key holds Live's read.
   - Amended on #747 (the verifier's NOTE 1): role_usage._parsed already keeps a parse, whole again on change - the
     wheel this answer missed. Reused; the offset and condition 2 go; a half-written last line not kept.
+- notes/design/corner-word-2026-12-15.md - on the verifier's #752 (the corner-word plan, 8762ffc; the audit's Should
+  fix 4): the audit's "newest message between the two" is a proxy, wrong on its own incident (#565 shown for #555).
+  Shown instead: each #N the corner names, its kind and state; none named, "names no #", nothing guessed.
 
 ## 3. The reviewer's decisions on its advice
 
