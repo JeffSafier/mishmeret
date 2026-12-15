@@ -85,6 +85,14 @@
   "how": "recorded: the piece's own run (notes/PLAN-CORNER-WORD.md); its page part needs Playwright"
  },
  {
+  "file": "notes/frozen-copy/mutations.json",
+  "default": "mishmeret/land.py",
+  "selection": {
+   "mishmeret/land.py": ["tests/test_guard.py", "-k", "mid_copy"]
+  },
+  "how": "recorded: the piece's own run (notes/PLAN-FROZEN-COPY.md); macOS alone (the test skips elsewhere)"
+ },
+ {
   "file": "notes/cross-send/mutations.json",
   "default": "mishmeret/role_guard.py",
   "selection": {

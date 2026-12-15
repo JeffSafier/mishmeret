@@ -1,0 +1,9 @@
+[
+ ["f1 a file there again taken as gone", "        if not rel or os.path.lexists(os.path.join(src, rel)):", "        if not rel:"],
+ ["f2 a line's words read in part", "        m = _GONE.fullmatch(line)", "        m = _GONE.search(line)"],
+ ["f3 cp in the caller's locale", "capture_output=True, text=True, env={**os.environ, \"LC_ALL\": \"C\"})", "capture_output=True, text=True)"],
+ ["f4 the copy's path form not read (#805 LOW 1)", "for root in (src, dst)", "for root in (src,)"],
+ ["f5 \"clonefile failed:\" not read", "_GONE = re.compile(r\"cp: (.+?): (?:clonefile failed: )?No such file or directory\")", "_GONE = re.compile(r\"cp: (.+?): No such file or directory\")"],
+ ["f6 the gone files not said", "            print(f\"  gone from the main tree while it was copied, so not in the copy: {', '.join(gone)}\")", "            pass"],
+ ["f7 the copy as before, check=True", "        gone = _copy_whole(where.main_tree, tree)", "        gone = subprocess.run([\"cp\", \"-c\", \"-R\", where.main_tree, tree], check=True) and []"]
+]

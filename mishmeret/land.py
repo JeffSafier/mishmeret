@@ -42,6 +42,7 @@ import fcntl
 import io
 import json
 import os
+import re
 import shlex
 import shutil
 import signal
@@ -787,6 +788,29 @@ def _content(path):
         return None
 
 
+_GONE = re.compile(r"cp: (.+?): (?:clonefile failed: )?No such file or directory")
+
+
+def _copy_whole(src, dst):
+    """`cp -c -R SRC DST` (APFS: a clone, instant), past A FILE GONE MID-COPY (notes/PLAN-FROZEN-COPY.md; #642, the
+    watch's ring temp in Girsa): cp goes on and exits 1, and its failure is taken when every line it wrote is "No such
+    file or directory" of a path - the source's or the copy's - no longer in SRC: the same copy a moment later. Any
+    other line fails it, its words said. LC_ALL=C: the words are the C library's (the architect's #803). The files
+    taken as gone, by their path in SRC."""
+    r = subprocess.run(["cp", "-c", "-R", src, dst], capture_output=True, text=True, env={**os.environ, "LC_ALL": "C"})
+    if r.returncode == 0:
+        return []
+    gone = []
+    for line in r.stderr.splitlines():
+        m = _GONE.fullmatch(line)
+        rel = m and next((os.path.relpath(m.group(1), root) for root in (src, dst)
+                          if m.group(1).startswith(root + os.sep)), None)
+        if not rel or os.path.lexists(os.path.join(src, rel)):
+            raise Refused(f"the copy of the main tree for the gate failed: {r.stderr.strip()}")
+        gone.append(rel)
+    return gone
+
+
 def _frozen_gate(where, copy):
     """The gate in main after a code landing, on a frozen copy of the main clone TAKEN WHOLE - the files the review
     server serves: its live rulings with the book files they were applied to, one pair (notes/PLAN-FROZEN-GATE.md; the
@@ -799,7 +823,9 @@ def _frozen_gate(where, copy):
     after the hold is released (girsa-verifier's MEDIUM 1 on PLAN-LAND-SIGNAL.md)."""
     tree = os.path.join(copy, "main")
     if sys.platform == "darwin":
-        subprocess.run(["cp", "-c", "-R", where.main_tree, tree], check=True)        # APFS: a clone, instant
+        gone = _copy_whole(where.main_tree, tree)
+        if gone:
+            print(f"  gone from the main tree while it was copied, so not in the copy: {', '.join(gone)}")
     else:
         shutil.copytree(where.main_tree, tree, symlinks=True)                        # untried on Linux (0II)
     theirs, seen = _uncommitted(where.main_tree), {}

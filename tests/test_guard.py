@@ -2585,6 +2585,53 @@ def test_the_gate_after_a_landing_takes_the_main_tree_whole_with_its_uncommitted
         frozen()
 
 
+@pytest.mark.skipif(sys.platform != "darwin", reason="the copy is cp -c -R on macOS alone; Linux's copytree untried")
+def test_the_gate_after_a_landing_takes_a_copy_past_a_file_gone_mid_copy(tmp_path, monkeypatch, capsys):
+    """notes/PLAN-FROZEN-COPY.md (#642; Girsa's #6921): the watch writes its ring record by a temp and a rename, and a
+    temp gone while `cp -c -R` copied the main tree failed the copy - the gate after the merge never ran. The failure
+    is taken when every line cp wrote is "No such file or directory" of a path no longer in the main tree, in either
+    of cp's two forms (the verifier's LOW 1, #805: the source path, the form seen in a landing; the copy's with
+    "clonefile failed:"); any other line refuses. cp runs with LC_ALL=C (the architect's #803). A cp stand-in first on
+    PATH runs the real copy, then reports what the test gives it. Placeholder repository."""
+    land, main, tree, git, calls = _placeholder_clone_and_worktree(tmp_path, monkeypatch)
+    stand = tmp_path / "cpbin"
+    stand.mkdir()
+    (stand / "cp").write_text('#!/bin/sh\n/bin/cp "$@"\necho "$LC_ALL" > "$CP_SAW"\n[ -s "$CP_SAYS" ] || exit 0\n'
+                              'sed -e "s|SRC|$3|g" -e "s|DST|$4|g" "$CP_SAYS" >&2\nexit 1\n', encoding="utf-8")
+    (stand / "cp").chmod(0o755)
+    says, saw = tmp_path / "says.txt", tmp_path / "saw.txt"
+    monkeypatch.setenv("PATH", f"{stand}{os.pathsep}{os.environ['PATH']}")
+    monkeypatch.setenv("CP_SAYS", str(says))
+    monkeypatch.setenv("CP_SAW", str(saw))
+    monkeypatch.setenv("LC_ALL", "fr_FR.UTF-8")
+    (main / "kept.txt").write_text("placeholder\n", encoding="utf-8")       # the rest of the copy, whole
+    gated = []
+    monkeypatch.setattr(land, "run_gate", lambda t, name: gated.append(t) or 0)
+    where = land.Where(str(main))
+
+    def frozen(lines):
+        says.write_text("".join(line + "\n" for line in lines), encoding="utf-8")
+        copy = tmp_path / f"copy-{len(os.listdir(tmp_path))}"
+        copy.mkdir()
+        land._frozen_gate(where, str(copy))
+    frozen(["cp: SRC/.night/rings.txt.76335: No such file or directory",
+            "cp: DST/.night/rings.txt.76336: clonefile failed: No such file or directory"])
+    assert len(gated) == 1 and os.path.isfile(os.path.join(gated[0], "kept.txt")), gated
+    assert ("  gone from the main tree while it was copied, so not in the copy: .night/rings.txt.76335, "
+            ".night/rings.txt.76336\n") in capsys.readouterr().out
+    assert saw.read_text(encoding="utf-8") == "C\n", "cp's words read in the C locale"
+    for lines in (["cp: SRC/kept.txt: No such file or directory"],                  # there again: not gone
+                  ["cp: DST/kept.txt: clonefile failed: No such file or directory"],
+                  ["cp: SRC/.night/rings.txt.1: No such file or directory", "cp: SRC/locked: Permission denied"],
+                  ["cp: /elsewhere/rings.txt.1: No such file or directory"],       # neither tree's path
+                  ["cp: SRC/.night/rings.txt.1: No such file or directory (in a sentence)"]):
+        with pytest.raises(land.Refused, match="the copy of the main tree for the gate failed: cp: "):
+            frozen(lines)
+    assert len(gated) == 1, "a refused copy runs no gate"
+    frozen([])
+    assert len(gated) == 2 and "gone from the main tree" not in capsys.readouterr().out
+
+
 def test_land_refuses_a_stop_resolved_against_main_after_main_moves_on(tmp_path, monkeypatch):
     """girsa-verifier's MEDIUM 1 (a) on the landing script's build, as its stamp_probe.py built it: the rebase stops on a
     file, which is resolved by dropping main's change, with no check-conflict, and continued; another commit lands on
