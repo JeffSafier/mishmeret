@@ -224,8 +224,9 @@ To see it run with no model: `python3 mishmeret/demo.py`. It builds a throwaway 
 the guard refusing a builder's calls, a landing through the gate (that step needs pytest), and the Board.
 
 Mishmeret's own gate runs its tests on the Python its config names, `.venv/bin/python` in the main clone, holding
-pytest alone (the code needs only the standard library): `python3 -m venv .venv && .venv/bin/python -m pip install
-pytest==9.2.0`.
+pytest and playwright, for the Board page's tests (the code needs only the standard library): `python3 -m venv .venv
+&& .venv/bin/python -m pip install pytest==9.2.0 playwright==1.65.2 && .venv/bin/python -m playwright install
+chromium`.
 
 To explore it with Claude Code: clone it, `cd mishmeret`, and run `claude`. In a clone with no Mishmeret set up (no
 `.pins/` in it), wherever it is, its hooks step aside for a session with no role, and the first session starts a

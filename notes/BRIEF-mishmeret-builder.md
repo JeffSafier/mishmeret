@@ -36,9 +36,10 @@ girsa-operator do their parts. When one piece lands, take the next.
 
 COMMITS: through `land.py commit` - the guard refuses a plain `git commit` here:
 `python3 .claude/land.py commit mishmeret-builder code|notes -F MSG FILES... --tests "tests/..."` (the gate runs the
-config's `python`: the main clone's `.venv/bin/python`, Mishmeret's own, pytest alone - README, Getting started). Name
-each file; never `git add -A`. The suite: `env -u MISHMERET_CONFIG -u MISHMERET_AS -u CLAUDE_PROJECT_DIR
-~/work/mishmeret/.venv/bin/python -m pytest tests/ -q` - a placeholder project, stubs first on PATH (`tests/conftest.py`), never the live Board or tmux.
+config's `python`: the main clone's `.venv/bin/python`, Mishmeret's own, pytest and playwright - README, Getting
+started). Name each file; never `git add -A`. The suite: `env -u MISHMERET_CONFIG -u MISHMERET_AS -u
+CLAUDE_PROJECT_DIR ~/work/mishmeret/.venv/bin/python -m pytest tests/ -q` - a placeholder project, stubs first on
+PATH (`tests/conftest.py`), never the live Board or tmux.
 
 RULES KEPT FROM THE FIRST PROJECT'S BUILDER: a test of a guard or a check is shown red with its rule taken out; a count
 or an id in a message is copied from output on screen; when you act on a command's result, its output goes to a file,

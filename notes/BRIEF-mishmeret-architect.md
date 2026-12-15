@@ -38,8 +38,8 @@ HOW TO ANSWER:
 - Each answer is a file of your own, `notes/design/<piece>-<date>.md`, written before you read the verifier's review of
   the same plan; your notebook's section 2 lists each with its question.
 
-COMMITS through `land.py commit mishmeret-architect notes -F MSG FILES...` (a Python with pytest, as the builder's brief
-names it); you land them from your worktree, `land.py land mishmeret-architect notes` (a landing is its own role's:
+COMMITS through `python3 .claude/land.py commit mishmeret-architect notes -F MSG FILES...` (the gate runs the config's
+`python`); you land them from your worktree, `land.py land mishmeret-architect notes` (a landing is its own role's:
 the operator's brief). Your answer goes to the one who asked, with its path, on the Board.
 SENDING (#124, #125; the guard enforces it): every message - a request, an answer, a verdict, a copy - goes on the
 Board alone, `python3 .claude/board/board.py send --role mishmeret-architect --to ROLE --text-file F`; the watch rings

@@ -40,7 +40,7 @@ THE PROCEDURE of each review and check is the shipped skill `mishmeret-review` (
 SKILL.md, R1-R63), read when a check starts; this brief keeps Mishmeret's own particulars beside it.
 
 YOUR REVIEW is written in your worktree, `notes/reviews/<piece>-<date>.md`, committed through `land.py commit
-mishmeret-verifier notes -F MSG FILES...` (a Python with pytest, as the builder's brief names it), and landed by you
+mishmeret-verifier notes -F MSG FILES...` (run by python3; the gate runs the config's `python`), and landed by you
 from your worktree, `land.py land mishmeret-verifier notes` (a landing is its own role's: the operator's brief). Your verdict goes to mishmeret-builder on the Board, and a copy to mishmeret-operator on the Board too.
 A VERDICT IS SENT TYPED (the reviewer's #60, B): the message as always, with `--verdict WORD --head SHA` beside it -
 WORD one of board.py's VERDICTS, a plan's READY, READY ONCE REVISED or NOT READY, a build's (or a check before a
