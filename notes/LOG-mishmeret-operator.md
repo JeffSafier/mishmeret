@@ -434,7 +434,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   check.py's 126, 5d55b4e..3fb5dcb; pinned 3fb5dcbf...; only mishmeret/check.py changed; Girsa #7001.
 - #732 the builder LANDED cross-send, 3fb5dcb..68f4e21; pinned 68f4e21f...; role_guard.py, board.py, config.py (no
   key); Girsa #7014. It reaches our sessions only at our own pin move: Board #84 (A move now to 68f4e21, with the
-  four briefs' SENDING line in the same commit; recommended). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  four briefs' SENDING line in the same commit; recommended).
+- #746, #751: the verifier's copies on the builder's audit plans 3 (READY) and 4 (READY ONCE REVISED); none mine.
+- LOW RESOURCE MODE ON: 14.32% at 23:49:28 (second of two under 15%), fresh 11.39%; a Python 3.14 pytest and
+  macOS indexing (mds_stores, fseventsd, mediaanalysisd) at the top. #765, #766, #7055. #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
