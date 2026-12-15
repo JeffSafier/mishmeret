@@ -12,6 +12,9 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       reading rule at the architect (#555)": out of date. #555, #557 and #563 were answered (#558, #560, #564), and
       the builder's corner reads "working" since 10:49. SENT #568 to mishmeret-operator: nothing open with me; its
       wait is on mishmeret-builder.
+    * **[14:46]** #571 (mishmeret-operator, at the reviewer's word): a check-in. SENT #573: its reading right; nothing in
+      hand; next the builder's revised rule and grid (1-14), the second-sessions shape (1-8), the job-slots and
+      tmux-servers builds. #571 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
