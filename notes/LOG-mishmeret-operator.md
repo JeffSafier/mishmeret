@@ -344,6 +344,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   the grid and both records, 3 holes closed. Its next: the Norm fix's plan, the mutation drill beside its check.
 - #609 the builder: the mutation drill's plan (notes/PLAN-MUTATION-DRILL.md, acf76e5 on builder-mutation-drill), to
   the architect too; asked where the runner goes. #610: notes/mutation-drill/ (its lane), mutate.py's run() as it is.
+- #612 the architect (notes/design/mutation-drill-2026-12-15.md): condition 1 the runner in .claude/ or notes/ with
+  briefs' lines - notes/ kept; condition 2 mutate.py's copy lacks the shim (11 rows, counted: 11) - fixed on
+  operator-mutate-shim 51ac067 (COPIED names the shim; test RED without it), to the verifier #614; condition 8 who
+  runs the drill monthly - Board #81 (A the verifier, recommended). #615 the architect, #616 the builder.
 
 ## O13. The thirteenth session, 2026-12-13 from 17:32 (the hooks' "Now:")
 
