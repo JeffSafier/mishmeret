@@ -312,6 +312,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #76 A (15:13:00): the name in history left. #77 A (15:13:12): the Norm fix with the link step next after the wrapper
   hole, before the mutation re-run. Told the builder #581, the architect #582, the verifier #583; Norm's note on the
   clipboard updated. #584 the builder: the order taken; the mutation re-run while the verifier checks the Norm piece.
+- CPU watch woke (two readings under 15%); at 15:18:01 and 15:18:10 idle 40.68%, 38.22% - over 30%, so no low mode
+  called; the watch started again.
+- #586 the architect: A, the whole-repository audit (notes/design/audit-2026-12-15.md, 3e8fbde), four should-fix -
+  which to fix the reviewer's (asked in its pane); finding 2 (the config names no `python`, so the gate runs on
+  Girsa's venv; README's "Next" stale) is my lane, waiting for that word. B, leftovers (4b67635): condition 4, the
+  mutation re-run kept as a drill (committed runner, dated result) - to the builder #587. Board #79 (audit cadence).
 
 ## O13. The thirteenth session, 2026-12-13 from 17:32 (the hooks' "Now:")
 
