@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V224.** 2026-12-15 23:11 (the hooks' "Now:") - the cross-send LANDED 3fb5dcb..68f4e21 as checked: `git
+  range-diff` of 3d68319, five `=`; 68f4e21 the plan's opening heading alone (`## The case`, the lane check's plan
+  rule). Its ESCAPES row (R61, the audit's Should fix 1); stage none here. V223 landed 68f4e21..9b0e65c.
+
 - **V223.** 2026-12-15 22:58 (the hooks' "Now:") - #731: check-eperm LANDED 5d55b4e..3fb5dcb as checked (`git
   range-diff` of cdbd53f: two `=`). Its ESCAPES row (R61, the audit's "Found since: 8"): stage build check, the
   gate's time limit 42021d8; test test_a_kill_refused_eperm_by_an_exiting_group_is_no_126; fix ee936d8.
