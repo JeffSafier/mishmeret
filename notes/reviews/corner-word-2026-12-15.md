@@ -74,6 +74,26 @@ a bare "#N" a message, else an item. Run on the records (`<scratch>/cw/names.py`
 The revision needs the item-answer form and another Board's form, and a line readable with six numbers. Read once
 when it comes.
 
+## The revision 8fb165b (#773), read once: READY ONCE REVISED
+
+MEDIUM 1 is closed: the wait names its message (`--waiting-on N`, N a message to or from X); the page shows that
+one, or "names no message"; no proxy and no reading of the text. The plan's counts from #757 are as sent (20 of
+455, 167 of 4,064; 69 of 301 and 1,087 of 2,954 name none). `statuses()` carries it as it carries `waiting_for`
+(cleared by a later row with a state, kept by a `--now` row): existing code, reused.
+
+MEDIUM 2: the stale drawing reads a message's done as the wait's end, but a done is marked by the message's
+receiver only (`board.done`: "marked by its receiver only"). For N to X, done is X's act: the drawing is right. For N
+from X to the waiting role, done is the role's own reading, usually at once, and says nothing of X: the page would
+draw a live wait as over - the incident's wrong value, the other way round. Counted on the records (`way.py`, each
+bare #N a waiting-agent corner names that is a message to or from X, as a proxy for what `--waiting-on` would name):
+- Mishmeret, 210: to X 169 (24 done when the corner was set); from X to the role 36, every one done when set; from
+  X to another role 5.
+- Girsa, 1,760: to X 1,354 (399 done when set); from X to the role 332 (263 done when set); to another 74.
+So 36 of 210 and 263 of 1,760 would be drawn stale from the moment they were named. A fix, either: the stale
+drawing only where the named message is to X; or `--waiting-on` refused for a message not to X. The plan's own
+line - a wait is on work handed over, by a message to X - fits the second. A notes fix: not read again; held at the
+build's check, a test of each way.
+
 ## Scratch
 
-`<scratch>/cw/`: names.py, names.out; waits.py, beside.py, waits.out, beside.out (counts only).
+`<scratch>/cw/`: way.py, way.out; names.py, names.out; waits.py, beside.py, waits.out, beside.out (counts only).

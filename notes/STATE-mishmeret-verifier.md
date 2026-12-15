@@ -5,17 +5,17 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V229 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- This role's notes through V230 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - Landed as checked, ESCAPES rows written (the log has each): the wrapper hole, the Norm fix, operator-mutate-whole,
   the drill (d1ab62c), the cross-send (68f4e21), check.py's EPERM (3fb5dcb), own pin 943c99a (this worktree on it).
 - The drill's results: notes/reviews/mutation-drill/ (V221-V222); the monthly run's `<runs>` is the frozen clone's
   copy of it, the new file copied here to commit. Its follow-up (LOW 1, LOW 3) in check (#735); LOW 3 once landed:
   an ESCAPES row (it passed the round's check).
-- The Board-read plan (the audit's Should fix 3): READY at b7539a3 (V225); the architect's #749 takes NOTE 1
-  (`_parsed`'s rule, the offset gone): the builder's revision read once.
-- The corner-word plan (Should fix 4): READY ONCE REVISED at 5cfe3a6 (V226-V227, MEDIUM 1); the architect's
-  #756 amends it, measured (V228, #757): the revision read once, then its build.
+- The Board-read plan (the audit's Should fix 3): READY at b7539a3 (V225), amended by #748/#749 (`_parsed`'s
+  rule): its build at 16e69e2 in check (#770).
+- The corner-word plan (Should fix 4): the revision 8fb165b READY ONCE REVISED (V230, #775): MEDIUM 2 (stale only
+  on a message to X) is a notes fix, not read again - held at its build's check, a test of each way.
 - Board #80 A: the drill moves to `.claude/skills/mutation-drill/`. #81 A: this role runs it each month, on the
   operator's REQUEST on the 15th, after its word on the CPU (the brief's WHEN YOU RUN, 78d5425).
 - operator-mutate-shim and operator-shim-v10 landed as checked (V204), their ESCAPES rows written. Open, the
@@ -41,7 +41,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at 2aa21b8 (V14); the reviewer did not
    approve it at 62d8d6d (Board #6: refine first). **Waiting on the reviewer:** the route, once asked again; it
    blocks step 1's build. A revised plan that changes step 1 is read again here before its build.
-Done and on main through V229 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
+Done and on main through V230 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
 
 ## Scratch
 
@@ -54,9 +54,10 @@ Done and on main through V229 (the log has each). The tab icon (V17-V23) is done
 
 - The start reads, then the inbox. Every message goes on the Board alone and the watch rings it; SendMessage carries
   only "URGENT: message #N" after a Board text beginning "URGENT:".
-- In check: #735, the drill's follow-up at 339edc3 - all done (V229, LOW 1-2) but the suite, held by low resource
-  mode (#766): run it on `<scratch>/fu/frozen` once the operator says it is off, then the verdict. The drill's full
-  run waits on the operator's word (#685).
+- In check: #735/#772, the drill's follow-up, its round at 7ce4e48 (LOW 1-2 as d28, d29): the suite at 339edc3
+  (`<scratch>/fu/`) plus test_mutation_drill.py at 7ce4e48 (the one test file changed), its rows (`<scratch>/fu2/`).
+  #770, the Board-read build at 16e69e2 (`<scratch>/bb/`): b1-b9 RED, probes p1 GREEN (NOTE), p2 p3 RED,
+  measures re-run; its suite next. The drill's full run waits on the operator's word (#685).
   On the reviewer: the no-tmux route (Next 2), the lessons' suggestions.
 - Before a notes landing: `board.held()` read, and wait while another role holds main (V186).
 - A `git clone` copy is its own checkout, with no pin: run shimmed commands from a worktree, or set MISHMERET_DIR.
