@@ -389,8 +389,14 @@ RULE 45, as each command's own role, main 2db0b9c's decisions (the verifier's m-
     Rerun with the fix: Mishmeret's 1,955 commands holding `<<` and the grid's 25,010 rows - no decision changed.
     The first project's 39,717 holding `<<`, rerun at 7c8f99a's guard: 1 decision changed, that one, now
     refused; 0 faults; against main, 2 differ - the two of the 3 Board rehearsals that hold a `<<`.
-- Both records at the final build: 0 regressions; 3 + 0 newly refused (holes closed), 2 + 3 newly let through (2
-  false refusals fixed, 3 drift).
+- Both records at the final build, Mishmeret's then the first project's: 0 regressions; 0 + 3 newly refused (holes
+  closed), 2 + 2 newly let through (2 false refusals fixed, 2 drift) - the first project's third, the regression,
+  fixed (mishmeret-verifier's NIT 1 on c6c1b3a, #644).
+- At the verifier's READY TO LAND (#644), its notes: NOTE 1, two false refusals on the safe side, on neither record
+  (a top-level escaped backtick, `echo \`git push origin main\``, which bash only prints; `env \$'MISHMERET_LANDING=1'
+  ...`); NOTE 2, README's Limits names the literal `'$PWD/...'` form, not a `cd` between the assignment and land.py -
+  the reviewer's to say; NOTE 3, the guard about twice main's time on the record's largest script (0.81 s against
+  0.42 s; the hook's limit 15 s).
 
 ## Files
 

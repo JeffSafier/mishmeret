@@ -10,9 +10,10 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## In flight
 
-- The wrapper hole (Board #64 A, #74 A): `builder-wrapper-hole`, notes/PLAN-WRAPPER-HOLE.md. The rule built to
-  #558-#564 (conditions 1-14); grid, mutations, rule 45 in the plan; rebased on 8370090 (the
-  config's .venv). At mishmeret-verifier for its check. Queued: #530 LOW 1, NOTE 1.
+- The wrapper hole: READY TO LAND (#644), landing. Its notes 1-3 in the plan's end. Queued: #530 LOW 1, NOTE 1.
+- The Norm fix (#580, #510): `builder-norm-fix` 14fee39, its round at the verifier (#643).
+- The mutation drill: `builder-mutation-drill` (plan 38ea4ab, conditions 1-8 #611/#619/#630); built, uncommitted
+  (notes/mutation-drill/, tests/test_mutation_drill.py); timing trials in scratch drill/. Board #80, #81 open.
 - The showcase: notes/PLAN-DEMO-SHOWCASE.md on `builder-demo-showcase` (7577bf3), READY ONCE REVISED (#532; Board
   #72 A: a stub `claude` first on the demo's PATH, no `--demo`; NOTE 1, another architect question).
 - Tmux servers (#424, #426): notes/PLAN-TMUX-SERVERS.md on `builder-tmux-servers` (d4c6d87); after job slots.
@@ -20,11 +21,10 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## Next, in order (#581, #592)
 
-0. The Norm fix with the link step, plan first (#580, Board #77 A): project_shim.py's `--sh` main(); setup_project.py
-   writes agents.sh and agents-morning.sh; #510, the agent file's LINK (#511). Beside its check, the mutation
-   DRILL (#576, #587; a short plan first): a committed runner over every mutations file, a dated result compared
-   with the last, a GREEN a finding then a row of notes/reviews/ESCAPES.md (test-audit-leftovers, 4b67635 §4).
-   Then notes/design/audit-2026-12-15.md Should fix 1, 3, 4 (#592): 1 = #548, the double delivery
+0. The Norm fix landed, then the drill's run. Then notes/design/audit-2026-12-15.md Should fix 1, 3, 4 (#592), and
+   beside them: check.py's EPERM (#633, #637: killpg's PermissionError taken as ProcessLookupError; :56's except
+   narrowed; a stub test; the suite's check-*.log left in the temp folder); land.py's frozen gate copy failing on a
+   file gone mid-copy (#642: _frozen_gate :802, `cp -c -R`; a test). 1 = #548, the double delivery
    (role_guard.py:2974's scaffold pass, _send_out's print); 3 the Board's incremental read; 4 the corner's newest
    message. Then second sessions (#515, #71 A; cases #567 same-role `--for`, #592 a `-<n>` session neither blocks
    nor is resumed as its role), the showcase, #480 (#66 A), job slots (#520, #68 A).
