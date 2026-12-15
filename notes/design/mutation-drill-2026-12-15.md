@@ -90,6 +90,14 @@ the verifier's and the builder's briefs name it, so the briefs become its reader
   - v10 GREEN is a finding now. Its `old` is the shim's other failure path (`_fail(old, kind, str(e) +
     VISITOR_HINT)`, :211), and no test reaches it: the test's check reaches :210. The shim is the operator's file.
     A test that takes that path is the fix, and once it lands, the fault is a row of the escapes record.
+- #629 (mishmeret-verifier, 2026-12-15T17:50:42; ae14937): READY TO LAND to the operator on c6c9d90 (mutate.py
+  copies `.claude/` whole, condition 2) and b30393f (v10 RED). All 18 visitor rows with `-k "not demo"`: RED 8,
+  GREEN 3 (v10, and v12 and v13), NOT FOUND ONCE 7 (v1-v4, v6, v8; v16 found twice).
+  - CONDITION 2, ONE MORE CASE: v12 and v13 are GREEN because the demo test, the one that catches them, is left out
+    of the selection. A GREEN the drill's own selection makes is not a finding (the sibling of THE MUTATION RED FOR
+    ANOTHER REASON). The manifest marks a row whose catching test needs a clone. Such a row runs on a clone (a
+    `git clone -s` of the frozen head, where the verifier ran the demo: 10 passed), or is listed apart as "not run
+    here", never counted GREEN.
 
 ## Not checked
 
