@@ -55,6 +55,7 @@ import json
 import os
 import re
 import sys
+import threading
 import time
 from datetime import datetime, timedelta, timezone
 
@@ -84,25 +85,57 @@ def _now():
     return datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
 
 
-def _events(lines):
+def _events(lines, path=None, first=1):
     """The record's events; a line that is not whole (a write cut off by power loss or a full disk) is skipped and named,
     so one stops no Board command (the audit's item 7). The record stays append-only: nothing is rewritten."""
     out = []
-    for n, line in enumerate(lines, 1):
+    for n, line in enumerate(lines, first):
         if line.strip():
             try:
                 out.append(json.loads(line))
             except ValueError:
-                print(f"board: line {n} of {_path()} is not whole - skipped", file=sys.stderr)
+                print(f"board: line {n} of {path or _path()} is not whole - skipped", file=sys.stderr)
     return out
+
+
+# THE KEPT PARSE (notes/PLAN-BOARD-READ.md; the audit's Should fix 3; the architect's #739): {path: (inode, offset,
+# the bytes of the last whole line before it, lines read, events)} - a long-lived reader (the page's server, `wait`)
+# parses the record once, then only the bytes written since
+_KEPT, _KEPT_LOCK = {}, threading.Lock()
+
+
+def _kept(fh, path):
+    """The events of the record open in `fh` (binary), from the kept parse plus the whole lines after its offset; the
+    whole file again when it is another file (its inode), or its bytes before the offset are not the kept last line's
+    (an edit in place - condition 2 - or a record cut shorter, where they are missing). A last line with no newline yet is left for the next
+    read: a reader without _append's lock can see a row half written. A new list each call: the rows are shared."""
+    st = os.fstat(fh.fileno())
+    ino, at, tail, count, events = _KEPT.get(path, (None, 0, b"", 0, []))
+    if ino != st.st_ino:
+        at, tail, count, events = 0, b"", 0, []
+    elif tail:
+        fh.seek(at - len(tail))
+        if fh.read(len(tail)) != tail:
+            at, tail, count, events = 0, b"", 0, []
+    fh.seek(at)
+    data = fh.read()
+    end = data.rfind(b"\n") + 1
+    if end:
+        lines = data[:end].decode("utf-8").split("\n")[:-1]     # not splitlines(): a text may hold U+2028
+        events = events + _events(lines, path, count + 1)
+        tail = data[data.rfind(b"\n", 0, end - 1) + 1:end]
+        at, count = at + end, count + len(lines)
+    _KEPT[path] = (st.st_ino, at, tail, count, events)
+    return list(events)
 
 
 def read_events(folder=None):
     """This Board's events, or `folder`'s - another project's Board (notes/PLAN-CROSS-SEND.md: an URGENT pointer to a
     message on it)."""
+    path = os.path.join(folder, "board.jsonl") if folder else _path()
     try:
-        with open(os.path.join(folder, "board.jsonl") if folder else _path(), encoding="utf-8") as fh:
-            return _events(fh)
+        with open(path, "rb") as fh, _KEPT_LOCK:
+            return _kept(fh, path)
     except FileNotFoundError:
         return []
 
@@ -117,14 +150,18 @@ def _append(make, folder=None):
     another project's Board (send to another project), else this one's."""
     folder = folder or board_dir()
     os.makedirs(folder, exist_ok=True)
-    with open(os.path.join(folder, "board.jsonl"), "a+", encoding="utf-8", newline="\n") as fh:
+    path = os.path.join(folder, "board.jsonl")
+    with open(path, "a+b") as fh:
         fcntl.flock(fh, fcntl.LOCK_EX)
-        fh.seek(0)
-        lines = fh.readlines()
-        event = make(_events(lines))
-        fh.seek(0, os.SEEK_END)
-        cut = lines and not lines[-1].endswith("\n")       # the new event on a line of its own after a cut-off one
-        fh.write(("\n" if cut else "") + json.dumps(event, ensure_ascii=False) + "\n")
+        with _KEPT_LOCK:                  # numbered from the kept parse, exact under the lock (condition 1)
+            events = _kept(fh, path)
+        event = make(events)
+        cut = False                       # a cut-off last line: the new event on a line of its own
+        size = fh.seek(0, os.SEEK_END)
+        if size:
+            fh.seek(size - 1)
+            cut = fh.read(1) != b"\n"
+        fh.write((("\n" if cut else "") + json.dumps(event, ensure_ascii=False) + "\n").encode("utf-8"))
         fh.flush()
         os.fsync(fh.fileno())
         return event

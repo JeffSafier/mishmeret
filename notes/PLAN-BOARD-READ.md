@@ -49,6 +49,26 @@ rows, judged under Mishmeret's config and its four roles, LIVE stubbed empty):
    session started or gone idle) - condition (4), the key saying why.
 3. docs/REFERENCE.md (:452, the page's server): a sentence.
 
+## BUILT (on the verifier's READY, #745)
+
+- board.py: `_KEPT` and `_kept()`; `read_events` and `_append` read through it (condition 1). The cut check by size
+  is not built: a kept offset past 0 always has a kept last line, and on a shorter file its bytes come back short,
+  so the prefix check (condition 2) already parses a cut record anew - a size check was dead code (its mutation GREEN).
+  Lines split on "\n" alone: `splitlines()` also splits at U+2028, which `ensure_ascii=False` writes raw (found by this
+  piece's own test; the old text-mode read did not split there).
+- A CHANGE IN WHAT IS SAID: a cut-off last line is named when the next row follows it, not at the first read - a row
+  half written looks the same. test_a_cut_off_line_in_the_record_stops_no_board_command says so.
+- board_server.py: `board_answer()`, its age by `time.monotonic()` (a test patches `time.time` through `board.time`).
+  test_the_board_says_when_nothing_is_moving swaps `board_view` with the record unchanged: it clears the kept answer.
+- Measured with the build on the scratch copy of Girsa's record (14,908,100 bytes), Mishmeret's config, LIVE empty:
+  the first read 0.087 s, a read again 0.14 ms (median of 5); `board_view()` on the kept parse 0.035 s, after a whole
+  parse 0.088 s (medians of 5). The verifier's NOTE 1 stands as said: re-parsing whole on any change saves about 95%
+  over a day; the offset is for the busy hour (229 rows in Girsa's busiest). NOTE 2: one tab's saving is item 1's,
+  item 2 serves the second tab on.
+- notes/board-read/mutations.json, 11 rows, `tests/test_board.py -k "long_lived_reader or not_sent_again or
+  cut_off_line" -q -x`: BASELINE passed, 11 RED (b1's test: a replacement as long as the kept parse, its last row the
+  same, so only the inode tells it). Its manifest entry.
+
 ## The tests
 
 - tests/test_board.py: after a full read, appended rows are read alone and the events equal a fresh parse; a row

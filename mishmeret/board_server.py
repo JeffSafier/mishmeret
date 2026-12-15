@@ -877,6 +877,29 @@ def board_view():
             "usage": board.usage(), "budget_warn": board.BUDGET_WARN}
 
 
+ANSWER, ANSWER_LOCK = {}, threading.Lock()
+
+
+def board_answer():
+    """(body, hash) of `/api/board`: one build shared by every open tab (notes/PLAN-BOARD-READ.md, item 2), kept while
+    the record's inode and size and Live's read time are the same - a row written (the page's own answer too) or a
+    session started or gone idle builds anew (condition 4) - and for Live.EVERY seconds at most."""
+    LIVE.get()                    # first, so a new read of the sessions is in the key
+    try:
+        st = os.stat(board._path())
+        key = (st.st_ino, st.st_size, LIVE.at)
+    except FileNotFoundError:
+        key = (None, None, LIVE.at)
+    with ANSWER_LOCK:
+        if ANSWER.get("key") == key and time.monotonic() - ANSWER["at"] < Live.EVERY:
+            return ANSWER["body"], ANSWER["tag"]
+    body = json.dumps(board_view(), ensure_ascii=False).encode("utf-8")
+    tag = hashlib.sha1(body).hexdigest()
+    with ANSWER_LOCK:
+        ANSWER.update(key=key, at=time.monotonic(), body=body, tag=tag)
+    return body, tag
+
+
 class Handler(BaseHTTPRequestHandler):
     ALLOWED_HOSTS = ("127.0.0.1", "localhost")
 
@@ -937,8 +960,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path.split("?")[0] == "/api/board":
             # THE SAME ANSWER IS NOT SENT AGAIN (M07; notes/PLAN-KNOWN-GAPS.md, item 13): 1.5 MB every 5 s in the first
             # project, parsed and compared whole by the page; it sends the hash of the answer it holds
-            body = json.dumps(board_view(), ensure_ascii=False).encode("utf-8")
-            tag = hashlib.sha1(body).hexdigest()
+            body, tag = board_answer()
             if self.path.partition("have=")[2] == tag:
                 return self._send(204, b"")
             return self._send(200, body, headers=[("X-Board-Hash", tag)])

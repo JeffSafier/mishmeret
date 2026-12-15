@@ -319,15 +319,27 @@ def test_the_board_answer_is_not_sent_again_while_it_is_the_same(tmp_path, monke
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     get = lambda have: urllib.request.urlopen(f"http://127.0.0.1:{srv.server_address[1]}/api/board?have={have}",
                                               timeout=10)
+    # ONE BUILD SHARED BY THE TABS (notes/PLAN-BOARD-READ.md, item 2): kept while the record and Live's read are the
+    # same, 5 s at most; a row written or a new read of the sessions builds anew (the architect's condition 4)
+    built, view = [], bs.board_view
+    monkeypatch.setattr(bs, "board_view", lambda: built.append(1) or view())
     try:
         first = get("")
         tag, body = first.headers["X-Board-Hash"], first.read()
         assert first.status == 200 and json.loads(body)["items"] and len(tag) == 40, (first.status, tag)
         again = get(tag)
         assert again.status == 204 and again.read() == b"", "the same answer: nothing sent"
+        assert get("").read() == body and len(built) == 1, "another tab's poll: the same build"
         bs.board.ask("ex-verifier", "A second placeholder question")
         changed = get(tag)
         assert changed.status == 200 and changed.headers["X-Board-Hash"] != tag and len(json.loads(changed.read())["items"]) == 2
+        assert len(built) == 2, "a row written: built anew"
+        bs.LIVE.at = 0                       # Live's next get() reads the sessions again
+        get("")
+        assert len(built) == 3, "a new read of the sessions: built anew"
+        bs.ANSWER["at"] -= bs.Live.EVERY
+        get("")
+        assert len(built) == 4, "older than Live.EVERY: built anew"
     finally:
         srv.shutdown()
     page = open(os.path.join(PKG, "board_server.py"), encoding="utf-8").read()
@@ -425,12 +437,90 @@ def test_a_cut_off_line_in_the_record_stops_no_board_command(tmp_path, monkeypat
     one = bd.ask("ex-builder", "Placeholder question")
     with open(bd._path(), "a", encoding="utf-8") as fh:
         fh.write('{"type": "item", "id"')
+    # a last line with no newline is left for the next read, unnamed - a row half written looks the same
+    # (notes/PLAN-BOARD-READ.md, item 1); once the next row follows it, it is skipped and named
     assert [e["id"] for e in bd.read_events()] == [one["id"]]
-    assert "line 2 of" in capsys.readouterr().err
+    assert "line 2 of" not in capsys.readouterr().err
     two = bd.ask("ex-verifier", "Another placeholder question")
     lines = open(bd._path(), encoding="utf-8").read().splitlines()
     assert lines[1] == '{"type": "item", "id"' and json.loads(lines[2])["id"] == two["id"]
     assert [e["id"] for e in bd.read_events()] == [one["id"], two["id"]]
+    assert "line 2 of" in capsys.readouterr().err
+
+
+def test_a_long_lived_reader_keeps_the_record_parsed_and_reads_its_new_bytes_alone(tmp_path, monkeypatch):
+    """The audit's Should fix 3 (notes/PLAN-BOARD-READ.md; the architect's #739): the page's server and `wait` read the
+    record again every 5 s; the parse is kept and only the bytes after its last whole line read - the same events as a
+    whole parse, a half-written row taken once whole, a record replaced, cut or edited in place parsed anew, and the
+    rows unchanged by the view and wait's reads. A temporary board, placeholder roles."""
+    import importlib.util
+    monkeypatch.setenv("MISHMERET_BOARD_DIR", str(tmp_path / "board"))
+    monkeypatch.syspath_prepend(PKG)
+    spec = importlib.util.spec_from_file_location("board_server", os.path.join(PKG, "board_server.py"))
+    bs = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bs)
+    bd, path = bs.board, bs.board._path()
+    monkeypatch.setattr(bs.LIVE, "get", lambda: {})
+    whole = lambda: [json.loads(ln) for ln in open(path, encoding="utf-8") if ln.strip()]
+    parsed = []
+    real = bd._events
+    monkeypatch.setattr(bd, "_events", lambda lines, *a: parsed.append(len(lines)) or real(lines, *a))
+    one = bd.ask("ex-builder", "Placeholder question   with a line separator")
+    bd.send("ex-builder", "ex-verifier", "a placeholder message")
+    assert bd.read_events() == whole() and len(whole()) == 2
+    parsed.clear()
+    bd.send("ex-verifier", "ex-builder", "an answer")
+    assert bd.read_events() == whole() and parsed == [1], "_append's read: nothing new; this one: the new row alone"
+    # a caller's change to the list it was given does not reach the next read
+    bd.read_events().append({"type": "x"})
+    assert bd.read_events() == whole()
+    # a row half written is left, then read once whole
+    row = json.dumps({"type": "message", "msg": 9, "ts": "2026-12-15T23:00:00+02:00", "role": "ex-builder",
+                      "to": "ex-verifier", "text": "half"})
+    held = bd.read_events()
+    with open(path, "a", encoding="utf-8") as fh:
+        fh.write(row[:20])
+    assert bd.read_events() == held and len(held) == 3
+    with open(path, "a", encoding="utf-8") as fh:
+        fh.write(row[20:] + "\n")
+    assert bd.read_events() == whole() and bd.read_events()[-1]["text"] == "half"
+    # numbered from the kept parse, a row another process wrote counted (condition 1)
+    with open(path, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(dict(json.loads(row), msg=10, text="another process's")) + "\n")
+    assert bd.send("ex-builder", "ex-verifier", "next")["msg"] == 11
+    # an edit in place of a row already kept, that also grows the file: parsed anew, the edit read (condition 2)
+    assert bd.read_events()[-1]["text"] == "next"
+    text = open(path, encoding="utf-8").read()
+    with open(path, "r+", encoding="utf-8") as fh:
+        fh.write(text.replace('"next"', '"edited and longer"'))
+    assert bd.read_events() == whole() and bd.read_events()[-1]["text"] == "edited and longer"
+    # a record replaced (another inode) or cut: parsed anew - the replacement as long as the kept parse, its last row
+    # the same, its first changed: only the inode tells it
+    assert bd.read_events()[-1]["text"] == "edited and longer"
+    text = open(path, encoding="utf-8").read()
+    with open(path + ".new", "w", encoding="utf-8") as fh:
+        fh.write(text.replace("Placeholder question", "Placeholder answerer"))
+    os.replace(path + ".new", path)
+    assert bd.read_events() == whole() and "Placeholder answerer" in json.dumps(bd.read_events())
+    rows = open(path, encoding="utf-8").read().split("\n")      # not splitlines(): row 1 holds U+2028
+    os.replace(path, path + ".old")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(rows[0] + "\n")
+    assert bd.read_events() == whole() and len(bd.read_events()) == 1
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(rows))
+    assert len(bd.read_events()) == len(rows) - 1
+    with open(path, "r+", encoding="utf-8") as fh:
+        fh.truncate(len((rows[0] + "\n" + rows[1] + "\n").encode("utf-8")))
+    assert bd.read_events() == whole() and len(bd.read_events()) == 2
+    # the rows are shared: the view, and wait's items() and describe(), change none (condition 3)
+    bd.send("ex-builder", "ex-verifier", "more")
+    before = json.dumps(bd.read_events(), sort_keys=True)
+    view = bs.board_view()
+    bd.describe(bd.items()[one["id"]])
+    assert json.dumps(bd.read_events(), sort_keys=True) == before
+    bd._KEPT.clear()                                   # a fresh process's read
+    assert json.dumps(bs.board_view(), sort_keys=True) == json.dumps(view, sort_keys=True)
 
 
 def test_the_board_keeps_the_reviewers_own_questions_and_the_answers(tmp_path, monkeypatch, capsys):
@@ -1169,6 +1259,7 @@ def test_the_board_says_when_nothing_is_moving(tmp_path, monkeypatch, capsys):
         # A TIMEOUT ON EVERY WATCHER (the reviewer, 2026-10-30): with no quiet, quiet ends after its timeout, and wait
         # does on an open item - each by default within the prompt cache's hour
         monkeypatch.setattr(bs, "board_view", lambda: {"quiet": None})
+        bs.ANSWER.clear()      # the view swapped, the record and the sessions not: the kept answer would stand 5 s
         clock = iter(range(0, 10_000, 30))
         monkeypatch.setattr(bs.board.time, "time", lambda: next(clock))
         assert bs.board.main(["quiet", "--port", str(server.server_address[1]), "--timeout", "90"]) == 1

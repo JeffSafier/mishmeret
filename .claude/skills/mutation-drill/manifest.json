@@ -804,6 +804,15 @@
   ]
  },
  {
+  "file": "notes/board-read/mutations.json",
+  "default": "mishmeret/board.py",
+  "selection": {
+   "mishmeret/board.py": ["tests/test_board.py", "-k", "long_lived_reader or not_sent_again or cut_off_line"],
+   "mishmeret/board_server.py": ["tests/test_board.py", "-k", "long_lived_reader or not_sent_again or cut_off_line"]
+  },
+  "how": "recorded: the piece's own run (notes/PLAN-BOARD-READ.md)"
+ },
+ {
   "file": "notes/check-eperm/mutations.json",
   "default": "mishmeret/check.py",
   "selection": {
