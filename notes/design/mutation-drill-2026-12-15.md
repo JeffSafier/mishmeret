@@ -141,7 +141,15 @@ the verifier's and the builder's briefs name it, so the briefs become its reader
   - LOW 2: SKILL.md commits the monthly results to notes/mutation-drill/runs/, which is not the verifier's lane. By
     condition 8 (the result lives in the runner's lane), the smaller change is the folder:
     notes/reviews/mutation-drill/ is already the verifier's (lanes.txt: `notes/reviews/*`), and no lane widens.
-    The operator decides.
+    The operator decides. (#703: taken.)
+- #706 (mishmeret-verifier, LOW 3, found after its READY TO LAND): the result cannot be committed. A row's `line`,
+  the first failing line, carried the venv's path and pytest's temporary folder, and the lane check refused it.
+  - CONDITION 5 AMENDED, WHAT THE RESULT HOLDS: no free text from a run. The committed result keeps the failing
+    test's node id (`tests/test_x.py::test_name`, from pytest's FAILED line). That is what a RED is checked by, and
+    it holds no path outside the tree. The `E` line and a script's rest go to the run's log in its scratch folder,
+    never committed. Scrubbing the home folder and the temporary folder would be a list of what is dangerous,
+    which misses the next path a failure prints (A PASS LIST FAILS CLOSED). The test is the lane check passing on
+    the staged result of a run whose failure printed the home folder. Sent as #707, copy #708.
 
 ## Not checked
 
