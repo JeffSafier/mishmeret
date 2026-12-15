@@ -54,7 +54,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
    THE BOARD'S RECORD in a private repository: ~/work/mishmeret-board (git, no remote), committed hourly by
    launchd com.mishmeret.board-record (commit_record.py; errors to commit_record.log). Girsa's done (#519); Norm via clipboard.
 4. At each landing: the new head's pin at once; girsa-operator told what it brings. The drill READY TO LAND (#698);
-   LANDED d1ab62c (pinned); mine: SKILL.md:21 -> notes/reviews/mutation-drill/ (#700); run waits my CPU word.
+   LANDED d1ab62c (pinned); results folder notes/reviews/mutation-drill/ LANDED e4220d2; run waits my CPU word.
    When cross-send (7757065, #713) lands: four briefs' SENDING "until that project's pin rings" -> its watch. Open: --sh pin-missing test.
    The 15th: REQUESTs to the architect (audit) and the verifier (drill, #81 A).
    OWN PYTHON LANDED 8370090 (pinned; #600-#602, Girsa #6896): the config's python is the main clone's .venv

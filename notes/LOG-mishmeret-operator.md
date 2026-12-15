@@ -425,7 +425,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #709 V: crossed, ebbfe79 held as not to land; LOW 3 blocks the monthly result in either folder until fixed.
 - The drill LANDED (builder) d1ab62c; pinned d1ab62cf...; mishmeret/ unchanged since 943c99a; Girsa #6983. CPU
   20.23% idle (30 s): the drill's run not yet. #711 V READY TO LAND on check.py's EPERM (f145966).
-- #713 V READY TO LAND on cross-send (7757065); NOTE 2 mine: the four briefs' SENDING line, once it lands. #632 V READY on the Norm fix's revised plan (e0bf43b):
+- #713 V READY TO LAND on cross-send (7757065); NOTE 2 mine: the four briefs' SENDING line, once it lands.
+- #715 the builder LANDED the drill (third try); it thought #701 covered LOW 2 - corrected #718. Branch
+  operator-drill-folder 487c836 (SKILL.md step 4, the plan's THE RESULT) to the verifier #717; READY TO LAND #720
+  (NOTE 1: <runs> the frozen clone's folder; NIT 1 the plan's follow-up list - fixed a49fba8). LANDED notes
+  f1e17c3..e4220d2; not pinned (doc lines). #722-#724. #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
