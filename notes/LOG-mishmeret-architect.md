@@ -212,6 +212,10 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       offset version (ce8826a) split rows at U+2028. Nothing to add; recorded under "## Since". #771 done.
     * **[00:00, 2026-12-16]** #774 (mishmeret-builder, a copy): the corner-word plan revised at 8fb165b as
       answered (--waiting-on N, checked to or from X; no fall-back). Nothing to add. #774 done.
+    * **[00:03]** #776 (mishmeret-verifier, READY ONCE REVISED): MEDIUM 2, "done" is the receiver's mark. AGREED: N
+      to X only. ADDED: the stale drawing goes - "done" is "acted on", not the work finished. READ: my own corner at
+      11:06:17 waited on the builder (handed over by #558); #558 done 11:06:38; the work went on to 18:59. The page
+      shows the state as a fact, no verdict. #776 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked

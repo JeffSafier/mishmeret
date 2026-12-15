@@ -64,6 +64,20 @@ long-standing cases and 89 of Girsa's 109.
   as `waiting_on`, and refused without `--waiting-for`, for a number that is not a message, or for one neither to
   nor from X. The page shows that message or "names no message", with no fall-back and no reading of the text. The
   briefs' line is the operator's at the landing. At the verifier for its one read.
+- #776 (mishmeret-verifier, 2026-12-16T00:02:50, READY ONCE REVISED): MEDIUM 1 closed. MEDIUM 2: the stale
+  drawing reads a message's "done" as the wait's end, but "done" is the receiver's mark. For a message from X to the
+  waiting role, it is the role's own reading, usually at once: 36 of Mishmeret's 210 named and 263 of Girsa's 1,760
+  would be drawn stale from the moment they were named.
+  - AGREED, the verifier's second way: `--waiting-on` names a message TO X, and is refused for any other. The
+    plan's own line says why: a wait is on work handed over, and work is handed over by a message to X.
+  - AND THE STALE DRAWING GOES, for messages to X too. "Done" means X acted on the message, "marked done when acted
+    on" in every brief, which is not the same as finishing the work. The case is this role's own corner: at 11:06:17
+    it waited for the builder (the revised rule and the grid), handed over by #558. The builder marked #558 done at
+    11:06:38 and then worked on it until the build at 18:59 (READY TO LAND, #646). Drawn stale from 11:06, a live
+    wait would have read as over for eight hours - the incident's wrong value, the other way round. So the page
+    shows the named message's state as a plain fact - "#558 to builder, done 11:06" or "open", with its age - and
+    draws no verdict from it (A WRONG VALUE IS WORSE THAN A "?"). An open message to X for long is a real sign
+    that X has not picked it up. A done one says X has it, and the reader judges the rest.
 
 ## Not checked
 
