@@ -168,6 +168,8 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
     * #521 a seventh time: commit e94b829 at 23:12:50 (merge in its own call at 23:12:33, edits at :37 and :42),
       then land refused; `git status`, `diff --cached` and `diff` at 23:12:55: all empty. So not the merge's overlap.
       Next commit: status polled every 0.1 s after it, to catch what the land sees.
+    * The poll (6a94279): `git status --porcelain` and `git diff --cached`, 30 times in 3 s after the commit: empty
+      each time; the land then passed. Not caught. Left to #521's fix, which prints what it found.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
