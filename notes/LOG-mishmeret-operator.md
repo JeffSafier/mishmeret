@@ -278,6 +278,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   demo's PATH) to the builder #550 and the verifier #551. #74 still open (background check).
 - #548/#549 the builder: board.py's copy line for `--to Girsa/...` asks a SendMessage the guard refuses. Girsa's
   record: its watch rang #6846 into girsa-verifier at 03:49:20, done 03:49:28 - no relay needed; fix queued.
+- #74 A (10:08:51): the reading rule first (builder), checked by the architect, a generated grid, then build and
+  check. Told the builder #552, the architect #553, the verifier #554.
 
 ## O13. The thirteenth session, 2026-12-13 from 17:32 (the hooks' "Now:")
 
