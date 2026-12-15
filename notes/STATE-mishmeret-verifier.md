@@ -5,14 +5,11 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V207 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- This role's notes through V208 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
-- Board #64's piece, the wrapper hole: the build at c6c1b3a is READY TO LAND (V206; notes/reviews/wrapper-hole-
-  2026-12-14.md). On its landing: range-diff against c6c1b3a; ESCAPES.md's two rows (#64's quoted word after env,
-  V173 HIGH 1; #562, the pinned guard's `bash -lc 'git push ...'`); then delete the r45/ extracts (Scratch).
-  Board #75 A: the pin's push hole waits for this piece.
-- The Norm fix (#580, #510): plan READY at e0bf43b (V201, V203); build a0073f8 NOT YET (V205); its round at
-  14fee39 READY TO LAND (V207). On its landing: range-diff against 14fee39.
+- Board #64's piece, the wrapper hole: LANDED 16e85ed..d9659a5 as checked (V206, V208); its ESCAPES rows written.
+- The Norm fix (#580, #510): READY TO LAND at 365de9d (V208; the round 14fee39 V207, rebased). On its landing:
+  range-diff against 365de9d's branch (2718217..14fee39 = d9659a5..32e5d93, then 365de9d).
 - operator-mutate-shim and operator-shim-v10 landed as checked (V204), their ESCAPES rows written. Open, the
   operator's: the shim's `--sh` with the pin missing (:236) untested.
 - The showcase plan (7577bf3): READY ONCE REVISED (V191, #532); #72 A takes MEDIUM 1's stand-in `claude`
@@ -37,21 +34,20 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at 2aa21b8 (V14); the reviewer did not
    approve it at 62d8d6d (Board #6: refine first). **Waiting on the reviewer:** the route, once asked again; it
    blocks step 1's build. A revised plan that changes step 1 is read again here before its build.
-Done and on main through V207 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
+Done and on main through V208 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
 
 ## Scratch
 
-- `<scratch>` is `/private/tmp/claude-501/s/920405470343/scratchpad/`: wh5/ (#605's check; its r45/ holds the
-  records' commands: private, delete after the landing's check), nf/ (the Norm fix), ms/, ms2/, v10/ (#614-#623).
-- `/private/tmp/claude-501/s/736325812120/scratchpad/wh/` (V187-V192's): its r45/ is private too, deleted with wh5's.
-  `.../scratchpad/show/`: the showcase's measure (V191).
+- `<scratch>` is `/private/tmp/claude-501/s/920405470343/scratchpad/`: nf/ (the Norm fix's copies, kept until its
+  landing's check); wh5/, ms/, ms2/, v10/ disposable (their private r45/ deleted, V208).
+- `/private/tmp/claude-501/s/736325812120/scratchpad/show/`: the showcase's measure (V191). Its wh/ is disposable.
 - Disposable: `/private/tmp/claude-501/s/328772286082/scratchpad/` (V194-V195's).
 
 ## How to resume
 
 - The start reads, then the inbox. Every message goes on the Board alone and the watch rings it; SendMessage carries
   only "URGENT: message #N" after a Board text beginning "URGENT:".
-- Waiting on mishmeret-builder: the wrapper hole's and the Norm fix's landings.
+- Waiting on mishmeret-builder: the Norm fix's landing.
   On the reviewer: the no-tmux route (Next 2), the lessons' suggestions.
 - Before a notes landing: `board.held()` read, and wait while another role holds main (V186).
 - A `git clone` copy is its own checkout, with no pin: run shimmed commands from a worktree, or set MISHMERET_DIR.

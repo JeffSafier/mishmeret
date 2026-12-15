@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V208.** 2026-12-15 19:19 (the hooks' "Now:") - The wrapper hole LANDED 16e85ed..d9659a5 (operator's cd512f4
+  pinned it): `git range-diff` against c6c1b3a, twelve `=`, and d9659a5 notes only (the plan's NIT 1 counts, the
+  builder's state). ESCAPES.md gains its two rows (V173 HIGH 1; #562), the "Due" line gone. The r45/ extracts of
+  both scratch folders and the Norm copies deleted. #650: the Norm fix's new head 365de9d, READY TO LAND (the
+  rebase four `=`; NIT 1-2 alone; 4 passed, 18 RED).
+
 - **V207.** 2026-12-15 19:04 (the hooks' "Now:") - #643, the Norm fix's round at 14fee39: READY TO LAND. On a
   fresh copy of Norm: the lockout shape is guard rc 2 and setup writes no script, naming the refusal; the printed
   paste gives guard rc 0, `--shell` rc 0, both roles started, the scripts written. Slugs `mishmeret` and none
