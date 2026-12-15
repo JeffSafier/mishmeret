@@ -360,6 +360,13 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #625 the verifier (copy of #624, READY ONCE REVISED on the Norm fix's plan b345507): for the notice to Norm -
   config.py --shell refuses a config with no sessions part (seven fields); its launchd_prefix must be Norm's own (not
   com.mishmeret: the same plist as our watch); its roles are tmux false, so agents.sh starts none until set true.
+- #627, #628 V READY TO LAND: operator-shim-v10 LANDED 2d28bef..b7f87cd (381 ×3), pinned b7f87cdf...; operator-mutate-
+  shim REFUSED (main moved while the gate ran), landed again 0c6ff08..37e5567, pinned 37e55672...; main's side
+  380 - test_check.py's time-limit test rc 126 not 124 on the old head only (flaky under load; log kept in my
+  scratchpad) - to the builder in the notice #633 (#634, #635; Girsa #6917). Worktrees and branches removed. #632 V READY on the Norm fix's revised plan (e0bf43b):
+  Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
+  --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
+  (#628 NOTE 1; the shim's :236), after the Norm fix lands.
 
 ## O13. The thirteenth session, 2026-12-13 from 17:32 (the hooks' "Now:")
 
