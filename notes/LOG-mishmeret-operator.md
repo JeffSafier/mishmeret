@@ -348,6 +348,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   briefs' lines - notes/ kept; condition 2 mutate.py's copy lacks the shim (11 rows, counted: 11) - fixed on
   operator-mutate-shim 51ac067 (COPIED names the shim; test RED without it), to the verifier #614; condition 8 who
   runs the drill monthly - Board #81 (A the verifier, recommended). #615 the architect, #616 the builder.
+- #613 the builder (crossed #616): the place put to the reviewer as its Board #80 (A .claude/skills/mutation-drill/,
+  B notes/); the shim's copy asked of me - already on operator-mutate-shim. Nothing more to send.
 
 ## O13. The thirteenth session, 2026-12-13 from 17:32 (the hooks' "Now:")
 
