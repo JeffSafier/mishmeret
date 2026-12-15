@@ -97,6 +97,9 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
     * **[20:03]** #663 (mishmeret-operator): mutate.run copies the tree whole less .git, .pins/, .venv/ and a scratch
       inside it (operator-mutate-whole 14b3cd4, at the verifier); the two root-reading tests pass unmutated there.
       Condition 2 as settled; the exclusions are what a `git archive` lacks anyway. #663 done.
+    * SLIP: `land.py commit` of that line exited 2, and the same command deleted its output before I read it, so
+      the reason is lost; `git status --short` then showed the log modified, and the same commit passed (2cb24ae).
+      A result acted on is read before its file goes. Possibly #521's transient, at commit this time; not known.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
