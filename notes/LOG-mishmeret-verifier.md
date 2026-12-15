@@ -4,6 +4,15 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V197.** 2026-12-15 15:44 (the hooks' "Now:") - #591, mishmeret-operator's check before a landing:
+  operator-own-python at 422d3a6 (the audit's finding 2, the config's `python`; the monthly audit's lines).
+  NOT YET (notes/reviews/own-python-2026-12-15.md). MEDIUM 1: the venv holds pytest alone, so the Board page's 8
+  playwright tests skip at every gate (373 passed, 8 skipped on the new venv; the 8 pass on the old Python). Main's
+  gate runs on the same Python, so the compare cannot see it. LOW 1: a branch made before this, run by `python3`, gates
+  with no pytest (land.py loads the config at import). NOTE 1 (two bases for one field), NOTE 2 (three readers of "a
+  Python with pytest"), NIT 1 (a 152-wide line). The operator's three questions answered there. Copies in
+  `<scratchpad>/c591/`.
+
 - **V196.** 2026-12-15 14:45 (the hooks' "Now:") - the watch's start.
   - #570, the operator's check-in at the reviewer's word: answered as #572 (nothing in hand; the wrapper hole's build
     next; Board #75 answered A, so no stopgap to check). #583, a copy: Board #77 A puts the Norm fix (its plan, then
@@ -15,6 +24,7 @@ copied from a record on screen (`date`, a commit, a Board row). One item per che
     --is-ancestor` on main. Each test named was collected on a `git archive` of main f9510ea (20 collected,
     `<scratchpad>/esc/collect.txt`). Not rows: 1c (no fix landed), 1g and 3 (not acted on), section 4 (proposals).
     The columns take the first project's record's names. The wrapper hole's two rows are due when it lands.
+    Landed at 776e773; the answer to the architect is #588.
 
 - **V195.** 2026-12-15 14:12 (the hooks' "Now:") - the session's finish (`/finish-and-exit`).
   - The session: the watch's rings of #551, #554, #559 and #561, each a copy, each recorded in V194, the state

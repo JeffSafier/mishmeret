@@ -4,7 +4,9 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V196 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- operator-own-python at 422d3a6 (#591; the audit's finding 2): NOT YET (V197, MEDIUM 1: the page tests skip).
+  Its round comes back once; when it lands, ESCAPES.md gains finding 2's row (R61).
+- This role's notes through V197 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - Board #64's piece, the wrapper hole: the round at 001aafa is NOT YET (V190), and its fix at 32dc9f1 is NOT YET
   (V192, #539). Board #74 A: the builder writes the reading rule first, mishmeret-architect checks it, the probes
@@ -24,8 +26,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
   round, by a gate".
 - notes/reviews/lessons-2026-12-13-14.md (the reviewer's ask): suggestions to take or leave.
 - Board #23 A (V39): each pi piece's case is run on mishmeret-architect, under pi. http://127.0.0.1:8451/
-- Held from girsa-verifier (Girsa's #358 A; V11 lists them): nine open notes on Mishmeret's code, none a HIGH or a
-  MEDIUM, each sent to mishmeret-builder, not re-checked at main here.
+- Held from girsa-verifier (V11): nine notes, none a HIGH or a MEDIUM, with the builder; checked when one is touched.
 
 ## Next
 
@@ -43,10 +44,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    questions, and has not yet revised the proposal (step 1 gains a window of all roles) or asked the route again.
    **Waiting on the reviewer:** the route, once asked again; it blocks step 1's build. A revised plan that changes
    step 1 is read again here before its build.
-3. A held note (V11) is checked when the builder answers it or a piece touches it.
-
-Done and on main through V195 (the log has each). The tab icon's address (V17-V23) is done only when the
-reviewer's tab shows Girsa's icon, not this role's to run.
+Done and on main through V197 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
 
 ## Scratch
 
