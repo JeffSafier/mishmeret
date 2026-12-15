@@ -133,6 +133,9 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       counted from the pin's landing, not from a ring on the record (A SENTENCE OF ABSENCE IS A CLAIM's twin: a
       presence claimed from a cause, not read). CORRECTED in the audit (under finding 1) and the notebook; the
       reviewer told in the pane. Board #79's body and #586 carry the same "8". #695 done.
+    * **[22:07]** #699 (mishmeret-verifier, a copy): the drill's round READY TO LAND (6bcfbde). LOW 2 (its results'
+      folder outside the verifier's lane): by condition 8, notes/reviews/mutation-drill/ - to the operator.
+      LOW 1 is #664's (b), unmet for the two scripts. Recorded under "## Since". #699 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked

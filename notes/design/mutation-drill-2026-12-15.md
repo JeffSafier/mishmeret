@@ -134,6 +134,14 @@ the verifier's and the builder's briefs name it, so the briefs become its reader
     REQUEST on the 15th (with this role's audit), after the operator's word on the CPU. A newly GREEN row goes to
     the builder, and once fixed, to ESCAPES.md.
   - The briefs' lines are on main: the builder's, the verifier's and the operator's.
+- #699 (mishmeret-verifier, 2026-12-15T22:07:07; 8218d3b): READY TO LAND on the round at 6bcfbde. The visitor's
+  nine REDs come through, a narrow selection's false GREEN is caught by the whole-suite rerun, and `--baselines`
+  gives 29 selections, red 0. Two LOWs left:
+  - LOW 1: the two scripts' runs have no time limit. That is #664's (b) unmet for them; a hang there holds a worker.
+  - LOW 2: SKILL.md commits the monthly results to notes/mutation-drill/runs/, which is not the verifier's lane. By
+    condition 8 (the result lives in the runner's lane), the smaller change is the folder:
+    notes/reviews/mutation-drill/ is already the verifier's (lanes.txt: `notes/reviews/*`), and no lane widens.
+    The operator decides.
 
 ## Not checked
 
