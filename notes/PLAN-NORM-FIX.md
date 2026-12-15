@@ -1,7 +1,12 @@
 # A project set up by setup_project.py runs agents.sh, and its agent files link the skills (#580, #510)
 
 The reviewer's Board #77 A (2026-12-15 15:13): the Norm fix, with the link step (#510) in the same piece, right after
-the wrapper hole's build goes to the verifier. Branch `builder-norm-fix`, from main 8370090.
+the wrapper hole's build goes to the verifier. Branch `builder-norm-fix`, from main 2718217.
+
+REVISED on mishmeret-verifier's READY ONCE REVISED (#624; notes/reviews/norm-fix-2026-12-15.md, 690d669): HIGH 1,
+agents.sh refuses a config with no sessions part, so the scripts alone left the case open - items 2a and 2b and
+their tests; MEDIUM 1, a root script beside a kept old shim ends silently - item 2's condition and a test row; NIT 1,
+Norm's b330abc is its pin, a Mishmeret commit, and the base is 2718217.
 
 ## The case
 
@@ -9,7 +14,11 @@ the wrapper hole's build goes to the verifier. Branch `builder-norm-fix`, from m
   setup_project.py cannot run agents.sh or the watch. mishmeret/project_shim.py, the shim's helper it writes, has
   no `--sh` mode; Mishmeret's own .claude/mishmeret_shim.py has it (main(), line 225), and so does the first
   project's hand-made shim. setup_project.py writes no root agents.sh or agents-morning.sh: it names agents.sh only
-  in two comments, on pi_start's line (lines 28, 237). So Norm, at b330abc, has no agents.sh.
+  in two comments, on pi_start's line (lines 28, 237). So Norm (pinned at Mishmeret's b330abc) has no agents.sh.
+- And (the verifier's HIGH 1): agents-lib.sh:17 runs `config.py --shell` first, which needs the sessions part -
+  tmux_session, tmux_conf, transcripts, agent_files, launchd_prefix, state_dir, night, all or none (config.py's
+  PARTS) - and with it each role's drawing keys (DRAWN). setup writes a guard-only config; Norm's has none of the
+  seven, and `config.py --shell` on it says "this project's config has no sessions part" (rc 1).
 - #510 (norm-operator's, through the reviewer, checked by mishmeret-operator): setup_project.py writes each Claude
   Code role's agent file with a start line that lacks the shipped skills' link step. Lines 122-124 write `cd <tree>
   && claude --agent <role> --name <role>`, while the printed start step (lines 232-236) is `cd <tree> && { python3
@@ -26,8 +35,21 @@ the wrapper hole's build goes to the verifier. Branch `builder-norm-fix`, from m
    gives its sentence and exit 1, as a command's.
 2. setup_project.py writes the root `agents.sh` and `agents-morning.sh`, each `exec python3 "<root>/.claude/
    mishmeret_shim.py" --sh NAME NAME "$@"` with the root found from the script's own folder (as Mishmeret's own
-   root scripts), mode 0755. They are written only where the pin has `mishmeret/<NAME>` (as check.py's shim is
-   only where the pin has check.py). A project's own file of that name is never replaced: it is KEPT and said.
+   root scripts), mode 0755. ONLY WHEN THEY CAN RUN: the pin has `mishmeret/<NAME>`, the config the project keeps
+   after this run has the sessions part, and the shim it keeps after this run is project_shim.py's (MEDIUM 1: an
+   old shim given `--sh` exits 0 and prints nothing). Else each is not written, and the reason is said. A project's
+   own file of that name is never replaced: it is KEPT and said.
+2a. `--sessions` (new; off by default, the guard alone stays as it is): the written config gains the sessions part
+   and each role its drawing keys. The values: tmux_session the project's name; launchd_prefix `com.<project>`,
+   never `com.mishmeret` (the same label is the same plist: a project's --install-watch would replace Mishmeret's own
+   watch); tmux_conf `~/.tmux-agents.conf`; transcripts `{"claude": "~/.claude/projects"}`, and pi's folder when a
+   role is `:pi`; agent_files `.claude/agents/{role}.md` (what setup writes); state_dir `.night`; night the required
+   knobs at Mishmeret's own values. Each role: `short` its name past the project's prefix (else its name),
+   `colour` from a fixed list in turn, `tmux` true, `corner` false and the page colours "" (no Board part: no
+   corner to draw). The config is checked by the pin's config.py before it is written, as now.
+2b. A KEPT CONFIG WITH NO SESSIONS PART, given `--sessions` (Norm's case): never replaced; setup prints the part and
+   the roles' keys it would add, as JSON to paste, from the same function as 2a, and that a role with `tmux: false`
+   is not started by agents.sh (Norm's two roles are).
 3. #510: each Claude Code role's agent file names the start line the printed step gives, `cd <tree> && {
    python3 .claude/link_skills.py; claude --agent <role> --name <role>; }`, where the pin has the linker; without
    it, the line as now. The linker is decided before the files are made, from the pin the project keeps (its
@@ -40,7 +62,13 @@ the wrapper hole's build goes to the verifier. Branch `builder-norm-fix`, from m
 - The written project's agents.sh, run by bash, runs a placeholder tree's `mishmeret/agents.sh` (MISHMERET_TREE)
   with its arguments, the project's `.mishmeret/config.json` as MISHMERET_CONFIG and `agents.sh` as MISHMERET_AS -
   through the written project_shim.py. The same for agents-morning.sh. The written shim without `--sh`: usage, 2.
-- The two scripts are written executable; a project's own agents.sh is KEPT; a pin without the script writes none.
+- THE REAL CONFIG READ: with `--sessions`, the pin's own `config.py --shell` on the written config exits 0 and
+  gives MM_SESSION the project's name and MM_LAUNCHD_PREFIX `com.<project>`; without it, the config is guard-only,
+  as now, and no root script is written (said).
+- The two scripts are written executable; a project's own agents.sh is KEPT; a pin without the script writes none;
+  a kept old shim (main's project_shim.py) writes neither, and says why (MEDIUM 1).
+- A kept config with no sessions part, given `--sessions`: kept byte for byte, the part printed; pasted into the
+  config, `config.py --shell` exits 0.
 - Each Claude Code role's agent file holds the printed step's start line, link step included; with a pin that has
   no linker, neither has it; a pi role's file is as now.
 - Each new test is shown red with its rule taken out (mutation rows, notes/test-audit/).
@@ -49,8 +77,11 @@ the wrapper hole's build goes to the verifier. Branch `builder-norm-fix`, from m
 
 - A project set up before this keeps its shim, its agent files and any root scripts of its own: setup_project.py
   never replaces a project's file. Its rerun says KEPT for the shim ("it differs from mishmeret/project_shim.py")
-  and the agent files. Norm's operator copies the new project_shim.py over `.claude/mishmeret_shim.py` and reruns
-  setup with `--write` for the two scripts, then fixes the agent files' start lines by hand (or removes them and
-  reruns). This is said in the notice to the operator, not automated.
+  and the agent files. Norm's operator: copies the new project_shim.py over `.claude/mishmeret_shim.py`; pastes the
+  sessions part setup prints (`--sessions`) into its config, and sets `tmux: true` on each role agents.sh should
+  start; reruns setup with `--sessions --write` for the two scripts; fixes the agent files' start lines by hand (or
+  removes them and reruns). The notice to the operator names each step; none is automated.
+- The Board part (board_dir, board_port, page_order, budget) is not written: agents.sh does not need it. A project
+  that wants the page adds it, and its roles' corners, by hand.
 - The watch's install (`agents-morning.sh --install-watch`) is the operator's step, in the mishmeret-sessions
   skill; setup does not print it.
