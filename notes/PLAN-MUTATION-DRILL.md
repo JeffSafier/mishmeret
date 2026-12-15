@@ -125,6 +125,18 @@ TO BE MET AT THE BUILD, the plan above read with them:
 - The drill's own rows run now (notes/ is copied): their selection leaves out the manifest's test. d1-d20, 19 rows
   (d11 dropped with the mutate.py change it named).
 
+## At READY TO LAND (#697), left for a follow-up (not blocking)
+
+- LOW 1 (round): `run_script` runs the two scripts with no time limit, and their own pytest calls have none - the
+  docstring's "Every pytest run has LIMIT" is not true of them. One looping mutation of their 21 rows would hold the
+  monthly run.
+- LOW 2 (round): SKILL.md step 4 commits results to notes/mutation-drill/runs/, outside the verifier's lane (Board #81
+  A, the verifier runs it; condition 8: the result in the runner's lane). SKILL.md names a folder in its lane, or
+  lanes.txt (the operator's) gains the row.
+- NOTE 1: the whole-suite rerun stops at the first failure, so a flaky test can show "only the whole suite sees it";
+  the listing names the test.
+- check.py's mutations (notes/check-eperm/, on builder-check-eperm) gain their manifest entry when that lands after.
+
 ## Asked
 
 - The runner in `notes/mutation-drill/` (the builder's lane), not in .claude/skills/guard-measure/ (the operator's):
