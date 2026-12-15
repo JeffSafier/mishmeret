@@ -194,12 +194,24 @@ def test_setup_prints_gits_steps_in_order_each_a_command_and_refuses_what_it_can
     assert f"cd {other} && claude --agent ex-operator --name ex-operator" in out.stdout, out.stdout
     # guard.handover only at a pin whose config.py knows it (V94 NOTE 1): an older one refuses the config
     import importlib.util
-    spec = importlib.util.spec_from_file_location("setup_project_at_checkout", checkout(tmp_path)[0])
-    sp = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(sp)
-    head = checkout(tmp_path)[1]
-    guard_at = lambda c: json.loads(sp.files(str(other), "P", "ex-operator", [], [], [], c)[".mishmeret/config.json"])["guard"]
-    assert guard_at(head)["handover"] == ["~/Downloads"] and "handover" not in guard_at(head + "~1"), guard_at(head + "~1")
+    # the checkout's setup_project.py puts its own folder first on sys.path and imports its link_skills and config:
+    # both put back after, or a later test gets the checkout's modules (mishmeret-verifier's NOTE 2, #667: an order
+    # dependence since 67aa5cc that kept config.py's selection red in the drill)
+    path, modules = list(sys.path), dict(sys.modules)
+    try:
+        spec = importlib.util.spec_from_file_location("setup_project_at_checkout", checkout(tmp_path)[0])
+        sp = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(sp)
+        head = checkout(tmp_path)[1]
+        guard_at = lambda c: json.loads(sp.files(str(other), "P", "ex-operator", [], [], [], c)[
+            ".mishmeret/config.json"])["guard"]
+        assert guard_at(head)["handover"] == ["~/Downloads"] and "handover" not in guard_at(head + "~1"), \
+            guard_at(head + "~1")
+    finally:
+        sys.path[:] = path
+        for name in set(sys.modules) - set(modules):
+            del sys.modules[name]
+        sys.modules.update(modules)
 
 
 def test_the_written_project_is_guarded_as_claude_code_runs_its_hook(tmp_path):

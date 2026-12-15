@@ -104,6 +104,11 @@ TO BE MET AT THE BUILD, the plan above read with them:
   past it, TIMEOUT, failing the run, never GREEN.
 - LOW 1: a row's exception (a file outside the copy) is FAULT, and the run goes on. LOW 2: the manifest test reads
   `git ls-files`' exit and refuses an empty list. NIT 1: the counts above.
+- The verifier's NOTE 2 (#667): config.py's selection failed unmutated by an order dependence on main since 67aa5cc -
+  tests/test_setup_project.py loads a checkout's setup_project.py, which leaves the checkout's link_skills in
+  sys.modules for test_shipped_skills.py's link test. The test now puts sys.path and sys.modules back. Its case
+  (`pytest tests/test_setup_project.py tests/test_shipped_skills.py::test_every_shipped_skill_names_...`): rc 1
+  before, 5 passed after.
 - The drill's own rows run now (notes/ is copied): their selection leaves out the manifest's test. d1-d20, 19 rows
   (d11 dropped with the mutate.py change it named).
 
