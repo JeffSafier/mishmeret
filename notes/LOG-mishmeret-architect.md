@@ -107,6 +107,10 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
     * **[20:46]** #670: mutate.run's whole-tree copy LANDED (4529a28). #673: Board #80 A (the drill in
       `.claude/skills/mutation-drill/`) and #81 A (the verifier runs it monthly), both as recommended; the briefs'
       lines on main. Recorded in the answer and the notebook's section 3. Both done.
+    * `land.py land` refused "uncommitted changes" a fourth time (#521): commit 9403e0f at 20:46:23 (the index
+      written then too), the land in the next second; `git status --porcelain --untracked-files=no` and `git diff`
+      read at 20:46:26: empty. The files were last written at 20:46:14-18. The retry landed (9403e0f). Always right
+      after a commit, clean seconds later; the cause is still not read - the refusal prints no line it found.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
