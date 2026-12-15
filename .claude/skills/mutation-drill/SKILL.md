@@ -1,0 +1,34 @@
+---
+name: mutation-drill
+description: Run every stored mutation again on one head of Mishmeret's main - each row through guard-measure's mutate.py on a frozen copy, each GREEN checked on the whole suite and a clone, the dated result compared with the last - and report what changed; the monthly drill (notes/PLAN-MUTATION-DRILL.md), for the role that runs it (Board #81).
+---
+
+The reviewer, Board #80 A: the monthly mutation drill lives here. Its plan is notes/PLAN-MUTATION-DRILL.md; its design
+and conditions, notes/design/mutation-drill-2026-12-15.md.
+
+**Why:** each landed piece stored rows that take one of its rules out - each RED when it landed, its test seeing the
+rule. Nothing ran them again: a test changed later can stop seeing its rule, and only a row run again shows it. A
+row GREEN now is that finding.
+
+**The steps:**
+1. THE CPU, before anything: the operator's rule (`top`'s idle, never the load) - a whole run is hours at 3 workers.
+2. A FROZEN COPY of main's head that no one edits: `git clone -s ~/work/mishmeret <scratch>/frozen`.
+3. THE BASELINES first: `<the config's python> -I <scratch>/frozen/.claude/skills/mutation-drill/drill.py
+   <scratch>/frozen <runs> <scratch>/drill --baselines`. Every selection, the whole suite and the clone's tests must
+   pass unmutated; a red one is fixed (or its tests named) before the run.
+4. THE RUN: the same without `--baselines` (`--workers N` sized to the free cores; `--only FILE ...` for a part). Its
+   output to a file, its status read. It writes `<runs>/<date>-<main's short sha>.json` and compares it with the
+   newest earlier one there; the results are kept in notes/mutation-drill/runs/, committed.
+5. READ EACH LINE: a GREEN is a finding - its test no longer sees its rule (once fixed, a row of
+   notes/reviews/ESCAPES.md, the verifier's). A row "seen only by the whole suite or a clone" has its selection
+   widened in manifest.json before the next run. A row not found once is re-pointed or retired in overrides.json
+   (`{file: {row: {"old", "new"} or {"retired": why}}}`) with its reason. A TIMEOUT or FAULT is read like a GREEN.
+6. THE REPORT to mishmeret-architect and mishmeret-operator: the counts copied from the output, each GREEN, each
+   re-pointed or retired row with its reason.
+
+**The rules:**
+- manifest.json names every tracked `notes/*mutations*` file (tests/test_mutation_drill.py holds it to them): a
+  piece's new mutations file adds its entry, with the selection its own run used.
+- Never on a tree being edited: the frozen copy only. mutate.py copies it whole less `.git`; the tests that need git
+  (drill.py's CLONE) run on a `git clone -s` of it.
+- Every count copied from the output, never typed from memory.

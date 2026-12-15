@@ -11,11 +11,12 @@ import sys
 from conftest import PKG
 
 ROOT = os.path.dirname(PKG)
+SKILL = (".claude", "skills", "mutation-drill")       # Board #80 A
 ID = ["-c", "user.name=placeholder", "-c", "user.email=placeholder@example.org"]
 
 
 def drill_module():
-    spec = importlib.util.spec_from_file_location("drill", os.path.join(ROOT, "notes", "mutation-drill", "drill.py"))
+    spec = importlib.util.spec_from_file_location("drill", os.path.join(ROOT, *SKILL, "drill.py"))
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -69,13 +70,13 @@ def test_the_drill_runs_each_row_on_the_frozen_head_and_compares_with_the_last(t
     put(frozen, "mishmeret/n.py", "def h():\n    return 1\n")
     put(frozen, "extra/test_n.py", "def test_h():\n    assert False\n")          # red unmutated, outside tests/
     put(frozen, "notes/c/mutations.json", [["c1 h's one", "return 1", "return 2", "mishmeret/n.py"]])
-    put(frozen, "notes/mutation-drill/manifest.json", [
+    put(frozen, ".claude/skills/mutation-drill/manifest.json", [
         {"file": "notes/a/mutations.json", "default": "mishmeret/m.py",
          "selection": {"mishmeret/m.py": ["tests/test_m.py"], ".git/description": ["tests/test_m.py"],
                        "README.md": ["tests/test_readme.py"]}, "not_run_here": {"a4": "its test needs a clone"}},
         {"file": "notes/b/mutations.sh", "script": True},
         {"file": "notes/c/mutations.json", "default": None, "selection": {"mishmeret/n.py": ["extra/test_n.py"]}}])
-    put(frozen, "notes/mutation-drill/overrides.json", {"notes/a/mutations.json": {
+    put(frozen, ".claude/skills/mutation-drill/overrides.json", {"notes/a/mutations.json": {
         "a5": {"old": "return x + 1", "new": "return x - 1"}, "a6": {"retired": "another row takes it out"}}})
     subprocess.run(["git", "init", "-q", frozen], check=True)
     subprocess.run(["git", "-C", frozen, "add", "-A"], check=True)
@@ -131,7 +132,7 @@ def test_the_manifest_names_every_stored_mutations_file(tmp_path):
     listed = ls.stdout.split()
     # without .git an empty list would pass (#656 LOW 2)
     assert ls.returncode == 0 and listed, (ls.returncode, ls.stderr)
-    manifest = json.load(open(os.path.join(ROOT, "notes", "mutation-drill", "manifest.json"), encoding="utf-8"))
+    manifest = json.load(open(os.path.join(ROOT, *SKILL, "manifest.json"), encoding="utf-8"))
     files = [e["file"] for e in manifest]
     assert sorted(files) == sorted(set(files)) and set(listed) <= set(files), set(listed) - set(files)
     for e in manifest:

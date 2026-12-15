@@ -7,13 +7,13 @@ that no longer sees its rule - a finding.
 FROZEN is a copy of main's head that no one edits (`git clone -s <main clone> <scratch>/frozen`: it has a HEAD, and
 no session works in it). Each JSON file's rows go through FROZEN's .claude/skills/guard-measure/mutate.py `run()`,
 unchanged (the operator's #610), with the manifest's selection for the row's target - FROZEN's
-notes/mutation-drill/manifest.json - and each selection run once unmutated first. A row whose `old` is not found
+.claude/skills/mutation-drill/manifest.json - and each selection run once unmutated first. A row whose `old` is not found
 exactly once in its target is listed apart, not run; so is one the manifest marks not run here, and one whose
 selection fails unmutated (which fails the run). A row green under its selection runs again on the whole suite, then
 CLONE's tests on a clone, before it counts GREEN; one either sees is RED, listed so its selection is widened in the
 manifest before the next run (the architect's A, #665). Every pytest run has LIMIT; past it, TIMEOUT. A script entry
 runs as it is, with FROZEN as its TREE. Re-pointed and retired rows (condition 6) are FROZEN's
-notes/mutation-drill/overrides.json: {file: {row name: {"old", "new"} or {"retired": why}}}. `--baselines` runs only
+.claude/skills/mutation-drill/overrides.json: {file: {row name: {"old", "new"} or {"retired": why}}}. `--baselines` runs only
 the unmutated runs and says each (condition 2's check).
 
 Writes RUNS/<date>-<main's short sha>.json and prints the counts, each GREEN by file and row, then what changed since
@@ -30,6 +30,7 @@ import subprocess
 import sys
 
 
+HERE = (".claude", "skills", "mutation-drill")     # the skill's place in a tree (Board #80 A)
 DEMO = "tests/test_visitor.py::test_the_demo_runs_to_its_end_and_leaves_nothing_behind"
 # the tests a copy without .git cannot run (the demo needs a clone with an origin): a GREEN is run on them once, on a
 # clone (#665 (a)); the whole suite on a copy without .git, at the round: these alone failed or were left out
@@ -155,8 +156,8 @@ def verdict(rc):
 
 def planned(frozen, only):
     """(the run, the rows not run with their results, the jobs) - a job (row, target, old, new, selection)."""
-    manifest = json.load(open(os.path.join(frozen, "notes", "mutation-drill", "manifest.json"), encoding="utf-8"))
-    path = os.path.join(frozen, "notes", "mutation-drill", "overrides.json")
+    manifest = json.load(open(os.path.join(frozen, *HERE, "manifest.json"), encoding="utf-8"))
+    path = os.path.join(frozen, *HERE, "overrides.json")
     overrides = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
     results, jobs, scripts = [], [], []
     for e in (e for e in manifest if not only or e["file"] in only):

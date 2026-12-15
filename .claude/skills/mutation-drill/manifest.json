@@ -805,9 +805,9 @@
  },
  {
   "file": "notes/mutation-drill/mutations.json",
-  "default": "notes/mutation-drill/drill.py",
+  "default": ".claude/skills/mutation-drill/drill.py",
   "selection": {
-   "notes/mutation-drill/drill.py": [
+   ".claude/skills/mutation-drill/drill.py": [
     "tests/test_mutation_drill.py",
     "--deselect",
     "tests/test_mutation_drill.py::test_the_manifest_names_every_stored_mutations_file"

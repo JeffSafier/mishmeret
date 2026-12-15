@@ -61,14 +61,15 @@ TO BE MET AT THE BUILD, the plan above read with them:
 
 ## BUILT
 
-- notes/mutation-drill/drill.py: `drill.py FROZEN RUNS SCRATCH [--workers N] [--only FILE ...]`, FROZEN a `git clone
+- drill.py (notes/mutation-drill/ at the build; .claude/skills/mutation-drill/ since the round, Board #80 A): `drill.py
+  FROZEN RUNS SCRATCH [--workers N] [--only FILE ...]`, FROZEN a `git clone
   -s` of main's head. Each JSON row through FROZEN's guard-measure mutate.py `run()`, as landed (37e5567: `.claude/`
   whole), with `-q -x` after the row's selection; each selection run unmutated once first, a red one listing its
   rows apart; a row not found once, marked not run here, or retired is listed apart, never GREEN. Scripts get FROZEN
   as TREE (condition 3), their own `name: rc=N` lines read. overrides.json re-points or retires (condition 6; none
   yet). The result RUNS/<date>-<sha7>.json names main, Python, pytest, each row's target and selection
   (condition 5); the report compares it with the newest earlier one.
-- notes/mutation-drill/manifest.json: 29 entries - every tracked notes/*mutations* file and the drill's own. Each
+- manifest.json, beside drill.py: 29 entries - every tracked notes/*mutations* file and the drill's own. Each
   JSON file's default target DERIVED (where its bare rows' `old` is found once today: unanimous in each file that
   has any), each target's selection the tests importing it or naming its file, its own test file first; recorded
   where a piece recorded one (downloads: `tests/test_guard.py -k hand_over`); keepalive_due.py's and
@@ -109,6 +110,15 @@ TO BE MET AT THE BUILD, the plan above read with them:
   sys.modules for test_shipped_skills.py's link test. The test now puts sys.path and sys.modules back. Its case
   (`pytest tests/test_setup_project.py tests/test_shipped_skills.py::test_every_shipped_skill_names_...`): rc 1
   before, 5 passed after.
+- Board #80 A (the reviewer's): the drill is a skill - .claude/skills/mutation-drill/, its SKILL.md the steps
+  (the CPU, a frozen clone, the baselines, the run, each line read, the report); drill.py and manifest.json moved
+  there. The drill's own rows and the dated results stay in notes/mutation-drill/ (records). Board #81 (who runs it)
+  is open.
+- AT THE ROUND, on a `git clone -s` of 406d439 with the operator's mutate.py (14b3cd4) in place: the visitor file
+  through the drill - rows 18: RED 9 (v5 v7 v9 v10 v11 v14 v15 v17 v18, the verifier's nine), GREEN 0, apart 9 (7
+  not found once, v12 v13 not run here). `--baselines` over the whole manifest: 29 selections (the whole suite and
+  the clone's among them), red 1 - config.py's, NOTE 2's order dependence; at 73d1f33 (its fix) its three files'
+  selections: 6, red 0.
 - The drill's own rows run now (notes/ is copied): their selection leaves out the manifest's test. d1-d20, 19 rows
   (d11 dropped with the mutate.py change it named).
 
