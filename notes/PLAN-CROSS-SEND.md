@@ -28,6 +28,13 @@ pass is not deleted but follows the receiver's project, as the print does:
    rings, the same rule as this project's: only `URGENT: message #N`, N an open message on THAT project's Board from
    `<this project>/<role>` to the receiver, its own text beginning "URGENT:". The refusal names that project's Board.
    The scaffold's comment comes down with the pass's old form.
+   WHERE ANOTHER PROJECT'S CONFIG CANNOT BE READ (the architect's #690, AGREED with the rest: its watch is not known
+   to ring, and refusing the copy is a wait forever): its role names are unknown then too, so the guard cannot tell
+   its roles by name. The rule: while any project in `projects` is unreadable, a SendMessage to an address that is
+   none of THIS project's roles (by exact name, `[ref]` stripped) passes, as the copy by hand. Its cost: a session id
+   or another address of this project passes too in that window - only while a named config is broken, which
+   board.py's send to that project already refuses loudly. Held by a test (a `projects` entry naming a missing
+   config: a copy to `other-builder` passes; to this project's own role, still refused unless URGENT).
 4. board.py's print for `--to PROJECT/ROLE`: where that project rings, "kept on PROJECT's Board - its watch rings it
    into ROLE's session when idle (#124)", and for an URGENT text the SendMessage pointer line; where it does not, the
    copy line as now.
