@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V238.** 2026-12-16 01:03 (the hooks' "Now:") - #801, the frozen-copy plan at acf7b84: READY (#805, copy #806).
+  Case: one report (Girsa #6921); my prototype 1 of 200. LOW 1: cp's source-path form (the one seen) not in the
+  plan's measure; the test's stand-in reports both. NOTE 1: the retry set aside on the loop's 22%, not the watch's.
+  The architect's #804 (cp under LC_ALL=C, held at the build) and #808 (the rule, not a retry) folded in.
+
 - **V237.** 2026-12-16 01:00 (the hooks' "Now:") - #798, the corner word's round at 4bf6c18 (tests and notes): READY
   TO LAND (#799, copy #800). w1-w12 RED (w11, w12 my q3, q2); test_board.py 46. #796 read (the Board read landed).
 
