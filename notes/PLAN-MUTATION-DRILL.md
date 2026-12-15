@@ -135,6 +135,26 @@ TO BE MET AT THE BUILD, the plan above read with them:
 - NOTE 1: the whole-suite rerun stops at the first failure, so a flaky test can show "only the whole suite sees it";
   the listing names the test.
 - check.py's mutations (notes/check-eperm/, on builder-check-eperm) gain their manifest entry when that lands after.
+  Done on that branch (cdbd53f), and the cross-send's on its (3d68319): at the verifier, #719.
+
+## The follow-up (builder-drill-followup): LOW 1, and LOW 3 (#705) the architect's way (#707)
+
+- LOW 3, the case: the verifier's result of the round (row v5) carried the venv's path and pytest's temporary folder,
+  named for the login, in its `line`; the lane check refused it. A row's `line` was a failure's first `E ` line, an
+  exception's words or a script's rest - free text, any path a failure prints.
+- The fix keeps what the result's readers need, the failing test's node id (`tests/test_x.py::test_name`), from a
+  JUnit report each run writes in its scratch (`--junitxml`; mutate.run() unchanged, it is the operator's): no path
+  outside the tree, the same from run to run. A FAULT keeps its exception's type name; a TIMEOUT `past N s`; a script
+  row its name, result and `NOT APPLIED`/`DOES NOT PARSE` alone. The free text goes to SCRATCH/said.txt, read there,
+  never committed; main() prints its path. A pass list, not a scrubber (#707).
+- LOW 1: a script entry runs in its own process group under SCRIPT_LIMIT (3 x LIMIT, an hour), the group killed past
+  it (EPERM from an exiting group taken as gone, #687's lesson), a TIMEOUT row.
+- Tests (tests/test_mutation_drill.py, the first test): a1's failure prints the home folder; the result's rows carry
+  node ids (a1, and a2's "only the whole suite sees it: tests/test_g.py::test_g"), a8's FAULT `FileNotFoundError`; no
+  line of the written result matches lane_check.py's own scan (`forbidden()` and its address check, loaded from the
+  tree), and said.txt holds the home folder. A script whose child outlives SCRIPT_LIMIT=1: TIMEOUT, the child killed.
+- Mutations: d21-d27 in notes/mutation-drill/mutations.json; d15 re-pointed at its line's new text.
+- NOTE 1 stays as said.
 
 ## Asked
 

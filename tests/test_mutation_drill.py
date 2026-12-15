@@ -7,6 +7,7 @@ import os
 import shutil
 import subprocess
 import sys
+import time
 
 from conftest import PKG
 
@@ -44,7 +45,9 @@ def test_the_drill_runs_each_row_on_the_frozen_head_and_compares_with_the_last(t
         "def k(x):\n    return x - 7\n\n\ndef v():\n    return 'v'\n\n\ndef w():\n    return 'w'\n")
     imp = "import os\nimport sys\n\nsys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'mishmeret'))\n" \
           "import m  # noqa: E402\n\n\n"
-    put(frozen, "tests/test_m.py", imp + "def test_f():\n    assert m.f(1) == 2\n\n\ndef test_w():\n    assert m.w()\n")
+    # a1's failure prints the home folder, as a venv's path or pytest's temporary folder does (#705 LOW 3)
+    put(frozen, "tests/test_m.py", imp + "def test_f():\n    assert m.f(1) == 2, os.path.expanduser('~')\n\n\n"
+        "def test_w():\n    assert m.w()\n")
     # a test that needs the repository's git, as the demo needs a clone: CLONE's, run once on a clone (#665 (a))
     put(frozen, "tests/test_git.py", "import os\nimport subprocess\n\n\ndef test_git():\n    head = subprocess.run(["
         "'git', 'show', 'HEAD:mishmeret/m.py'], cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "
@@ -98,7 +101,21 @@ def test_the_drill_runs_each_row_on_the_frozen_head_and_compares_with_the_last(t
     assert got["a2 g's factor"][1].startswith("only the whole suite sees it: "), got["a2 g's factor"]
     assert got["a10 v's word"][1].startswith("only a clone's tests see it: "), got["a10 v's word"]
     assert got["a11 w loops"][1] == "past 10 s", got["a11 w loops"]
-    assert got["a8 outside the copy"][1].startswith("FileNotFoundError"), got["a8 outside the copy"]
+    assert got["a8 outside the copy"][1] == "FileNotFoundError", got["a8 outside the copy"]
+    # the result keeps the failing test's node id, never a failure's words: the file passes the lane check's scan
+    # of a commit's added lines (#705 LOW 3, the architect's #707); the words go to the scratch's said.txt alone
+    assert got["a1 f's step"][1] == "tests/test_m.py::test_f", got["a1 f's step"]
+    assert got["a2 g's factor"][1] == "only the whole suite sees it: tests/test_g.py::test_g", got["a2 g's factor"]
+    spec = importlib.util.spec_from_file_location("lane_check_here", os.path.join(ROOT, ".claude", "lane_check.py"))
+    lane_check = importlib.util.module_from_spec(spec)      # sys.path and sys.modules untouched (#667 NOTE 2)
+    spec.loader.exec_module(lane_check)
+    # forbidden() finds the main clone's roster by git: in a copy without .git (mutate.py's, the drill's), the frozen
+    # placeholder's git - no roster, so the home folder and the login alone are checked there
+    monkeypatch.chdir(ROOT if os.path.exists(os.path.join(ROOT, ".git")) else frozen)
+    pattern, _ = lane_check.forbidden()
+    carried = [ln for ln in open(out, encoding="utf-8") if pattern.search(ln) or [
+        a for a in lane_check.PERSONAL_ADDRESS.findall(ln) if not lane_check.NOT_PERSONAL.search(a)]]
+    assert carried == [] and os.path.expanduser("~") in open(tmp_path / "scratch" / "said.txt").read(), carried
     assert got["a3 gone"][1] == "not found once (found 0)" and got["a4 apart"][1].startswith("not run here")
     assert got["c1 h's one"][1].startswith("its selection fails unmutated (exit 1)"), got["c1 h's one"]
     assert got["a6 retired"][1] == "retired: another row takes it out"
@@ -123,6 +140,15 @@ def test_the_drill_runs_each_row_on_the_frozen_head_and_compares_with_the_last(t
     got = {r["name"]: (r["result"], r["line"]) for r in record["rows"]}
     assert got["a2 g's factor"][0] == "GREEN" and got["WIDE"][0] == "FAULT" and \
         got["WIDE"][1].startswith("fails unmutated, so no GREEN was checked on it"), got
+    # a script entry past SCRIPT_LIMIT is TIMEOUT, its own runs killed with it (#697 LOW 1)
+    late = tmp_path / "late"
+    put(frozen, "notes/d/mutations.sh", f'(sleep 3; touch "{late}") &\necho "d1: rc=1"\nwait\n')
+    put(frozen, ".claude/skills/mutation-drill/manifest.json", [{"file": "notes/d/mutations.sh", "script": True}])
+    monkeypatch.setattr(drill, "SCRIPT_LIMIT", 1)
+    record, _, _ = drill.drill(frozen, str(runs), str(tmp_path / "scratch"), 2, ["notes/d/mutations.sh"])
+    time.sleep(4)
+    got = {r["name"]: (r["result"], r["line"]) for r in record["rows"]}
+    assert got["(the script)"] == ("TIMEOUT", "past 1 s") and not late.exists(), got
 
 
 def test_the_manifest_names_every_stored_mutations_file(tmp_path):

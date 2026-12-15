@@ -12,10 +12,17 @@
  ["d12 a GREEN not checked on the whole suite (#656 HIGH 1)", "        if rc == 0 and wide_ok and selection != whole:", "        if False:"],
  ["d13 a row's fault ends the run (#656 LOW 1)", "    except Exception as e:\n        return \"FAULT\"", "    except ZeroDivisionError as e:\n        return \"FAULT\""],
  ["d14 a red selection passes the run (#656 HIGH 1)", " or \\\n        r[\"line\"].startswith(\"its selection fails unmutated\")", ""],
- ["d15 --baselines counts no red (#656 HIGH 1)", "        red = sum(rc != 0 for _, (rc, _) in said)", "        red = 0"],
+ ["d15 --baselines counts no red (#656 HIGH 1)", "        red = sum(r[0] != 0 for _, r in said)", "        red = 0"],
  ["d16 a red whole suite not said (#656 HIGH 1)", "        if not ok_:\n", "        if False:\n"],
  ["d17 a run past its limit not TIMEOUT (#665 (b))", "        return \"TIMEOUT\", f\"past {LIMIT} s\"", "        return \"FAULT\", f\"past {LIMIT} s\""],
  ["d18 a GREEN not tried on a clone (#665 (a))", "        if rc == 0:       # the tests the copy", "        if False:       # the tests the copy"],
  ["d19 the mutant not committed on the clone (#665 (a))", "\"commit\", \"-q\", \"-am\", \"the mutant\"]", "\"status\"]"],
- ["d20 the clone's tests left in the whole suite (#665 (a))", "*[a for t in CLONE for a in (\"--deselect\", t)], ", ""]
+ ["d20 the clone's tests left in the whole suite (#665 (a))", "*[a for t in CLONE for a in (\"--deselect\", t)], ", ""],
+ ["d21 a failure's words kept as the row's line (#705 LOW 3)", "    return rc, failed_node(xml, frozen), said", "    return rc, said, said"],
+ ["d22 an exception's words kept as a FAULT's line (#705 LOW 3)", "        return \"FAULT\", type(e).__name__, str(e)", "        return \"FAULT\", f\"{type(e).__name__}: {e}\", str(e)"],
+ ["d23 the words left in the result's rows (#707)", "            said = r.pop(\"said\", \"\")", "            said = r.get(\"said\", \"\")"],
+ ["d24 the node id without its file (#707)", "                    return \"::\".join([\"/\".join(parts[:k]) + \".py\", *parts[k:], case.get(\"name\") or \"\"])", "                    return case.get(\"name\") or \"\""],
+ ["d25 a script entry with no limit (#697 LOW 1)", "        stdout, stderr = p.communicate(timeout=SCRIPT_LIMIT)", "        stdout, stderr = p.communicate()"],
+ ["d26 the script alone killed, its runs left (#697 LOW 1)", "            os.killpg(p.pid, signal.SIGKILL)", "            p.kill()"],
+ ["d27 the script not its own group (#697 LOW 1)", "stderr=subprocess.PIPE, text=True, start_new_session=True)", "stderr=subprocess.PIPE, text=True)"]
 ]

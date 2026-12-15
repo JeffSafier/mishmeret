@@ -11,8 +11,9 @@ unchanged (the operator's #610), with the manifest's selection for the row's tar
 exactly once in its target is listed apart, not run; so is one the manifest marks not run here, and one whose
 selection fails unmutated (which fails the run). A row green under its selection runs again on the whole suite, then
 CLONE's tests on a clone, before it counts GREEN; one either sees is RED, listed so its selection is widened in the
-manifest before the next run (the architect's A, #665). Every pytest run has LIMIT; past it, TIMEOUT. A script entry
-runs as it is, with FROZEN as its TREE. Re-pointed and retired rows (condition 6) are FROZEN's
+manifest before the next run (the architect's A, #665). Every pytest run has LIMIT, a script entry SCRIPT_LIMIT whole;
+past it, TIMEOUT. A script entry runs as it is, with FROZEN as its TREE. A row's `line` in the result is the failing
+test's node id, never a failure's free text, which goes to SCRATCH/said.txt (#705, #707: the result is committed). Re-pointed and retired rows (condition 6) are FROZEN's
 .claude/skills/mutation-drill/overrides.json: {file: {row name: {"old", "new"} or {"retired": why}}}. `--baselines` runs only
 the unmutated runs and says each (condition 2's check).
 
@@ -26,8 +27,10 @@ import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 
 
 HERE = (".claude", "skills", "mutation-drill")     # the skill's place in a tree (Board #80 A)
@@ -46,6 +49,7 @@ def wide():
 # every pytest run's limit: a mutation can make a test loop, and one hang must not hold a worker for the night (the
 # architect's #665 (b)); the whole suite serial takes about 6 minutes
 LIMIT = 1200
+SCRIPT_LIMIT = 3 * LIMIT     # a script entry runs its rows' pytest itself, a run each (#697 LOW 1)
 DROP_ENV = ("MISHMERET_CONFIG", "MISHMERET_AS", "CLAUDE_PROJECT_DIR")
 
 
@@ -58,15 +62,21 @@ class Timed:
         return subprocess.run(*args, timeout=LIMIT, **kwargs)
 
 
-def guarded(call):
-    """(exit, first line) of call(): a run past LIMIT is TIMEOUT, an exception FAULT - said, and the run goes on (#656
-    LOW 1, #665 (b))."""
+def noted(xml, frozen, call):
+    """(exit, line, said) of call(), which runs pytest with `--junitxml=XML`. `line`, what the result keeps, is the
+    first failing test's node id: it names the test, holds no path outside the tree, and stays the same from run to
+    run; `said`, the run's free text (its first `E ` line, an exception's words), goes to SCRATCH's said.txt alone -
+    a pass list, not a scrubber (#705 LOW 3, the architect's #707). Past LIMIT is TIMEOUT, an exception FAULT, and the
+    run goes on (#656 LOW 1, #665 (b))."""
+    if os.path.exists(xml):
+        os.remove(xml)
     try:
-        return call()
+        rc, said = call()
     except subprocess.TimeoutExpired:
-        return "TIMEOUT", f"past {LIMIT} s"
+        return "TIMEOUT", f"past {LIMIT} s", ""
     except Exception as e:
-        return "FAULT", f"{type(e).__name__}: {e}"
+        return "FAULT", type(e).__name__, str(e)
+    return rc, failed_node(xml, frozen), said
 
 
 def load_run(frozen):
@@ -75,13 +85,18 @@ def load_run(frozen):
     sys.path.insert(0, os.path.join(frozen, ".claude", "skills", "guard-measure"))
     import mutate
     mutate.subprocess = Timed()
-    return lambda scratch, selection, rel=None, old=None, new=None: guarded(
-        lambda: mutate.run(frozen, scratch, selection, rel, old, new))
+
+    def run(scratch, selection, rel=None, old=None, new=None):
+        xml = os.path.join(os.path.abspath(scratch), "junit.xml")      # beside the copy: mutate.run clears the copy
+        return noted(xml, frozen, lambda: mutate.run(frozen, scratch, [*selection, "--junitxml=" + xml], rel, old, new))
+    return run
 
 
 def on_clone(frozen, scratch, tests, rel=None, old=None, new=None):
-    """(exit, first line) of `tests` on a `git clone -s` of FROZEN, the mutation committed there: the tests a copy
-    without .git cannot run (the demo needs a clone with an origin; #630, #665 (a))."""
+    """(exit, line, said) - noted() - of `tests` on a `git clone -s` of FROZEN, the mutation committed there: the tests a
+    copy without .git cannot run (the demo needs a clone with an origin; #630, #665 (a))."""
+    xml = os.path.join(os.path.abspath(scratch), "clone.xml")
+
     def call():
         work = os.path.join(scratch, "clone")
         shutil.rmtree(work, ignore_errors=True)
@@ -93,10 +108,11 @@ def on_clone(frozen, scratch, tests, rel=None, old=None, new=None):
             subprocess.run(["git", "-C", work, "-c", "user.name=drill", "-c", "user.email=drill@example.org",
                             "commit", "-q", "-am", "the mutant"], check=True, capture_output=True)
         env = {k: v for k, v in os.environ.items() if k not in DROP_ENV}
-        r = subprocess.run([sys.executable, "-m", "pytest", "-p", "no:cacheprovider", *tests, "-q", "-x"], cwd=work,
-                           env=env, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=LIMIT)
+        r = subprocess.run([sys.executable, "-m", "pytest", "-p", "no:cacheprovider", *tests, "-q", "-x",
+                            "--junitxml=" + xml], cwd=work, env=env, capture_output=True, text=True,
+                           stdin=subprocess.DEVNULL, timeout=LIMIT)
         return r.returncode, next((ln.strip() for ln in r.stdout.splitlines() if ln.startswith("E ")), "")
-    return guarded(call)
+    return noted(xml, frozen, call)
 
 
 def rows_of(frozen, entry, overrides):
@@ -133,21 +149,45 @@ def rows_of(frozen, entry, overrides):
 def run_script(frozen, entry, scratch):
     """A script entry's rows, from its own `name: rc=N` lines: 1 RED, 0 GREEN, NOT APPLIED / DOES NOT PARSE apart."""
     os.makedirs(scratch, exist_ok=True)
-    r = subprocess.run(["bash", os.path.join(frozen, entry["file"]), scratch, sys.executable, frozen],
-                       capture_output=True, text=True)
+    head = {"file": entry["file"], "name": "(the script)", "target": None, "selection": None, "result": "FAULT"}
+    # its own pytest runs have no limit: the script whole has SCRIPT_LIMIT, its group killed past it (#697 LOW 1)
+    p = subprocess.Popen(["bash", os.path.join(frozen, entry["file"]), scratch, sys.executable, frozen],
+                         stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True)
+    try:
+        stdout, stderr = p.communicate(timeout=SCRIPT_LIMIT)
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(p.pid, signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):    # gone, or exiting (macOS's EPERM, #687)
+            pass
+        p.communicate()
+        return [dict(head, result="TIMEOUT", line=f"past {SCRIPT_LIMIT} s", said="")]
     out = []
-    for line in r.stdout.splitlines():
+    for line in stdout.splitlines():
         m = re.match(r"(\S+): (?:rc=(\d+)|(NOT APPLIED|DOES NOT PARSE))(.*)", line)
         if not m:
             continue
         name, rc, said, rest = m.groups()
         result = said and "APART" or {"1": "RED", "0": "GREEN"}.get(rc, f"EXIT {rc}")
-        out.append({"file": entry["file"], "name": name, "target": None, "selection": None, "result": result,
-                    "line": (said or rest).strip()[:200]})
-    if not out:
-        out.append({"file": entry["file"], "name": "(the script)", "target": None, "selection": None,
-                    "result": "FAULT", "line": f"rc={r.returncode} {r.stderr.strip()[:200]}"})
-    return out
+        out.append(dict(head, name=name, result=result, line=said or "", said=rest.strip()[:200]))
+    return out or [dict(head, line=f"rc={p.returncode}", said=stderr.strip()[:200])]
+
+
+def failed_node(xml, frozen):
+    """The first failing test's node id from pytest's JUnit report `xml`, else "": the result's `line` - it names the
+    test, holds no path outside the tree, and stays the same from run to run (#705 LOW 3, the architect's #707)."""
+    try:
+        cases = ET.parse(xml).getroot().iter("testcase")
+    except (OSError, ET.ParseError):
+        return ""
+    for case in cases:
+        if case.find("failure") is not None or case.find("error") is not None:
+            parts = (case.get("classname") or "").split(".")
+            for k in range(len(parts), 0, -1):     # the module's path, then any class
+                if os.path.isfile(os.path.join(frozen, *parts[:k]) + ".py"):
+                    return "::".join(["/".join(parts[:k]) + ".py", *parts[k:], case.get("name") or ""])
+            return case.get("name") or ""
+    return ""
 
 
 def verdict(rc):
@@ -196,25 +236,26 @@ def drill(frozen, runs, scratch, workers=3, only=None):
     def one(i, job):
         row, target, old, new, selection = job
         work = os.path.join(scratch, "w%d" % (i % workers))
-        rc, line = run(work, selection, target, old, new)
+        rc, line, said = run(work, selection, target, old, new)
         if rc == 0 and wide_ok and selection != whole:
-            rc, line = run(work, whole, target, old, new)
+            rc, line, said = run(work, whole, target, old, new)
             if rc != 0:   # seen, but not by its selection: said, so the manifest's selection is widened (#665 (c))
-                return dict(row, result=verdict(rc), wide=True, line=("only the whole suite sees it: " + line)[:200])
+                return dict(row, result=verdict(rc), wide=True, line="only the whole suite sees it: " + line, said=said)
         if rc == 0:       # the tests the copy cannot run, once on a clone; else apart, never GREEN (#665 (a))
             if not clone_ok:
                 return dict(row, result="APART", line="green on the whole suite; the clone's tests fail unmutated")
-            rc, line = on_clone(frozen, work, CLONE, target, old, new)
+            rc, line, said = on_clone(frozen, work, CLONE, target, old, new)
             if rc != 0:
-                return dict(row, result=verdict(rc), wide=True, line=("only a clone's tests see it: " + line)[:200])
-        return dict(row, result=verdict(rc), line=line[:200])
+                return dict(row, result=verdict(rc), wide=True, line="only a clone's tests see it: " + line, said=said)
+        return dict(row, result=verdict(rc), line=line, said=said)
 
     with concurrent.futures.ThreadPoolExecutor(workers) as pool:
         ok = [j for j in jobs if baseline[tuple(j[4])][0] == 0]
         for j in jobs:
             if baseline[tuple(j[4])][0] != 0:
-                rc, line = baseline[tuple(j[4])]
-                results.append(dict(j[0], result="APART", line=f"its selection fails unmutated (exit {rc}): {line}"[:200]))
+                rc, line, said = baseline[tuple(j[4])]
+                results.append(dict(j[0], result="APART", line=f"its selection fails unmutated (exit {rc}): {line}",
+                                    said=said))
         # one scratch per worker: the jobs are dealt so no two running at once share one
         for k in range(0, len(ok), workers):
             results += list(pool.map(lambda a: one(*a), [(k + n, j) for n, j in enumerate(ok[k:k + workers])]))
@@ -222,7 +263,13 @@ def drill(frozen, runs, scratch, workers=3, only=None):
         if not ok_:
             results.append({"file": "(the whole suite)" if name == "WIDE" else "(a clone)", "name": name,
                             "target": None, "selection": list(key), "result": "FAULT",
-                            "line": ("fails unmutated, so no GREEN was checked on it: %s" % (baseline[key][1],))[:200]})
+                            "line": "fails unmutated, so no GREEN was checked on it: " + baseline[key][1],
+                            "said": baseline[key][2]})
+    with open(os.path.join(scratch, "said.txt"), "w", encoding="utf-8") as fh:     # read here, never committed
+        for r in results:
+            said = r.pop("said", "")
+            if said:
+                fh.write(f"{r['file']} | {r['name']} | {said}\n")
     sha = subprocess.run(["git", "-C", frozen, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     pytest = subprocess.run([sys.executable, "-m", "pytest", "--version"], capture_output=True, text=True)
     record = {"main": sha, "date": datetime.date.today().isoformat(), "python": sys.version.split()[0],
@@ -279,14 +326,14 @@ def main(argv):
     if a.baselines:
         run, _, jobs, _ = planned(frozen, a.only)
         said = sorted(baselines(run, jobs, scratch, a.workers, frozen).items())
-        for sel, (rc, line) in said:
-            print(f"{'passed' if rc == 0 else f'EXIT {rc}':8} {' '.join(sel)}  {line[:150]}")
-        red = sum(rc != 0 for _, (rc, _) in said)
+        for sel, (rc, line, free) in said:
+            print(f"{'passed' if rc == 0 else f'EXIT {rc}':8} {' '.join(sel)}  {line} {free[:150]}".rstrip())
+        red = sum(r[0] != 0 for _, r in said)
         print(f"selections {len(said)} (the whole suite and the clone's among them), red {red}")
         return 1 if red else 0
     record, last, out = drill(frozen, os.path.abspath(a.runs), scratch, a.workers, a.only)
     print(report(record, last))
-    print("written", out)
+    print("written", out, "- each failure's own words:", os.path.join(scratch, "said.txt"))
     bad = lambda r: r["result"] in ("GREEN", "FAULT", "TIMEOUT") or r["result"].startswith("EXIT") or \
         r["line"].startswith("its selection fails unmutated")
     return 1 if any(bad(r) for r in record["rows"]) else 0
