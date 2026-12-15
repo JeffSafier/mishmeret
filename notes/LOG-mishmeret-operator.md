@@ -338,6 +338,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   #600-#602 (old branches rebase first: the verifier's LOW 1), Girsa #6896. Worktree and branch removed.
 - LOW RESOURCE MODE OFF: 35.98% at 16:50:26 (two over 30%), 24.8% at 16:50:33, 36.55% over 30 s to 16:51:08. To the
   builder #603, the verifier #604, Girsa #6907. The under-15% watch runs again.
+- The watch woke at 17:03:56 on 2 s samples (a spike): 25.99% then, 34.58% over 30 s to 17:04:34 - not called. The
+  watch now reads 30 s averages (today's 15:18 and 17:03 wakes were both spikes).
+- #606 the builder: the wrapper hole's build at the verifier (#605), c6c1b3a rebased on 8370090; 0 regressions on
+  the grid and both records, 3 holes closed. Its next: the Norm fix's plan, the mutation drill beside its check.
 
 ## O13. The thirteenth session, 2026-12-13 from 17:32 (the hooks' "Now:")
 
