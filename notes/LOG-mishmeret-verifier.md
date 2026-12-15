@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V234.** 2026-12-16 00:33 (the hooks' "Now:") - V233's landing (f82440a, 00:32:03) went in inside the builder's
+  hold of the drill follow-up (since 00:26:36): the hold was read in the same command but only printed, and a notes
+  landing takes no hold. Told to the builder (#792). The check is now a gate: the landing stops while another holds.
+
 - **V233.** 2026-12-16 00:31 (the hooks' "Now:") - #788, the corner-word build at 5daf5ca: READY TO LAND (#790,
   copy #791). The case on the record cut at 14:39: #555 shown done 10:47:57; refusals right. w1-w10 RED; q1b (a real
   stale drawing) RED; LOW 1-2: q3 (a done one's link), q2 (the hover text) GREEN. The suite 389, held till idle 35%.
