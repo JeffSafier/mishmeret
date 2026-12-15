@@ -176,7 +176,8 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       the land runs a second or two after the commit, never in the 3 s poll right after it. Stopped here; the
       evidence is with the builder (#683, #725, #726).
     * A ninth (db1e35a, refused, the retry landed). One more probe: the file's size, inode and mtime polled every
-      0.05 s for 8 s after a commit, with who holds it open, to see whether anything rewrites it.
+      0.05 s for 8 s after a commit, with who holds it open, to see whether anything rewrites it. RESULT: no change
+      in 8 s and no other holder; status clean; the land, 15 s after the commit, passed (d2445c8). Not caught.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
