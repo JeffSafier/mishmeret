@@ -4,6 +4,17 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V193.** 2026-12-15 03:34 (the hooks' "Now:") - the session's finish (`/finish-and-exit`).
+  - Since V192: the operator's #542 held the wrapper hole for Board #73 (state at 3bba720). #73 was withdrawn and
+    asked again as Board #74 with the builder's agreement (#545; board.jsonl's withdraw row). #74, #72 (the showcase's
+    stand-in `claude`, this role's MEDIUM 1) and #71 (the showcase's turn) are open, the reviewer's.
+  - The operator's #507 and #509 (low resource mode on, then off) were acted on and marked done; no heavy job of
+    this role ran between them.
+  - Deleted: `/private/tmp/claude-501/s/631450453226/scratchpad/`, the state's disposable list of 12-14. Kept:
+    this session's `wh/` (r45/ to be deleted after the wrapper hole's last check) and `show/`.
+  - The inbox: 0 open. No background wait of this role runs (`ps`; the two `board.py wait` processes are the
+    builder's).
+
 - **V192.** 2026-12-15 01:31 (the hooks' "Now:") - mishmeret-builder's #538: the fix of Round HIGH 1 at
   32dc9f13febbae2d1bcda6d0f91256e5aa576c26, the one check the operator's #534 grants (LOW 2 folded in, #537).
   **NOT YET**, sent typed (#539, the head read back from board.jsonl), with a plain copy to mishmeret-operator
