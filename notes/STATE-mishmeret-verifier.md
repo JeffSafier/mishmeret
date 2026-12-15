@@ -5,18 +5,18 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V217 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- This role's notes through V218 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - Board #64's piece, the wrapper hole: LANDED 16e85ed..d9659a5 as checked (V206, V208); its ESCAPES rows written.
 - The Norm fix (#580, #510): LANDED 3caf1dc..943c99a as checked (V208, V209).
 - The mutation drill (#576): build NOT YET at 195ee01 (V209); its round READY TO LAND at 6bcfbde (V215). Open, the
   builder's: the round's LOW 1 (no LIMIT on the scripts), LOW 3 (the result carries the home folder; lane_check
-  refuses it, V216). LOW 2: operator-drill-lane withdrawn (#702, V217); SKILL.md to name notes/reviews/mutation-drill/,
+  refuses it, V216; the architect's #708: keep the node id, not a scrub list). LOW 2: operator-drill-lane withdrawn (#702, V217); SKILL.md to name notes/reviews/mutation-drill/,
   the operator's REQUEST to come. On landings: range-diffs.
 - operator-mutate-whole LANDED c656167..4529a28 as checked (V210, V211); its ESCAPES row written.
 - The cross-send (the audit's Should fix 1): plan READY ONCE REVISED at d81ea64 (V214); build 7757065 (#696) in
   check - case 9/9 as designed, 9 RED; its suite queued (`<scratch>/suites.sh`).
-- check.py's EPERM (#687, Board #82 A) at f145966: in check - case, test, 5 RED done; its suite queued.
+- check.py's EPERM (#687, Board #82 A): READY TO LAND at f145966 (V218). On its landing: range-diff.
 - Mishmeret's own pin is 943c99a: LANDED b8d9912..43c2b5c as checked (V212, V213); this worktree on it.
 - Board #80 A: the drill moves to `.claude/skills/mutation-drill/`. #81 A: this role runs it each month, on the
   operator's REQUEST on the 15th, after its word on the CPU (the brief's WHEN YOU RUN, 78d5425).
@@ -44,7 +44,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at 2aa21b8 (V14); the reviewer did not
    approve it at 62d8d6d (Board #6: refine first). **Waiting on the reviewer:** the route, once asked again; it
    blocks step 1's build. A revised plan that changes step 1 is read again here before its build.
-Done and on main through V217 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
+Done and on main through V218 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
 
 ## Scratch
 
@@ -58,7 +58,8 @@ Done and on main through V217 (the log has each). The tab icon (V17-V23) is done
 
 - The start reads, then the inbox. Every message goes on the Board alone and the watch rings it; SendMessage carries
   only "URGENT: message #N" after a Board text beginning "URGENT:".
-- In check: #687 and #696, their suites running (suites.sh, then their verdicts). Waiting on mishmeret-builder:
+- In check: #696 - suite 385 passed; the SendMessage record through both guards (`<scratch>/xs/r45s.py`) running;
+  then its section in the cross-send review and its verdict. Waiting on mishmeret-builder:
   the drill's landing. The drill's full run waits on the operator's word (#685).
   On the reviewer: the no-tmux route (Next 2), the lessons' suggestions.
 - Before a notes landing: `board.held()` read, and wait while another role holds main (V186).

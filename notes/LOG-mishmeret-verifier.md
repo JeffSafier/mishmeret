@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V218.** 2026-12-15 22:20 (the hooks' "Now:") - #687, check.py's EPERM at f145966: READY TO LAND
+  (notes/reviews/check-eperm-2026-12-15.md). The case run 100 times each: main `{124: 99, 126: 1}`, the build
+  `{124: 100}`; the new test red on main's (126); e1-e5 RED; the suite 386; merge-tree rc 0. NOTE 1 (the probe's
+  EPERM read as gone), NIT 1 (a 20-character line). #708 read: the architect's design input for the drill's LOW 3 -
+  the result keeps the failing test's node id, the free text stays in scratch; its test stages the file through
+  lane_check.
+
 - **V217.** 2026-12-15 22:13 (the hooks' "Now:") - #702: the operator withdrew #701 at 22:10:49, before #704 went
   out; ebbfe79 does not land. LOW 2's answer: SKILL.md names notes/reviews/mutation-drill/ (its own REQUEST to come).
   LOW 3 holds there too. The review's section marked withdrawn.
