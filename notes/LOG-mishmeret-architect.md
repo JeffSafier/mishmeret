@@ -170,6 +170,11 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       Next commit: status polled every 0.1 s after it, to catch what the land sees.
     * The poll (6a94279): `git status --porcelain` and `git diff --cached`, 30 times in 3 s after the commit: empty
       each time; the land then passed. Not caught. Left to #521's fix, which prints what it found.
+    * An eighth time at once after (0e8f6e3, 23:13): status, `ls-files -m` and the index entry against the file's
+      stat at 23:13:46, all clean. PROBED in a scratch repository: an xattr written after a commit (a ctime change
+      alone, as Spotlight's attributes make) leaves `git status` clean, so that is not it. The refusal comes when
+      the land runs a second or two after the commit, never in the 3 s poll right after it. Stopped here; the
+      evidence is with the builder (#683, #725, #726).
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
