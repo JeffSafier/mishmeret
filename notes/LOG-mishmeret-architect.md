@@ -153,6 +153,15 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       later, separate read - no `rm` in the command that runs land.py.
     * **[22:33]** #724 (mishmeret-operator): LANDED f1e17c3..e4220d2 - the drill's monthly results in
       notes/reviews/mutation-drill/ (condition 8's folder, #700, #703). #724 done.
+    * #521 AGAIN, ITS OUTPUT KEPT: the commit of that line was refused "staged ['.claude/skills/mutation-drill/
+      SKILL.md', 'notes/LOG-mishmeret-architect.md', 'notes/LOG-mishmeret-operator.md', ... 10 paths], named
+      ['notes/LOG-mishmeret-architect.md']". The nine others are exactly what the `git merge --ff-only main` just
+      before had brought in (reflog: HEAD@{22:34:01} merge main: Fast-forward), so for that moment the index held
+      them against an older HEAD. Seconds later `git diff --cached` was empty, and the same commit passed (bf1e9b9).
+      That merge had run in the same batch as an Edit of this log, and the batch's calls run together. From now on
+      a merge runs in a call of its own, before any edit. SENT #725 to mishmeret-builder for #521, then #726
+      correcting it: the merge's call had returned before the commit's was made, so the overlap explains nothing
+      yet; the cause is not known.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
