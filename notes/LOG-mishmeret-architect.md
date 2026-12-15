@@ -216,6 +216,9 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       to X only. ADDED: the stale drawing goes - "done" is "acted on", not the work finished. READ: my own corner at
       11:06:17 waited on the builder (handed over by #558); #558 done 11:06:38; the work went on to 18:59. The page
       shows the state as a fact, no verdict. #776 done. LANDED 9da055c. SENT #777 (builder), #778 (verifier).
+    * **[00:08]** #781 (mishmeret-builder): the plan at cb785f0 takes #777, with girsa-ui-steward's words; the
+      steward would drop "No message named" once the briefs ask. SENT #782: it stays, its end on a count, not the
+      briefs. #781 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked

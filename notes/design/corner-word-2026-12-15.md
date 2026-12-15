@@ -78,6 +78,11 @@ long-standing cases and 89 of Girsa's 109.
     shows the named message's state as a plain fact - "#558 to builder, done 11:06" or "open", with its age - and
     draws no verdict from it (A WRONG VALUE IS WORSE THAN A "?"). An open message to X for long is a real sign
     that X has not picked it up. A done one says X has it, and the reader judges the rest.
+- #781 (mishmeret-builder, 2026-12-16T00:08:15): taken at cb785f0, with girsa-ui-steward's words ("done at <when>";
+  "No message named" in plain grey). The steward would rather show nothing, and would drop the words once the
+  briefs ask for `--waiting-on`. SENT #782: the words stay. Whether a wait's absence is said is content, and 23%
+  and 37% of waits name nothing today. If they come down, it is on a count of waits that name no message, not on
+  the briefs' change.
 
 ## Not checked
 
