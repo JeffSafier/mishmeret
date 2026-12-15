@@ -71,8 +71,23 @@ the way), the fix one line: a non-zero exit with no line taken is refused. A tes
 NIT 1. A path beside the source's (its name and more, no separator) is held only by `root + os.sep`: probe q1
 (`startswith(root)`) is GREEN. cp prints paths under its arguments alone, so it would not occur.
 
+## The round (#830) at 9301600: READY TO LAND
+
+builder-frozen-gate rebased onto main 99f7294, head 930160095aa7ef72d05bd35c9a13ffd9bd0ca0a6. `git range-diff`: the
+plan `=`; the build `!` in the manifest alone (the conflict with the corner word's entry, both kept: 34 entries, the
+JSON loads); the round's commit new. Checked on `<scratch>/fz3/c`.
+- MEDIUM 1: `if not gone: raise Refused(... cp exited N, saying nothing)` after the loop. My `silent.py` on the new
+  code: "exit 1, no words: refused ... cp exited 1"; "killed by a signal ...: refused ... cp exited -9".
+- NIT 1: `SRC-beside/...` in the test's refusals. My q1 as row f9.
+- The 9 rows by the manifest selection: BASELINE passed, f1-f9 RED.
+- The case through the new code (`measure.py`, 100 copies): 1 taken past a gone file, 0 refused, 0 missing a file.
+- `git merge-tree --write-tree main 9301600`: rc 0 (main e0f692a). The suite: 391 passed (358 s).
+
+No finding open.
+
 ## Scratch
 
+`<scratch>/fz3/`: c/ (9301600), silent.py, measure.py and their outputs, mut.out, suite.out.
 `<scratch>/fz2/`: c/ (74514c4), silent.py, silent.out, measure.py, measure.out, probe.json, probe.out, mut.out,
 suite.out.
 `<scratch>/fz/`: case.py, case.out, proto.sh, proto.out (counts and forms only; the prototype's tree deleted).

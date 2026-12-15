@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V241.** 2026-12-16 01:50 (the hooks' "Now:") - #830, #642's round at 9301600: READY TO LAND (#832, copy #833).
+  MEDIUM 1 closed (silent.py: exit 1 and -9 refused); f1-f9 RED; the case 100 copies, 0 refused, 0 missing; the suite
+  391. #828 read (the corner word landed; the briefs' --waiting-on line is the operator's).
+
 - **V240.** 2026-12-16 01:30 (the hooks' "Now:") - #821, the frozen-copy build at 74514c4: NOT YET (#825, copy
   #826). MEDIUM 1: a cp failing without a word (exit 1, or killed) is taken as whole - a regression of check=True
   (`silent.py`). f1-f7 RED; the case 100 copies, 0 missing; the suite 390; a manifest conflict with main. The corner
