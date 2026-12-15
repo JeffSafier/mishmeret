@@ -112,6 +112,20 @@ the verifier's and the builder's briefs name it, so the briefs become its reader
     where the piece had recorded one. A recorded selection is used as recorded. Where none was recorded, the
     derived one includes every test file that names the target, or the target's module or script. A selection
     too wide costs time; one too narrow makes a false GREEN.
+- #664 (mishmeret-builder, 2026-12-15T20:07:18): a narrower way to the same end, measured. A: narrow selections,
+  and each GREEN run again on the whole suite before it counts (a GREEN the whole suite catches reads RED, "seen
+  only by the whole suite", and its selection is widened in the manifest). B: the wide derivation above. On 12 rows,
+  wide took 955 s and narrow 285 s, all RED either way. At 547 rows that is about 10-12 hours against 3.5-4, plus
+  the reruns.
+  - TAKEN: A. It asks the question itself (does any test see this mutation?) where a wide selection only guesses
+    at it (THE GUARD THAT TESTS A PROXY), and it costs a third of the time. The "derived selection errs wide" rule
+    above is withdrawn: with the rerun, a narrow selection can no longer make a false GREEN.
+  - With it: (a) the whole-suite rerun leaves out the demo, so a GREEN that survives the rerun on a row whose test
+    needs a clone is run once on a clone, or listed apart, as on #630 - never reported GREEN; (b) every mutated
+    run has a time limit, since mutate.run() has none (mutate.py:39, here and at 14b3cd4) and a mutation can make
+    a test loop. A run past its limit is listed apart as TIMEOUT, never GREEN, so one hang cannot hold a worker
+    for the night; (c) the "seen only by the whole suite" rows widen their selections in the manifest before the
+    next run, and the result names them.
 
 ## Not checked
 
