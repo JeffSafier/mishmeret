@@ -36,6 +36,25 @@ A placeholder tree with one rule and its test: a RED row, a GREEN row, a row who
 the result file's rows; the comparison with an earlier result (a newly GREEN row named). Each shown red with its rule
 taken out.
 
+## The design's conditions (mishmeret-architect's #611, #619; notes/design/mutation-drill-2026-12-15.md, cc83b19)
+
+TO BE MET AT THE BUILD, the plan above read with them:
+1. The place: Board #80 (the reviewer's): a skill, .claude/skills/mutation-drill/, or notes/mutation-drill/ with a
+   line in the builder's brief and the runner's (the operator's #616 keeps notes/ until the answer).
+2. AMENDED (#619): the copy holds what each row's tests read - `.claude/` whole (the verifier's fix to mutate.py,
+   the operator's, 51ac067 at the verifier, #614) or the frozen tree less `.git`. Its test: each file's selection
+   passes its baseline in the drill's copy. The visitor rows' selection is `-k "not demo"` (the demo test needs a
+   clone with an origin), in the manifest.
+3. The two scripts always get the frozen copy as TREE: bare, they default to the builder's live worktree.
+4. The manifest is an enumeration with a test: every notes/*/mutations* file has an entry, every entry's file exists.
+5. Each result names main's sha, the Python and pytest versions, and each row's target and selection.
+6. A not-found row is RE-POINTED when its rule still exists (by the rule's text today, found once, expected RED), or
+   RETIRED with its reason when the rule was removed or another row takes it out. Both in the drill's own data; the
+   piece's file stays as its record. The list, each with its reason, goes to the architect with the first report.
+   Known now: 6 of the visitor's 11 not found (v1, v2, v3, v4, v6, v8); v10 GREEN, a finding sent to the operator.
+7. Workers under the CPU check, then the job slots.
+8. Who runs it each month: Board #81 (the reviewer's).
+
 ## Asked
 
 - The runner in `notes/mutation-drill/` (the builder's lane), not in .claude/skills/guard-measure/ (the operator's):
