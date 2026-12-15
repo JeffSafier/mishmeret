@@ -1,5 +1,7 @@
 # A message to another project's role, one doorbell (the audit's Should fix 1; #548, #592; the operator's #674)
 
+## The case
+
 notes/design/audit-2026-12-15.md, Should fix 1: `board.py send --to Girsa/ROLE` writes on Girsa's Board, then prints
 "now send it to ROLE's session as well", and the guard lets that SendMessage through, URGENT or not - a scaffold from
 when Girsa's pin had no ring (role_guard.py, the comment above `URGENT`: "It comes down, a line and its test, when
@@ -11,7 +13,7 @@ inside the receiver's turn against #124. Of the 13 messages to Girsa since, one 
 socket). So the case is the scaffold's own end-condition met (Girsa's pin rings), and one copy on the record against
 #124 - not eight (the verifier's LOW 2).
 
-## The case, and a gap in the audit's fix
+## A gap in the audit's fix
 
 The audit's fix: delete the guard's pass and its test; in the print, say the other project's watch rings it when that
 project's `rings.txt` is fresh, else keep the copy line. AS WRITTEN IT REFUSES ITS OWN COPY LINE: with the pass gone, a
