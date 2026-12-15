@@ -4,7 +4,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Now
 
-- This role's notes through V194 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- This role's notes through V195 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - Board #64's piece, the wrapper hole: the round at 001aafa is NOT YET (V190), and its fix at 32dc9f1 is NOT YET
   (V192, #539). Board #74 A: the builder writes the reading rule first, mishmeret-architect checks it, the probes
@@ -12,6 +12,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
   (notes/design/wrapper-hole-reading-rule-2026-12-15.md, 3c96fee) sets conditions 1-14 (12: `bash -lc`-like forms
   the pin passes, #561) and finds `env -- "MISHMERET_LANDING=1" python3 x.py` a regression (#559; probes copied to
   `wh/arch/`). The check: e1-e10, that form, conditions 1-14, the grid, the suite, the mutations, rule 45 whole.
+  Board #75 (open): the pin's push hole - wait for this piece, or a stopgap first (checked here).
 - The showcase plan (7577bf3): READY ONCE REVISED (V191, #532); #72 A takes MEDIUM 1's stand-in `claude`
   (#551). Its revision is not re-read; its build is checked once.
 - The own pin is c952da3: 08dd3fd landed as b9dcf53, matched by patch-id (V182-V184). Every code landing needs
@@ -20,8 +21,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 - Rule 45 on a guard change can be gated (V175): decide.py only on the commands the changed code reaches, and the new
   code every command reaches run over all of them for faults. The method is in the round review, "Rule 45 on the
   round, by a gate".
-- The lessons of 12-13 and 12-14 (notes/reviews/lessons-2026-12-13-14.md, the reviewer's ask): suggestions for the
-  reviewer and each owner to take or leave.
+- The lessons of 12-13 and 12-14 (notes/reviews/lessons-2026-12-13-14.md, the reviewer's ask): suggestions to
+  take or leave.
 - The reviewer's order (#49; the hold of 12-03 lifted, #48): the check wrapper's round, the one live reader, pi, uv.
 - Board #23 A (V39): each pi piece's case is run on mishmeret-architect, under pi. http://127.0.0.1:8451/
 - Held from girsa-verifier (Girsa's #358 A; V11 lists them): nine open notes on Mishmeret's code, none a HIGH or a
@@ -35,8 +36,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    here once.
 0b. Board #64's piece, by #74 A: its build's check when the builder sends it. Then by #71 A Girsa's second
    sessions, then the showcase; the tmux-servers build when it comes.
-1. pi piece 2's idle-limit step is read at the architect's first start after a means run (V51). Everything through
-   V157 is landed and matched (the log has each). A12's NOTE 2 is in the builder's Open. V131 LOW 1's code half is
+1. pi piece 2's idle-limit step is read at the architect's first start after a means run (V51). A12's NOTE 2 is in the builder's Open. V131 LOW 1's code half is
    the builder's, with no turn set.
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at `builder-no-tmux` 2aa21b8 (V14,
    notes/reviews/no-tmux-2026-12-02.md), the builder's revision c7d756d notes only, not re-checked. The reviewer did
@@ -46,22 +46,23 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    step 1 is read again here before its build.
 3. A held note (V11) is checked when the builder answers it or a piece touches it.
 
-Done and on main through V194 (the log has each). The tab icon's address (V17-V23) is done only when the
+Done and on main through V195 (the log has each). The tab icon's address (V17-V23) is done only when the
 reviewer's tab shows Girsa's icon, not this role's to run.
 
 ## Scratch
 
 - Kept for the wrapper hole: `/private/tmp/claude-501/s/736325812120/scratchpad/wh/` (V187-V192's copies, cases
-  e1-e10, probe outputs). Its r45/ holds the records' commands: delete it after the piece's last check.
-  `.../scratchpad/show/`: the showcase's measure (V191). The rest there is disposable, nothing unsaved.
+  e1-e10, the architect's arch/). Its r45/ holds the records' commands: delete it after the piece's last check.
+  `.../scratchpad/show/`: the showcase's measure (V191). The rest was deleted (V195).
+- Disposable: `/private/tmp/claude-501/s/328772286082/scratchpad/` (V194-V195's messages and outputs).
 
 ## How to resume
 
-- The start reads, then the inbox. Since the own pin is at bbb99fa (f1d863e), every message goes on the Board alone
-  and the watch rings it; SendMessage carries only "URGENT: message #N" after a Board text beginning "URGENT:".
+- The start reads, then the inbox. Every message goes on the Board alone and the watch rings it; SendMessage carries only "URGENT: message #N" after a Board text beginning "URGENT:".
 - The watch starts this role while mishmeret-builder runs, and finishes it once the builder is down.
 - First: the inbox. Then Board #64's piece (Next 0b), and any other plan, build or round as it comes.
-- Waiting on mishmeret-builder: the wrapper hole's build under #74 A. Waiting on the reviewer: the no-tmux route (Next 2), the lessons' suggestions.
+- Waiting on mishmeret-builder: the wrapper hole's build (#74 A). On the reviewer: #75 (kept under a `board.py
+  wait 75`), the no-tmux route (Next 2), the lessons' suggestions.
 - Before a notes landing: `board.held()` read, and wait while another role holds main (V186; a notes landing takes
   no hold, Board #66). A landing refused "it moves only forward" has already rebased: land again (V182 LOW 1).
 - Since 39cf04a, Mishmeret's own shim finds its checkout from the clone's own main clone, not `~/work/mishmeret`. A

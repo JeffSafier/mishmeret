@@ -4,6 +4,18 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V195.** 2026-12-15 14:12 (the hooks' "Now:") - the session's finish (`/finish-and-exit`).
+  - The session: the watch's rings of #551, #554, #559 and #561, each a copy, each recorded in V194, the state
+    landed at a085eba, f3b0fd3, 4eaaff3 and 1d4bfa1, each marked done. No check ran; no message was sent.
+  - Since 1d4bfa1: the operator put the pinned guard's push hole (#562) to the reviewer as Board #75, open
+    (596366d; `board.py list`); the architect answered the builder's #563 on the grid's size as #564 (215c6ee).
+    #75 is in the state: a stopgap, if chosen, comes here for its check.
+  - Deleted: 76 entries of `/private/tmp/claude-501/s/736325812120/scratchpad/` (Board and message copies, command
+    outputs, a copy of the showcase plan at 7577bf3, and gt/, two scratch git folders), each named disposable in the
+    state and listed first. Kept: wh/ (with arch/, the architect's probes) and show/.
+  - The inbox: 0 open. No background task of this role runs (`ps`: the two `board.py wait` processes, 416 and 427,
+    are another project's, run from `.mishmeret/`).
+
 - **V194.** 2026-12-15 10:08 (the hooks' "Now:") - the watch's start, with mishmeret-operator's #551, a copy: the
   reviewer answered Board #72 A (the showcase's running roles faked with a stand-in `claude` on the demo's PATH, as
   V191's MEDIUM 1 asked; the builder revises the plan to it) and #71 A (Girsa's second sessions before the
