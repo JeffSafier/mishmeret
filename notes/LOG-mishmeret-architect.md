@@ -40,6 +40,8 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       monthly, recommended; B at each own pin move with code; C on the reviewer's word).
     * SLIP: #78, the same question, guessed the audit's cost ("about a day"); withdrawn, asked again as #79 with
       today's (under half an hour).
+    * LANDED 4b67635. SENT #585 to mishmeret-verifier (condition 1, ESCAPES.md's first rows) and #586 to
+      mishmeret-operator (the audit's findings, C kept as a drill, condition 2's turn).
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
