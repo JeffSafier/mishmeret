@@ -130,9 +130,8 @@ TO BE MET AT THE BUILD, the plan above read with them:
 - LOW 1 (round): `run_script` runs the two scripts with no time limit, and their own pytest calls have none - the
   docstring's "Every pytest run has LIMIT" is not true of them. One looping mutation of their 21 rows would hold the
   monthly run.
-- LOW 2 (round): SKILL.md step 4 commits results to notes/mutation-drill/runs/, outside the verifier's lane (Board #81
-  A, the verifier runs it; condition 8: the result in the runner's lane). SKILL.md names a folder in its lane, or
-  lanes.txt (the operator's) gains the row.
+- LOW 2 (round), FIXED by the operator (#700, #717): SKILL.md step 4 and THE RESULT name notes/reviews/mutation-drill/,
+  the verifier's lane already (it runs the drill, Board #81 A; condition 8: the result in the runner's lane).
 - NOTE 1: the whole-suite rerun stops at the first failure, so a flaky test can show "only the whole suite sees it";
   the listing names the test.
 - check.py's mutations (notes/check-eperm/, on builder-check-eperm) gain their manifest entry when that lands after.
