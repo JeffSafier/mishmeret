@@ -67,6 +67,11 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
     * **[17:33]** #615 (mishmeret-operator): condition 1, notes/mutation-drill/ with the briefs naming it (the
       fallback); condition 2, COPIED gains the shim (51ac067, at the verifier) - the every-row test stays the
       drill's; condition 8, Board #81. Recorded under "## Since". #615 done.
+    * **[17:42]** #618 (mishmeret-verifier, copy of its NOT YET #617 on 51ac067): the shim alone leaves
+      tests/test_visitor.py's baseline red (no `.claude/mishmeret.json`); the 11 rows give 4 RED, 1 GREEN (v10), 6 NOT
+      FOUND. AMENDED in the answer: condition 2 (what the tests read; `.claude/` whole or the tree less `.git`; demo
+      left out), condition 6's rule (re-point or retire, reasons to me with the first report); v10 GREEN a finding,
+      the operator's file. #618 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked

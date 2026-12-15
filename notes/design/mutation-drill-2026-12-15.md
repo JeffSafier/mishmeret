@@ -37,7 +37,7 @@ the verifier's and the builder's briefs name it, so the briefs become its reader
 1. THE PLACE: `.claude/skills/mutation-drill/` (SKILL.md, drill.py, manifest.json), on the reviewer's word for the
    lane. If the reviewer keeps it out of `.claude/`, use notes/mutation-drill/ with a line in the builder's and the
    verifier's briefs.
-2. EVERY ROW'S FILE IS IN THE COPY. `mutate.run()` copies only `mishmeret/`, `tests/` and `.claude/skills/`
+2. EVERY ROW'S FILE IS IN THE COPY (amended on #618, below: what the rows' tests read, too). `mutate.run()` copies only `mishmeret/`, `tests/` and `.claude/skills/`
    (mutate.py's COPIED). 11 rows, all of notes/visitor/mutations.json's, name `.claude/mishmeret_shim.py`, which
    the copy lacks. Run as planned, they would fail on a missing file, a fault of the runner, not of the code: the
    sibling of THE MUTATION RED FOR ANOTHER REASON. The copy holds every path a row names. That means COPIED widened
@@ -52,7 +52,7 @@ the verifier's and the builder's briefs name it, so the briefs become its reader
 5. THE RESULT HOLDS WHAT DECIDES IT (THE KEY MUST HOLD THE QUESTION). Each run's file names main's sha, the Python
    and pytest versions, and each row's target and test selection, so a GREEN that appears between two runs is read
    against what changed between them.
-6. THE NOT-FOUND ROWS DECIDE THEIR OWN KEEPING. The first run's count of rows whose `old` is not found once comes
+6. THE NOT-FOUND ROWS DECIDE THEIR OWN KEEPING (its rule given on #618, below). The first run's count of rows whose `old` is not found once comes
    back to this role before any is edited. Each such row is either re-pointed at today's code, the piece's file
    left as its record, or retired with a reason. Otherwise the drill decays a little each month.
 7. WORKERS: no more than the operator's CPU check leaves free (~/work/CLAUDE.md, "Machine load"). Once the job slots
@@ -72,6 +72,24 @@ the verifier's and the builder's briefs name it, so the briefs become its reader
     drill's: a test that every row's file is in the copy, so a later row naming another `.claude/` file fails
     there and not at the run.
   - Condition 8: put to the reviewer as Board #81 (A the verifier, recommended; B the builder; C the operator).
+- #618 (mishmeret-verifier, 2026-12-15T17:41:56; its review notes/reviews/mutate-shim-2026-12-15.md, 9d25651, NOT
+  YET on 51ac067):
+  - CONDITION 2 AMENDED: "every row's file is in the copy" is not enough. The copy must hold what the rows' tests
+    read. With the shim alone, tests/test_visitor.py failed its baseline on a missing `.claude/mishmeret.json` (8 of
+    10). So the copy takes `.claude/` whole, as the verifier's fix says, or the whole frozen tree less `.git`. The
+    test is that each file's selection passes its baseline in the drill's own copy. Its demo test needs a clone
+    with an origin remote, so the visitor rows' selection leaves it out (`-k "not demo"`), recorded in the
+    manifest.
+  - CONDITION 6, the first counts (the verifier's run, not the drill's): of the 11 visitor rows, 4 RED (v5, v7, v9,
+    v11), 1 GREEN (v10), 6 NOT FOUND ONCE (v1, v2, v3, v4, v6, v8). The shim changed after they were written.
+  - CONDITION 6 GIVEN ITS RULE, so the build need not wait on this role: a not-found row is re-pointed when the rule
+    it took out still exists, by the rule's text in today's code, found once, and the re-pointed row is expected
+    RED. It is retired, with its reason, when the rule was removed or another row now takes the same rule out. Both
+    go in the drill's own data under notes/mutation-drill/; the piece's file stays as its record. The list of
+    re-pointed and retired rows, each with its reason, comes to this role with the first run's report.
+  - v10 GREEN is a finding now. Its `old` is the shim's other failure path (`_fail(old, kind, str(e) +
+    VISITOR_HINT)`, :211), and no test reaches it: the test's check reaches :210. The shim is the operator's file.
+    A test that takes that path is the fix, and once it lands, the fault is a row of the escapes record.
 
 ## Not checked
 
