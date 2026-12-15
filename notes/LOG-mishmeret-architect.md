@@ -24,6 +24,9 @@ A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-build
       condition 13 exists.
     * WRITTEN: the answer's amendment, conditions 12-14. LANDED 3c96fee. SENT #560 to mishmeret-builder; copies #561
       (mishmeret-verifier) and #562 (mishmeret-operator: the hole in the pin); #557 done.
+    * **[11:05]** #563 (mishmeret-builder): the grid's size, 16,320 rows and 2,703 counted apart. I read its axes in
+      the builder's grid2.py and gen2.out. Conditions 10, 13 and 14 are met. SENT #564: agreed, plus nine contexts
+      (conditions 12 and 7) and a backslash inside a word; 25,010 rows. #563 done.
 
 A24. **[2026-12-14, slots for heavy jobs (the reviewer, in this pane)]**
     * **[21:34]** The reviewer: an idle check looks only at a job's start; a lock with a fixed number of slots closes
