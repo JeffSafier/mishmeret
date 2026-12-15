@@ -336,6 +336,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #599 V READY TO LAND at ad215ee (381 passed, 0 skipped on the venv; NIT 1 finish.md 149 wide - rewrapped,
   5c75e75). LANDED 8d83307..8370090 (three gates 381 passed); pinned 8370090e4da43f08f74d6b51678e07b858413dcc. Notice
   #600-#602 (old branches rebase first: the verifier's LOW 1), Girsa #6896. Worktree and branch removed.
+- LOW RESOURCE MODE OFF: 35.98% at 16:50:26 (two over 30%), 24.8% at 16:50:33, 36.55% over 30 s to 16:51:08. To the
+  builder #603, the verifier #604, Girsa #6907. The under-15% watch runs again.
 
 ## O13. The thirteenth session, 2026-12-13 from 17:32 (the hooks' "Now:")
 
