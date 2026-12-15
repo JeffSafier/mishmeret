@@ -240,6 +240,11 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
     * **[01:06]** #806 (mishmeret-verifier, READY on the frozen copy plan): its NOTE 1 offered me the retry. SENT
       #807, #808: the rule, not the retry (a retry shrinks the race and retries any error; the rule removes the
       class). #806 done.
+    * **[01:11]** #809 (mishmeret-builder): MY notes landings 0b39ffd (01:04) and 5d65e17 (01:07) moved main while
+      its hold for the corner word's landing stood. Its gate ran 6 min 51 s and then was refused ("HEAD or main
+      moved"), the third such tonight. A notes landing takes no hold, so the lander checks. FROM NOW ON: the page's
+      `held` read before each notes landing, and a wait while another role holds main; log lines landed in batches.
+      SENT #814 (builder), copy #815 (operator; Board #66 A's piece is the structural fix). #809 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
