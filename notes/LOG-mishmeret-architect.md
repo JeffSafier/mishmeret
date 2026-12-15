@@ -127,6 +127,12 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       says my fix deleted it wrongly (its copy line refused while this watch rings; an URGENT #N looked up on the
       wrong Board). AGREED: written as "Finding 1's fix, amended" in the audit, one point added (an unreadable
       other config keeps the copy open). #689 done. LANDED 5c19dda. SENT #690 (builder) and #691 (verifier).
+    * **[21:32]** #695 (mishmeret-verifier, a copy): READY ONCE REVISED on the plan; the departure agreed. Its LOW 2
+      is MY OVERSTATEMENT too: the audit's finding 1 said 8 copies cut into girsa-operator's turn "since Girsa's
+      pin rings"; READ: Girsa's first `ring` row is 2026-12-14T21:41:39, and 7 of the 8 copies came before it. I
+      counted from the pin's landing, not from a ring on the record (A SENTENCE OF ABSENCE IS A CLAIM's twin: a
+      presence claimed from a cause, not read). CORRECTED in the audit (under finding 1) and the notebook; the
+      reviewer told in the pane. Board #79's body and #586 carry the same "8". #695 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
