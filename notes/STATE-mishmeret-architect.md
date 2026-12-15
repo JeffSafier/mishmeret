@@ -43,6 +43,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - ESCAPES.md begun (776e773). Audit 12-15 (#593): 1-4 go in order; 2 the operator's (c51f9bc, at the verifier);
   1, 3, 4 the builder's after the Norm fix. Monthly audits from 2027-01-15 (#79 A; the briefs' lines, 422d3a6).
 - The mutation drill (#608): mutation-drill-2026-12-15.md, 1-8; the first run's not-found rows come to me (6).
+- check.py's EPERM (audit's 8, #637): /tmp/arch-probe kept until the fix is checked.
 - mishmeret-builder: the secrets piece (conditions 1-6; its turn not set).
 
 ## The reviewer's
@@ -61,11 +62,11 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   - the guard passes `~/work/CLAUDE.md` (the log's A07; the guard keys' plan leaves it out).
 - `tmux send-keys`, `wezterm cli send-text` into another role's pane, and `tmux respawn-pane -k` on any target: pass
   the guard (a named cost; not proposed).
-- #424's second half, not in the tmux plan: [wezterm-live] refuses `bash agents.sh ROLE` in a tmux project too.
+- #424's second half (not in the tmux plan): [wezterm-live] refuses `bash agents.sh ROLE` in tmux projects.
 - Not verified, in the A12 answer: that `claude -p` without a grant cannot write. It is inferred from Claude Code's
   permission model; the build probes it.
-- Not read: mishmeret-verifier's reviews of the wrapper hole (my answers are written), A12, guard keys (V125-V130), idle limit (V119, V120), uv, the check
-  wrapper, the visitor plan, the watch faults, and the pi plan beyond NOTE 1-2.
+- Not read: the verifier's reviews of the wrapper hole, A12, guard keys, idle limit, uv, the check wrapper, the
+  visitor and pi plans, the watch faults.
 
 ## Next
 

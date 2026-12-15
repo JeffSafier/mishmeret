@@ -81,7 +81,8 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       FOUND the cause: the test's own check log (check-5xkbeoc4.log, 18:07:59) says "timed out" then "[Errno 1]
       Operation not permitted"; macOS's killpg gives EPERM on an exiting group, check.py catches only ESRCH, and
       the outer `except OSError` returns 126. MEASURED: /tmp/arch-probe, EPERM 63 of 200 (SIGKILL right after
-      SIGTERM), 1 of 200 after the wait. WRITTEN: the audit's "Found since: 8". #635 done.
+      SIGTERM), 1 of 200 after the wait. WRITTEN: the audit's "Found since: 8". #635 done. LANDED 7d61af7. SENT
+      #637 to mishmeret-builder (the cause, the fix, the probe kept in /tmp/arch-probe) and #638 to the operator.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
