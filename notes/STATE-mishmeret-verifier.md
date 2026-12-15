@@ -5,20 +5,21 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V221 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- This role's notes through V222 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - Board #64's piece, the wrapper hole: LANDED 16e85ed..d9659a5 as checked (V206, V208); its ESCAPES rows written.
 - The Norm fix (#580, #510): LANDED 3caf1dc..943c99a as checked (V208, V209).
 - The mutation drill (#576): LANDED 4b373dd..d1ab62c as checked at 6bcfbde (V215, V220). Open, the
   builder's: the round's LOW 1 (no LIMIT on the scripts), LOW 3 (the result carries the home folder; lane_check
   refuses it, V216; the architect's #708: keep the node id, not a scrub list). LOW 2: operator-drill-folder
-  READY TO LAND at 487c836 (V221): results in notes/reviews/mutation-drill/; the monthly run's `<runs>` is the
-  frozen clone's copy of it, the new file copied here to commit. LOW 3
-  once fixed: an ESCAPES row (it passed the round's check).
+  LANDED f1e17c3..e4220d2 as checked (V221, V222): results in notes/reviews/mutation-drill/; the monthly run's
+  `<runs>` is the frozen clone's copy of it, the new file copied here to commit. LOW 3 once fixed: an ESCAPES row
+  (it passed the round's check).
 - operator-mutate-whole LANDED c656167..4529a28 as checked (V210, V211); its ESCAPES row written.
 - The cross-send (the audit's Should fix 1): plan READY ONCE REVISED at d81ea64 (V214); build READY TO LAND at
-  7757065 (V219). On its landing: range-diff.
-- check.py's EPERM (#687, Board #82 A): READY TO LAND at f145966 (V218). On its landing: range-diff.
+  7757065 (V219), and its rebased head with the manifest entry at 3d68319 (V222). On its landing: range-diff.
+- check.py's EPERM (#687, Board #82 A): READY TO LAND at f145966 (V218), and at cdbd53f, rebased with its manifest
+  entry (V222). On its landing: range-diff.
 - Mishmeret's own pin is 943c99a: LANDED b8d9912..43c2b5c as checked (V212, V213); this worktree on it.
 - Board #80 A: the drill moves to `.claude/skills/mutation-drill/`. #81 A: this role runs it each month, on the
   operator's REQUEST on the 15th, after its word on the CPU (the brief's WHEN YOU RUN, 78d5425).
@@ -46,12 +47,12 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at 2aa21b8 (V14); the reviewer did not
    approve it at 62d8d6d (Board #6: refine first). **Waiting on the reviewer:** the route, once asked again; it
    blocks step 1's build. A revised plan that changes step 1 is read again here before its build.
-Done and on main through V221 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
+Done and on main through V222 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
 
 ## Scratch
 
 - `<scratch>` is `/private/tmp/claude-501/s/920405470343/scratchpad/`: rd/ (the drill's round: frozen/ 6bcfbde,
-  round.sh, runs/), ce/ (#687: c/ f145966, case.py), xs/ (#696: c/ 7757065, case.py, r45s.py), suites.sh;
+  round.sh, runs/), ce/ (#687: c/ f145966, case.py), xs/ (#696: c/ 7757065, case.py, r45s.py), mh/ (#719's heads);
   md/, mw/, pin/, cs/, nf/, wh5/, ms/, ms2/, v10/ disposable (no private file left in them).
 - `/private/tmp/claude-501/s/736325812120/scratchpad/show/`: the showcase's measure (V191). Its wh/ is disposable.
 - Disposable: `/private/tmp/claude-501/s/328772286082/scratchpad/` (V194-V195's).

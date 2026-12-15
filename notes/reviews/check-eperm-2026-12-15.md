@@ -45,6 +45,23 @@ Mishmeret's own". The rest of the paragraph is not refilled.
 The suite's `check-*.log` files in the temporary folder (the finding's "not counted"); the drill's manifest entry for
 notes/check-eperm/mutations.json, at whichever of the two lands second.
 
+## The new head cdbd53f (#719): READY TO LAND
+
+builder-check-eperm rebased on the drill's landing, head cdbd53f4038b2cadf5effdeed4fc4ec6a960e579. `git range-diff`
+of f145966 against it: one `=`, then cdbd53f. That commit adds notes/check-eperm/mutations.json's entry to
+.claude/skills/mutation-drill/manifest.json and refills REFERENCE.md's time-limit paragraph (NIT 1). Checked on a
+`git clone -s` (`<scratch>/mh/ce/`).
+- drill.planned() with `--only notes/check-eperm/mutations.json`: 5 jobs, 0 apart. e1-e5 on mishmeret/check.py,
+  each `tests/test_check.py -k "eperm or time_limit or stop" -q -x`, the selection recorded.
+- mutate.py with that selection on the head: BASELINE passed, e1-e5 RED.
+- tests/test_mutation_drill.py and test_check.py: 13 passed. The suite: 388 passed, 4 warnings, 388 s, at idle 69%.
+- merge-tree with main: rc 0, and with the cross-send head after it: rc 0.
+
+NIT 2. The refill takes the 20-character line away but joins the paragraph's old long line into one of 213
+characters ("included), unless `--because` ... piped-check and check-status"). The file's count of lines over 120
+stays 40.
+
 ## Scratch
 
+`<scratch>/mh/ce/`: the new head's clone; mce.out, tce.out, suite-ce.out beside it.
 `<scratch>/ce/`: c/ (f145966), c-main/, case.py, build.out, main.out, mut.out, tm.out, t.out, suite.out.

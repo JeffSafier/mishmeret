@@ -119,8 +119,24 @@ roles' names and its accept list alone". Its `state_dir` is now read too.
 NIT 2. Seven added lines are over 120 characters: role_guard.py's refusal head (183) and two of its strings (122),
 the `[ref]` line (122), two board.py lines (121), and one test line (122).
 
+## The new head 3d68319 (#719): READY TO LAND
+
+builder-cross-send rebased on the drill's landing, head 3d68319e96c3d30b209a18bcdfb48c49cf3cf720. `git range-diff`
+of 7757065 against it: four `=`, then 3d68319. That commit adds notes/cross-send/mutations.json's entry to the
+drill's manifest and REFERENCE.md's "its watch's `state_dir`" (NIT 1). Checked on a `git clone -s`
+(`<scratch>/mh/xs/`).
+- drill.planned() with `--only notes/cross-send/mutations.json`: 9 jobs, 0 apart. c1-c5 on role_guard.py, c6 on
+  config.py, c7-c9 on board.py, each with the selection recorded.
+- mutate.py with that selection on the head: BASELINE passed, c1-c9 RED.
+- tests/test_mutation_drill.py: 2 passed. The suite: 387 passed, 5 warnings, 388 s, at idle 69%.
+- merge-tree with main: rc 0, and with the check-eperm head before it: rc 0.
+
+NIT 3. The edited REFERENCE.md line is 129 characters, one more line over 120 (41 to 42). NIT 2 stands, as the
+builder records.
+
 ## Scratch
 
+`<scratch>/mh/xs/`: the new head's clone; mxs.out, txs.out, suite-xs.out beside it.
 `<scratch>/cs/`: sends.py; sends.jsonl and sends.out are private (deleted at this review's end).
 `<scratch>/xs/`: c/ (7757065), case.py, r45s.py, two.py, case.out, r45s.out, mut.out, suite.out. The stand-ins g/
 and mm/, holding copies of the two configs, deleted at this review's end.

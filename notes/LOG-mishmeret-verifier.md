@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V222.** 2026-12-15 22:42 (the hooks' "Now:") - #719, the two new heads rebased on the drill's landing, each with
+  its manifest entry: check-eperm cdbd53f and cross-send 3d68319, both READY TO LAND (their reviews' new sections).
+  range-diffs `=`; drill.planned() gives the recorded jobs; e1-e5 and c1-c9 RED; the suites 388 and 387. NIT 2 and
+  NIT 3: REFERENCE.md's long lines. #722: operator-drill-folder LANDED f1e17c3..e4220d2 as checked, two `=`, and
+  e4220d2 the plan alone (NIT 1).
+
 - **V221.** 2026-12-15 22:31 (the hooks' "Now:") - #717, operator-drill-folder at 487c836: READY TO LAND
   (notes/reviews/mutation-drill-2026-12-15.md): the monthly results in notes/reviews/mutation-drill/, this role's
   lane; test_mutation_drill 2 passed; merge-tree rc 0. NOTE 1 (`<runs>` for the comparison), NIT 1 (the plan's
