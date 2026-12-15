@@ -132,8 +132,49 @@ NOTE 2, for the builder's round: an order dependence already on main, since 67aa
 - The full suite hides it by its order.
 - If never fixed: config.py's 11 rows stay apart in every drill run.
 
+## The round (#686) at 6bcfbde: READY TO LAND
+
+builder-mutation-drill, head 6bcfbdea5d39fc562b0f7894d8eacbefab2f7bb6, on main 43c2b5c. `git range-diff
+943c99a..195ee01 43c2b5c..a01fdfa`: six `=`. Then 344c8df (the round), 5712771 (NOTE 2), bb3b738 (the skill's
+folder, Board #80 A, with `--because`), 6bcfbde (the plan). All runs are in `<scratch>/rd/`, on a `git clone -s` of
+6bcfbde (frozen/), one step at a time after the CPU check (round.sh).
+- HIGH 1, the case:
+  - The drill on the visitor file (case.out): the nine REDs as recorded, v5 v7 v9 v10 v11 v14 v15 v17 v18, under the
+    recorded selection `tests/test_visitor.py -k "not demo"`; 0 GREEN; v1-v4 v6 v8 v16 not found and v12 v13 not run
+    here.
+  - A probe on a second copy (frozen2/) gave v14 its 195ee01 derived selection (test_pi_piece.py, test_sessions.py).
+    It is listed "seen only by the whole suite or a clone", RED, "only the whole suite sees it". So a narrow selection
+    now reads as a selection to widen, not as a finding.
+  - "rows 19: RED 10, GREEN 0, apart 9", 928 s.
+- HIGH 1, the baselines: `drill.py ... --baselines` over the whole manifest: "selections 29 (the whole suite and the
+  clone's among them), red 0", 1,380 s. Config.py's selection passes with NOTE 2's fix.
+- NOTE 2: `pytest tests/test_setup_project.py tests/test_shipped_skills.py::<the link test>`: 5 passed (rc 1 before).
+- LOW 1 (a row's fault): guarded() makes an exception FAULT and the run goes on; the test's row a8 holds it. LOW 2:
+  on a `git archive` copy, the manifest test fails, rc 128 named.
+- Mutations: the drill's 19 rows (d1-d10, d12-d20) through the frozen clone's mutate.py (4529a28) with
+  tests/test_mutation_drill.py (drows.out): BASELINE passed, 19 RED.
+- tests/test_mutation_drill.py, test_guard_measure.py and test_setup_project.py: 9 passed. The suite on frozen/: 387
+  passed. `git merge-tree --write-tree main 6bcfbde`: rc 0.
+
+LOW 1 (round). The two scripts run without the time limit. drill.py's docstring says "Every pytest run has LIMIT",
+but `run_script` calls `subprocess.run(["bash", <script>, ...])` with no timeout, and the scripts' own pytest calls
+have none. If never fixed: one of their 21 rows whose mutation makes a test loop holds the monthly run forever.
+
+LOW 2 (round). The results are committed outside the runner's lane. SKILL.md step 4 keeps them in
+notes/mutation-drill/runs/, committed. By Board #81 A this role runs the drill, and .claude/lanes.txt gives
+mishmeret-verifier only `notes/reviews/*`, its state and its log. The design's condition 8 says the result file lives
+in the lane of the role that runs it. If never fixed: the first monthly result is refused at commit (OUTSIDE THE
+LANE), or lands by a `--because` each month. Either SKILL.md names a folder in the runner's lane, or lanes.txt gains
+the row (the operator's file).
+
+NOTE 1 (round). A GREEN's re-run on the whole suite stops at its first failing test (`-x`), so a flaky test reads as
+"only the whole suite sees it". The listing names the test, and widening the selection on it shows the truth at the
+next run.
+
 ## Scratch
 
+`<scratch>/rd/`: frozen/ and frozen2/ (6bcfbde; frozen2's probe uncommitted), round.sh, drows.out, case.out,
+baselines.out, suite.out, runs/.
 `<scratch>/mw/`: c/ and m/ (clones of 14b3cd4), m2/ (main's mutate.py), at-*/ (the pairs), bases2.out, mrows.out.
 `<scratch>/md/`: frozen/ (a0be26e), f2/ (195ee01), dclone/ (the probes, restored), bases.py and bases.out,
 drows.py and drows.out, case.out, runs/, v3.out, vall.out.

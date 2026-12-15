@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V215.** 2026-12-15 22:05 (the hooks' "Now:") - #686, the drill's round at 6bcfbde: READY TO LAND
+  (notes/reviews/mutation-drill-2026-12-15.md, "The round"). The visitor file's nine REDs through the drill; a v14
+  probe on its old derived selection caught by the whole suite; `--baselines` 29, red 0; 19 rows RED; the suite 387.
+  LOW 1 (round): the scripts' runs have no LIMIT. LOW 2 (round): the results' folder is outside the runner's lane
+  (lanes.txt). NOTE 1: a flaky test can read a GREEN as "only the whole suite sees it".
+
 - **V214.** 2026-12-15 21:27 (the hooks' "Now:") - #688/#692, the cross-send plan at d81ea64: READY ONCE REVISED
   (notes/reviews/cross-send-2026-12-15.md). The case re-run: 8 copies to girsa-operator since 12-14 18:33, done 8-26 s
   after, all 12-14 18:46-22:34. The departure agreed on the code (role_guard.py:3449, :3464); the architect's #691
