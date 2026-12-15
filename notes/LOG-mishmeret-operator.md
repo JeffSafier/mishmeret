@@ -363,7 +363,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #627, #628 V READY TO LAND: operator-shim-v10 LANDED 2d28bef..b7f87cd (381 ×3), pinned b7f87cdf...; operator-mutate-
   shim REFUSED (main moved while the gate ran), landed again 0c6ff08..37e5567, pinned 37e55672...; main's side
   380 - test_check.py's time-limit test rc 126 not 124 on the old head only (flaky under load; log kept in my
-  scratchpad) - to the builder in the notice #633 (#634, #635; Girsa #6917). Worktrees and branches removed. #632 V READY on the Norm fix's revised plan (e0bf43b):
+  scratchpad) - to the builder in the notice #633 (#634, #635; Girsa #6917). Worktrees and branches removed.
+  #638 the architect: no flake - check.py's killpg gets EPERM from an exiting group on macOS, caught as 126 (audit
+  "Found since: 8", 7d61af7). Its turn: Board #82 (A after the Norm fix, recommended; B after the audit's 4). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
