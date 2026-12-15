@@ -438,7 +438,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #746, #751: the verifier's copies on the builder's audit plans 3 (READY) and 4 (READY ONCE REVISED); none mine.
 - LOW RESOURCE MODE ON: 14.32% at 23:49:28 (second of two under 15%), fresh 11.39%; a Python 3.14 pytest and
   macOS indexing (mds_stores, fseventsd, mediaanalysisd) at the top. #765, #766, #7055.
-  OFF at 23:55:50 (33.88%, the second of two over 30%): #768, #769, #7062. The under-15% watch started again. #632 V READY on the Norm fix's revised plan (e0bf43b):
+  OFF at 23:55:50 (33.88%, the second of two over 30%): #768, #769, #7062. The under-15% watch started again.
+- #84's wait timed out (3,300 s), started again. #784 V READY TO LAND on the drill's follow-up; #793 the builder
+  LANDED it, 854dcd7..6f4c55b; pinned 6f4c55b2...; .claude/ only; Girsa #7084. CPU 31.9% idle (30 s): the drill's
+  full run (3 workers, 3-4 h) not yet - the builder's two landings' gates run next.
+- The builder LANDED the Board read (audit 3), main 2c66993; pinned 2c66993f...; board.py, board_server.py, no
+  config key; Girsa #7092. #84 names 68f4e21; on A I move there as asked unless the reviewer names 2c66993. #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
