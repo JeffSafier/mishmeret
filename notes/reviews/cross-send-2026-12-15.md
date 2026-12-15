@@ -57,6 +57,70 @@ their window (12-14, 18:46-22:34), the first ring row's time, and that of the 13
 (by session socket). If
 never fixed: the plan's case reads larger than the record.
 
+## The build (#696) at 7757065: READY TO LAND
+
+builder-cross-send, head 77570658c689e788d89aea69040cc25ed5c59107: d81ea64, 98435e4 (LOW 1-2 revised), 7757065 (the
+build), on main 180c8ca. `git range-diff 180c8ca..d81ea64 180c8ca..7757065`: the plan's two commits `=`. Every run on
+a `git clone -s` of 7757065 (`<scratch>/xs/c/`).
+
+The case, run (`<scratch>/xs/case.py`): a stand-in Girsa in scratch (Girsa's config with its Board and state folder
+moved there, one open URGENT #1 from `Mishmeret/mishmeret-verifier`), a copy of this project's config naming it, this
+project ringing. Each SendMessage as mishmeret-verifier through main's pinned guard (943c99a) and the build's:
+
+| SendMessage | main | build |
+|---|---|---|
+| plain copy to girsa-operator, Girsa ringing | 0 | 2 |
+| `URGENT: message #1 ...`, Girsa ringing | 0 | 0 |
+| `URGENT: message #2` (none), Girsa ringing | 0 | 2, "there is no message #2 on Girsa's Board" |
+| `URGENT: message #1` to girsa-builder | 0 | 2 |
+| plain copy, `girsa-operator [a1]`, Girsa ringing | 2 | 2 |
+| plain copy, Girsa's rings.txt an hour old | 0 | 0 |
+| plain to `uds:...`, Girsa readable | 2 | 2 |
+| Girsa unreadable: plain to girsa-operator | 2 | 0 (#690) |
+| Girsa unreadable: plain to mishmeret-builder | 2 | 2 |
+
+The refusal names Girsa's Board and `--to Girsa/girsa-operator`. Each guard run took 0.06-0.07 s. Reading Girsa's
+real Board (27,150 events) through `board.read_events(folder)` and `messages()` took 0.05 s, three times. The build's
+config.py on this project's real config finds Girsa's real rings.txt in its state folder: 48 s old,
+`ringing(path=)` True.
+
+Rule 45's like for SendMessage (`<scratch>/xs/r45s.py`): every distinct (role, to, message) SendMessage in
+Mishmeret's four transcript folders, as the role its transcript ran as, through both guards on the stand-ins. 794:
+353 to a Girsa role, 392 to a Mishmeret role, 46 to `uds:`, 3 other.
+- Girsa ringing: 351 changed, all to a Girsa role, 0 to 2 (350 plain; 1 URGENT pointer, refused "there is no
+  message #N on Girsa's Board", the stand-in's);
+  the 2 unchanged had no role on the record (an empty `agent_type`), which both guards let pass. Faults 0.
+- Girsa not ringing: 0 changed, faults 0.
+- So nothing outside a Girsa role changes, and a Girsa role changes only while Girsa's watch rings. Rule 45 for
+  Bash: role_guard.py's diff touches message_refusal and `_other_projects` alone (read).
+
+Measures re-run:
+- notes/cross-send/mutations.json through mutate.py, `tests/test_guard.py tests/test_board.py -k "pointer_alone or
+  another_projects_role" -q -x`: BASELINE passed, c1-c9 RED, each by its rule's test.
+- That selection: 2 passed. The suite: 385 passed, 5 warnings (test_shipped_skills' re-read reminders; the fifth
+  for mishmeret-landing, which names board.py), 348 s.
+- `git merge-tree --write-tree main 7757065`: rc 0.
+
+Reuse: `read_events(folder)` and `ringing(path=)` widen the existing functions, `_append` and `messages` were
+already folder-ready, and `other_project` gains one key. No new reader.
+
+NOTE 1. other_project finds rings.txt under the folder that holds the other config's `.claude/` or `.mishmeret/`.
+Its docstring says that is where the other project's own ringing() reads it "under its main clone". That holds
+while `projects` names a main clone's config, as Girsa's entry does (found, 48 s old). Pointed at a worktree's
+config, the guard would read that worktree's state folder.
+
+NOTE 2. The four briefs' SENDING line says "To another project's role (`--to Girsa/<role>`), the copy send prints,
+until that project's pin rings." After this build, send prints the copy while that project's watch does not ring,
+and "send nothing more" while it does. The briefs' owner may want "watch" for "pin".
+
+NIT 1. docs/REFERENCE.md's `projects` paragraph still says the other config is read "for its Board's folder, its
+roles' names and its accept list alone". Its `state_dir` is now read too.
+
+NIT 2. Seven added lines are over 120 characters: role_guard.py's refusal head (183) and two of its strings (122),
+the `[ref]` line (122), two board.py lines (121), and one test line (122).
+
 ## Scratch
 
 `<scratch>/cs/`: sends.py; sends.jsonl and sends.out are private (deleted at this review's end).
+`<scratch>/xs/`: c/ (7757065), case.py, r45s.py, two.py, case.out, r45s.out, mut.out, suite.out. The stand-ins g/
+and mm/, holding copies of the two configs, deleted at this review's end.

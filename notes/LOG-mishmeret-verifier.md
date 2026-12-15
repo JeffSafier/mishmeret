@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V219.** 2026-12-15 22:24 (the hooks' "Now:") - #696, the cross-send build at 7757065: READY TO LAND
+  (notes/reviews/cross-send-2026-12-15.md, "The build"). The case through both guards on stand-ins: 9 rows as the
+  plan says; the record's 794 distinct SendMessages through both: Girsa ringing, 351 changed, all to a Girsa role;
+  not ringing, 0; faults 0. c1-c9 RED; the suite 385; merge-tree rc 0. NOTE 1-2, NIT 1-2.
+
 - **V218.** 2026-12-15 22:20 (the hooks' "Now:") - #687, check.py's EPERM at f145966: READY TO LAND
   (notes/reviews/check-eperm-2026-12-15.md). The case run 100 times each: main `{124: 99, 126: 1}`, the build
   `{124: 100}`; the new test red on main's (126); e1-e5 RED; the suite 386; merge-tree rc 0. NOTE 1 (the probe's
