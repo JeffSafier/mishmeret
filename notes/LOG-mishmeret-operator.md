@@ -375,7 +375,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   landing, setup printing each role's tmux and colour; config.py --shell from the reviewer's terminal first).
 - #649 the builder: the wrapper hole LANDED d9659a5 (386 branch, 384 main); pinned d9659a56.... Since c952da3:
   role_guard.py and the review skill, no new key. Girsa told #6935 (3 of its record's commands newly refused). Own
-  pin: Board #83 (A now; B once after the Norm fix, recommended). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  pin: Board #83 (A now; B once after the Norm fix, recommended).
+- #652 the builder: the drill 456 rows ~3-4 h at 3 workers; starts on my CPU word after it lands.
+- #654 the builder: the Norm fix LANDED 3caf1dc..943c99a (385); pinned 943c99a404c0.... The notice to norm-operator
+  (the six steps, config.py --shell from the reviewer's terminal, launchd_prefix com.<slug>) on the clipboard.
+  Girsa #6941. #83's B can be done now, on the reviewer's answer. #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
