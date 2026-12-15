@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V200.** 2026-12-15 17:37 (the hooks' "Now:") - #614, operator-mutate-shim at 51ac067: NOT YET
+  (notes/reviews/mutate-shim-2026-12-15.md). MEDIUM 1: the shim alone in the copy leaves the 11 rows' test file,
+  tests/test_visitor.py, failing its baseline (FileNotFoundError, `.claude/mishmeret.json`); `.claude/` whole: 9 of
+  10 pass, the demo needs a clone. NIT 1: mutate.py:2-3's docstring. NOTE 1 for the drill: 6 rows not found once,
+  v10 GREEN. Taken beside #605 (the wrapper hole's build, its runs going); #607 (the Norm fix's plan) after #605.
+
 - **V199.** 2026-12-15 16:34 (the hooks' "Now:") - #601: operator-own-python LANDED, 8d83307..8370090, pinned.
   `git range-diff 12b9d5f..ad215ee 8d83307..8370090`: three `=`, and 8370090 after the verdict, finish.md rewrapped
   (`--word-diff=porcelain`: no word changed; no line over 120). ESCAPES.md gains the audit's finding 2 (R61):
