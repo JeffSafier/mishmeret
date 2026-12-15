@@ -282,6 +282,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   check. Told the builder #552, the architect #553, the verifier #554.
 - #556 the builder: the fix committed as the rule's first draft, f6ade8e (383 passed); the rule R1-R8 and the grid's
   design in notes/PLAN-WRAPPER-HOLE.md at 0436a7d (builder-wrapper-hole), to the architect as #555.
+- #562 the architect (copy of #560): c952da3's guard lets a role's `git push origin main` through inside bash -lc,
+  sh -ec, bash -o X -c, bash -c --, $'...', a joined quote; plain bash -c refused; on the record 0-1 times. Put to the
+  reviewer as Board #75 (A wait for the wrapper-hole piece, recommended; B a coarse git-and-push stopgap first).
+  Girsa's 00c958e and Norm's b330abc guards differ from c952da3 (+55 -8); not probed.
 
 ## O13. The thirteenth session, 2026-12-13 from 17:32 (the hooks' "Now:")
 
