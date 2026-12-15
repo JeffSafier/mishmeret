@@ -92,13 +92,16 @@ def test_mutate_says_red_green_and_not_found_and_probe_judges_on_placeholder_pat
     rc, lines = mutate(red, select=("tests", "-q", "-k", "nothing_has_this_name"))
     assert rc == 1 and len(lines) == 1 and lines[0].startswith("BASELINE EXIT 5"), lines
     assert (tree / "mishmeret" / "x.py").read_text().endswith("return 1  # the rule\n"), "the tree itself untouched"
-    # the shim, a file outside the copied folders, is copied too: a row mutating it is RED, not NOT FOUND or GREEN
-    # (the architect's mutation-drill condition 2: 11 stored rows name .claude/mishmeret_shim.py)
+    # .claude/ is copied whole: a row mutating the shim, whose test also reads the config beside it, is RED
+    # (the architect's mutation-drill condition 2 and the verifier's MEDIUM 1: 11 stored rows name the shim, and
+    # tests/test_visitor.py reads .claude/mishmeret.json)
     (tree / ".claude").mkdir()
     (tree / ".claude" / "mishmeret_shim.py").write_text("SHIM = 1  # the shim's rule\n")
-    (tree / "tests" / "test_shim.py").write_text("import os\n\n\ndef test_shim():\n    p = os.path.join(os.path.dirname("
-                                                 "__file__), '..', '.claude', 'mishmeret_shim.py')\n"
-                                                 "    assert 'SHIM = 1' in open(p).read()\n")
+    (tree / ".claude" / "mishmeret.json").write_text("{}\n")
+    (tree / "tests" / "test_shim.py").write_text("import os\n\n\ndef test_shim():\n    d = os.path.join(os.path.dirname("
+                                                 "__file__), '..', '.claude')\n"
+                                                 "    assert open(os.path.join(d, 'mishmeret.json')).read()\n"
+                                                 "    assert 'SHIM = 1' in open(os.path.join(d, 'mishmeret_shim.py')).read()\n")
     mutations.write_text(json.dumps([["the shim's rule", "SHIM = 1", "SHIM = 2"]]))
     r = run("mutate.py", str(tree), ".claude/mishmeret_shim.py", str(mutations), str(tmp_path / "scratch"), "--",
             "tests/test_shim.py", "-q")

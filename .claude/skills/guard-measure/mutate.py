@@ -1,7 +1,8 @@
 """Each rule taken out, one at a time: for every [name, old, new] in MUTATIONS (a JSON list; a fourth element names the
 row's own file, else FILE), the file (a path inside TREE) with `old` replaced by `new` - exactly once - on a fresh copy
-of TREE's `mishmeret/`, `tests/` and `.claude/skills/` (never the tree itself, and no .git: a worktree's copy would
-share its index), then pytest run there with PYTEST_ARGS.
+of TREE's `mishmeret/`, `tests/` and `.claude/` (never the tree itself, and no .git: a worktree's copy would share its
+index), then pytest run there with PYTEST_ARGS. A test that needs a git repository or a clone (the visitor's demo)
+is left out of the rows' selection: the copy is neither.
 
 First the same run unmutated, which must pass: a selection that collects nothing, or a red suite, stops it there
 (girsa-verifier's LOW 2 on 59f84a2: an exit 5 or 2 had read as RED). Then each mutation is RED only on pytest's exit 1
@@ -18,8 +19,9 @@ import subprocess
 import sys
 
 DROP_ENV = ("MISHMERET_CONFIG", "MISHMERET_AS", "CLAUDE_PROJECT_DIR")
-# the shim is a file: 11 stored rows mutate it (the architect's mutation-drill condition 2, 2026-12-15)
-COPIED = ("mishmeret", "tests", os.path.join(".claude", "skills"), os.path.join(".claude", "mishmeret_shim.py"))
+# .claude/ whole: 11 stored rows mutate the shim, and their tests read the config beside it (the architect's
+# mutation-drill condition 2; the verifier's MEDIUM 1, notes/reviews/mutate-shim-2026-12-15.md)
+COPIED = ("mishmeret", "tests", ".claude")
 
 
 def run(tree, scratch, pytest_args, rel=None, old=None, new=None):
@@ -29,9 +31,6 @@ def run(tree, scratch, pytest_args, rel=None, old=None, new=None):
     for d in COPIED:
         if os.path.isdir(os.path.join(tree, d)):
             shutil.copytree(os.path.join(tree, d), os.path.join(work, d))
-        elif os.path.isfile(os.path.join(tree, d)):
-            os.makedirs(os.path.dirname(os.path.join(work, d)), exist_ok=True)
-            shutil.copy2(os.path.join(tree, d), os.path.join(work, d))
     if rel:
         path = os.path.join(work, rel)
         src = open(path, encoding="utf-8").read()
