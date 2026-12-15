@@ -367,7 +367,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   #638 the architect: no flake - check.py's killpg gets EPERM from an exiting group on macOS, caught as 126 (audit
   "Found since: 8", 7d61af7). Its turn: Board #82 (A after the Norm fix, recommended; B after the audit's 4).
 - #640 V NOT YET on the Norm fix's build a0073f8 (#639): "tmux true" with Norm's `colour: ""` locks every Norm session
-  out (the guard refuses even a Read). The notice to Norm waits for the round (setup prints each role's colour). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  out (the guard refuses even a Read). The notice to Norm waits for the round (setup prints each role's colour).
+- #641 girsa-operator (MEDIUM; also by SendMessage): the frozen gate's `cp -c -R` (land.py:802, checked on main)
+  fails when a file vanishes mid-copy - the watch's rings.txt temp - so the gate after a merge never runs. To the
+  builder #642 (turn proposed: with the audit fixes, after 4); Girsa answered #6924. #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
