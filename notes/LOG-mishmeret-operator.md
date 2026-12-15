@@ -370,7 +370,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   out (the guard refuses even a Read). The notice to Norm waits for the round (setup prints each role's colour).
 - #641 girsa-operator (MEDIUM; also by SendMessage): the frozen gate's `cp -c -R` (land.py:802, checked on main)
   fails when a file vanishes mid-copy - the watch's rings.txt temp - so the gate after a merge never runs. To the
-  builder #642 (turn proposed: with the audit fixes, after 4); Girsa answered #6924. #632 V READY on the Norm fix's revised plan (e0bf43b):
+  builder #642 (turn proposed: with the audit fixes, after 4); Girsa answered #6924.
+- #645 V READY TO LAND the wrapper hole (#644); #648 READY TO LAND the Norm fix's round (14fee39; the notice with its
+  landing, setup printing each role's tmux and colour; config.py --shell from the reviewer's terminal first).
+- #649 the builder: the wrapper hole LANDED d9659a5 (386 branch, 384 main); pinned d9659a56.... Since c952da3:
+  role_guard.py and the review skill, no new key. Girsa told #6935 (3 of its record's commands newly refused). Own
+  pin: Board #83 (A now; B once after the Norm fix, recommended). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.

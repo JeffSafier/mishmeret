@@ -10,9 +10,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   branch or server names it.
 - THE REF HOOK runs in this repository (Board #42 A; LANDED 4b76ab9, V131; installed 12-11 16:21). Its risks and the
   recovery line are in the brief (THE REF HOOK). guard.main is "main".
-- Pins by the full sha (the shim's lookup); every code landing pinned (newest c952da3 B+C, b8879f8, 0e5047e
-  the audit's A, 00c958e, 5580303, 6d67023, b330abc A12); notes-only heads are not. Girsa told of each (#6420 A,
-  #6642 b8879f8: only our own lane check, #6649 c952da3).
+- Pins by the full sha; every code landing pinned (newest d9659a5 wrapper hole, 37e5567, b7f87cd, 8370090, c952da3);
+  notes-only heads are not. Girsa told of each (latest #6935).
 - origin main e36510a (pushed on the reviewer's "push" in my pane, 12-15 14:44; 28 commits, notes only; scan PASS 11
   paths; read back). Every pin up to 9d35233 is pushed. Before writing that a push makes something public, grep origin for it.
 - THE TMUX SERVER is shared; session mishmeret removes Girsa's MISHMERET_* (4e7f251).
@@ -56,8 +55,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
    board.jsonl (the page drops a message at done). The builder's build, girsa-ui-steward's look; turn not set.
    THE BOARD'S RECORD in a private repository: ~/work/mishmeret-board (git, no remote), committed hourly by
    launchd com.mishmeret.board-record (commit_record.py; errors to commit_record.log). Girsa's done (#519); Norm via clipboard.
-4. At each landing: the new head's pin at once; girsa-operator told what it brings. AT THE REVIEWER: #81 (who runs
-   the monthly drill). LANDED+PINNED b7f87cd, 37e5567 (mutate.py). Open: --sh pin-missing test, after Norm.
+4. At each landing: the new head's pin at once; girsa-operator told what it brings. AT THE REVIEWER: #80-#82, #83 (own
+   pin to d9659a5, the wrapper hole, landed+pinned; or after the Norm fix). LANDED+PINNED b7f87cd, 37e5567 (mutate.py). Open: --sh pin-missing test, after Norm.
    OWN PYTHON LANDED 8370090 (pinned; #600-#602, Girsa #6896): the config's python is the main clone's .venv
    (3.15.2; pytest 9.2.0, playwright 1.65.2); commits by plain python3 .claude/land.py. Old branches rebase first.
    THE MONTHLY AUDIT (#79 A): a REQUEST to the architect on the 15th; NEXT 2027-01-15.
