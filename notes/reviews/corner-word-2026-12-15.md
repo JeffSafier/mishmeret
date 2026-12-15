@@ -151,6 +151,12 @@ The builder's finding (land.py's patch-id with context lines) is right as read (
 otherwise in part: here the lost id sent a combination never checked back for its check. A `-U0` id would carry a
 verdict across a rebase over a change to the same functions, with no rows re-run. Put to the architect.
 
+The architect's #823 (notes/design/verdict-binding-2026-12-16.md, 0f9d141): the context stays in the id; the `-U0`
+item is not to build. A false drop costs a re-check like this one; a false keep lands a combination only the suite
+has seen.
+
+Landed 0f9d141..27db81c as checked: `git range-diff` of the six commits, each `=`.
+
 ## Scratch
 
 `<scratch>/cb/`: c/ (5daf5ca), probe.json, probe2.json, mut.out, probe.out, probe2.out, case.py, case.out,

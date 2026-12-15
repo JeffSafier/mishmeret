@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V240.** 2026-12-16 01:30 (the hooks' "Now:") - #821, the frozen-copy build at 74514c4: NOT YET (#825, copy
+  #826). MEDIUM 1: a cp failing without a word (exit 1, or killed) is taken as whole - a regression of check=True
+  (`silent.py`). f1-f7 RED; the case 100 copies, 0 missing; the suite 390; a manifest conflict with main. The corner
+  word landed 0f9d141..27db81c as checked (six `=`). #823: the verdict keeps its context lines (the architect).
+
 - **V239.** 2026-12-16 01:18 (the hooks' "Now:") - #811, the corner word rebased by land.py's refused first try, at
   06427cd: READY TO LAND (#818, copies #819, #820). Same +/- lines; the combined code checked: w1-w12 RED, the suite
   390. The builder's patch-id finding right as read; its effect put to the architect (it sent this check back).

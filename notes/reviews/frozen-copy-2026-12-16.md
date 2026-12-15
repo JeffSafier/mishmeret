@@ -49,6 +49,30 @@ design question: a retry is smaller code; the rule needs cp's lines read.
   copy is land.py:802, its one home.
 - Linux's copytree branch left as is, said.
 
+## The build (#821) at 74514c4: NOT YET
+
+builder-frozen-gate, head 74514c4fe2aff3ef1e623bc3fd3ac7a4a821f7c0: land.py's `_copy_whole` (cp under `LC_ALL=C`;
+each stderr line fullmatched, its path under the source or the copy, the file gone from the source). Checked on
+`<scratch>/fz2/c`.
+- LOW 1 and #804 taken: both forms in the test, the source's first; `LC_ALL=C` seen under a French locale.
+- The case through the built code (`measure.py`: a copy of mishmeret/, the watch's write in a loop beside it, the
+  real cp, 100 copies): 2 taken past a gone file, 0 refused, 0 missing a file of the source.
+- notes/frozen-copy/mutations.json by its manifest selection (`-k mid_copy`): BASELINE passed, f1-f7 RED.
+- The suite: 390 passed. `git merge-tree --write-tree main 74514c4`: rc 1, a conflict in
+  .claude/skills/mutation-drill/manifest.json - the corner word's entry, landed since (27db81c), at the same place.
+
+MEDIUM 1. A cp that fails WITHOUT A WORD is taken as whole: with an empty stderr the loop never runs, `gone` is [],
+and the copy goes to the gate. `silent.py` (a stand-in cp copying one of two files, empty stderr): "exit 1, no
+words: TAKEN, gone=[]; the copy holds ['a.txt']", and the same for a cp killed by a signal. Main's `check=True`
+refused both: a regression of the gate's own copy, and the plan's "every line ... any other fails as now" read as
+true of no lines. The harm is the gate's worst: a green on a part of the tree. Rare (cp says why it fails; a kill is
+the way), the fix one line: a non-zero exit with no line taken is refused. A test case: the stand-in exits 1 silent.
+
+NIT 1. A path beside the source's (its name and more, no separator) is held only by `root + os.sep`: probe q1
+(`startswith(root)`) is GREEN. cp prints paths under its arguments alone, so it would not occur.
+
 ## Scratch
 
+`<scratch>/fz2/`: c/ (74514c4), silent.py, silent.out, measure.py, measure.out, probe.json, probe.out, mut.out,
+suite.out.
 `<scratch>/fz/`: case.py, case.out, proto.sh, proto.out (counts and forms only; the prototype's tree deleted).
