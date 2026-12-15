@@ -3,9 +3,13 @@
 notes/design/audit-2026-12-15.md, Should fix 1: `board.py send --to Girsa/ROLE` writes on Girsa's Board, then prints
 "now send it to ROLE's session as well", and the guard lets that SendMessage through, URGENT or not - a scaffold from
 when Girsa's pin had no ring (role_guard.py, the comment above `URGENT`: "It comes down, a line and its test, when
-each project in `projects` pins this piece"). Girsa's pin rings since 02d539ce8 (2026-12-14 18:33); since then
-Mishmeret's sessions sent 8 such copies, each marked done on Girsa's Board 8 to 26 s after it was written - inside the
-receiver's turn, against #124.
+each project in `projects` pins this piece"). Girsa's pin rings since 02d539ce8 (2026-12-14 18:33). Since then
+Mishmeret's sessions sent 8 such copies, all to girsa-operator, none URGENT, all on 12-14 between 18:46 and 22:34,
+each marked done on Girsa's Board 8 to 26 s after it was written (the verifier's re-run, #693). Girsa's first `ring`
+row is at 21:41: SEVEN of the 8 came before it, when the copy may still have been the doorbell #126 allows; one after,
+inside the receiver's turn against #124. Of the 13 messages to Girsa since, one had a copy (#6846, by session
+socket). So the case is the scaffold's own end-condition met (Girsa's pin rings), and one copy on the record against
+#124 - not eight (the verifier's LOW 2).
 
 ## The case, and a gap in the audit's fix
 
@@ -43,7 +47,10 @@ pass is not deleted but follows the receiver's project, as the print does:
    message of this Board's number refused; stale or none - the copy passes; the print both ways. Each rule red with
    it taken out (a mutations file); the suite serial.
 6. The case on the record at the build: the SendMessages to a Girsa role since 2026-12-14 18:33 in Mishmeret's
-   transcripts, counted again (the audit's 8), and each judged by the new rule with Girsa's rings.txt as it was.
+   transcripts, counted again (8), each judged by the new rule under BOTH states of Girsa's watch - ringing and not -
+   since rings.txt keeps no history (one file, overwritten each pass, read by its mtime): the result for each state,
+   and which the record supports per copy (before Girsa's first ring row, 21:41, not known to ring; after, ringing).
+   (The verifier's LOW 1.)
 
 Not this piece: Girsa's guard has the same pass for Mishmeret's roles - girsa-operator's, through the reviewer. The four
 briefs' sentence ("the copy send prints, until that project's pin rings") needs no change.
