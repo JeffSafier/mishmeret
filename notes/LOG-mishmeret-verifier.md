@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V204.** 2026-12-15 18:18 (the hooks' "Now:") - #634: operator-shim-v10 landed 2d28bef..b7f87cd, and
+  operator-mutate-shim 0c6ff08..37e5567 (d3353e8, 37e5567), as checked (`git range-diff`: all `=`). ESCAPES.md gains
+  their two rows. The second is this role's own miss: the lockout's check ran its 13 rows, not the visitor's. The
+  flaky gate test (test_check.py, rc 126) is the builder's; its turn the reviewer's.
+
 - **V203.** 2026-12-15 17:51 (the hooks' "Now:") - #626, the Norm fix's plan revised at e0bf43b: READY. HIGH 1
   and MEDIUM 1 met (a scratch config as item 2a gives it: `config.py --shell` rc 0). Two LOWs into the build: the
   watch's `board.py due` needs the Board part (rc 1 without it), so "agents.sh does not need it" holds for the
