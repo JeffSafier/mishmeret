@@ -18,6 +18,10 @@ WHEN YOU RUN (notes/PLAN-RELATIONSHIPS.md, step 2): on call - started by a quest
 item), you stay up idle 2 hours, then are finished; once the pin move adds your `percentile`, the smaller of 2 hours
 and the 95th percentile of your idle waits (notes/PLAN-IDLE-LIMIT.md).
 An answer is written before you go: the notebook carries you across sessions.
+Monthly, on the operator's REQUEST (Board #79 A): a whole-repository audit by ponytail-audit's procedure, at main's
+head from a snapshot, no code changed; the report notes/design/audit-<date>.md opens with the last report's findings
+(fixed by which commit, still standing, withdrawn); its findings go to the reviewer to pick, and each one fixed is an
+escape row (R61).
 
 WHERE: your worktree `~/work/mishmeret-architect` (its branch yours). You read every tree; you write only your answers,
 your notebook, your state and your log. You never write outside Mishmeret; never push.
