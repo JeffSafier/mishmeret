@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V225.** 2026-12-15 23:26 (the hooks' "Now:") - #737/#741, the Board-read plan: READY at b7539a3
+  (notes/reviews/board-read-2026-12-15.md). The case re-run: every poll parses the whole record; Girsa's 14.9 MB;
+  its server 4.7% of a core over 55 min, 0.9% in a sampled minute. My read written before the architect's #740; its
+  condition 2 is my same-inode point. NOTE 1 (role_usage._parsed, 95% of the parse saved over the day by it, the
+  offset's case the busy hour), NOTE 2-4.
+
 - **V224.** 2026-12-15 23:11 (the hooks' "Now:") - the cross-send LANDED 3fb5dcb..68f4e21 as checked: `git
   range-diff` of 3d68319, five `=`; 68f4e21 the plan's opening heading alone (`## The case`, the lane check's plan
   rule). Its ESCAPES row (R61, the audit's Should fix 1); stage none here. V223 landed 68f4e21..9b0e65c.
