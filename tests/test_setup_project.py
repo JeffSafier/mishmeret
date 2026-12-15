@@ -19,7 +19,8 @@ def checkout(tmp_path):
     t = tmp_path / "mishmeret-checkout"
     if not t.exists():
         (t / "mishmeret").mkdir(parents=True)
-        for name in ("setup_project.py", "project_shim.py", "config.py", "link_skills.py", "check.py", "pi_start.py"):
+        for name in ("setup_project.py", "project_shim.py", "config.py", "link_skills.py", "check.py", "pi_start.py",
+                     "agents.sh", "agents-morning.sh"):
             shutil.copy(os.path.join(PKG, name), t / "mishmeret" / name)
         subprocess.run(["git", "init", "-q", str(t)], check=True)
         subprocess.run(["git", "-C", str(t), "remote", "add", "origin", "https://example.org/mishmeret.git"], check=True)
@@ -107,8 +108,9 @@ def test_setup_writes_what_the_guard_needs_and_never_a_projects_own_file(tmp_pat
         ['python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/role_guard.py"']
     assert [h["matcher"] for h in settings["hooks"]["PreToolUse"]] == ["*"]      # every tool (PLAN-EVERY-TOOL.md)
     assert open(os.path.join(PKG, "project_shim.py")).read() == (root / ".claude" / "mishmeret_shim.py").read_text()
-    assert "~/work/placeholder-builder && claude --agent ex-builder --name ex-builder" in \
-        (root / ".claude/agents/ex-builder.md").read_text()
+    # the printed step's start line, the link step with it (#510: a start from the agent file's line had relinked none)
+    assert "~/work/placeholder-builder && { python3 .claude/link_skills.py; claude --agent ex-builder --name " \
+           "ex-builder; }" in (root / ".claude/agents/ex-builder.md").read_text()
     # a second run writes nothing; a project's own file is kept and said
     before = {rel: (root / rel).read_text() for rel in written(root)}
     out = setup(tmp_path, *args, "--write")
@@ -241,3 +243,94 @@ def test_the_written_project_is_guarded_as_claude_code_runs_its_hook(tmp_path):
                 os.path.realpath(os.path.join(PKG, "skills", name))     # the pin (here, this tree)
         assert subprocess.run(["git", "-C", str(tree), "status", "--porcelain", "--", ".claude/skills"],
                               capture_output=True, text=True).stdout == "", tree
+
+
+def test_sessions_give_the_project_an_agents_sh_it_can_run(tmp_path):
+    """notes/PLAN-NORM-FIX.md (#580; the verifier's HIGH 1, MEDIUM 1, LOW 1-2 on it): with --sessions, the config gains
+    the sessions part with the project's own values and each role its drawing keys - the pin's real `config.py --shell`
+    reads it - and the root's agents.sh and agents-morning.sh run the pin's scripts through the written shim's --sh,
+    the project's config set; the night run's folder ignored; the missing Board part said. Not written where they
+    could not run: a kept shim not project_shim.py's, a kept config with no sessions part (its part printed, which
+    pasted in reads), a pin without the scripts."""
+    env = {k: v for k, v in os.environ.items() if not k.startswith("MISHMERET_")}
+    shell = lambda cfg: subprocess.run([sys.executable, os.path.join(PKG, "config.py"), "--shell"], capture_output=True,
+                                       text=True, env=dict(env, MISHMERET_CONFIG=str(cfg)))
+    root = clone(tmp_path)
+    args = [root, "--project", "The Book", "--operator", "the-book-operator", "--role",
+            f"book-builder={tmp_path / 'book-builder'}"]
+    out = setup(tmp_path, *args, "--sessions", "--write")
+    assert out.returncode == 0, out.stderr
+    for name in ("agents.sh", "agents-morning.sh"):
+        assert f"wrote      {name}" in out.stdout and os.access(root / name, os.X_OK), out.stdout
+    assert "the config has no Board part" in out.stdout and "--install-watch" in out.stdout, out.stdout     # LOW 1
+    assert (root / ".gitignore").read_text() == ".claude/skills/mishmeret-*\n.night/\n"                    # LOW 2
+    cfg = root / ".mishmeret" / "config.json"
+    read = shell(cfg)
+    assert read.returncode == 0, read.stderr
+    assert "MM_SESSION=the-book\n" in read.stdout and "MM_LAUNCHD_PREFIX=com.the-book\n" in read.stdout, read.stdout
+    assert "MM_ROLES='the-book-operator book-builder'" in read.stdout, read.stdout
+    # a name past the project's prefix, else the whole name
+    assert [(r["short"], r["tmux"], r["corner"]) for r in json.loads(cfg.read_text())["roles"]] == \
+        [("operator", True, False), ("book-builder", True, False)]
+    # each script through the written shim's --sh: the tree's script of that name, its arguments, this project's config
+    tree = tmp_path / "placeholder-tree"
+    (tree / "mishmeret").mkdir(parents=True)
+    for name in ("agents.sh", "agents-morning.sh"):
+        (tree / "mishmeret" / name).write_text(f'echo "{name} ran $* with $MISHMERET_CONFIG as $MISHMERET_AS"\n')
+        run = subprocess.run(["bash", str(root / name), "--watch", "x"], capture_output=True, text=True,
+                             env=dict(env, MISHMERET_TREE=str(tree)))
+        assert run.returncode == 0 and run.stdout.strip() == f"{name} ran --watch x with {cfg} as {name}", \
+            (run.stdout, run.stderr)
+    usage = subprocess.run([sys.executable, str(root / ".claude" / "mishmeret_shim.py")], capture_output=True,
+                           text=True, env=env)
+    assert usage.returncode == 2 and "usage: mishmeret_shim.py --sh NAME OLD" in usage.stderr
+
+    # MEDIUM 1: a kept shim with no --sh - a script beside it would end at once, silently - writes neither
+    other = tmp_path / "other"
+    subprocess.run(["git", "init", "-q", "-b", "main", str(other)], check=True)
+    (other / ".claude").mkdir()
+    (other / ".claude" / "mishmeret_shim.py").write_text("# an older shim\n")
+    out = setup(tmp_path, other, "--project", "P", "--operator", "ex-operator", "--sessions", "--write")
+    assert out.returncode == 0 and not (other / "agents.sh").exists(), out.stdout
+    assert "not written agents.sh - the project's .claude/mishmeret_shim.py is not mishmeret/project_shim.py's" \
+        in out.stdout, out.stdout
+
+    # 2b: a kept config with no sessions part is never replaced; its part printed, pasted in, reads
+    norm = tmp_path / "norm"
+    subprocess.run(["git", "init", "-q", "-b", "main", str(norm)], check=True)
+    assert setup(tmp_path, norm, "--project", "Norm", "--operator", "norm-operator", "--write").returncode == 0
+    kept = (norm / ".mishmeret" / "config.json").read_text()
+    assert shell(norm / ".mishmeret" / "config.json").returncode == 1        # guard-only: agents.sh would refuse it
+    out = setup(tmp_path, norm, "--project", "Norm", "--operator", "norm-operator", "--sessions", "--write")
+    assert out.returncode == 0 and (norm / ".mishmeret" / "config.json").read_text() == kept, out.stdout
+    assert "not written agents.sh - the config has no sessions part" in out.stdout and \
+        not (norm / "agents.sh").exists(), out.stdout
+    said = out.stdout.split("then run this again:\n", 1)[1]
+    fields, end = json.JSONDecoder().raw_decode(said)
+    keys = json.JSONDecoder().raw_decode(said[end:].lstrip())[0]
+    pasted = dict(json.loads(kept), **fields)
+    for r in pasted["roles"]:
+        r.update(keys[r["name"]])
+    (norm / ".mishmeret" / "config.json").write_text(json.dumps(pasted))
+    assert shell(norm / ".mishmeret" / "config.json").returncode == 0
+    assert "agents.sh starts no role" not in out.stdout                    # no role had `tmux: false`
+    pasted["roles"][0]["tmux"], pasted["roles"][0]["colour"] = False, ""
+    (norm / ".mishmeret" / "config.json").write_text(json.dumps(pasted))
+    out = setup(tmp_path, norm, "--project", "Norm", "--operator", "norm-operator", "--sessions", "--write")
+    assert 'agents.sh starts no role with "tmux": false - norm-operator' in out.stdout, out.stdout
+    assert "wrote      agents.sh" in out.stdout, out.stdout                  # with the part, written
+
+    # a pin without the scripts writes neither, and the agent files name no link step where it has no linker
+    older = subprocess.run(["git", "-C", os.path.dirname(os.path.dirname(checkout(tmp_path)[0])), "rev-parse", "HEAD~1"],
+                           capture_output=True, text=True).stdout.strip()
+    bare = tmp_path / "bare"
+    subprocess.run(["git", "init", "-q", "-b", "main", str(bare)], check=True)
+    out = setup(tmp_path, bare, "--project", "P", "--operator", "ex-operator", "--commit", older, "--sessions",
+                "--write")
+    assert f"not written agents.sh - the pin {older[:9]} has no mishmeret/agents.sh" in out.stdout, out.stdout
+    assert f"&& claude --agent ex-operator --name ex-operator`" in (bare / ".claude/agents/ex-operator.md").read_text()
+    # the link step by the pin the project KEEPS, not this run's commit: a role added from a newer checkout gets none
+    out = setup(tmp_path, bare, "--project", "P", "--operator", "ex-operator", "--role", f"ex-builder={tmp_path / 'b2'}",
+                "--write")
+    assert f"&& claude --agent ex-builder --name ex-builder`" in (bare / ".claude/agents/ex-builder.md").read_text(), \
+        out.stdout

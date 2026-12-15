@@ -153,12 +153,19 @@ ONE COMMAND WRITES IT (notes/PLAN-PROJECT-SETUP.md), run once from a Mishmeret c
 operator, in their own terminal:
 
     python3 ~/work/mishmeret/mishmeret/setup_project.py <the main clone> --project NAME --operator ROLE \
-        --role ROLE=WORKTREE[:pi] ... [--foreign PATH ...] [--protect REF_GLOB ...] [--commit SHA] [--write]
+        --role ROLE=WORKTREE[:pi] ... [--foreign PATH ...] [--protect REF_GLOB ...] [--commit SHA] [--sessions] [--write]
 
 It writes the six-field config (checked by its own tree's config.py first), the shim's helper (`project_shim.py`'s
 text), the hooks' shims and `link_skills.py`'s, the `PreToolUse` hook beside what `.claude/settings.json` holds, the
 shipped skills' line in `.gitignore` (Skills shipped to every project, below), and an agent file for each Claude Code
-role; without `--write` it says what it would. Every path under the home folder is written `~/...`. It
+role, naming the start line it prints (the link step first); without `--write` it says what it would. With
+`--sessions` (notes/PLAN-NORM-FIX.md) the config gains the sessions part agents.sh reads - its tmux session the
+project's name, its launchd prefix `com.<that name>` - and each role a tmux pane (no Board corner), the state folder
+`.night/` its `.gitignore` line, and the root gains `agents.sh` and `agents-morning.sh`, which run the pin's through
+the shim's `--sh`. They are written only where they can run: the pin has them, the config the project keeps has the
+sessions part, and its shim is `project_shim.py`'s - else the reason is said; for a kept config with no sessions
+part, the part to paste is printed. No Board part is written, so the watch (`agents.sh --watch`) needs one added by
+hand, which it says. Every path under the home folder is written `~/...`. It
 never replaces a project's file - a second run writes nothing, and one that differs is kept and said - and runs no
 git: it prints git's steps, each a command, in order - the pin (when absent), the files' add, their commit, each
 worktree, the ref hook's install (after the pin and the commit: the hook fails closed), each role's start. A pi role

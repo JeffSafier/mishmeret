@@ -7,8 +7,10 @@ and the shipped skills' linker's shim (`.claude/link_skills.py`, run first by ea
 commit, each role's worktree, the ref hook, each role's start.
 
     python3 <mishmeret>/mishmeret/setup_project.py DIR --project NAME --operator ROLE --role ROLE=WORKTREE[:pi] ...
-            [--foreign PATH ...] [--protect REF_GLOB ...] [--commit SHA] [--write]
+            [--foreign PATH ...] [--protect REF_GLOB ...] [--commit SHA] [--sessions] [--write]
 
+--sessions adds the sessions part agents.sh reads (notes/PLAN-NORM-FIX.md), each role's drawing keys, and the root's
+agents.sh and agents-morning.sh; for a project's kept config with no sessions part, the part to paste is printed.
 DIR is the project's main clone; a relative WORKTREE or PATH is taken from the folder this runs in. `:pi` runs the
 role under pi, guarded by the pin's pi_guard.ts when started by its printed line (a bare `pi` runs no hook). Without
 --write it says what it would write. A file of the project's is never replaced (settings.json gains the hook beside
@@ -17,6 +19,7 @@ is written as `~/...`. The pin is the commit this file runs from, or --commit.""
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -67,6 +70,33 @@ You are {project}'s {role}. You work in {place}, started there with `{start}`. M
 is not this role's, and says why.
 """
 SHIM = ".claude/mishmeret_shim.py"
+# THE ROOT'S SCRIPTS (notes/PLAN-NORM-FIX.md, #580): the pin's agents.sh and agents-morning.sh through the shim's --sh,
+# as Mishmeret's own root scripts run theirs - the watch runs `<root>/agents.sh --watch`
+ROOT_SCRIPTS = ("agents.sh", "agents-morning.sh")
+ROOT_SCRIPT = '''#!/bin/bash
+# {project}'s roles' sessions: Mishmeret's mishmeret/{name}, run from the commit the project's Mishmeret config pins
+# (.claude/mishmeret_shim.py), with the same arguments.
+exec python3 "$(cd "$(dirname "${{BASH_SOURCE[0]}}")" && pwd)/.claude/mishmeret_shim.py" --sh {name} {name} "$@"
+'''
+# THE SESSIONS PART (--sessions; the verifier's HIGH 1 on notes/PLAN-NORM-FIX.md: agents.sh reads it first), its
+# values the project's own: never com.mishmeret, whose label is Mishmeret's own watch's plist
+COLOURS = ("#0891b2", "#7c3aed", "#d97706", "#059669", "#dc2626", "#2563eb", "#db2777", "#65a30d")
+NIGHT = {"check_every": 1800, "you_idle": 900, "role_idle": 900, "landed_quiet": 120, "poll": 60,
+         "context_limit": 200000, "gap": 5}
+
+
+def sessions_part(project, names, pi):
+    """The sessions part's fields, and each role's drawing keys by its name: a tmux pane each, no Board corner (no
+    Board part is written) - `names` the roles' names in order, `pi` whether any runs under pi."""
+    slug = re.sub(r"[^a-z0-9]+", "-", project.lower()).strip("-") or "project"      # a tmux name, a launchd label
+    fields = {"tmux_session": slug, "tmux_conf": "~/.tmux-agents.conf",
+              "transcripts": {"claude": "~/.claude/projects", **({"pi": "~/.pi/agent/sessions"} if pi else {})},
+              "agent_files": ".claude/agents/{role}.md", "launchd_prefix": f"com.{slug}", "state_dir": ".night",
+              "night": dict(NIGHT)}
+    prefix = slug + "-"
+    drawn = {n: {"short": n[len(prefix):] if n.lower().startswith(prefix) else n, "colour": COLOURS[i % len(COLOURS)],
+                 "page_light": "", "page_dark": "", "corner": False, "tmux": True} for i, n in enumerate(names)}
+    return fields, drawn
 
 
 def tilde(path):
@@ -88,8 +118,11 @@ def git(where, *args):
     return r.stdout.strip()
 
 
-def files(root, project, operator, roles, foreign, protect, commit):
-    """{path from the root: its text} - what the guard needs, settings.json merged with the project's own."""
+def files(root, project, operator, roles, foreign, protect, commit, sessions=False, start=None):
+    """{path from the root: its text} - what the guard needs, settings.json merged with the project's own; with
+    `sessions`, the sessions part and each role's drawing keys too. `start(role)`: a Claude Code role's start line,
+    behind its cd - the one the printed steps give (#510)."""
+    start = start or (lambda r: f"claude --agent {r} --name {r}")
     # the hand-over folders (#66, the Board #34) only where the pin's config.py knows the key: an older one refuses a
     # config carrying it, and every hook fails closed (V94 NOTE 1)
     knows = '"handover"' in subprocess.run(["git", "-C", HERE, "show", f"{commit}:mishmeret/config.py"],
@@ -102,6 +135,11 @@ def files(root, project, operator, roles, foreign, protect, commit):
                      **({"handover": ["~/Downloads"]} if knows else {}),
                      **({"foreign": [tilde(f) for f in foreign]} if foreign else {}),
                      **({"refs": {g: operator for g in protect}} if protect else {})}}
+    if sessions:
+        fields, drawn = sessions_part(project, [r["name"] for r in cfg["roles"]], any(pi for _, _, pi in roles))
+        cfg.update(fields)
+        for r in cfg["roles"]:
+            r.update(drawn[r["name"]])
     with open(os.path.join(HERE, "project_shim.py"), encoding="utf-8") as fh:
         shim = fh.read()
     out = {".mishmeret/config.json": json.dumps(cfg, indent=2) + "\n", SHIM: shim,
@@ -110,8 +148,11 @@ def files(root, project, operator, roles, foreign, protect, commit):
            ".claude/check.py": COMMAND_SHIM.format(module="check")}
     path = os.path.join(root, ".gitignore")
     ignore = open(path, encoding="utf-8").read() if os.path.exists(path) else ""
-    if IGNORED not in ignore.splitlines():
-        ignore += ("" if not ignore or ignore.endswith("\n") else "\n") + IGNORED + "\n"
+    # the night run's state folder too (the verifier's LOW 2 on notes/PLAN-NORM-FIX.md: agents.sh writes its logs and
+    # start scripts there, in the main clone)
+    for line in [IGNORED] + ([cfg["state_dir"] + "/"] if sessions else []):
+        if line not in ignore.splitlines():
+            ignore += ("" if not ignore or ignore.endswith("\n") else "\n") + line + "\n"
     out[".gitignore"] = ignore
     if protect:
         out[".claude/hooks/ref_hook.py"] = HOOK_SHIM.format(module="ref_hook")
@@ -119,15 +160,51 @@ def files(root, project, operator, roles, foreign, protect, commit):
     # is where the project names the role's brief, for both runners
     for role, place, tree, pi in [(operator, "the main clone", root, False)] + [(r, f"{r}'s own worktree", w, pi)
                                                                                for r, w, pi in roles]:
-        start = f"pi --role {role} (its whole line: setup_project.py's)" if pi else f"claude --agent {role} --name {role}"
+        line = f"pi --role {role} (its whole line: setup_project.py's)" if pi else start(role)
         out[f".claude/agents/{role}.md"] = AGENT.format(role=role, project=project, place=place,
-                                                        start=f"cd {tilde(tree)} && {start}")
+                                                        start=f"cd {tilde(tree)} && {line}")
     path = os.path.join(root, ".claude", "settings.json")
     settings = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
     pre = settings.setdefault("hooks", {}).setdefault("PreToolUse", [])
     if not any("role_guard.py" in h.get("command", "") for e in pre for h in e.get("hooks", ())):
         pre.append(HOOK)
     out[".claude/settings.json"] = json.dumps(settings, indent=2) + "\n"
+    return out
+
+
+def root_scripts(root, project, cfg, made, has):
+    """{name: text} of the root's scripts that can run, each reason another is not written said - the verifier's
+    HIGH 1 and MEDIUM 1 on notes/PLAN-NORM-FIX.md: agents.sh refuses a config with no sessions part, and a project's
+    shim with no --sh exits 0 and does nothing. `cfg` is the config the project keeps after this run, `made` this
+    run's files; a kept config with no sessions part is never replaced: the part to paste is printed."""
+    why = []
+    if "tmux_session" not in cfg:
+        fields, drawn = sessions_part(project, [r["name"] for r in cfg["roles"]],
+                                      any(r.get("runner") == "pi" for r in cfg["roles"]))
+        named = {r["name"]: r for r in cfg["roles"]}
+        keys = {n: d for n, d in drawn.items() if any(k not in named[n] for k in d)}     # a role with none of its own
+        print("the project's .mishmeret/config.json is kept, and has no sessions part: agents.sh reads it first. Add "
+              "these fields to it" + (", and to each role named below its keys" if keys else "") + ", then run this "
+              "again:\n" + json.dumps(fields, indent=2) + ("\n" + json.dumps(keys, indent=2) if keys else ""))
+        why.append("the config has no sessions part")
+    off = [r["name"] for r in cfg["roles"] if r.get("tmux") is False]
+    if off:
+        print(f"agents.sh starts no role with \"tmux\": false - {', '.join(off)}: set it true for each it should start")
+    if "tmux_session" in cfg and "board_dir" not in cfg:     # the verifier's LOW 1: the watch runs `board.py due`
+        print("the config has no Board part (board_dir, board_port, page_order, budget): agents.sh starts the roles, "
+              "but the watch (agents.sh --watch, agents-morning.sh --install-watch) needs it - add it to run them")
+    path = os.path.join(root, SHIM)
+    if os.path.exists(path) and open(path, encoding="utf-8").read() != made[SHIM]:
+        why.append(f"the project's {SHIM} is not mishmeret/project_shim.py's, and an older one has no --sh (copy it "
+                   "over, then run this again)")
+    out = {}
+    for name in ROOT_SCRIPTS:
+        if not has(cfg["mishmeret_commit"], f"mishmeret/{name}"):
+            print(f"  not written {name} - the pin {cfg['mishmeret_commit'][:9]} has no mishmeret/{name}")
+        elif why:
+            print(f"  not written {name} - {'; '.join(why)}")
+        else:
+            out[name] = ROOT_SCRIPT.format(project=project, name=name)
     return out
 
 
@@ -159,6 +236,7 @@ def main(argv):
     p.add_argument("--foreign", action="append", default=[], metavar="PATH")
     p.add_argument("--protect", action="append", default=[], metavar="REF_GLOB")
     p.add_argument("--commit")
+    p.add_argument("--sessions", action="store_true")
     p.add_argument("--write", action="store_true")
     a = p.parse_args(argv[1:])
     root = full(a.dir)
@@ -178,21 +256,29 @@ def main(argv):
         print(f"the pin {commit[:9]} is not the commit this runs from ({head[:9]}): its config.py may read these "
               "fields otherwise - the config is checked by this one")
     written = []
-    made = files(root, a.project, a.operator, roles, [full(f) for f in a.foreign], a.protect, commit)
     kept = os.path.join(root, ".mishmeret", "config.json")
-    cfg = json.load(open(kept, encoding="utf-8")) if os.path.exists(kept) else json.loads(made[".mishmeret/config.json"])
+    has = lambda pinned, rel: subprocess.run(["git", "-C", HERE, "cat-file", "-e", f"{pinned}:{rel}"],
+                                             capture_output=True).returncode == 0
     # A PIN WITH NO LINKER (mishmeret-verifier's LOW 2 on notes/PLAN-SKILLS-REACH.md): the config the project keeps names
-    # the pin every start runs; one older than link_skills.py gets no shim and no link step, said, never a failing one
-    linker = subprocess.run(["git", "-C", HERE, "cat-file", "-e", f"{cfg['mishmeret_commit']}:mishmeret/link_skills.py"],
-                            capture_output=True).returncode == 0
+    # the pin every start runs; one older than link_skills.py gets no shim and no link step, said, never a failing one.
+    # Decided before the files: the agent files name the same start line as the printed steps (#510)
+    pinned = json.load(open(kept, encoding="utf-8"))["mishmeret_commit"] if os.path.exists(kept) else commit
+    linker = has(pinned, "mishmeret/link_skills.py")
+    # the session behind the cd, the link step with it (mishmeret-verifier's LOW 1: `cd && link; claude` ran claude in
+    # the terminal's folder when the cd failed)
+    start = (lambda r: f"{{ {LINK} claude --agent {r} --name {r}; }}") if linker else \
+        (lambda r: f"claude --agent {r} --name {r}")
+    made = files(root, a.project, a.operator, roles, [full(f) for f in a.foreign], a.protect, commit, a.sessions, start)
+    cfg = json.load(open(kept, encoding="utf-8")) if os.path.exists(kept) else json.loads(made[".mishmeret/config.json"])
     if not linker:
         del made[".claude/link_skills.py"]
         print(f"the pin {cfg['mishmeret_commit'][:9]} has no mishmeret/link_skills.py: no start line links the shipped "
               "skills - move the project's pin to a commit that has it (its operator's step), then run this again")
     # the check wrapper's shim (notes/PLAN-CHECK-WRAPPER.md), which the guard's refusal names: only where the pin has it
-    if subprocess.run(["git", "-C", HERE, "cat-file", "-e", f"{cfg['mishmeret_commit']}:mishmeret/check.py"],
-                      capture_output=True).returncode != 0:
+    if not has(cfg["mishmeret_commit"], "mishmeret/check.py"):
         del made[".claude/check.py"]
+    if a.sessions:
+        made.update(root_scripts(root, a.project, cfg, made, has))
     for rel, text in made.items():
         if rel == ".mishmeret/config.json":
             why = refused(text)
@@ -213,7 +299,7 @@ def main(argv):
             os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
-            if rel.endswith(".py"):
+            if rel.endswith((".py", ".sh")):
                 os.chmod(path, 0o755)
     checkout = full(os.environ.get("MISHMERET_DIR") or "~/work/mishmeret")
     pin = os.path.join(checkout, ".pins", commit)
@@ -229,10 +315,6 @@ def main(argv):
     if a.protect:
         steps.append(("the ref hook, after the pin and the commit",
                       f"cd {tilde(root)} && python3 .claude/hooks/ref_hook.py --install"))
-    # the session behind the cd, the link step with it (mishmeret-verifier's LOW 1: `cd && link; claude` ran claude in
-    # the terminal's folder when the cd failed)
-    start = (lambda r: f"{{ {LINK} claude --agent {r} --name {r}; }}") if linker else \
-        (lambda r: f"claude --agent {r} --name {r}")
     steps.append((f"{a.operator}'s start", f"cd {tilde(root)} && {start(a.operator)}"))
     # a pi role's line is pi_start.py's, as agents.sh types it (mishmeret-architect's condition 14): its agent file -
     # the project's own where it keeps one, else the one written here - and the project's commands, as its worktree

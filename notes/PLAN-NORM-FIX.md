@@ -73,6 +73,21 @@ Norm's b330abc is its pin, a Mishmeret commit, and the base is 2718217.
   no linker, neither has it; a pi role's file is as now.
 - Each new test is shown red with its rule taken out (mutation rows, notes/test-audit/).
 
+## BUILT (READY at e0bf43b, #631; its LOW 1 and LOW 2 folded in)
+
+- project_shim.py: main(), `--sh`, as planned. setup_project.py: `--sessions`, sessions_part() (the tmux session
+  and launchd prefix a slug of the project's name - "The Book" gives `the-book`, `com.the-book`; a role's short name
+  past `<slug>-`, else its name), root_scripts() (the three conditions, each reason said; the part to paste for a
+  kept config; a `tmux: false` role named; LOW 1, the missing Board part said with the watch it stops), the state
+  folder's `.gitignore` line (LOW 2), the agent file's start line the printed one, the linker decided first from the
+  kept pin. docs/REFERENCE.md's "The guard alone".
+- Tests: tests/test_setup_project.py, the new test_sessions_give_the_project_an_agents_sh_it_can_run, and the agent
+  line in the first test. 4 passed.
+- Mutations: notes/norm-fix/mutations.json, 15 rows, all RED under tests/test_setup_project.py; n15 (the linker from
+  this run's commit) was GREEN first and is pinned by the test's kept-older-pin case.
+- Checked by hand on a scratch project: `--sessions --write` writes both scripts executable, the real `config.py
+  --shell` on its config rc 0 (MM_SESSION=norm, MM_LAUNCHD_PREFIX=com.norm).
+
 ## Left, said
 
 - A project set up before this keeps its shim, its agent files and any root scripts of its own: setup_project.py
