@@ -48,6 +48,19 @@ beside the corner that confirms it.
 - What it does not do is said: it decides nothing and leaves the corner as written.
 - The look is asked of girsa-ui-steward, as the brief requires.
 
+## The head 5cfe3a6 (#744): READY ONCE REVISED
+
+#744 moved the head to 5cfe3a60be19ac93d82690d9b979fae2c9be1aaf before the verdict above went out (#750 named
+8762ffc). `git diff 8762ffc 5cfe3a6`: the plan alone. girsa-ui-steward's look is taken in (item 3), and the line
+shows only on a waiting-agent corner with a `waiting_for`.
+
+MEDIUM 1 stands: the 14:38 corner was waiting-agent, and its line would read "#565 to architect, open" in the plain
+grey. The look draws as stale only "the newest FROM X and still open".
+
+NOTE 1 (for the look's owner). In the counted class at +30 minutes, X's message was already done in 5 of
+Mishmeret's 13 and 50 of Girsa's 78 (beside.out). A corner standing after the role marked X's message done is the
+corner it forgot to reset. It gets no stale drawing.
+
 ## Scratch
 
 `<scratch>/cw/`: waits.py, beside.py, waits.out, beside.out (counts only).

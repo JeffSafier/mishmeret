@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V227.** 2026-12-15 23:33 (`date`) - #744: the corner-word head 5cfe3a6 (the look taken in) came before #750 went
+  out; READY ONCE REVISED again at it, MEDIUM 1 standing; NOTE 1, a done message from X gets no stale drawing. #749:
+  the architect takes the Board-read NOTE 1 (`_parsed`'s rule); the builder's revision read once. #735: 26 rows RED.
+
 - **V226.** 2026-12-15 23:31 (the hooks' "Now:") - #743, the corner-word plan: READY ONCE REVISED at 8762ffc
   (notes/reviews/corner-word-2026-12-15.md). The counts re-run (297, 146, median 1.6 min, 15, 5). MEDIUM 1: the named
   incident (14:38, #555) was a builder-architect exchange; beside the corner the build shows #565, the operator's own
