@@ -140,14 +140,17 @@ WRAP_NAMES = ("env", "time", "command", "exec", "nice", "sudo", "doas", "xargs",
 _ANY_WRAPPER = r"(?:\S*/)?(?:g?timeout|chrt|flock|script|" + "|".join(WRAP_NAMES) + r")(?![^\s;&|()<>])"
 # A RUNNER: an interpreter or none (the script run directly) - a python by any name or path, a variable, or a quoted
 # word (the mask's `"   "` for `"$PY"`) - with its options as Python takes them (a flag cluster, -W or -X and its
-# argument at its end: the review's LOW 2 on 97cd24c), then the runner's script by any path or `-m <package.>NAME`,
-# its own words, and its `--`. Its words end at the first `--`, so it parses one way. ONE SCAN OF A PATH: a head led by
-# a path (a python, or the script run directly) reads its path in WRAP's own `(?:\S*/)?`, a bare head (a variable, a
-# quoted word, -m) none - as a separate alternative, its two path scans at every command start had made every PREFIX
-# reader a third slower on the first project's record (notes/PLAN-CHECK-WRAPPER-HOLE.md, The build)
+# argument at its end: the review's LOW 2 on 97cd24c), then the runner's script by any path, after Python's own `--`
+# or not, or `-m <package.>NAME`, -m attached or ending a flag cluster (`-mNAME`, `-Im NAME`: mishmeret-verifier's
+# LOW 1 on c67da5c, #972), its own words, and its `--`. Its words end at the first `--`, so it parses one way.
+# ONE SCAN OF A PATH: a head led by a path (a python, or the script run directly) reads its path in WRAP's own
+# `(?:\S*/)?`, a bare head (a variable, a quoted word, -m) none - as a separate alternative, its two path scans at
+# every command start had made every PREFIX reader a third slower on the first project's record
+# (notes/PLAN-CHECK-WRAPPER-HOLE.md, The build)
 _RUN_NAME = r"(?:" + "|".join(map(re.escape, RUNNERS)) + r")(?![^\s;&|()<>])"
-_RUN_M = r"-m\s+(?:\w+\.)*(?:" + "|".join(re.escape(n[:-3]) for n in RUNNERS) + r")(?![^\s;&|()<>])"
-_RUN_SCRIPT = r"(?:(?:\S*/)?" + _RUN_NAME + "|" + _RUN_M + ")"
+_RUN_M = (r"-[bBdEiIOPqRsSuvx]*m\s*(?:\w+\.)*(?:" + "|".join(re.escape(n[:-3]) for n in RUNNERS)
+          + r")(?![^\s;&|()<>])")
+_RUN_SCRIPT = r"(?:(?:--\s+)?(?:\S*/)?" + _RUN_NAME + "|" + _RUN_M + ")"
 _PY_OPT = r"""-(?:[bBdEiIOPqRsSuvx]+(?![^\s;&|()<>])|[bBdEiIOPqRsSuvx]*[WX](?:[^\s;&|()<>]+|\s+""" + WORD + "))"
 _PY_OPTS = r"(?:\s+" + _PY_OPT + r")*\s+"
 _RUN_PATHED = r"(?:python[\d.]*" + _PY_OPTS + _RUN_SCRIPT + "|" + _RUN_NAME + ")"
@@ -2293,7 +2296,7 @@ def _check_logs(command, masked):
         k = at + len(jn[at:]) - len(jn[at:].lstrip())
         lead = re.match(PREFIX, jn[k:]).group(0)
         for r in RUN_WORDS.finditer(lead):
-            if not re.search(r"(?:^|[\s/.])check(?:\.py)?$", r.group(1).rstrip()):
+            if not re.search(r"(?:^|[\s/.]|-[bBdEiIOPqRsSuvx]*m)check(?:\.py)?$", r.group(1).rstrip()):
                 continue
             i, j = k + r.start(2), k + r.end(2)
             head = _shell_words(tx[i:j], jn[i:j])
@@ -3238,6 +3241,8 @@ CHECK_SHIM = os.path.join(".claude", "check.py")
 def wrapped(check, before=""):
     """The command `before` (as written), then the check `check` (a statement as written) as the wrapper's line."""
     text = re.sub(r"\s*2>&1\s*$", "", check.strip())
+    while r := RUN_AT.match(text):      # ONE RUNNER (mishmeret-architect's #970 condition 5): a check behind check.py
+        text = text[r.end():].lstrip()  # is taught as itself, not check.py inside check.py
     if re.search(r"[<>|;&]", text):
         text = "bash -c " + shlex.quote(text)
     elif re.match(r"[A-Za-z_]\w*=", text):

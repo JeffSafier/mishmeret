@@ -3700,7 +3700,10 @@ def test_a_command_after_a_runners_dashes_is_judged_as_it_is_bare():
                # Python's options as it takes them (the review's LOW 2 on 97cd24c)
                "python3 -W ignore .claude/check.py --", "python3 -Wignore .claude/check.py --",
                "python3 -X dev .claude/check.py --", "python3 -IB .claude/check.py --",
-               "python3 -IW ignore .claude/check.py --", "python3 -u -B -I .claude/check.py LOG -n 0 --")
+               "python3 -IW ignore .claude/check.py --", "python3 -u -B -I .claude/check.py LOG -n 0 --",
+               # Python's `--` before the script, -m attached or ending a cluster (the verifier's LOW 1 on c67da5c)
+               "python3 -- .claude/check.py --", "$PY -I -- .claude/check.py LOG --", "python3 -mmishmeret.check --",
+               "python3 -Im mishmeret.check --", "python3 -Immishmeret.check --")
     for cmd, tag in bad.items():
         bare = say(cmd)
         assert bare and tag in bare, cmd
@@ -3735,6 +3738,17 @@ def test_a_command_after_a_runners_dashes_is_judged_as_it_is_bare():
                 "python3 -W ignore .claude/check.py -- pytest -q; nohup python3 .claude/check.py -- git commit -m x"):
         assert "[check-status]" in (status(cmd) or ""), cmd
     assert status("python3 .claude/check.py -- pytest && python3 .claude/check.py -- git push origin main") is None
+    # THE TAUGHT LINE HOLDS ONE RUNNER (mishmeret-architect's #970 condition 5): a check already behind check.py is
+    # taught as itself - 28 recorded commands newly refused by this piece had been taught check.py inside check.py
+    for why, inner in (
+            (rg.piped_check_refusal("python3 .claude/check.py -n 8 -- bash x.sh 2>&1 | grep up | cut -c1-80",
+                                    "/work/elsewhere", read=lambda p: None), "-- bash x.sh`"),
+            (rg.piped_check_refusal("python3 -I .claude/check.py -n 5 -- env -u X python -m pytest -q | cut -c1-80",
+                                    "/work/elsewhere", read=lambda p: None), "-- env -u X python -m pytest -q`"),
+            (status("python3 .claude/check.py -- pytest; python3 .claude/check.py -- git push origin main"),
+             "-- pytest`")):
+        line = re.search(r"`(python3 \S+ -n 5 -- [^`]*)`", why or "")
+        assert line and line.group(1).count("check.py") == 1 and line.group(0).endswith(inner), why
     # a second runner is read from RUNNERS alone, by every rule and the check rules (the review's LOW 1)
     piped = lambda g, c: g.piped_check_refusal(c, "/work/elsewhere", read=lambda p: None)
     two = _guard_with_runners("check.py", "slots.py")
@@ -3788,7 +3802,9 @@ def test_check_pys_log_is_a_write(tmp_path):
     for cmd in (f"python3 .claude/check.py {H}/theirs.txt -- true", f"python3 .claude/check.py {H}/theirs.txt -n 5 -- true",
                 f'nohup python3 -I .claude/check.py "{H}/theirs.txt" -- true', f"cd {H} && .claude/check.py theirs.txt -- true",
                 f"L={H}/theirs.txt; python3 .claude/check.py $L -- true", f"python3 -m mishmeret.check {H}/theirs.txt -- true",
-                f"python3 .claude/check.py {w}/log -- python3 .claude/check.py {H}/theirs.txt -- true"):
+                f"python3 .claude/check.py {w}/log -- python3 .claude/check.py {H}/theirs.txt -- true",
+                f"python3 -- .claude/check.py {H}/theirs.txt -- true",
+                f"python3 -Immishmeret.check {H}/theirs.txt -- true", f"cd {H} && python3 -mcheck theirs.txt -- true"):
         assert "[handover]" in (no(cmd) or ""), cmd
     for cmd in (f"python3 .claude/check.py {w}/log -- true", f"python3 .claude/check.py -n 5 -- true",
                 f"python3 .claude/check.py {H}/new.txt -- true", f"python3 .claude/check.py -- cat {H}/theirs.txt",
