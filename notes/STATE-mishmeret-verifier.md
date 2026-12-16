@@ -57,7 +57,7 @@ Done and on main through V255 (the log has each). The tab icon (V17-V23) is done
   run waits on the operator's word (#685).
   On the reviewer: the no-tmux route (Next 2), the lessons' suggestions.
 - Before a notes landing: `board.held()` as a gate that exits 1 while another role holds main, never a print (V186,
-  V234).
+  V234) - kept until the own pin passes the hold fix 5f8c0e4 (Board #84; the operator's #901).
 - A `git clone` copy is its own checkout, with no pin: run shimmed commands from a worktree, or set MISHMERET_DIR.
 - The guard refuses every command whose text names either file in `guard.sensitive_paths`: such a message or note
   goes as a file (`--text-file`, `-F`).
