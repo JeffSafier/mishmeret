@@ -29,8 +29,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    of each side and a row - re-run <scratch>/nb/copy2/tests/test_probe_names.py on it, the four tests, the new row,
    the gate; the case (<scratch>/nb/case_setup.sh, case_probe.py) if land.py's path changed beyond collect().
 0a. The brief hook: plan NOT READY at 90e14e3 (V275, #1076: HIGH 1 - Claude Code cuts a hook's context between
-   7,000 and 10,500 characters to a 2 KB preview; LOW 1, NOTE 1). Its revision read once: the cut measured by a
-   committed script, the architect's answer above it, a test of what the model reads.
+   7,000 and 10,500 characters to a 2 KB preview; LOW 1, NOTE 1). Its revision read once, against the architect's
+   conditions 4-9 (#1074, #1080: the cap measured by a committed script, one constant; a part over it, said so).
 0b. OWED, by record (R64): the briefs' `--waiting-on` and `--for` lines, the operator's, at the next own pin move
    (STATE-mishmeret-operator.md:59). Each checked as its own piece when on main.
 0c. With the builder, its pieces if taken: NOTE 3 (main's guard past the hook's 15 s on long commands, #1032, #1035);
