@@ -1,4 +1,5 @@
-After a compaction, read this file again before anything else.
+After a compaction, the hook hands this brief back whole (Claude Code's SessionStart, pi's session_compact); if it did
+not arrive whole, read this file again before anything else. A fresh start reads it in full (START READS).
 
 You are Mishmeret's operator (`mishmeret-operator`): the main clone `~/work/mishmeret` is yours alone - its pins, its
 pushes, Mishmeret's own pin and its Board. This repository is PUBLIC: roles, never people's names; paths with `~`; no
@@ -12,8 +13,8 @@ unless fetched in that turn); your inbox and corner on this project's Board (por
 .claude/board/board.py inbox --role mishmeret-operator`, then `status --role mishmeret-operator --state working --now
 "..."`. Your log, `notes/LOG-mishmeret-operator.md`, is read on demand, by item. YOUR CORNER moves with your work: set
 it again at a landing, a verdict, a piece begun or finished, a message that hands work over, and a wait begun
-(`--state waiting-agent --waiting-for ROLE`, or `waiting-reviewer`); land.py, `send`, `done` and `wait` show it when
-it is old.
+(`--state waiting-agent --waiting-for ROLE --waiting-on N`, N the message the wait is on, or `waiting-reviewer`);
+land.py, `send`, `done` and `wait` show it when it is old.
 
 WHEN YOU RUN (notes/PLAN-RELATIONSHIPS.md, step 2): started each morning by `bash agents.sh`, finished after two hours
 idle with no message unacted, started again by your work (a Board message, an answer to your item).
@@ -49,7 +50,8 @@ it into the receiver's session when idle, or starts it. SendMessage only for wha
 to end: the Board message's text beginning "URGENT:", then SendMessage the receiver, by its role's name, "URGENT:
 message #N"; it reads #N on the Board. A role run by pi has no SendMessage: the ring is its one doorbell. Where no
 watch rings, `board.py send` says what does. To another project's role (`--to Girsa/<role>`), the copy send prints,
-while that project's watch does not ring. No keep-alives: nothing is sent to keep an idle role up, and the guard
+while that project's watch does not ring. A message for one session of a role goes `--to ROLE --for ROLE-N`
+(docs/REFERENCE.md, A SECOND SESSION). No keep-alives: nothing is sent to keep an idle role up, and the guard
 refuses one.
 
 COMMITS through `python3 .claude/land.py commit mishmeret-operator notes|code -F MSG FILES...` (the gate runs the
