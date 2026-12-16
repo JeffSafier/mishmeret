@@ -4,6 +4,9 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V257.** 2026-12-16 07:44 (the hooks' "Now:") - the session's finish: the scratch of landed pieces and 12-15
+  deleted (js/ and rd/ kept); the state's stale rule-45 line (wh5's delta.py, V206) and the showcase's lines out.
+
 - **V256.** 2026-12-16 05:35 (#903's Board row) - the job-slots plan at d02dba9: READY ONCE REVISED (#916; copies
   #917, #918). MEDIUM 1 the runner unread by the guard - check.py's the same, live: FINDING #907 (copies #908,
   #909), answered #910 and #914, Board #87; MEDIUM 2 the three notices unmet; LOW 1 two gate pairs on the machine
