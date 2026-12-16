@@ -128,7 +128,74 @@ Two notes for the build, neither holding the verdict:
   lets through: main removes the very test the branch removes between that read and the hold - the gate, on the new
   tip, finds it on neither side. A second landing clears it. Worth one line in WHAT IT STILL CANNOT READ; no test.
 
+## The build at ea300254324 (#1057): NOT YET
+
+One commit on 0d952ff (`git log 0d952ff..builder-names-check`), on main 7f8e6c8; checked on `<scratch>/nb/copy`, a
+`clone -s` checked out at ea300254324684e307130e13d2ef64a41e862b9f (`git rev-parse HEAD`). The reviewer's words
+for the hook: Board #91, answered A ("Allow the hook", 20:55:30), and #80 A, both in the commit's message.
+
+THE GATE. `land.py gate --tree <scratch>/nb/copy`: rc 0, "401 passed, 4 warnings in 468.26s". The four new tests
+alone, `-rw` (on `<scratch>/nb/copy2`): "4 passed, 80 deselected", no warning.
+
+THE CASE, RUN (R2). The first project's 0OW landing, refused at 10:36:55Z and landed later on the reviewer's words:
+main's tip at that landing aff807a1e, its landed head 427fa9e76. case_setup.sh makes a scratch main clone of the
+first project at aff807a1e, a worktree at 427fa9e76 and one at aff807a1e itself, the venv linked; case_probe.py calls
+the build's own `_names_before_hold` from the copy, with the first project's config (MISHMERET_CONFIG, beside it
+MISHMERET_CONFIG_BY_SHIM; R28):
+- at 427fa9e76: refused before the hold, "(3)", in 26.5 s wall - the base and the head side by side ("2349 tests
+  collected in 11.78s", "in 13.04s"), the tip after them (1.00 s). same_ids.py: the three ids are the same three the
+  refusal in the first project's session named ("equal: True").
+- at aff807a1e (nothing removed): "the head collects every test the base does", 19.0 s wall, no tip collection.
+So the case the piece is for is caught before the hold; the first project's cost is about 19 s per code landing, 26.5 s
+at one that removes a test - the plan's 18 s and 36 s, at or under.
+
+THE BUILDER'S MEASURE, RE-RUN. ms_setup.sh: a scratch main clone of Mishmeret at 7f8e6c8, a worktree at ea30025,
+the build's `_names_before_hold` with Mishmeret's config: "397 tests collected in 1.49s" (base), "401 ... in 1.52s"
+(head), let through, 2.1 s wall (the builder's 3.32 s). The tip's 0.39 s is not re-run: this head removes nothing.
+
+THE MUTATIONS (R35). drill.py from the copy, `--only notes/names-check/mutations.json --workers 2`, on the copy (no
+one edits it): "rows 12: RED 12, GREEN 0, apart 0, EXIT 0, faults 0, timeouts 0". Each row's failing test (the run's
+JSON) and first `E` line (said.txt, in scratch) read against its rule: n1, n5, n8, n11 "DID NOT RAISE Refused"; n2 the
+landing's folder still there; n3 the labels `['base', 'head', 'tip']`; n4 the refusal's ids not matched (main's own
+removal named); n6 and n7 the line "the collection at the base ... decides nothing" missing; n9 61.0 s against 20;
+n10 refused under the words; n12 `test_g` `collected` in a run. Each fails for its own rule.
+
+THE PLAN'S PARTS (R64), each in the build: `_names_before_hold` and its call inside land()'s `try` (land.py:672);
+`collect_names`; `_clone_at`, used by the gate beside main too (:262); `_listed` and `_narrowed`, both refusals' words
+(the gate's text unchanged: the old `why` and the new `_listed` give the same string; tests/test_guard.py:2215-2221
+still pass); NOTE 3 built (`check.stop_all()`, its test); NOTE 4's line in the plan; pytest_record's
+`pytest_collection_finish` and its docstring; tests 1-11 in four tests (the plan's map, read against the diff);
+notes/names-check/mutations.json and its manifest entry (its `-k` matches the four tests: "4 passed, 80 deselected");
+README.md item 5, the landing skill's step 3, REFERENCE, the module docstring. None landed elsewhere; none owed.
+
+LOW 1. A collection that raises anything but `Refused` is not "a collection that fails" to the check. `collect`
+catches `Refused` alone (land.py:336-342, the `except` at :339). In the base's thread, any other error dies with the thread, `failed` stays
+empty, the base's record is empty, and the check prints "the names before the hold: the head collects every test the
+base does". In the head's (land()'s own thread), it ends the landing with a traceback before the hold. The probe
+(`<scratch>/nb/copy2/tests/test_probe_names.py`, the build's own `_names_landing` fixture, a branch that deleted
+test_b, `collect_names` raising ValueError at one side): at the base, "LANDED | held: True | said: ['the names before
+the hold: the head collects every test the base does']", pytest's PytestUnhandledThreadExceptionWarning for the
+thread; at the head, "ValueError: ... | held: False". run_pytest raises others than `Refused`: `json.load` of the
+record, the log's `open`, Popen's OSError (R16). The gate beside main's thread already catches every one and says it
+(`run_main`, land.py:269: `main_side["error"] = e`, then "did not finish") - the pattern to take (R5).
+If never fixed: on such an error the landing says a false thing (base) or stops where item 7 says the gates decide
+(head). Fix: `collect` takes `Exception` as a failed collection, said; a test of each side, and a row.
+
+NIT 1. tests/test_guard.py:1769 `noon =datetime...` (the space after `=` dropped); the landing skill's step 3 now breaks
+"A release" / "that" / "fails is said" over three lines.
+
+R54. Net lines (`git diff --numstat 0d952ff ea30025`): land.py +73, pytest_record.py +9, tests +154; README, REFERENCE and the skill +6. The
+helpers R5 tried: run_pytest (used, through collect_names), compared() (used), check.stop_all (used), the gate's clone
+(made one, `_clone_at`), the gate's refusal words (made one, `_narrowed`), the gate's thread that catches every error
+(not used - LOW 1).
+
+THE VERDICT: NOT YET - LOW 1, NIT 1. The case is caught before the hold, on the first project's own landing, and
+every rule but LOW 1's is held by a RED row. The round comes back once (LOW 1's fix, a test of each side, its row;
+NIT 1); read then with the four tests, the new row and the gate.
+
 ## Scratch
 
 `<scratch>/nc/`: refusals.py, files.txt, gtime.sh and their outputs; g/ (a clone of the first project's repository,
-checked out - deleted at this review's end); probe/ (NOTE 1's re-run - deleted).
+checked out - deleted at this review's end); probe/ (NOTE 1's re-run - deleted). `<scratch>/nb/`: copy and copy2
+(Mishmeret at ea30025), case/ (the first project's scratch clone and worktrees), case_setup.sh, case_probe.py,
+same_ids.py and their outputs, drill/ and runs/.

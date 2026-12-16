@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V274.** 2026-12-16 - #1057, the names check's build at ea30025: NOT YET (#1062, typed; copies #1063, #1064). Gate
+  401 passed. The case run on the first project's own 0OW landing (tip aff807a1e, head 427fa9e76), the build's
+  _names_before_hold with its config: refused before the hold, the same three ids, 26.5 s; 19.0 s with nothing removed.
+  Mishmeret 2.1 s. 12 rows RED, each E line read. LOW 1: collect() catches Refused alone - another error in the base's
+  thread prints "the head collects every test the base does", in the head's ends the landing (probed). NIT 1.
+
 - **V273.** 2026-12-16 - #1051, the names check's plan revised at 0d952ff: READY (#1053, typed; copies #1054, #1055;
   the review's section "The revision at 0d952ff1c866"). LOW 1-3 and NOTE 1-2 met, the architect's (a) and (b) too; the
   builder's hook probe re-run (an ini's -k: deselected, then collection_finish without it). NOTE 3 (a stop in one
