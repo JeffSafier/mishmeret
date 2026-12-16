@@ -28,6 +28,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 0. The names check: build NOT YET at ea30025 (V274, #1062: LOW 1, NIT 1). Its round, once: LOW 1's fix with a test
    of each side and a row - re-run <scratch>/nb/copy2/tests/test_probe_names.py on it, the four tests, the new row,
    the gate; the case (<scratch>/nb/case_setup.sh, case_probe.py) if land.py's path changed beyond collect().
+   The builder's next (#1061, the reviewer's word): the brief handed back by hook at a compaction - its plan to me.
 0b. OWED, by record (R64): the briefs' `--waiting-on` and `--for` lines, the operator's, at the next own pin move
    (STATE-mishmeret-operator.md:59). Each checked as its own piece when on main.
 0a. With the builder, its pieces if taken: NOTE 3 (main's guard past the hook's 15 s on long commands, #1032, #1035);
