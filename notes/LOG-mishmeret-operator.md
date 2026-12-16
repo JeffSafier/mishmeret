@@ -541,7 +541,15 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   after the check.py hole). Waits running.
 - The reviewer (16:19): Girsa's #7498, a second session's finish overwrote the builders' shared status - not on our
   todo. As I read main (not run): finished records session_of_role(role), the role's own session, not the second
-  one (board.py:1495-1499, 616-621). To the builder #980, with the second-sessions request. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  one (board.py:1495-1499, 616-621). To the builder #980, with the second-sessions request. Corrected #982: Girsa
+  pins 5f8c0e4 (its .mishmeret/config.json), not 00c958e as my state said - the bug is live on current code.
+- The reviewer (16:21): roles still refused for piping to tail - "didn't we have a plan to give them a preferred
+  tool". Yes, the check wrapper (12-03); the refusal teaches it, but no brief named it. Piped-check refusals, 2 days:
+  Mishmeret 11 in 5 sessions, Girsa 38 in 17. On the reviewer's yes: the four briefs' kept rule and README name it,
+  LANDED 8c358e8..b7099ea (5672f71's message says the plan's brief part was "never done": wrong - a9f50b3 put the
+  rule in the briefs on 12-06, without the wrapper; a rewrap by script broke the Edit-only rule, restored, redone by
+  Edit). Roles #983-#985. Girsa: the same for its briefs, and its pin 5f8c0e4 is the newest code - wait for the
+  two hole fixes. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.

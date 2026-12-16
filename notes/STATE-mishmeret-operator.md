@@ -13,8 +13,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   notes-only heads are not. Girsa told of each (latest #6935).
 - origin main b817cd9 (pushed on the reviewer's "push", 12-16 10:10; 206 commits; scan PASS 77 paths with --because
   for 3 conditional skips, the reviewer's yes; read back). Every pin up to 7847e2b is pushed. Before writing that a push makes something public, grep origin for it.
-- Girsa pins 00c958e (landed 02d539ce8, #512; it has 4e7f251). For its next move: #6649, #6655 (land.verdict false
-  in that bump; the ref hook only after its land.py passes the token). Earlier notices #6094, #6101, #6164, #6291.
+- Girsa pins 5f8c0e4, the newest code (read from its .mishmeret/config.json, 12-16 16:28; not from a message): its
+  next move after the two hole fixes.
 - Norm (~/work/sefaria-citation-normalizer) pins b330abc; Board 8452. The --sh fix LANDED 943c99a (pinned); its six
   steps to norm-operator by the reviewer's clipboard (12-15 19:37); its pin move and steps are its own.
 - MISHMERET-ARCHITECT RUNS UNDER PI, on call, Board messages only; the watch starts it in %13.
