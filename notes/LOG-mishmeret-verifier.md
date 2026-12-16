@@ -4,6 +4,13 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V258.** 2026-12-16 08:00 (the hooks' "Now:") - #921, Mishmeret's own pin move 943c99a -> 68f4e21 (Board #84
+  A, operator-own-pin-68f4e21 at f6acad0): READY TO LAND (#922, typed; notes/reviews/own-pin-68f4e21-2026-12-16.md).
+  The four changed modules equal the checked heads 3d68319 and cdbd53f. Rule 45, Bash, 6,518: 0 / 0 / 0 faults.
+  SendMessage, 56: Girsa ringing, 52 plain copies to Girsa roles newly refused, nothing else; not ringing, 0. R50 on
+  a clone, rc 0 through both pins' land.py. NOTE 1 the operator's (a worktree's old print); NIT 1 the builder's at
+  the plan's next touch (PLAN-CROSS-SEND.md:58), not sent apart.
+
 - **V257.** 2026-12-16 07:44 (the hooks' "Now:") - the session's finish: the scratch of landed pieces and 12-15
   deleted (js/ and rd/ kept); the state's stale rule-45 line (wh5's delta.py, V206) and the showcase's lines out.
 
