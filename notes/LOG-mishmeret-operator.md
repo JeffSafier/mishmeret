@@ -518,7 +518,8 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - "push" (10:08): 559a21a..b817cd9, 206 commits, 77 paths; secret name, home path, names 0. The scan FAILED on 3
   conditional skips (test_board importorskip playwright 44ccad7, test_guard skipif darwin c603560, test_visitor
   skip outside a clone a52a5fd), each landed on "Board #80 A" (the drill skill's folder, not skips). Asked; the
-  reviewer's "yes" (10:10); the scan with --because PASS. PUSHED by full sha; ls-remote b817cd9. Girsa #7318. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  reviewer's "yes" (10:10); the scan with --because PASS. PUSHED by full sha; ls-remote b817cd9. Girsa #7318.
+- Norm by the clipboard (10:15): the push; stay on 943c99a, move once when both hole fixes land; the two holes again. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
