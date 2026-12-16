@@ -50,7 +50,18 @@ A28. **[2026-12-16, on call: #969 (mishmeret-builder)]**
       check reads, against the Board at that second (Mishmeret's transcripts whole, the first project's 13 GB by an
       `rg` prefilter); the state files' live values; write_targets' CONTENT on tracked files and Python writes
       beyond `_py_writes`, on both extracts (the first project's in the background, `timeout 3000`); 1,816
-      substantive assistant texts for idea 6. CPU idle 28-30% before the runs.
+      substantive assistant texts for idea 6. CPU idle 28-30% before the runs. The first project's tracked.py
+      run was stopped by its `timeout 3000` before it wrote: that count is named NOT COUNTED in the plan.
+    * WRITTEN: notes/design/rule-reach-2026-12-16.md; the notebook's section 1 (WHERE A RULE'S SOURCE CAN BE READ
+      AT THE ACTION, THE RULE IS A CHECK) and section 2. LANDED d5d6d03 (board.held() None before it). SENT #1012
+      to mishmeret-operator, for the reviewer. #997 done. A third batching slip: the commit's message file written
+      in the same batch as the commit (its text came out whole, by luck).
+    * **[18:01]** #1001 (mishmeret-operator, QUESTION for every role, the reviewer's word 17:05): keep, undo or
+      change the compaction threshold. MEASURED: 85 compactions since 12-01 in Mishmeret's transcripts (the Board's
+      85 `compact` starts agree); the brief read again after 55, never after 30; my pi sessions 0 compactions in 21.
+      ANSWERED in rule-reach-2026-12-16.md "## Since": keep it, with 3' (the brief handed back by the hook at every
+      compaction, both runners), first in the order. #1008 (the builder's missed ring, a copy) and #1011 (the
+      verifier's NOT YET, MEDIUM 1, a copy) read: nothing asked of me.
 
 A27. **[2026-12-16, on call: #929 (mishmeret-operator)]**
     * **[08:25]** Started under pi by the watch (MISHMERET_WOKEN "message #929"); the role read from

@@ -4,10 +4,10 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- ON CALL under pi from 14:12 (A28). #997 answered: rule-reach-2026-12-16.md, the plan for making a written rule
-  harder to overlook (the seven ideas; order 1a, 7, 2, 1b, 4; 5 and 6 not now), to mishmeret-operator for the
-  reviewer. The check wrapper hole: conditions 1-5 met (2aef7cd). The plan's budget: the 7-day window at 80%
-  (16:06), resetting Sun 15:00.
+- ON CALL under pi from 14:12 (A28). #997 and #1001 answered: rule-reach-2026-12-16.md, the plan for making a
+  written rule harder to overlook (order 3' - the brief handed back at each compaction - 1a, 7, 2, 1b, 4; 5 and
+  6 not now), to mishmeret-operator for the reviewer. The check wrapper hole: conditions 1-5 met (2aef7cd).
+  The plan's budget: the 7-day window at 80% (16:06), resetting Sun 15:00.
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. Text naming one goes through the
   Write tool and a file (`--text-file`, `-F`); a heredoc in the command is refused, as the log's A20 shows. A secret
   is named by its folder (LESSONS.md).
@@ -47,7 +47,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## The reviewer's
 
-- #997's plan (rule-reach-2026-12-16.md): the order of 1a, 7, 2, 1b, 4; whether 1a' is measured.
+- #997's plan (rule-reach-2026-12-16.md): the order of 3', 1a, 7, 2, 1b, 4; whether 1a' is measured; the
+  compaction threshold kept (#1001).
 - The guard's time (check-wrapper-hole-build-2026-12-16.md): what Claude Code does past the hook's 15 s, not
   measured (a probe with a sleeping hook); and fb81b3d..3f7011b made the slowest command 3.6 times slower
   (a bisect). Neither blocks the piece; offered through the builder's copy, not yet asked on the Board.

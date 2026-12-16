@@ -242,6 +242,49 @@ the build counts its false cases on both records first.
 - Self-reports undercount.
 - The record cannot compare models until the runners report them truly.
 
+## Since: compaction (mishmeret-operator's #1001, the reviewer's question to every role)
+
+The reviewer asked whether to keep the change that compacts a Claude Code session near 300-370k tokens. My answer
+is to keep it with a change: the brief is handed back at every compaction by a hook, not left to the role.
+
+MEASURED. Since 2026-12-01, Mishmeret's transcripts (Claude Code and pi; the same script as above, `reread.py`)
+hold 85 compactions. The Board's record has 85 session starts with source `compact`: two signals agree.
+
+- After 55, the role's brief was read again: 33 of them at the first tool call.
+- After 30 (35%), never: 17 before the next compaction, 13 to the transcript's end.
+
+Every brief's first line asks for that read. The rule a role overlooks one time in three is one that code can do.
+
+COMPACTION IS NOT SHOWN TO BE THE CAUSE.
+
+- My own sessions run under pi: 21 sessions, 0 compactions (`rg -c '"type":"compaction"'`), and they still hold
+  class-A writes (`#357?`, `#500?`) and this session's three batching slips.
+- The operator's misses today came at 140-229k tokens after a compaction, and one at 360k before it.
+- The operator's reading: the number rule was carried in the summary word for word and still missed. So the brief
+  handed back is needed but not enough; the checkable rules need 1a, 1b and 2.
+
+THE CHANGE: 3'. THE BRIEF HANDED BACK AT EVERY COMPACTION.
+
+- Claude Code: the project's SessionStart hook already runs at each compaction (source `compact`, the 85 rows). It
+  hands back the role's brief, found by the role's name, as additionalContext: about 5-7 KB against a
+  context of about 370k.
+- pi: pi_guard.ts runs the same hook at pi's `session_compact` event (pi's docs/extensions.md, "session_before_compact
+  / session_compact"), and its context goes in at the next `before_agent_start`, as the time line does.
+- The brief's first line then names the mechanism instead of asking for the read.
+- Its test: a compaction under each runner, and the brief's text in what the model next reads.
+
+WEIGHED AGAINST THE OPERATOR'S OPTIONS.
+
+- (a) Undo the change: longer contexts and more input per turn while the 7-day window stands at 80%. This
+  cost is not measured here, and the record shows no gain to set against it.
+- (c) Finish after N compactions: the record does not show misses rising with compactions (above, not normalized).
+  A restart costs about 55 KB of start reads and the conversation.
+- 7's miss rows carry the compactions before each miss, read from the session's transcript, so the question gets
+  numbers instead of a reading.
+
+In the order: 3' goes first, before 1a. It is one hook's line under each runner, and it removes the overlooked
+re-read outright.
+
 ## How it was measured (scratch at /tmp/arch-rr, deleted at this role's finish)
 
         rg '"type":"tool_use"' <transcripts> | rg '#[0-9]'            # then numbers.py: each #N against
@@ -252,3 +295,5 @@ the build counts its false cases on both records first.
         python3 -I tracked.py <guard copy> <config> <cmds.jsonl> <tree re> <out>   # write_targets' CONTENT on a file
         # tracked now (git ls-files), and inline Python writes beyond _py_writes' literal paths, from a tree's folder
         probes: decide.py (guard-measure) on main 3f7011b's copy, as the architect in its own worktree
+        SINCE=2026-12-01 python3 reread.py <transcript folders>   # after each compact_boundary (pi: compaction),
+        # the first Read of a BRIEF- path or a cat/sed/head of one, the tool calls before it, or none

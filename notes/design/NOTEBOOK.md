@@ -433,7 +433,9 @@ At start read section 1 alone; the rest by section, on demand.
   one false), behind it (3 of the operator's 6), live values in state files, tracked files changed by a script (72
   and 57 on Mishmeret). Order: 1a (the guard: an id ahead of the record, beside the time check), 7 (miss rows), 2
   (`config.py --facts`, the state check), 1b (in-place widened, rule 45 first), 4 later by 7's counts; 3 folded in;
-  5 and 6 not now.
+  5 and 6 not now. Since (#1001, compaction): keep the threshold with 3', the brief handed back at every
+  compaction by board_hook's SessionStart (source `compact`) and pi's `session_compact` - 30 of 85 compactions
+  since 12-01 had no brief read after them; first in the order.
 
 ## 3. The reviewer's decisions on its advice
 
