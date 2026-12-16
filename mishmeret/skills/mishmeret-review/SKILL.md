@@ -191,7 +191,8 @@ Board's server too; a change that touches none skips this section.
   the verifier waits.
 - (R64) A build's final check walks the plan's parts - its file list, each design item, each part it gives to another
   role - and the review marks each: in the build (its path in the diff), landed (the commit on the project's main that
-  carries it), or owed (the message that handed it to its owner, by number). A part landed is read against the plan's
-  words for it, and one the plan calls the same as another text is compared with that text whole (**WRITTEN IS NOT
-  APPLIED**). A part in none of the three holds the verdict. An owed part stays in the verifier's state by that
-  number until its commit is on main, checked then as its own piece (R58); the piece is called done only then.
+  carries it), or owed (the message that handed it to its owner, or the record naming what it waits for - a pin
+  move, another piece). A part landed is read against the plan's words for it, and one the plan calls the same as
+  another text is compared with that text whole (**WRITTEN IS NOT APPLIED**). A part in none of the three holds the
+  verdict. An owed part stays in the verifier's state by that record until its commit is on main, checked then as
+  its own piece (R58); the piece is called done only then.
