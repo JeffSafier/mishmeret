@@ -4,6 +4,9 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V255.** 2026-12-16 05:33 (the hooks' "Now:") - #898: the hold fix landed 5bbca46..5f8c0e4 as checked
+  (range-diff, five `=`); its ESCAPES row (#479; the stage this role's land-release check, 12-02).
+
 - **V254.** 2026-12-16 05:15 (the hooks' "Now:") - #892, the hold fix's round at 1fcc6ba (a test and its row):
   READY TO LAND (#894, copies #895, #896). LOW 1 closed; 13 rows RED (h11 my q3); test_guard and test_board 125.
 
