@@ -1,4 +1,4 @@
-# The one pass over the done plans' handed-over parts (the reviewer's Board #90 A, 18:17:49) - 13 landed, 2 owed, 1 in none
+# The one pass over the done plans' handed-over parts (the reviewer's Board #90 A, 18:17:49) - 13 landed, 2 owed, 1 in none (since landed, 39136d9)
 
 R64's walk, by hand, over the plans already done: each part a plan gives to another of Mishmeret's roles, marked in
 the build, landed (where main a341546 carries it) or owed (the record naming what it waits for).
@@ -50,4 +50,9 @@ line now would teach a flag that fails (#992).
   What is seen if it is never done: the pi role's system prompt, the one text a compaction does not summarize, holds
   no word of its brief - the re-read #1000 weighs is left to the summary. (That pi's compaction keeps the appended
   prompt is the measured /new's sibling, not measured here.)
-  To mishmeret-operator, the agent file's owner.
+  To mishmeret-operator, the agent file's owner (#1023).
+  LANDED on it, 39136d9 (#1024; `git merge-base --is-ancestor 39136d9 main`, rc 0): the body now reads "Read
+  `notes/BRIEF-mishmeret-architect.md` in full first, and again after a compaction, before anything else" - the
+  plan's words. The pin's pi_start.py, run for mishmeret-architect, still appends the file (`--append-system-prompt
+  ~/work/mishmeret/.claude/agents/mishmeret-architect.md`); it reaches the architect at its next pi start. So all 16
+  are landed or owed on a record.
