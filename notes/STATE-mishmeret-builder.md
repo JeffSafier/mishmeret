@@ -2,18 +2,18 @@
 
 Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
-## Built, on main (main 27db81c)
+## Built, on main (main 994b9b9)
 
-- M01-M71, LANDED (ranges in the log; the drill's follow-up 6f4c55b, the Board read 2c66993, the corner word
-  27db81c - its briefs' line the operator's, #827; Girsa's #7096). Open: V47 NIT 1,
+- M01-M72, LANDED (ranges in the log; the Board read 2c66993, the corner word 27db81c - its briefs' line the
+  operator's, #827; the frozen copy 994b9b9, #642). Open: V47 NIT 1,
   NOTES 2-3; #25's NOTE 1; time-corners' NOTE 1, item 7; #79; M53's clicks; R50 not run; #530 LOW 1, NOTE 1;
   REFERENCE.md's 157-wide line (from d9659a5, #653), rewrap when next touched. The Board read's NOTE 5 (#786):
   the answer key's inode untested.
 
 ## In flight
 
-- #642, the frozen copy (M72, `builder-frozen-gate`): NOT YET (#825, MEDIUM 1: a silent cp failure taken); its
-  round at the verifier, the one code round.
+- Second sessions (#515, #71 A; #567, #590, #592): `builder-second-sessions` from 994b9b9; the plan to write
+  (my shape #516: `--for <session>`; #567: a session sends to another of its own role).
 - Left from M67/M68 (landed): lines over 120 (#712 NIT 2, #727 NIT 2, #728 NIT 3).
 - #754: tests/conftest.py:96's `mkdtemp(prefix="mishmeret-project-")` never removed (10,340 left; 1,303
   `example-land-*`, cause not traced). An atexit rmtree. Small, turn not set.
@@ -24,7 +24,7 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## Next, in order (the operator's #674, Board #82 A)
 
-0. After #642: second sessions (#515, #71 A; #567, #590, #592), the showcase, #480 (#66 A: a notes landing waits
+0. Second sessions, the showcase, #480 (#66 A: a notes landing waits
    for another role's hold - Board #85 asks whether it goes next, #816), job slots (#520, #68 A).
    NOT TO BUILD: the verdict's patch-id without context (#824: the context stays in the id).
    Small, turn not set: #521 land.py's refusal lines - and #683: the index, not the files, disagrees a moment
