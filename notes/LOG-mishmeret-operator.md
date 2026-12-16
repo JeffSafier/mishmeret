@@ -532,7 +532,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   builder #959, turn not set. Girsa answered.
 - The reviewer "yes to both" (10:46): (a) the script wanted, the second-sessions request after the two holes and
   before the journal plan - to the builder #960; (b) the finish rule - LANDED notes 4418a18..ea26f03 (step 6);
-  roles #961-#963, Girsa #7329. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  roles #961-#963, Girsa #7329.
+- #964 girsa-operator: the gate beside main refuses a landing that removes tests on purpose only after both gates
+  (15 min of hold): (1) names first, (2) the verifier's verdict naming each removed test instead of the reviewer's
+  words. Confirmed (land.py:253-296). To the builder #965; (2) asked of the reviewer. Girsa answered. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
