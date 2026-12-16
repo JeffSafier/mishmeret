@@ -609,7 +609,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #1012 the architect's plan for #997: notes/design/rule-reach-2026-12-16.md (d5d6d03). Order: 1a guard refuses a
   #N ahead of the record (~117 recorded writes, 1 false); 7 board.py miss; 2 config.py --facts, states hold reads;
   1b in-place widened (redirect, tee, cp, unnamed Python writes; rule 45 first); 4 after a month. 5, 6 not now.
-  To the reviewer. Its compaction answer (#1001) still due. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  To the reviewer. Its compaction answer (#1001) still due.
+- #1013 the architect on compaction: keep, with 3' first in the rule-reach plan (6facd01): board_hook.py hands the
+  brief back at every compaction (Claude Code SessionStart compact; pi's session_compact). Measured: 85 compactions
+  since 12-01, brief never re-read after 30 (35%). Its own pi sessions: 0 compactions, still slips - not the cause.
+  All four answers in: (b). #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
