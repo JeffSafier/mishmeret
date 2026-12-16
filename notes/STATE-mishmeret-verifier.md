@@ -54,10 +54,8 @@ Done and on main through V252 (the log has each). The tab icon (V17-V23) is done
 - The start reads, then the inbox. Every message goes on the Board alone and the watch rings it; SendMessage carries
   only "URGENT: message #N" after a Board text beginning "URGENT:".
 - Nothing in check. The hold-wait plan READY ONCE REVISED at 34ba109 (V250, #877): at its build, the same-role
-  other-session hold refusing a notes move, finish.md's line, each row RED.
-- LOW RESOURCE MODE ON since the operator's #884 (04:16): no new long or heavy job (a whole suite, rows on clones)
-  until the operator says it is off; quick ones go on. The drill's
-  full run waits on the operator's word (#685).
+  other-session hold refusing a notes move, finish.md's line, each row RED. The drill's full run waits on the
+  operator's word (#685).
   On the reviewer: the no-tmux route (Next 2), the lessons' suggestions.
 - Before a notes landing: `board.held()` as a gate that exits 1 while another role holds main, never a print (V186,
   V234).
