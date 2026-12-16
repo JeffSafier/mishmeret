@@ -4,6 +4,9 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V251.** 2026-12-16 04:17 (the hooks' "Now:") - #884: low resource mode on (the operator, idle 12.68%); no job
+  of this role's running; noted in the state.
+
 - **V250.** 2026-12-16 04:08 (the hooks' "Now:") - #873, the hold-wait plan at 34ba109: READY ONCE REVISED (#877,
   copies #878, #879); my read before the architect's #876 (refuse). The case re-run: 29 holds, 38 moves. LOW 1 (a
   finish's refused landing), LOW 2 (hold's own rule reused, `_theirs`).
