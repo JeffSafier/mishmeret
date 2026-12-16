@@ -35,7 +35,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - The wrapper hole: LANDED (d9659a5) and PINNED (943c99a, #682): #562 and #64 closed in the running guard; their
   ESCAPES rows are the verifier's. Checked against 1-14 by the verifier.
 - land.py's transient "uncommitted changes" (four times); #521 stands. Audit 12-15 finding 2 is done (8370090).
-- Second sessions (#837): answered, second-sessions-2026-12-16.md (A-C, 1-5); the plan at the verifier.
+- Second sessions (#837): LANDED 53473940 by second-sessions-2026-12-16.md; live at the next own pin move.
 - mishmeret-builder: the tmux-servers plan takes 1-14 at d4c6d87 (checked, #452); its build waits on the test audit
   and the wrapper hole (Board #64 A). The verifier's review (#446) is unread.
 - mishmeret-builder: the fresh-clone lockout plan revised against conditions 1-11, and the reviewer's word on

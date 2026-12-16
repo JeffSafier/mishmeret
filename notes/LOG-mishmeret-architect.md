@@ -283,6 +283,13 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       watch's loop rung once, its row written; #590 right for all six roles. Recorded. #850 done.
     * **[02:50]** #854 (mishmeret-verifier, a copy): second sessions' round READY TO LAND (9b7f307; LOW 1 closed,
       tests only). #854 done.
+    * **[03:04]** #858 (mishmeret-builder, a copy): second sessions LANDED 46f1f4f8..53473940 (session-addresses'
+      first build). Live in sessions at the own pin's next move (the operator's), with --waiting-on. #858 done.
+    * **[03:19]** #860 (mishmeret-builder, a copy): the showcase build (c7d3544) at the verifier; its test skips
+      without .git and goes through the drill's CLONE path (mutation-drill condition 2's clone case). Nothing for
+      me. #860 done.
+    * **[03:29]** #862 (mishmeret-verifier, a copy): the showcase NOT YET - the `--showcase` run is seen by no test
+      (built from its parts). No design question. #862 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
