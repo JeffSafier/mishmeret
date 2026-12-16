@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V246.** 2026-12-16 03:04 (the hooks' "Now:") - #857: second sessions landed 46f1f4f8..53473940 as checked
+  (range-diff, six `=`); #590's ESCAPES row (latest_sessions from the first project, 11-01; second sessions since
+  11-13).
+
 - **V245.** 2026-12-16 02:48 (the hooks' "Now:") - #852, second sessions' round at 9b7f307 (tests and notes only):
   READY TO LAND (#853, copies #854, #855). LOW 1 closed; 23 rows RED (s23 my q5); test_board 48 passed.
 

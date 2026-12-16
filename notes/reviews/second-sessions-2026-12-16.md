@@ -106,6 +106,9 @@ second session listed first pins it.
 The 23 rows on a copy at 9b7f307 (mutate.py, the manifest's selection): BASELINE passed, 23 RED, s23 (q5) among them.
 tests/test_board.py: 48 passed; the suite whole was 392 at cc51d74, and the round adds one assert to one test.
 
+Landed 46f1f4f8..53473940 as checked (#857): `git range-diff 994b9b9..9b7f307 46f1f4f8..53473940`, six `=`. #590's
+ESCAPES row is written (second sessions on Girsa since 11-13, `<scratch>/sb/first2.py`).
+
 ## Scratch
 
 `<scratch>/ss/`: plan.md, msgs.py, names.py, live.py and their outputs (counts, ids' first 8 characters, names).

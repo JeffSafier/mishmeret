@@ -5,11 +5,12 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V245 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- This role's notes through V246 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - Landed as checked, ESCAPES rows written (the log has each): the wrapper hole, the Norm fix, operator-mutate-whole,
   the drill (d1ab62c), the cross-send (68f4e21), check.py's EPERM (3fb5dcb), the drill's follow-up (6f4c55b), the
-  Board read (2c66993), the corner word (27db81c), the frozen copy (994b9b9), own pin 943c99a (this worktree on it).
+  Board read (2c66993), the corner word (27db81c), the frozen copy (994b9b9), second sessions (5347394), own pin
+  943c99a (this worktree on it).
 - The drill's results: notes/reviews/mutation-drill/ (V221-V222); the monthly run's `<runs>` is the frozen clone's
   copy of it, the new file copied here to commit.
 - Board #80 A: the drill moves to `.claude/skills/mutation-drill/`. #81 A: this role runs it each month, on the
@@ -37,7 +38,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at 2aa21b8 (V14); the reviewer did not
    approve it at 62d8d6d (Board #6: refine first). **Waiting on the reviewer:** the route, once asked again; it
    blocks step 1's build. A revised plan that changes step 1 is read again here before its build.
-Done and on main through V245 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
+Done and on main through V246 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
 
 ## Scratch
 
@@ -52,8 +53,7 @@ Done and on main through V245 (the log has each). The tab icon (V17-V23) is done
 
 - The start reads, then the inbox. Every message goes on the Board alone and the watch rings it; SendMessage carries
   only "URGENT: message #N" after a Board text beginning "URGENT:".
-- Nothing in check. Second sessions READY TO LAND at 9b7f307 (V245, #853; the build cc51d74, V244): its landing
-  checked by range-diff against 9b7f307 when it comes. The drill's full run waits on the operator's word
+- Nothing in check. The drill's full run waits on the operator's word
   (#685).
   On the reviewer: the no-tmux route (Next 2), the lessons' suggestions.
 - Before a notes landing: `board.held()` as a gate that exits 1 while another role holds main, never a print (V186,
