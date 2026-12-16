@@ -85,6 +85,16 @@
   "how": "recorded: the piece's own run (notes/PLAN-CORNER-WORD.md); its page part needs Playwright"
  },
  {
+  "file": "notes/second-sessions/mutations.json",
+  "default": "mishmeret/board.py",
+  "selection": {
+   "mishmeret/board.py": ["tests/test_board.py", "-k", "second_session"],
+   "mishmeret/role_sessions.py": ["tests/test_board.py", "-k", "second_session"],
+   "mishmeret/role_guard.py": ["tests/test_guard.py", "-k", "urgent_messages_pointer"]
+  },
+  "how": "recorded: the piece's own run (notes/PLAN-SECOND-SESSIONS.md)"
+ },
+ {
   "file": "notes/frozen-copy/mutations.json",
   "default": "mishmeret/land.py",
   "selection": {

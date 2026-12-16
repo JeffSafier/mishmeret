@@ -808,6 +808,116 @@ def test_a_waiting_corner_shows_the_message_its_wait_names(tmp_path, monkeypatch
                for g in (got["ex-operator"], got["ex-builder"], got["ex-architect"])), (got, muted)
 
 
+def test_a_second_session_has_its_own_address_messages_and_ring(tmp_path, monkeypatch, capsys):
+    """notes/PLAN-SECOND-SESSIONS.md (#515, #567, #590; Board #71 A; the architect's #840, A-C and conditions 1-3):
+    a second session of a role, `claude --agent ex-verifier --name ex-verifier-4`, has its own address by ONE READER
+    (its transcript's agent-name, counted when its role part is the session's role; a stray name addresses as the
+    role) - for the role's latest session (#590), a message's `for`, the sender, the ring, the inbox and done. A message
+    for a session not running is held for it, never rung into another. The ring takes the session's own name, the one
+    the watch finds it and its pane by (the verifier's MEDIUM 1, #845). Placeholder roles, sessions and transcripts."""
+    import importlib.util
+    folder = tmp_path / "t"
+    folder.mkdir()
+    monkeypatch.setenv("MISHMERET_BOARD_DIR", str(tmp_path / "board"))
+    monkeypatch.setenv("MISHMERET_TRANSCRIPTS", str(folder))
+    for v in ("CLAUDE_CODE_SESSION_ID", "MISHMERET_ROLE", "CLAUDE_CODE_AGENT"):
+        monkeypatch.delenv(v, raising=False)
+    monkeypatch.syspath_prepend(PKG)
+    spec = importlib.util.spec_from_file_location("board", os.path.join(PKG, "board.py"))
+    bd = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bd)
+    import role_sessions as rs
+
+    def transcript(sid, role, name, mtime):
+        recs = ([{"type": "custom-title", "customTitle": name, "sessionId": sid},
+                 {"type": "agent-name", "agentName": name, "sessionId": sid}] if name else []) + \
+            [{"type": "agent-setting", "agentSetting": role, "sessionId": sid},
+             {"type": "user", "message": {"role": "user", "content": "placeholder"}, "sessionId": sid}]
+        (folder / f"{sid}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in recs), encoding="utf-8")
+        os.utime(folder / f"{sid}.jsonl", (mtime, mtime))
+    transcript("own", "ex-verifier", "ex-verifier", 1000)
+    transcript("four", "ex-verifier", "ex-verifier-4", 3000)        # the newest of the role's: a second session's
+    transcript("stray", "ex-builder", "ex-verifier-2", 2000)        # a name with another role's part: the role
+    transcript("older", "ex-operator", None, 1500)                  # no agent-name record (older transcripts)
+    # THE READER (condition 1)
+    assert [rs.address("ex-builder", n) for n in ("ex-builder-3", "ex-verifier-2", "ex-builder-x", "ex-builder", None)] \
+        == ["ex-builder-3", "ex-builder", "ex-builder", "ex-builder", "ex-builder"]
+    assert {r: s for r, (s, _) in rs.latest_sessions(str(folder), ["ex-verifier", "ex-builder", "ex-operator"]).items()} \
+        == {"ex-verifier": "own", "ex-builder": "stray", "ex-operator": "older"}, "#590: -4 is not the role's"
+    for sid, want in (("four", "ex-verifier-4"), ("own", "ex-verifier"), ("stray", "ex-verifier"), (None, "ex-verifier")):
+        env = {"CLAUDE_CODE_AGENT": "ex-verifier", **({"CLAUDE_CODE_SESSION_ID": sid} if sid else {})}
+        assert rs.own_address(env) == want, (sid, want)
+    # A MESSAGE FOR A SESSION; BETWEEN TWO SESSIONS OF ONE ROLE (#567)
+    m1 = bd.send("ex-builder", "ex-verifier", "for the fourth", for_="ex-verifier-4")["msg"]
+    for bad in ("ex-builder-4", "ex-verifier", "ex-verifier-x"):
+        with pytest.raises(ValueError, match=f"--for is a second session of ex-verifier, named ex-verifier-<n>, not "
+                                             f"'{bad}'"):
+            bd.send("ex-builder", "ex-verifier", "x", for_=bad)
+    m2 = bd.send("ex-verifier", "ex-verifier", "own to the fourth", for_="ex-verifier-4", sender="ex-verifier")["msg"]
+    bd.session_event("ex-verifier", "start", session="own")     # the role's own start: not the fourth session's
+    m3 = bd.send("ex-verifier", "ex-verifier", "the fourth to its role's own", sender="ex-verifier-4")["msg"]
+    m4 = bd.send("ex-builder", "ex-verifier", "for a third, not running", for_="ex-verifier-3")["msg"]
+    with pytest.raises(ValueError, match="--for ex-verifier-4 is this session itself"):
+        bd.send("ex-verifier", "ex-verifier", "x", for_="ex-verifier-4", sender="ex-verifier-4")
+    with pytest.raises(ValueError, match="--to is another role, or another session of yours"):
+        bd.send("ex-verifier", "ex-verifier", "x", sender="ex-verifier")
+    live = [{"name": "ex-verifier", "status": "idle", "sessionId": "own", "kind": "claude"},
+            {"name": "ex-verifier-4", "status": "idle", "sessionId": "four", "kind": "claude"},
+            {"name": "ex-verifier-2", "status": "idle", "sessionId": "stray", "kind": "claude"}]   # a stray name
+    monkeypatch.setattr(bd, "live_agents", lambda: live)
+    capsys.readouterr()
+    assert bd.main(["send", "--role", "ex-builder", "--to", "ex-verifier", "--for", "ex-verifier-3", "--text", "x"]) == 0
+    assert "  for ex-verifier-3 alone: ex-verifier-3 is not running - it reads this at its next start" in \
+        capsys.readouterr().out
+    m5 = bd.read_events()[-1]["msg"]
+    # THE RING: each session its own address's messages; the held ones (#m4, #m5) rung into none
+    words = "the watch (not the reviewer): message #{} for you - board.py inbox --role ex-verifier"
+    assert bd.rings(live=live) == [("ex-verifier", f"message #{m3}", words.format(m3)),
+                                   ("ex-verifier-4", f"message #{m1}", words.format(m1))]
+    bd.ring_event("ex-verifier-4", "four", f"message #{m1}")
+    row = bd.read_events()[-1]
+    assert (row["role"], row["session"], row.get("address")) == ("ex-verifier", "four", "ex-verifier-4"), row
+    assert [r[:2] for r in bd.rings(live=live)] == [("ex-verifier", f"message #{m3}"), ("ex-verifier-4", f"message #{m2}")]
+    for name, sid in (("ex-verifier-2", "stray"), ("ex-builder-2", "four"), ("ex-verifier-4", "nosuch")):
+        with pytest.raises(ValueError, match="--role is a role or a running second session's name"):
+            bd.ring_event(name, sid, "message #1")
+    assert bd._new_work("ex-verifier", bd.read_events(), None) == f"message #{m3}", "the role's start: its own alone"
+    # THE INBOX AND DONE: the caller's address's (condition 2)
+    monkeypatch.setenv("CLAUDE_CODE_AGENT", "ex-verifier")
+    monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", "four")
+    capsys.readouterr()
+    bd.main(["inbox", "--role", "ex-verifier"])
+    out = capsys.readouterr().out
+    assert f"message #{m1} " in out and f"message #{m2} " in out and f"message #{m3} " not in out, out
+    assert out.rstrip().endswith("3 open for other sessions of ex-verifier (--all)"), out
+    bd.main(["inbox", "--role", "ex-verifier", "--all"])
+    assert f" - for ex-verifier-3, not this session:\nfor a third, not running" in capsys.readouterr().out
+    assert bd.main(["done", str(m3), "--role", "ex-verifier"]) == 2
+    assert f"message #{m3} is for ex-verifier, not ex-verifier-4: that session marks it" in capsys.readouterr().err
+    assert bd.main(["done", str(m1), "--role", "ex-verifier"]) == 0
+    assert bd.main(["send", "--role", "ex-verifier", "--to", "ex-verifier", "--text", "the fourth to its role's"]) == 0
+    m6 = bd.read_events()[-1]["msg"]
+    monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", "own")
+    bd.main(["inbox", "--role", "ex-verifier"])
+    out = capsys.readouterr().out
+    assert f"message #{m3} " in out and f"message #{m2} " not in out and f"message #{m5} " not in out, out
+    assert bd.main(["done", str(m3), "--role", "ex-verifier"]) == 0
+    assert bd.main(["done", str(m6), "--role", "ex-verifier"]) == 0
+    # an answer to the role's item rings its own session alone
+    bd.session_event("ex-verifier", "start", session="four")
+    item = bd.ask("ex-verifier", "a placeholder question")["id"]
+    bd.answer(item, "placeholder")
+    assert [r[:2] for r in bd.rings(live=live)] == [("ex-verifier", f"#{item} answered")]
+    # a message held for another session keeps none up: the role's own, idle past its limit, finishes
+    import datetime
+    import role_usage
+    monkeypatch.setattr(bd, "on_call", lambda: {"ex-verifier": {}})
+    monkeypatch.setattr(bd, "session_limit", lambda role, start: 60)
+    monkeypatch.setattr(role_usage, "last_work_end", lambda sid: datetime.datetime.now(datetime.timezone.utc)
+                        - datetime.timedelta(hours=1))
+    assert [d[:2] for d in bd.due(live=live)] == [("ex-verifier", "finish")]
+
+
 def test_a_corners_name_and_state_stay_whole_beside_two_pills(tmp_path, monkeypatch):
     """The UI steward's measure of the mailbox's pill (2026-11-04), at the reviewer's smaller window, 1229x673: a stall
     pill and the messages' pill, each kept whole at up to 45% of the head, squeezed the state to 0 px and wrapped the

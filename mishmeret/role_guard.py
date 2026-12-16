@@ -3482,11 +3482,13 @@ def message_refusal(role, tool_input):
     msg = board.messages(events).get(n)
     failed = ("there is no message #{n} on " + where if msg is None
               else "message #{n} is not this role's" if msg.get("role") != sender
-              else "message #{n} went to {to_n}, not {to}" if msg.get("to") != name
+              # to its session: a second session's (its `for`; notes/PLAN-SECOND-SESSIONS.md), else its role's
+              else "message #{n} went to {to_n}, not {to}" if (msg.get("for") or msg.get("to")) != name
               else "message #{n} is already marked done" if msg.get("done")
               else "message #{n}'s own text does not begin \"URGENT:\"" if not msg.get("text", "").lstrip().startswith("URGENT:")
               else None)
-    return head + failed.format(n=n, to=to, to_n=msg.get("to") if msg else "") + "." if failed else None
+    return head + failed.format(n=n, to=to, to_n=(msg.get("for") or msg.get("to")) if msg else "") + "." if failed \
+        else None
 
 
 # EACH REFUSAL KEPT, COUNTED PER ROLE (notes/PLAN-CHECK-WRAPPER.md, part 3; mishmeret-architect's conditions 3-4,

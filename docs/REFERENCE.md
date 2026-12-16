@@ -460,6 +460,15 @@ receiver's mark. Under a waiting corner's head the page shows that message's sta
 builder to architect, done at <time>" or "..., open" (the number then opens X's open messages), or "No message
 named"; done says X took it up, not that the work is finished, so nothing is drawn as over (notes/PLAN-CORNER-WORD.md).
 
+A SECOND SESSION of a role is one started by hand `--agent ROLE --name ROLE-<n>` (n a number). Its address is that
+name, read from its transcript's `agent-name` record and counted only when its role part is the session's role; any
+other name addresses as the role itself. `board.py send --to ROLE --for ROLE-N` writes a message for that session
+alone: the watch rings it into ROLE-N and no other session, and holds it while ROLE-N is not running (send says so).
+A session of a role may send to another session of the same role, never to itself. `inbox` and `done` are the
+calling session's: its own messages by default, `inbox --all` the role's other sessions' too. An URGENT pointer goes
+to the message's session. A second session does not own the role's start, finish, idle limit or corner: those stay
+the role's own session's, and a role's latest session is never a second one (notes/PLAN-SECOND-SESSIONS.md).
+
 ONE TEXT AND ONE DOORBELL (#124, the reviewer: "mid-turn sendmess only when the message is marked URGENT:";
 notes/PLAN-WATCH-FAULTS.md). The receiver hears of a message from the watch, whatever runs either end:
 

@@ -79,3 +79,31 @@ THE BUILD MEASURES (the note's "Not checked"): the `agent-name` record at a fres
 - docs/REFERENCE.md: messages between roles - a session of a role, `--for`.
 - The briefs' line (a second session's messages carry `--for`) is the operator's, at the landing; Girsa's by
   girsa-operator at its pin.
+
+## BUILT (on READY ONCE REVISED, #845)
+
+- role_sessions.py: `_head(path)` reads a transcript's agent-setting and agent-name in one pass (role_of uses it);
+  `address(role, name)`, `address_of(path)`, `own_address(env)` - THE ONE READER; latest_sessions skips a transcript
+  whose address is not its role (#590).
+- board.py: `send(..., for_=, sender=)` - `for` checked by the reader, a send to the sender's own address refused, to
+  another session of its role taken; `unacted(role, events, address)`; `_new_work(..., address=)` - a session's own
+  messages, the role's answers to its own session alone; rings() by each live session's name (a second session's role
+  from its transcript, `_second_session_role`), its start row by its id, the words naming the base role;
+  `ring_event` takes a second session's name, its row under the role with `address`; due's finish reads the role's
+  own messages; the CLI: `send --for` and its held line, `inbox` the caller's with `--all`, `done` the caller's.
+- role_guard.py: message_refusal's pointer goes to the message's `for`, else its `to`.
+- tests/test_board.py, test_a_second_session_has_its_own_address_messages_and_ring: the reader (a stray name, no
+  record, another role's transcript), #590, the sends and refusals, the held line, the ring and its row, the start row
+  by id, inbox and done by address, the CLI's sender, an answer to the role's own, a held message keeping no session
+  up. tests/test_guard.py's URGENT test: a message for ex-verifier-2, its pointer there alone.
+- notes/second-sessions/mutations.json, 22 rows (s1-s21 by `tests/test_board.py -k second_session`, s22 by
+  `tests/test_guard.py -k urgent_messages_pointer`): BASELINE passed each, 22 RED. Its manifest entry.
+- The note's "Not checked": every one of the 16 Girsa transcripts with a second-session name has its agent-name
+  record before its first user record - from the record, not a session started fresh. A second pi session: none.
+- README's Role line; REFERENCE's paragraph after the corner's.
+- THE GUARD'S MEASURE (guard-measure's rules.py: message_refusal is measured on the record's SendMessage calls, not
+  rule 45's commands): the change reads a message's `for`, new in this piece - none of Girsa's 7,116 messages nor
+  Mishmeret's 846 has one, and without it `(for or to)` is `to`, so no recorded SendMessage's decision changes.
+- The suite: 392 passed.
+- NOT MEASURED HERE: the case through the watch's own loop (agents.sh with a live second session) - the verifier's
+  check at the build (#845).

@@ -27,35 +27,72 @@ be read, `unknown - -` and exit 1.
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import config  # noqa: E402
 import role_usage  # noqa: E402
 
 HEAD_LINES = 200        # the agent-setting record is among a transcript's first lines
 
 
-def role_of(path):
-    """The role a transcript's `agent-setting` record names, or None."""
+def _head(path):
+    """(the `agent-setting` record's role, the `agent-name` record's name) of a transcript's first lines; None where
+    a record is absent or the file cannot be read."""
+    found = {}
     try:
         with open(path, encoding="utf-8") as fh:
             for n, line in enumerate(fh):
-                if n >= HEAD_LINES:
+                if n >= HEAD_LINES or len(found) == 2:
                     break
-                if '"agent-setting"' not in line:
-                    continue
-                try:
-                    rec = json.loads(line)
-                except ValueError:
-                    continue
-                if rec.get("type") == "agent-setting":
-                    return rec.get("agentSetting")
+                for kind, key in (("agent-setting", "agentSetting"), ("agent-name", "agentName")):
+                    if kind in found or f'"{kind}"' not in line:
+                        continue
+                    try:
+                        rec = json.loads(line)
+                    except ValueError:
+                        continue
+                    if rec.get("type") == kind:
+                        found[kind] = rec.get(key)
     except OSError:
-        return None
-    return None
+        pass
+    return found.get("agent-setting"), found.get("agent-name")
+
+
+def role_of(path):
+    """The role a transcript's `agent-setting` record names, or None."""
+    return _head(path)[0]
+
+
+# ONE ADDRESS READER (notes/PLAN-SECOND-SESSIONS.md; mishmeret-architect's notes/design/second-sessions-2026-12-16.md,
+# A and C, condition 1): a session's address is the name it runs under (`claude --name`, its transcript's `agent-name`)
+# when that is its role and a number, `girsa-builder-3` for a session run `--agent girsa-builder`; any other name, or
+# none, addresses as the role itself - a stray name harmless, no config list. Under pi: the role (no second pi session
+# runs; not read).
+def address(role, name):
+    """ROLE-<n> when NAME is that, else ROLE (None stays None)."""
+    return name if role and name and re.fullmatch(re.escape(role) + r"-\d+", name) else role
+
+
+def address_of(path):
+    """A transcript's session's address, or None where it names no role."""
+    return address(*_head(path))
+
+
+def own_address(env=None):
+    """The address of the session this runs in: its transcript's, by CLAUDE_CODE_SESSION_ID; else its role's
+    (config.session_role)."""
+    env = os.environ if env is None else env
+    role = config.session_role(env)
+    path = role_usage.transcript(env.get("CLAUDE_CODE_SESSION_ID"))
+    if not path:
+        return role
+    setting, name = _head(path)
+    return address(role, name) if setting in (None, role) else role
 
 
 # ONE READER OF THE RUNNING SESSIONS (the reviewer, 2026-12-06: "4 places read which sess are runn - should be factored
@@ -188,7 +225,7 @@ def latest_sessions(folder, roles):
         if len(found) == len(roles):
             break
         role = role_of(path)
-        if role in roles and role not in found:
+        if role in roles and role not in found and address_of(path) == role:      # not a second session's (#590)
             found[role] = (os.path.basename(path)[:-len(".jsonl")], os.path.getmtime(path))
     return found
 

@@ -2968,7 +2968,10 @@ def test_where_the_watch_rings_a_sendmessage_is_an_urgent_messages_pointer_alone
             {"type": "message", "msg": 2, "role": "ex-builder", "to": "ex-verifier", "text": "a routine note"},
             {"type": "message", "msg": 3, "role": "ex-operator", "to": "ex-verifier", "text": "URGENT: the operator's"},
             {"type": "message", "msg": 4, "role": "ex-builder", "to": "ex-verifier", "text": "URGENT: acted on"},
-            {"type": "message-done", "msg": 4, "role": "ex-verifier"}]
+            {"type": "message-done", "msg": 4, "role": "ex-verifier"},
+            # for a second session (notes/PLAN-SECOND-SESSIONS.md, #515): its pointer goes to that session alone
+            {"type": "message", "msg": 5, "role": "ex-builder", "to": "ex-verifier", "for": "ex-verifier-2",
+             "text": "URGENT: the second session's"}]
     (board_dir / "board.jsonl").write_text("".join(json.dumps(dict(r, ts="2030-01-01T00:00:00+00:00")) + "\n"
                                                    for r in rows), encoding="utf-8")
     rings = tmp_path / "a" / project_config(tmp_path)["state_dir"] / "rings.txt"
@@ -3016,6 +3019,8 @@ def test_where_the_watch_rings_a_sendmessage_is_an_urgent_messages_pointer_alone
         ("ex-verifier [a1] [b2]", "URGENT: message #1"): "went to ex-verifier, not ex-verifier [a1] [b2]",
         ("ex-operator [a1]", "URGENT: message #1"): "went to ex-verifier, not ex-operator [a1]",
         ("[a1]", "URGENT: message #1"): "went to ex-verifier, not [a1]",
+        ("ex-verifier", "URGENT: message #5"): "message #5 went to ex-verifier-2, not ex-verifier",
+        ("ex-verifier-2", "URGENT: message #1"): "message #1 went to ex-verifier, not ex-verifier-2",
     }
     for (to, message), said in refused.items():
         rc, why = run(to, message)
@@ -3024,6 +3029,7 @@ def test_where_the_watch_rings_a_sendmessage_is_an_urgent_messages_pointer_alone
     for to, message, role in (("ex-verifier", "URGENT: message #1", "ex-builder"),
                               ("ex-verifier", "URGENT: message #1 - stop: a gist", "ex-builder"),
                               ("ex-verifier [a1]", "URGENT: message #1", "ex-builder"),    # ListAgents' name [ref]
+                              ("ex-verifier-2", "URGENT: message #5", "ex-builder"),       # its second session
                               ("b-operator", "a note to another project's role", "ex-builder"),   # Bproj not ringing
                               ("b-operator [a1]", "a note", "ex-builder"),                         # [ref] as here
                               ("ex-verifier", "a session with no role", None)):

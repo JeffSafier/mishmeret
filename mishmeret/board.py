@@ -42,11 +42,12 @@ stays private and no role's tree carries it): an item, its answer, a withdrawal,
                                        # a question the reviewer asked in a role's pane, and the role's answer, kept
     python3 board.py qa-more N --role ROLE [--question "..."] (--answer "..." | --answer-file F)
                                        # a follow-up to Q&A #N: the reviewer's next question on it, or more answer
-    python3 board.py send --role ROLE --to ROLE (--text "..." | --text-file F)
+    python3 board.py send --role ROLE --to ROLE [--for ROLE-N] (--text "..." | --text-file F)
                                        # a message to another role, kept until it is acted on - the one text; the
                                        # watch's ring is its doorbell (#124), a SendMessage only an URGENT one's
                                        # pointer; where no watch rings, send prints what rings it
-    python3 board.py inbox --role ROLE # the messages to ROLE not yet acted on - read at a role's start
+    python3 board.py inbox --role ROLE [--all]     # the messages to ROLE not yet acted on, this session's - read at
+                                       # a role's start; --all: the role's other sessions' too
     python3 board.py done N [N ...] --role ROLE    # messages acted on, marked by their receiver
 Needs only Python's standard library."""
 import argparse
@@ -784,7 +785,7 @@ def session_limit(role, start):
     return (start or {}).get("limit") or role_limit(role)
 
 
-def _new_work(role, events, last_start, rung=()):
+def _new_work(role, events, last_start, rung=(), address=None):
     """What wakes a role that is not running: a message to it not yet acted on, or an answer to an item it asked, written
     after its last start (the record's order) - "message #N", "#N answered" - or None. Work it was started for and left
     is not work again: it stays on its corner (its open messages), never a start each pass.
@@ -793,9 +794,13 @@ def _new_work(role, events, last_start, rung=()):
     so a later wake is still rung and work left unacted still starts the role (mishmeret-verifier's MEDIUM 1 on f9ce22e).
     AN ANSWER WRITTEN WHILE THAT SESSION RAN is not work once it has ended (the operator's O06: started again 50 s after
     its session ended, for an answer that came during it) - an answer counts after the later of the start and that
-    session's end; an unacted message still counts."""
-    open_msgs = {m["msg"] for m in unacted(role, events)}
-    asked = {i for i, it in items(events).items() if it["role"] == role}
+    session's end; an unacted message still counts.
+    ONE SESSION'S WORK (notes/PLAN-SECOND-SESSIONS.md; the architect's B): the messages for `address` alone, the role's
+    own session's by default - a message for a second session wakes that session, never another; the answers to the
+    role's items are its own session's."""
+    address = address or role
+    open_msgs = {m["msg"] for m in unacted(role, events, address)}
+    asked = {i for i, it in items(events).items() if it["role"] == role} if address == role else set()
     after = last_start is None
     ran = last_start is not None and any(e.get("type") == "session" and e.get("event") == "end" and e.get("role") == role
                                          and e.get("session") == last_start.get("session") for e in events)
@@ -840,9 +845,17 @@ def ringing(now=None, path=None):
 
 
 def ring_event(role, session, what):
-    """A ring the watch typed into a running role (item 7, condition 16): its role, session and what it rang."""
-    _check_role(role)
-    return _append(lambda events: {"type": "ring", "ts": _now(), "role": role, "session": session, "what": what})
+    """A ring the watch typed into a running role (item 7, condition 16): its role, session and what it rang. `role` may
+    be a second session's address (rings() gives it, the watch passes it on): the row is its role's, with `address`
+    (notes/PLAN-SECOND-SESSIONS.md, the verifier's MEDIUM 1, #845)."""
+    name = role
+    if role not in ROLES:
+        role = _second_session_role(name, session)
+        if role is None:
+            raise ValueError(f"--role is a role or a running second session's name (ROLE-<n>), not {name!r}")
+    extra = {"address": name} if name != role else {}
+    return _append(lambda events: {"type": "ring", "ts": _now(), "role": role, "session": session, "what": what,
+                                   **extra})
 
 
 def rings(live=None, events=None):
@@ -858,24 +871,37 @@ def rings(live=None, events=None):
     live = live_agents() if live is None else live
     out, seen = [], set()
     for lv in live:
-        role = lv.get("name")
-        if role not in ROLES or role in seen:
+        name, sid = lv.get("name"), lv.get("sessionId")
+        role = name if name in ROLES else _second_session_role(name, sid)
+        if role is None or name in seen:
             continue
-        seen.add(role)
+        seen.add(name)
         idle = lv.get("status") == "idle" or (lv.get("status") == "busy" and lv.get("kind") != "pi"
-                                              and role_usage.turn_ended(lv.get("sessionId")))
+                                              and role_usage.turn_ended(sid))
         if not idle:
             continue
+        # A SECOND SESSION (notes/PLAN-SECOND-SESSIONS.md, the verifier's MEDIUM 1, #845): rung by its own name - the
+        # one the watch finds it and its pane by - for its own messages; its start row, under its role, by its id
         starts = [e for e in session_rows(role, events) if e["event"] == "start"]
-        start = next((e for e in reversed(starts) if e.get("session") == lv.get("sessionId")), starts[-1] if starts else None)
-        sid = lv.get("sessionId")
+        start = next((e for e in reversed(starts) if e.get("session") == sid),
+                     (starts[-1] if starts else None) if name == role else None)
         rung = {e.get("what") for e in events if e.get("type") == "ring" and e.get("role") == role
                 and e.get("session") == sid}
-        what = _new_work(role, events, start, rung=rung)
+        what = _new_work(role, events, start, rung=rung, address=name)
         if what:
             how = f"board.py inbox --role {role}" if what.startswith("message") else f"board.py wait {what[1:].split()[0]}"
-            out.append((role, what, f"the watch (not the reviewer): {what} for you - {how}"))
+            out.append((name, what, f"the watch (not the reviewer): {what} for you - {how}"))
     return out
+
+
+def _second_session_role(name, session):
+    """The role of a running session whose name is a second session's address (ROLE-<n>, its transcript's role ROLE),
+    or None."""
+    import role_sessions
+    import role_usage
+    path = role_usage.transcript(session)
+    role = role_sessions.role_of(path) if path else None
+    return role if role in ROLES and role_sessions.address(role, name) == name and name != role else None
 
 
 def _held(role, oc, lv, start, live):
@@ -926,7 +952,7 @@ def due(now=None, live=None, events=None):
             if why:
                 out.append((role, "start", why))
             continue
-        if lv.get("status") != "idle" or unacted(role, events):
+        if lv.get("status") != "idle" or unacted(role, events, role):
             continue
         start = next((e for e in reversed(starts) if e.get("session") == lv.get("sessionId")), {})
         finish, why = _held(role, oc, lv, start, live)
@@ -982,14 +1008,16 @@ def qas(events=None):
     return out
 
 
-def send(role, to, text, verdict=None, head=None):
+def send(role, to, text, verdict=None, head=None, for_=None, sender=None):
     """A MESSAGE BETWEEN ROLES, KEPT (Board #150 B; the reviewer, 2026-11-04: "B"): a message sent from one session to
     another was lost when the receiver's session ended - nothing on disk held it, and the next session under that name
     never saw it. Each is also written here with its receiver, numbered on its own (message #1, #2 ...); the receiver reads
     what is open for it at its start (`inbox`) and marks each one done when acted on. The live message stays the
     doorbell.
     A VERDICT, TYPED (notes/PLAN-TEST-AUDIT-CODE.md item 6): `verdict`, one of VERDICTS, and `head`, the full sha it
-    was given at, are fields of the same row - land.py reads them, never the text (FLAT COORDINATE KEYS)."""
+    was given at, are fields of the same row - land.py reads them, never the text (FLAT COORDINATE KEYS).
+    `for_`: a second session of `to` the message is for; `sender`: the sending session's address (the CLI's, by
+    role_sessions.own_address), `role` where None."""
     import role_usage
     _check_role(role)
     if not text.strip():
@@ -1007,11 +1035,23 @@ def send(role, to, text, verdict=None, head=None):
         raise ValueError("keep-alives are retired (Mishmeret's Board #38): an idle role is finished at its limit and "
                          "started again by its work - a message to it does that; never begin one with KEEPALIVE")
     if "/" in to:
+        if for_:
+            raise ValueError("--for names a session of this project's role")
         return _send_out(role, to, text)
-    if to not in ROLES or to == role:
+    # A MESSAGE FOR ONE SESSION (notes/PLAN-SECOND-SESSIONS.md; the architect's #840, A, C and condition 3): `for_`,
+    # a second session of `to`, ROLE-<n> by the one address reader; a send to the sender's own session refused - to
+    # another session of its own role taken (#567)
+    import role_sessions
+    if to not in ROLES:
         raise ValueError(f"--to is another role, not {to!r}")
+    if for_ is not None and (for_ == to or role_sessions.address(to, for_) != for_):
+        raise ValueError(f"--for is a second session of {to}, named {to}-<n>, not {for_!r}")
+    if to == role and (for_ or to) == (sender or role):
+        raise ValueError(f"--to is another role, or another session of yours (--for {to}-<n>), not {to!r}"
+                         if for_ is None else f"--for {for_} is this session itself")
+    extra = {"for": for_} if for_ else {}
     return _append(lambda events: {"type": "message", "msg": _next(events, "message", "msg"), "ts": _now(),
-                                   "role": role, "to": to, "text": text.strip(), **typed})
+                                   "role": role, "to": to, "text": text.strip(), **extra, **typed})
 
 
 # THE VERIFIER'S WORDS, A CLOSED SET (the reviewer's Board #60 B, #386): a plan's three, then a build's (or a check's
@@ -1058,19 +1098,33 @@ def messages(events=None):
     return out
 
 
-def unacted(role, events=None):
-    """The messages to `role` not yet marked done, oldest first."""
-    return [m for _, m in sorted(messages(events).items()) if m["to"] == role and not m["done"]]
+def unacted(role, events=None, address=None):
+    """The messages to `role` not yet marked done, oldest first - those for one session's `address` alone where given
+    (notes/PLAN-SECOND-SESSIONS.md: a message's address is its `for`, a second session's, else its role)."""
+    return [m for _, m in sorted(messages(events).items()) if m["to"] == role and not m["done"]
+            and address in (None, m.get("for") or role)]
 
 
-def done(number, role):
-    """Message #number acted on - marked by its receiver only, once."""
+def _address_of_caller(role):
+    """The address this session acts under for `role`: its own (role_sessions.own_address) when that is a session of
+    `role`, else the role itself."""
+    import role_sessions
+    return role_sessions.address(role, role_sessions.own_address())
+
+
+def done(number, role, address=None):
+    """Message #number acted on - marked by its receiver only, once: by the session it is for (`address`, the caller's;
+    the architect's condition 2 on notes/PLAN-SECOND-SESSIONS.md), refused for another session's, naming it."""
+    address = address or role
+
     def make(events):
         m = messages(events).get(number)
         if m is None:
             raise ValueError(f"no message #{number}")
         if m["to"] != role:
             raise ValueError(f"message #{number} is to {m['to']}, not {role}")
+        if (m.get("for") or role) != address:
+            raise ValueError(f"message #{number} is for {m.get('for') or role}, not {address}: that session marks it")
         if m["done"]:
             raise ValueError(f"message #{number} was marked done at {m['done']}")
         return {"type": "message-done", "msg": number, "ts": _now(), "role": role}
@@ -1347,8 +1401,10 @@ def parser():
     se.add_argument("--text-file")
     se.add_argument("--verdict", help=f"the verifier's verdict, one of: {', '.join(VERDICTS)} - with --head")
     se.add_argument("--head", help="the full sha the verdict was given at (git rev-parse)")
+    se.add_argument("--for", dest="for_", help="a second session of --to, named ROLE-<n>, the message is for alone")
     ib = sub.add_parser("inbox")
     ib.add_argument("--role", required=True)
+    ib.add_argument("--all", action="store_true", help="the role's other sessions' messages too")
     dn = sub.add_parser("done")
     dn.add_argument("number", type=int, nargs="+")
     dn.add_argument("--role", required=True)
@@ -1503,7 +1559,8 @@ def main(argv=None):
             if (args.text is None) == (args.text_file is None):
                 raise ValueError("give the text once: --text or --text-file")
             text = open(args.text_file, encoding="utf-8").read() if args.text_file else args.text
-            m = send(args.role, args.to, text, args.verdict, args.head)
+            m = send(args.role, args.to, text, args.verdict, args.head, for_=args.for_,
+                     sender=_address_of_caller(args.role))
             if "/" in args.to:
                 # one doorbell per receiver (notes/PLAN-CROSS-SEND.md): where THAT project's watch rings, the ring;
                 # where it does not, the copy by hand - the guard's rule, read the same way
@@ -1536,18 +1593,29 @@ def main(argv=None):
                             f"{m['to']} by it")
                 print(f"message #{m['msg']} to {m['to']} kept on the Board - {then}; {m['to']} marks it done: "
                       f"python3 {me} done {m['msg']} --role {m['to']}")
+                if m.get("for"):        # HELD FOR ITS SESSION (the architect's B): never rung into another
+                    print(f"  for {m['for']} alone: " + (f"{m['for']} is not running - it reads this at its next start"
+                                                        if not session_of_role(m["for"]) else f"rung into {m['for']}"))
             _say_corner(args.role)
         elif args.cmd == "inbox":
             _check_role(args.role)
-            open_ = unacted(args.role)
-            for m in open_:
+            # THE CALLER'S ADDRESS'S (the architect's condition 2 on notes/PLAN-SECOND-SESSIONS.md): a second
+            # session's messages are its own; --all shows the role's other sessions', said as such
+            addr = _address_of_caller(args.role)
+            open_ = unacted(args.role, address=addr)
+            others = [m for m in unacted(args.role) if (m.get("for") or args.role) != addr]
+            for m in open_ + (others if args.all else []):
                 print(f"message #{m['msg']} from {m['role']}, {m['ts']}" + (f" - {FROM_ANOTHER}" if m.get("project")
-                                                                             else "") + f":\n{m['text']}\n")
+                                                                             else "")
+                      + (f" - for {m.get('for') or args.role}, not this session" if m in others else "")
+                      + f":\n{m['text']}\n")
             print(f"{len(open_)} open" + (f" - mark each done when acted on: python3 {me} done N --role "
                                                    f"{args.role}" if open_ else ""))
+            if others:
+                print(f"{len(others)} open for other sessions of {args.role}" + ("" if args.all else " (--all)"))
         elif args.cmd == "done":
             for n in args.number:
-                done(n, args.role)
+                done(n, args.role, _address_of_caller(args.role))
                 print(f"message #{n} done")
             _say_corner(args.role)
         elif args.cmd == "corner":
