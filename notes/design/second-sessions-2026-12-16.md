@@ -65,6 +65,10 @@ C. BOARD.PY KNOWS ITS OWN SENDER, BY THE ONE READER - NOT THE GUARD, NOT A TYPED
   its session through the same reader, keeps its row by the base role and session id, and names the base role in
   its words, since inbox defaults to the caller's address (condition 2). The verifier's fix is that. Nothing
   to add.
+- #850 (mishmeret-verifier, 2026-12-16T02:45:35): the build READY TO LAND at cc51d74. The case went through the
+  watch's own loop: a second session was rung once, its row written under the role with its address, the words
+  naming the base role's inbox, and the role's own message not rung into it. #590 on Girsa's record: all six roles
+  right, where main had two wrong. No recorded guard decision changes. LOW 1: rings() is tested in one order only.
 
 ## Not checked
 

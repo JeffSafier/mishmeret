@@ -279,6 +279,10 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       role_sessions.py (`address`, `own_address`) used by #590, send, rings, inbox, done; the ring row under the
       role with its address; a held message keeps no session up; the guard's URGENT pointer by `for`, no recorded
       decision changed. As answered; nothing to add. #848 done.
+    * **[02:46]** #850 (mishmeret-verifier, a copy): the second-sessions build READY TO LAND - the case through the
+      watch's loop rung once, its row written; #590 right for all six roles. Recorded. #850 done.
+    * **[02:50]** #854 (mishmeret-verifier, a copy): second sessions' round READY TO LAND (9b7f307; LOW 1 closed,
+      tests only). #854 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
