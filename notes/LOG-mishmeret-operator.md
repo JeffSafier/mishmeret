@@ -595,7 +595,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   the brief back; whether its output reaches the context after an auto compaction to be measured once.
 - #1003 girsa-operator: keep, with (b) and a finish rule counted in compactions (its brief's 400k finish rule is
   dead since 12-02). Its own re-reads held; refusals flat; the 1M context was worse (854k on 11-17). Idle compaction:
-  keep, fix the watch. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  keep, fix the watch.
+- #1004 the builder on #998: the stale words as small items; config.local.json sound (~40 lines, a union that only
+  widens, unknown keys refused), two questions for the reviewer: which keys; where the merged list is shown. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.

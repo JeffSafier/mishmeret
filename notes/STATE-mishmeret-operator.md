@@ -56,7 +56,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
    launchd com.mishmeret.board-record (commit_record.py; errors to commit_record.log). Girsa's done (#519); Norm via clipboard.
 4. At each landing: the new head's pin at once; girsa-operator told what it brings. The drill READY TO LAND (#698);
    LANDED d1ab62c (pinned); results folder notes/reviews/mutation-drill/ LANDED e4220d2; run waits my CPU word.
-   NEXT OWN PIN MOVE after the check.py -- hole (#87 A): briefs' --waiting-on, --for lines and finish.md's line. Open: --sh pin-missing test.
+   NEXT OWN PIN MOVE after the hole fixes: briefs' --waiting-on, --for lines; .claude/board shims' line 2 (#1004). Open: --sh pin-missing test.
    The 15th: REQUESTs to the architect (audit) and the verifier (drill, #81 A).
    OWN PYTHON LANDED 8370090 (pinned; #600-#602, Girsa #6896): the config's python is the main clone's .venv
    (3.15.2; pytest 9.2.0, playwright 1.65.2); commits by plain python3 .claude/land.py. Old branches rebase first.
