@@ -668,7 +668,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   conditions 4 (triggerTurn unset: an idle /compact wakes no role) and 5 (the time line's own customType).
 - #1077 V: the hook's plan NOT READY, HIGH 1 - the prototype's record shows Claude Code cuts a hook's context over
   about 7-10 KB to a 2 KB preview and a path (7,000 chars whole; 10,500 cut). Mishmeret's briefs (5.2-6.7 KB) fit;
-  four of Girsa's six (15.7-28.9 KB) would not. The design's answer is the architect's; a revision follows. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  four of Girsa's six (15.7-28.9 KB) would not. The design's answer is the architect's; a revision follows.
+- #1081 the architect (f5822ac), conditions 6-9: a measured cap, one constant; a brief under it whole; over it, the
+  part its owner marks as kept (else the first lines that fit), saying "first part ... read the rest of it now";
+  start_reading_report.py shows a brief over the cap. Girsa's four large briefs: their owners' to shrink or mark -
+  girsa-operator told when the piece lands. #1083 the builder: its prototype claim withdrawn; measuring the cut. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
