@@ -22,9 +22,15 @@ THE RECORD (main's reflog against the Board's hold and release rows; scratch hw/
 
 ## The design
 
-1. `_another_holds(role)` in land.py: board.held(); when another role holds main, the refusal in `hold`'s own words
-   - "main is held by R since T (why) - wait for its release, then run this again"; else None. A Board that cannot
-   be read: None, said in a line (as today, the move goes on).
+1. ONE RULE, `hold`'s (the verifier's LOW 2, #877): board.py's `hold_refusal(now, role, session)` - the check
+   `hold` makes today (board.py:399-405), moved out whole: another role's hold, or a hold of the same role by
+   another live session (`_theirs`; since second sessions, a role's second session's notes landing inside its own
+   role's code landing would spoil it). `hold` calls it; land.py's `_hold_refusal(role)` calls it on board.held()
+   and the command's session, adding "- run this again after its release, before your session ends" (the verifier's
+   LOW 1: a finish's refused notes landing stays off main until the next session). A Board that cannot be read:
+   None, said in a line (the move goes on; the architect's condition 2, #875).
+   - WHEN THE HOLDER'S PROCESS IS GONE (the verifier's NOTE 2): the refusal says so, and that `board.py release
+     --role R` (the holder's role) frees it. None of the 123 holds was freed as a gone session's.
 2. A notes commit in the main tree: refused by (1), checked inside the main tree's lock at "committing", right
    before `git commit` - nothing staged is left (the refusal goes through the unstaging path, as every refusal).
 3. A notes landing: refused by (1) inside the main tree's lock, before the merge, beside the "HEAD or main moved"
@@ -34,16 +40,24 @@ THE RECORD (main's reflog against the Board's hold and release rows; scratch hw/
    before the landing reads its tip - which then includes it.
 5. The holder's own moves pass: the operator holding main by hand still commits its notes in the main tree.
 
-A QUESTION FOR THE ARCHITECT: refuse (#66's words, and `land`'s and `hold`'s today) or wait for the release (with a
-limit)? Mine: refuse. A notes move costs seconds to run again; a wait leaves a session's command blocked for a gate's
-minutes, wants a limit and a stop's handling, and hides from the role that main was held.
+THE ARCHITECT'S ANSWER (#875; notes/design/hold-wait-2026-12-16.md): REFUSE - a wait holds the mover's whole turn,
+needs a limit and a stop's handling, and hides the hold. Condition 1: the refusal names the holder, its why and since
+when; no new verb. Condition 2: an unreadable Board lets the move go, said.
+
+THE VERIFIER'S COUNT (#877, NOTE 1): 29 holds and 38 moves to my 28 and 37. The hold its note names (12-07 08:26, the
+operator's own-pin hold) is in my 28; the one hold apart is not found - both counts recorded, the case stands.
 
 ## Files
 
+- mishmeret/board.py: `hold_refusal`, `hold` calling it (1).
 - mishmeret/land.py: (1)-(4).
 - tests/test_guard.py: a notes commit in the main tree and a notes landing, each refused under another role's hold
-  (main unmoved, nothing staged, the holder named), each let through under the role's own hold and under none; a
-  code landing reads the tip under the lock.
+  and under the same role's hold by another live session (main unmoved, nothing staged, the holder named, a gone
+  holder's process said), each let through under the session's own hold and under none; a code landing reads the
+  tip under the lock. tests/test_board.py's hold tests unchanged and passing (the rule moved, not changed).
+- .claude/commands/finish.md (the operator's lane, the verifier's LOW 1): a refused notes landing is run again after
+  the release, before the session ends - the operator's line, asked of it when the piece lands; the refusal says it
+  meanwhile.
 - notes/hold-wait/mutations.json: each check taken out, RED.
 - docs/REFERENCE.md: land.py's paragraph on the hold.
 - .claude/skills/mutation-drill/manifest.json (Board #80 A): the rows' entry.
