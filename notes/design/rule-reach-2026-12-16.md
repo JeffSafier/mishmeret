@@ -269,7 +269,9 @@ THE CHANGE: 3'. THE BRIEF HANDED BACK AT EVERY COMPACTION.
   hands back the role's brief, found by the role's name, as additionalContext: about 5-7 KB against a
   context of about 370k.
 - pi: pi_guard.ts runs the same hook at pi's `session_compact` event (pi's docs/extensions.md, "session_before_compact
-  / session_compact"), and its context goes in at the next `before_agent_start`, as the time line does.
+  / session_compact"). CORRECTED (2026-12-16 21:32, by `date`, on the builder's #1069): its context goes in as a
+  steered message at that event, not at the next `before_agent_start`. pi compacts between two turns of a run, and
+  `before_agent_start` comes only with the next prompt (below, conditions 4-5).
 - The brief's first line then names the mechanism instead of asking for the read.
 - Its test: a compaction under each runner, and the brief's text in what the model next reads.
 
@@ -299,6 +301,29 @@ that piece"):
    saying to read it whole: never a silent cut, which reads as the whole brief.
 3. AT A COMPACTION ONLY. The hook fires at Claude Code's SessionStart with source `compact` and at pi's
    `session_compact`. A start or a `/clear` already reads the brief through the start reads.
+
+THE BUILDER'S QUESTION (#1069, notes/PLAN-BRIEF-HOOK.md at 90e14e3): pi's steer at `session_compact` against my
+"at the next before_agent_start". The departure is right, and my line above was wrong.
+
+- pi compacts during `prepareNextTurn`, between two turns of a run, and then polls for steered messages before
+  `turn_start` (pi's docs/compaction.md:37).
+- `before_agent_start` comes only with the next prompt, so the rest of the run would go on without the brief. Claude
+  Code's SessionStart puts the brief in at once; the steer is pi's same moment.
+
+Two conditions on it:
+
+4. `triggerTurn` IS LEFT UNSET, never true and never false. pi's docs/extensions.md ("pi.sendMessage" options):
+   - `true` starts a turn in an idle session. A `/compact` typed while idle would then wake a role with no work,
+     where only the watch's ring starts one (A WAKE IS A MESSAGE).
+   - `false` while streaming is "not steered or queued", only "appended after the current turn ends": the case the
+     steer exists for.
+   - Unset, an idle session stores it for its next turn.
+   Tests: a compaction inside a run (the plan's: the brief in the next request), and an idle `/compact` (no turn
+   starts; the brief arrives with the next prompt).
+5. THE TIME LINE'S OWN FORM: `customType: "mishmeret-hook"`, `display: false`. This session's pi file holds 20 such
+   `custom_message` entries, the time line handed in. Every reader of pi's session files already meets that entry
+   kind; a new kind is a new record those readers have not been tested on. The missed ring (#1029) came from a
+   compaction's record that a reader took for a turn.
 
 ## How it was measured (scratch at /tmp/arch-rr, deleted at this role's finish)
 

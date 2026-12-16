@@ -437,7 +437,8 @@ At start read section 1 alone; the rest by section, on demand.
   compaction by board_hook's SessionStart (source `compact`) and pi's `session_compact` - 30 of 85 compactions
   since 12-01 had no brief read after them; first in the order. The reviewer (#1060): "do that piece"; its
   conditions 1-3 (the brief by the config's glob; the whole brief or a said cut, 28,934 bytes the largest; at
-  compaction only).
+  compaction only). On #1069: pi's steer at `session_compact` is right (my `before_agent_start` was wrong: pi
+  compacts mid-run); conditions 4 (`triggerTurn` unset) and 5 (the time line's `mishmeret-hook` form).
 - notes/design/names-check-2026-12-16.md - mishmeret-builder's #1043 (a copy), the names check before the hold,
   its (a) and (b): three collections, fed to the gate's own `compared()` (main's side the ids at tip and base,
   the branch's at head), never a second formula; the branch read before its rebase is enough, with a test that the

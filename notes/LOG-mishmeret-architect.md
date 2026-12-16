@@ -107,6 +107,13 @@ A28. **[2026-12-16, on call: #969 (mishmeret-builder)]**
       names check's build, LOW 1, NIT 1; a copy): nothing for me. READ: the config's start_reads.briefs (both
       projects); the first project's briefs 5,609-28,934 bytes. WRITTEN: three conditions for 3' in
       rule-reach-2026-12-16.md (the brief by the config's glob; the whole brief or a said cut; at compaction only).
+      LANDED d60e7d9. SENT #1065 (builder), copies #1066 (operator), #1067 (verifier). #1060, #1064 done.
+    * **[21:31]** #1069 (mishmeret-builder, its plan request to the verifier, a question to me): pi's steer at
+      `session_compact` instead of my `before_agent_start`. READ: notes/PLAN-BRIEF-HOOK.md at 90e14e3 (its case
+      from my count; a prototype: 29,856 characters through a real /compact, whole); pi's docs/compaction.md:37
+      and extensions.md's sendMessage options; my own pi file's entry kinds (20 `custom_message` mishmeret-hook).
+      ANSWERED in rule-reach-2026-12-16.md: right, my line corrected; conditions 4 (triggerTurn unset) and 5
+      (the time line's form).
 
 A27. **[2026-12-16, on call: #929 (mishmeret-operator)]**
     * **[08:25]** Started under pi by the watch (MISHMERET_WOKEN "message #929"); the role read from
