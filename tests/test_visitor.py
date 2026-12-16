@@ -247,41 +247,39 @@ def test_the_demo_runs_to_its_end_and_leaves_nothing_behind(tmp_path):
     assert (status(), worktrees()) == before
 
 
-def test_the_showcase_is_a_working_day_on_four_corners(tmp_path, monkeypatch, capsys):
+def test_the_showcase_is_a_working_day_on_four_corners(tmp_path):
     """notes/PLAN-DEMO-SHOWCASE.md (the reviewer's request of 12-14; Board #72 A): `demo.py --showcase` adds a verifier
     and an architect and a fictional day - a request and its answer (marked done), three of the architect's questions
-    open and one of the builder's answered, the builder's plan, each corner's day's end - and starts the page with a
-    stand-in `claude` first on its PATH, so each role reads as running: the builder and verifier Working, the operator
-    Idle, the architect waiting on the reviewer, none startable. The demo's own steps through the same functions;
-    the page read from the server's own /api/board."""
-    import time
+    open and one of the builder's answered, each corner's day's end - and starts the page with a stand-in `claude`
+    first on its PATH, so each role reads as running: the builder and verifier Working, the operator Idle, the
+    architect waiting on the reviewer, none startable. Run AS THE REVIEWER RUNS IT (the verifier's MEDIUM 1, #861:
+    main() and board() were in no test), the page read from the demo's own server while it waits for Enter."""
     import urllib.request
     import pytest
     if not os.path.exists(os.path.join(ROOT, ".git")):     # a copy without .git (mutate.py's): the drill's CLONE runs it
         pytest.skip("the demo pins Mishmeret by its git head: a clone's test")
-    spec = importlib.util.spec_from_file_location("demo_showcase", os.path.join(PKG, "demo.py"))
-    demo = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(demo)
-    for k in [k for k in os.environ if k.startswith(("MISHMERET_", "CLAUDE_"))]:
-        monkeypatch.delenv(k)
-    tmp = os.path.realpath(str(tmp_path))
-    main, tree, env, port = demo.build(tmp, showcase=True)
-    demo.landing(main, tree, env, demo.VERIFIER)
-    demo.day(main, tree, env)
-    server = subprocess.Popen([sys.executable, os.path.join(PKG, "board_server.py"), "--port", str(port)],
-                              env=dict(env, PATH=demo.stand_in(tmp) + os.pathsep + env["PATH"]),
-                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    home = tmp_path / "home"
+    home.mkdir()
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("MISHMERET_", "CLAUDE_"))}
+    env.update(HOME=str(home), TMPDIR=str(tmp_path))
+    p = subprocess.Popen([sys.executable, os.path.join(PKG, "demo.py"), "--showcase", "--keep"], env=env, text=True,
+                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    out, data = [], None
     try:
-        for _ in range(100):
-            try:
-                with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/board", timeout=2) as r:
+        for line in p.stdout:          # up to the page's line: its server is up and waits for Enter
+            out.append(line)
+            m = re.search(r"the page: (http://127\.0\.0\.1:\d+/)", line)
+            if m:
+                with urllib.request.urlopen(m.group(1) + "api/board", timeout=10) as r:
                     data = json.load(r)
                 break
-            except OSError:
-                time.sleep(0.1)
+        rest, _ = p.communicate("\n", timeout=120)
     finally:
-        server.terminate()
-        server.wait(timeout=10)
+        if p.poll() is None:
+            p.kill()
+    out = "".join(out) + rest
+    assert p.returncode == 0 and data, out
+    tmp = re.search(r"kept: (\S+)", out).group(1)
     roles = data["roles"]
     assert {r: roles[r]["shown"] for r in ("builder", "verifier", "operator", "architect")} == \
         {"builder": "working", "verifier": "working", "operator": "idle", "architect": "waiting-reviewer"}, roles
@@ -300,10 +298,10 @@ def test_the_showcase_is_a_working_day_on_four_corners(tmp_path, monkeypatch, ca
     answered = {r["id"] for r in rows if r.get("type") == "answer"}
     assert [(a["role"], a["id"] in answered) for a in asks] == [("architect", False)] * 3 + [("builder", True)], asks
     assert not any("push" in a["title"].lower() for a in asks), "a push is the operator's (#532 NOTE 1)"
-    assert any(r.get("type") == "plan" and r["role"] == "builder" for r in rows)
-    out = capsys.readouterr().out
-    assert "== 4. the showcase's day" in out and "the verifier: message #1" in out, out
-    assert "LANDED" in out, "the landing went in on the verifier's word (land.verifier the verifier)"
+    assert all(roles[r][k] for r in ("builder", "verifier", "operator", "architect") for k in ("now", "done", "next")), \
+        roles                                                        # each corner's three lines (#861 NOTE 2)
+    assert "== 4. the showcase's day" in out and "the verifier: message #1" in out and "== 5. the Board" in out, out
+    assert "land.py land builder code ...: rc 0" in out, "the landing went in on the verifier's word (land.verifier)"
 
 
 def test_the_demo_without_pytest_skips_its_landing_and_says_how_to_get_it(monkeypatch, capsys):

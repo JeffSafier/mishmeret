@@ -29,11 +29,15 @@ ROOT = os.path.dirname(HERE)
 OPERATOR, BUILDER, VERIFIER, ARCHITECT = "operator", "builder", "verifier", "architect"
 COLOURS = {OPERATOR: ("#9a7f2e", "#bfa66e"), BUILDER: ("#3d8590", "#73aab2"), VERIFIER: ("#4f8048", "#8fb487"),
            ARCHITECT: ("#4a6fa0", "#86a2c9")}       # each corner's light and dark page colours
-# THE SHOWCASE'S DAY'S END, each role's corner: its state and words - working ones run busy under the stand-in
-DAY_END = {BUILDER: ("working", "--now", "the locale option: translations loaded, one test to go"),
-           VERIFIER: ("working", "--now", "checking the greeting's build at {head}"),
-           OPERATOR: ("idle", "--done", "pinned main at {main}"),
-           ARCHITECT: ("waiting-reviewer", "--now", "three questions for the reviewer")}
+# THE SHOWCASE'S DAY'S END, each role's corner: its state and its three lines (working on, just finished, next) - a
+# working one runs busy under the stand-in (the verifier's NOTE 2, #861: one line of three read "not reported")
+DAY_END = {BUILDER: ("working", "the locale option: translations loaded", "the option parsed",
+                     "a test for an unknown locale"),
+           VERIFIER: ("working", "checking the greeting's build at {head}", "READY TO LAND for the greeting's comment",
+                      "the locale option, once built"),
+           OPERATOR: ("idle", "watching the landings", "pinned main at {main}", "the next landing"),
+           ARCHITECT: ("waiting-reviewer", "three questions for the reviewer", "the locale design note",
+                       "the translations' layout, once answered")}
 # pytest's install, for a Python that may refuse pip (PEP 668, Homebrew's - V83 LOW 1): a venv outside the clone
 INSTALL = ("python3 -m venv ~/mishmeret-demo-venv && ~/mishmeret-demo-venv/bin/pip install pytest && "
            "~/mishmeret-demo-venv/bin/python mishmeret/demo.py")
@@ -204,11 +208,11 @@ def day(main, tree, env):
     named = as_(BUILDER, "ask", "--role", BUILDER, "--title", "Name the option --locale or --lang?",
                 "--option", "A=--locale | the standard word", "--option", "B=--lang | shorter", "--recommend", "A")
     as_(None, "answer", named, "--answer", "A")
-    as_(BUILDER, "plan", "--role", BUILDER, "--effort", "The greeting's locale option", "--step",
-        "done=The option parsed", "--step", "now=Translations loaded", "--step", "next=A test for an unknown locale")
+    # no plan: the page draws one only while no question is open (the verifier's NOTE 1, #861)
     words = {"head": head, "main": must(["git", "-C", main, "rev-parse", "--short", "HEAD"], env)}
-    for role, (state, flag, text) in DAY_END.items():
-        as_(role, "status", "--role", role, "--state", state, flag, text.format(**words))
+    for role, (state, now, done, next_) in DAY_END.items():
+        as_(role, "status", "--role", role, "--state", state, "--now", now.format(**words), "--done",
+            done.format(**words), "--next", next_.format(**words))
 
 
 def stand_in(tmp):
@@ -217,7 +221,7 @@ def stand_in(tmp):
     folder = os.path.join(tmp, "bin")
     os.makedirs(folder, exist_ok=True)
     rows = [{"name": r, "sessionId": f"showcase-{r}", "status": "busy" if s == "working" else "idle", "kind": "claude"}
-            for r, (s, _, _) in DAY_END.items()]
+            for r, (s, *_) in DAY_END.items()]
     with open(os.path.join(folder, "claude"), "w", encoding="utf-8") as fh:
         fh.write("#!/bin/sh\n# the showcase's stand-in for the running-sessions list: every role running\n"
                  f"cat <<'EOF'\n{json.dumps(rows)}\nEOF\n")

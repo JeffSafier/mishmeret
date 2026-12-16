@@ -97,3 +97,14 @@ are all the architect's for the operator to read idle. Put to the reviewer: Boar
   (the test read neither the landing nor the corners' words; both added). The drill: the test added to CLONE
   (drill.py), so a row green on the copy is run on a clone; the manifest's entry.
 - TUTORIAL.md and README.md: the showcase's line. docs/board.png stays the reviewer's to retake.
+
+## THE ROUND (the verifier's NOT YET, #861)
+
+- MEDIUM 1, main() and board() under --showcase in no test: the test now runs `demo.py --showcase --keep` as the
+  reviewer does, reads /api/board from the demo's own server at its page line, sends Enter, then reads the kept
+  record. The verifier's p1-p4 are rows c11-c14. Its landing check reads the landing's own line (`land.py land
+  builder code ...: rc 0`): "LANDED" alone is in the push refusal's words too, which kept c2 GREEN under the new run.
+- NOTE 1, the plan never drawn while a question is open: the plan step dropped (and row c7); the page shows none.
+- NOTE 2, "not reported" on 8 of 12 corner lines: each corner's day's end gives now, done and next; the test asserts
+  all twelve; row c15.
+- THE ROWS ON CLONES, 14 (c1-c6, c8-c15): BASELINE passed, 14 RED.
