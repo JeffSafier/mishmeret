@@ -85,6 +85,14 @@
   "how": "recorded: the piece's own run (notes/PLAN-CORNER-WORD.md); its page part needs Playwright"
  },
  {
+  "file": "notes/demo-showcase/mutations.json",
+  "default": "mishmeret/demo.py",
+  "selection": {
+   "mishmeret/demo.py": ["tests/test_visitor.py", "-k", "showcase"]
+  },
+  "how": "recorded: the piece's own run on git clones (notes/PLAN-DEMO-SHOWCASE.md) - the test skips on a copy without .git, so each row is seen by CLONE's run of it"
+ },
+ {
   "file": "notes/second-sessions/mutations.json",
   "default": "mishmeret/board.py",
   "selection": {

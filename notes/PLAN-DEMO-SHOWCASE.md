@@ -77,3 +77,23 @@ are all the architect's for the operator to read idle. Put to the reviewer: Boar
   the four corners' shown states, none startable.
 - README.md or TUTORIAL.md where the demo's command is named: the showcase's line.
 - notes/PLAN-DEMO-SHOWCASE.md (this), notes/LOG.md, notes/STATE-mishmeret-builder.md.
+
+## BUILT (on READY ONCE REVISED, #532; Board #72 A)
+
+- mishmeret/demo.py: `--showcase`; `build(tmp, showcase)` - the verifier and architect named to setup_project.py
+  (their trees never made), each role's colour pair, `page_order` builder, verifier, operator, architect,
+  `land.verifier` the verifier; `landing(..., verifier)`; `day()` - step 4, each command as its role (the request,
+  its answer marked done, three of the architect's questions, the builder's answered, the builder's plan, each
+  corner's `status` from DAY_END); `stand_in()` - a `claude` printing one running row per role, busy where DAY_END
+  says working, first on the server's PATH alone; the Board's step numbered 5 under the showcase. Without the flag
+  the demo's output is as before (its test, unchanged, passes).
+- tests/test_visitor.py, test_the_showcase_is_a_working_day_on_four_corners: the demo's own functions, then the
+  server under the stand-in - /api/board's four shown states and corners' words, none startable; the record's
+  verdict (the verifier's, 40-hex head), the request open, the answer done, three open items and one answered, no
+  push question, the builder's plan; the landing LANDED. It SKIPS on a tree without .git: the demo pins Mishmeret by
+  its git head, and mutate.py's copy has none.
+- THE ROWS ON CLONES: notes/demo-showcase/mutations.json, 10 rows, each run as the drill's clone path runs one (a
+  `git clone -s` of the branch, the mutation applied, the test): BASELINE passed, 10 RED - c2 and c8 GREEN at first
+  (the test read neither the landing nor the corners' words; both added). The drill: the test added to CLONE
+  (drill.py), so a row green on the copy is run on a clone; the manifest's entry.
+- TUTORIAL.md and README.md: the showcase's line. docs/board.png stays the reviewer's to retake.

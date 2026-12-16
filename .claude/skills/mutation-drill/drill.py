@@ -37,7 +37,9 @@ HERE = (".claude", "skills", "mutation-drill")     # the skill's place in a tree
 DEMO = "tests/test_visitor.py::test_the_demo_runs_to_its_end_and_leaves_nothing_behind"
 # the tests a copy without .git cannot run (the demo needs a clone with an origin): a GREEN is run on them once, on a
 # clone (#665 (a)); the whole suite on a copy without .git, at the round: these alone failed or were left out
-CLONE = [DEMO, "tests/test_mutation_drill.py::test_the_manifest_names_every_stored_mutations_file"]
+CLONE = [DEMO, "tests/test_mutation_drill.py::test_the_manifest_names_every_stored_mutations_file",
+         # the showcase's (notes/PLAN-DEMO-SHOWCASE.md): skipped on a copy without .git, so run here
+         "tests/test_visitor.py::test_the_showcase_is_a_working_day_on_four_corners"]
 
 
 def wide():

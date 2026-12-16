@@ -1,0 +1,12 @@
+[
+ ["c1 the two roles not added", "    more = [a for r in (VERIFIER, ARCHITECT) for a in (\"--role\", f\"{r}={main}-{r}\")] if showcase else []", "    more = []", "mishmeret/demo.py"],
+ ["c2 the verdict the operator's", "               land={\"planned\": OPERATOR, \"verifier\": VERIFIER if showcase else OPERATOR,", "               land={\"planned\": OPERATOR, \"verifier\": OPERATOR,", "mishmeret/demo.py"],
+ ["c3 the request not sent", "    as_(BUILDER, \"send\", \"--role\", BUILDER, \"--to\", VERIFIER, \"--text\",\n        f\"REQUEST", "    (lambda *a: None)(BUILDER, \"send\", \"--role\", BUILDER, \"--to\", VERIFIER, \"--text\",\n        f\"REQUEST", "mishmeret/demo.py"],
+ ["c4 the answer not marked done", "    as_(BUILDER, \"done\", answer, \"--role\", BUILDER)", "    pass", "mishmeret/demo.py"],
+ ["c5 the architect's questions not asked", "        as_(ARCHITECT, \"ask\", \"--role\", ARCHITECT, \"--title\", title,", "        (lambda *a: None)(ARCHITECT, \"ask\", \"--role\", ARCHITECT, \"--title\", title,", "mishmeret/demo.py"],
+ ["c6 the builder's question not answered", "    as_(None, \"answer\", named, \"--answer\", \"A\")", "    pass", "mishmeret/demo.py"],
+ ["c7 no plan", "    as_(BUILDER, \"plan\", \"--role\", BUILDER,", "    (lambda *a: None)(BUILDER, \"plan\", \"--role\", BUILDER,", "mishmeret/demo.py"],
+ ["c8 no corners", "        as_(role, \"status\", \"--role\", role,", "        (lambda *a: None)(role, \"status\", \"--role\", role,", "mishmeret/demo.py"],
+ ["c9 the stand-in every role idle", "\"status\": \"busy\" if s == \"working\" else \"idle\"", "\"status\": \"idle\"", "mishmeret/demo.py"],
+ ["c10 no stand-in rows", "f\"cat <<'EOF'\\n{json.dumps(rows)}\\nEOF\\n\")", "f\"cat <<'EOF'\\n[]\\nEOF\\n\")", "mishmeret/demo.py"]
+]

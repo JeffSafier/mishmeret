@@ -247,6 +247,65 @@ def test_the_demo_runs_to_its_end_and_leaves_nothing_behind(tmp_path):
     assert (status(), worktrees()) == before
 
 
+def test_the_showcase_is_a_working_day_on_four_corners(tmp_path, monkeypatch, capsys):
+    """notes/PLAN-DEMO-SHOWCASE.md (the reviewer's request of 12-14; Board #72 A): `demo.py --showcase` adds a verifier
+    and an architect and a fictional day - a request and its answer (marked done), three of the architect's questions
+    open and one of the builder's answered, the builder's plan, each corner's day's end - and starts the page with a
+    stand-in `claude` first on its PATH, so each role reads as running: the builder and verifier Working, the operator
+    Idle, the architect waiting on the reviewer, none startable. The demo's own steps through the same functions;
+    the page read from the server's own /api/board."""
+    import time
+    import urllib.request
+    import pytest
+    if not os.path.exists(os.path.join(ROOT, ".git")):     # a copy without .git (mutate.py's): the drill's CLONE runs it
+        pytest.skip("the demo pins Mishmeret by its git head: a clone's test")
+    spec = importlib.util.spec_from_file_location("demo_showcase", os.path.join(PKG, "demo.py"))
+    demo = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(demo)
+    for k in [k for k in os.environ if k.startswith(("MISHMERET_", "CLAUDE_"))]:
+        monkeypatch.delenv(k)
+    tmp = os.path.realpath(str(tmp_path))
+    main, tree, env, port = demo.build(tmp, showcase=True)
+    demo.landing(main, tree, env, demo.VERIFIER)
+    demo.day(main, tree, env)
+    server = subprocess.Popen([sys.executable, os.path.join(PKG, "board_server.py"), "--port", str(port)],
+                              env=dict(env, PATH=demo.stand_in(tmp) + os.pathsep + env["PATH"]),
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        for _ in range(100):
+            try:
+                with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/board", timeout=2) as r:
+                    data = json.load(r)
+                break
+            except OSError:
+                time.sleep(0.1)
+    finally:
+        server.terminate()
+        server.wait(timeout=10)
+    roles = data["roles"]
+    assert {r: roles[r]["shown"] for r in ("builder", "verifier", "operator", "architect")} == \
+        {"builder": "working", "verifier": "working", "operator": "idle", "architect": "waiting-reviewer"}, roles
+    assert not any(roles[r].get("startable") for r in roles), "a running role offers no Start"
+    assert roles["builder"]["now"].startswith("the locale option") and \
+        roles["verifier"]["now"].startswith("checking the greeting's build at ") and \
+        roles["operator"]["done"].startswith("pinned main at "), roles         # the day's end, each corner's words
+    rows = [json.loads(line) for line in open(os.path.join(tmp, "board", "board.jsonl"), encoding="utf-8")]
+    msgs = {r["msg"]: r for r in rows if r.get("type") == "message"}
+    done = {r["msg"] for r in rows if r.get("type") == "message-done"}
+    verdict = msgs[1]
+    assert (verdict["role"], verdict["verdict"]) == ("verifier", "READY TO LAND") and len(verdict["head"]) == 40
+    assert msgs[2]["text"].startswith("REQUEST: a check of the greeting's locale option at ") and 2 not in done
+    assert msgs[3]["role"] == "verifier" and 3 in done
+    asks = [r for r in rows if r.get("type") == "item"]
+    answered = {r["id"] for r in rows if r.get("type") == "answer"}
+    assert [(a["role"], a["id"] in answered) for a in asks] == [("architect", False)] * 3 + [("builder", True)], asks
+    assert not any("push" in a["title"].lower() for a in asks), "a push is the operator's (#532 NOTE 1)"
+    assert any(r.get("type") == "plan" and r["role"] == "builder" for r in rows)
+    out = capsys.readouterr().out
+    assert "== 4. the showcase's day" in out and "the verifier: message #1" in out, out
+    assert "LANDED" in out, "the landing went in on the verifier's word (land.verifier the verifier)"
+
+
 def test_the_demo_without_pytest_skips_its_landing_and_says_how_to_get_it(monkeypatch, capsys):
     spec = importlib.util.spec_from_file_location("demo_under_test", os.path.join(PKG, "demo.py"))
     demo = importlib.util.module_from_spec(spec)

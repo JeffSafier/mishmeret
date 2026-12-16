@@ -51,7 +51,9 @@ refuses pip (an "externally-managed" error, as Homebrew's does) takes a venv out
 
 Ask before installing anything. Then read the demo's output with them: each refusal is a sentence the role would
 read, and its rule is in `role_guard.py` by its tag (`[push]`, `[main-tree-edit]` ...). The demo keeps the Board's page
-open until Enter: they can open its URL in a browser. `--keep` keeps the folder to look around in.
+open until Enter: they can open its URL in a browser. `--keep` keeps the folder to look around in. `--showcase` adds a
+verifier and an architect and a fictional working day - messages, the reviewer's questions, each corner busy or
+waiting - so the page looks like a Board in use.
 
 A real role's session is not in the demo: it costs a model session. `agents.sh` starts a project's roles
 (docs/REFERENCE.md).

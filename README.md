@@ -226,7 +226,8 @@ supplies its roles and rules in one config file.
 ## Getting started
 
 To see it run with no model: `python3 mishmeret/demo.py`. It builds a throwaway project in a temporary folder and shows
-the guard refusing a builder's calls, a landing through the gate (that step needs pytest), and the Board.
+the guard refusing a builder's calls, a landing through the gate (that step needs pytest), and the Board. With
+`--showcase` it adds two roles and a fictional working day, for a Board in use.
 
 Mishmeret's own gate runs its tests on the Python its config names, `.venv/bin/python` in the main clone, holding
 pytest and playwright, for the Board page's tests (the code needs only the standard library): `python3 -m venv .venv
