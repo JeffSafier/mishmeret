@@ -878,6 +878,9 @@ def test_a_second_session_has_its_own_address_messages_and_ring(tmp_path, monkey
     row = bd.read_events()[-1]
     assert (row["role"], row["session"], row.get("address")) == ("ex-verifier", "four", "ex-verifier-4"), row
     assert [r[:2] for r in bd.rings(live=live)] == [("ex-verifier", f"message #{m3}"), ("ex-verifier-4", f"message #{m2}")]
+    # in any order of the running list: the second session first rings the role's own too (#849 LOW 1)
+    assert [r[:2] for r in bd.rings(live=live[::-1])] == [("ex-verifier-4", f"message #{m2}"),
+                                                         ("ex-verifier", f"message #{m3}")]
     for name, sid in (("ex-verifier-2", "stray"), ("ex-builder-2", "four"), ("ex-verifier-4", "nosuch")):
         with pytest.raises(ValueError, match="--role is a role or a running second session's name"):
             bd.ring_event(name, sid, "message #1")

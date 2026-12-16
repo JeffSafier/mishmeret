@@ -105,5 +105,7 @@ THE BUILD MEASURES (the note's "Not checked"): the `agent-name` record at a fres
   rule 45's commands): the change reads a message's `for`, new in this piece - none of Girsa's 7,116 messages nor
   Mishmeret's 846 has one, and without it `(for or to)` is `to`, so no recorded SendMessage's decision changes.
 - The suite: 392 passed.
+- THE ROUND (#849, READY TO LAND with LOW 1): the running list reversed in the test, the second session first - both
+  rung; the verifier's probe q5 (`seen.add(role)`) as row s23: RED. The 23 rows RED.
 - NOT MEASURED HERE: the case through the watch's own loop (agents.sh with a live second session) - the verifier's
   check at the build (#845).

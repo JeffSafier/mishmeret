@@ -20,5 +20,6 @@
  ["s19 the caller's address the role's always", "    return role_sessions.address(role, role_sessions.own_address())", "    return role"],
  ["s20 send's sender not passed", "                     sender=_address_of_caller(args.role))", "                     sender=None)"],
  ["s21 a held message not said", "                if m.get(\"for\"):        # HELD", "                if False:        # HELD"],
+ ["s23 one ring per role, not per session (#849 LOW 1, its probe q5)", "        seen.add(name)\n", "        seen.add(role)\n"],
  ["s22 the URGENT pointer to the role, not the session", "if (msg.get(\"for\") or msg.get(\"to\")) != name", "if msg.get(\"to\") != name", "mishmeret/role_guard.py"]
 ]
