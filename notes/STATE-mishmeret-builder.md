@@ -29,7 +29,8 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## Next, in order (#1016, the reviewer)
 
-0. The brief hook; then #1108: read the shipped skill mishmeret-status-report against board.py now (the suite's
+0. The brief hook; then #1110, a second close closed its successor (items 1-5; the plan with the architect); then
+   #1108: read the shipped skill mishmeret-status-report against board.py now (the suite's
    "re-read" warning), change what no longer holds or say none; then B, a script behind a wrapper (SCRIPT reads no
    PREFIX; #938; a test: every BOUNDARY pattern reads PREFIX or is named); the second-sessions request; the action
    journal's PLAN (#445, #948). The rule-reach plan waits.
