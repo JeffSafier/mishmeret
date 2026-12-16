@@ -11,8 +11,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   recovery line are in the brief (THE REF HOOK). guard.main is "main".
 - Pins by the full sha; every code landing pinned (newest 5f8c0e4 hold fix, 8cd2336, 5347394, 994b9b9);
   notes-only heads are not. Girsa told of each (latest #6935).
-- origin main b817cd9 (pushed on the reviewer's "push", 12-16 10:10; 206 commits; scan PASS 77 paths with --because
-  for 3 conditional skips, the reviewer's yes; read back). Every pin up to 7847e2b is pushed. Before writing that a push makes something public, grep origin for it.
+- origin main f82e6eb (pushed on the reviewer's "push", 12-16 16:40; 20 commits, docs and notes; scan PASS; read
+  back). Every pin up to 7847e2b is pushed. Before writing that a push makes something public, grep origin for it.
 - Girsa pins 5f8c0e4, the newest code (read from its .mishmeret/config.json, 12-16 16:28; not from a message): its
   next move after the two hole fixes.
 - Norm (~/work/sefaria-citation-normalizer) pins 943c99a (its .mishmeret/config.json, read 12-16 16:35); Board 8452.

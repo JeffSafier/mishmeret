@@ -552,7 +552,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   two hole fixes.
 - The reviewer (16:35): "yes" - the completeness rule asked of the verifier (#987). And: "you told me something from
   state w/o checking it" (Girsa's pin). A memory saved (live facts read live). Norm's pin read: 943c99a, as my 10:15
-  notice said (it was not read then either); the state's b330abc was stale, fixed. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  notice said (it was not read then either); the state's b330abc was stale, fixed.
+- "push." (16:40): b817cd9..f82e6eb, 20 commits, 15 paths (briefs, README, .claude/commands, notes; no code);
+  scan PASS; secret name, home path, names 0. PUSHED by full sha; ls-remote f82e6eb.
+- #981 the builder: #980 taken into the second-sessions request. #986 girsa-operator: the wrapper line waits for
+  its next pin (no shim, and the -- hole); a --for message to girsa-verifier-3 never rang (no ring row; the session
+  read busy while idle) - to the builder #988; Girsa answered #7514. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
