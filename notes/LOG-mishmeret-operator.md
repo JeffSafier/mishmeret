@@ -529,7 +529,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   session's start and stop by name. To the builder #957 (one request with #953, #955); asked the reviewer here.
 - #958 girsa-operator, /finish: (1) a rule in our finish.md step 6 - tell each session waiting for yours that you
   finished (mine; asked the reviewer); (2) a shipped mishmeret-finish, each project's file its particulars - to the
-  builder #959, turn not set. Girsa answered. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  builder #959, turn not set. Girsa answered.
+- The reviewer "yes to both" (10:46): (a) the script wanted, the second-sessions request after the two holes and
+  before the journal plan - to the builder #960; (b) the finish rule - LANDED notes 4418a18..ea26f03 (step 6);
+  roles #961-#963, Girsa #7329. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
