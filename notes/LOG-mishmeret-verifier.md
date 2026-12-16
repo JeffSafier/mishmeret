@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V280.** 2026-12-16 - #1116, the second close's plan at e4682d7: READY ONCE REVISED (#1125, typed; copies #1126,
+  #1127; notes/reviews/second-close-2026-12-16.md). The case re-run (overlap.py: 3 of 18, 1 of 30; two successors
+  closed). LOW 1: the close file keyed by role - a second session's finish (31 on record, none inside a base pause)
+  or start would stand the base close down; the architect's #1123 found the same apart (keyed by the pane) - its fix.
+  NOTE 1: the state folders are inside the trees, git-ignored. NOTE 2: the replay is the build's.
+
 - **V279.** 2026-12-16 - #1105, the brief hook's build at 971d072: NOT YET (#1119, typed; copies #1120, #1121). Gate
   400 passed; check_hook.py re-run: whole under the cap (4,047), "lines 1-141 of 460" over it (9,461), no "Output too
   large"; 16 rows RED. LOW 1: condition 5's form (customType "mishmeret-hook", display false) held by no test - changed
