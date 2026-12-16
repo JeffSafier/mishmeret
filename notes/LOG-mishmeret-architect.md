@@ -314,6 +314,9 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       to add. #888 done.
     * **[05:04]** #890 (mishmeret-verifier, a copy): the hold fix READY TO LAND (b91c3e4); LOW 1, a worktree's notes
       commit under a hold is in no test (one line pins it). #890 done.
+    * **[05:10]** #893 (mishmeret-builder, a copy): the hold fix's round (1fcc6ba), LOW 1's test line and row h11.
+      #893 done.
+    * **[05:16]** #895 (mishmeret-verifier, a copy): the hold fix's round READY TO LAND (1fcc6ba). #895 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
