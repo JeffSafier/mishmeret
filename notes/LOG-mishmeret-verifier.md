@@ -4,6 +4,15 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V279.** 2026-12-16 - #1105, the brief hook's build at 971d072: NOT YET (#1119, typed; copies #1120, #1121). Gate
+  400 passed; check_hook.py re-run: whole under the cap (4,047), "lines 1-141 of 460" over it (9,461), no "Output too
+  large"; 16 rows RED. LOW 1: condition 5's form (customType "mishmeret-hook", display false) held by no test - changed
+  on a probe copy, the pi file 7 passed. NIT 1: lines are 66 characters, not 64. NOTE 1: b15 red before the idle half.
+  The landing: manifest.json conflicts with the names check's entry - keep both.
+
+- **V278.** 2026-12-16 - #1103, the names check LANDED 5cf40e1f..bd5010e3: its code, tests, docs and rows equal
+  7f8e6c8..1cf40a3 by `git patch-id --stable` (7abce4cb both). Checked; no escape, no ESCAPES row.
+
 - **V277.** 2026-12-16 - #1084, the names check's round at 1cf40a3: READY TO LAND (#1097, typed; copies #1098,
   #1099). LOW 1 closed (the probe re-run: "decides nothing" at the base and the head, no thread warning), NIT 1
   closed; gate 401 passed; 13 rows RED (n13 on its own line); main since 7f8e6c8 notes alone, merge-tree clean.

@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V277 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- This role's notes through V279 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - Landed as checked, ESCAPES rows written (the log has each): through the hold fix (5f8c0e4) and own pin 68f4e21
   (V259); the missed ring (3229050, V267); the check wrapper's hole (7f8e6c8, V271); R64 in the review skill
@@ -25,13 +25,13 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-0. The names check: READY TO LAND at 1cf40a3 (V277, #1097). When it lands: the landed range against 1cf40a3
-   (`git patch-id`), and ESCAPES needs no row (no escape). Its scratch copy3 kept till then.
-0a. The brief hook: plan READY at e99f73a (V276, #1092; NOT READY at 90e14e3, V275). Its build, once at its final
-   commit: the Claude Code check's record under and over the cap, condition 10 (a cap per runner; pi's test at ~58,000
-   characters, #1090), each row's E line, README and REFERENCE (R64).
+0. The brief hook: build NOT YET at 971d072 (V279, #1119: LOW 1 condition 5 unpinned, NIT 1). Its round, once: the
+   pi test reading the session file's custom_message, its row; at the landing, manifest.json keeps both entries.
+0a. The second close (#1116, builder-second-close e4682d7): its plan's one review, begun - the case re-counted
+   (<scratch>/sc/overlap.py: 3 of 18 and 1 of 30, as the plan); the architect answers item 5.
 0b. OWED, by record (R64): the briefs' `--waiting-on` and `--for` lines, the operator's, at the next own pin move
-   (STATE-mishmeret-operator.md:59). Each checked as its own piece when on main.
+   (STATE-mishmeret-operator.md:59); the briefs' first line for the brief hook (#1072), at the pin move bringing it.
+   Each checked as its own piece when on main.
 0c. With the builder, its pieces if taken: NOTE 3 (main's guard past the hook's 15 s on long commands, #1032, #1035);
    the missed ring's NOTE 1 (a typed /compact or `!` command reads as a turn, #1009).
 1. pi piece 1's live case: PASSED (V53) but a night run's close, not yet seen. pi piece 2's idle-limit step is read
@@ -41,7 +41,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    approve it at 62d8d6d (Board #6: refine first). **Waiting on the reviewer:** the route, once asked again.
 4. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its build checked once,
    against the design as amended on all four (#920, a6daff4). The drill's full run waits on the operator's word (#685).
-Done and on main through V277 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
+Done and on main through V279 (the log has each); the names check landed and checked (V278). The tab icon (V17-V23) is done when the reviewer's tab shows it.
 
 ## Scratch
 

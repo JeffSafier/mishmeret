@@ -145,8 +145,75 @@ Two notes, neither holding the verdict:
 - NOTE 3. measure_cut.py went in a code commit with `--tests none`, and its message does not say why; the builder
   said so in #1086. Read; nothing for the build.
 
+## The build at 971d0725835 (#1105): NOT YET
+
+One commit on e99f73a (`git log e99f73a..builder-brief-hook`), on main 09bd4ce; checked on `<scratch>/bb/copy`, a
+`clone -s` checked out at 971d072583569f6167de747a7768b390fab1cd68 (`git rev-parse HEAD`).
+
+THE GATE. `land.py gate --tree <scratch>/bb/copy`: rc 0, "400 passed, 5 warnings in 487.74s" (main's 397 before the
+names check, and this branch's three).
+
+THE CASE, RUN (R2): the builder's Claude Code check, re-run from the copy (`python3 notes/brief-hook/check_hook.py
+<scratch>/bb/ch`: two haiku sessions, the built board_hook.py as the SessionStart hook, a real /compact, the
+transcript's hook_additional_context read):
+- mishmeret-builder: "4,047 recorded, 'Output too large' not in it, lines 1-60 of 60 in it; heading: Your brief,
+  notes/BRIEF-mishmeret-builder.md, handed back whole after the compaction:"
+- mishmeret-operator: "9,461 recorded, 'Output too large' not in it, lines 1-141 of 460 in it; heading: Your brief's
+  first part, notes/BRIEF-mishmeret-operator.md, lines 1-141 of 460, handed back after the compaction; read the rest
+  of it now, from line 142:"
+The same as the plan's "## The build". What Claude Code recorded is the hook's text to the character: the placeholder
+lines are 66 characters (`wc -c`: 3,960 and 30,360 bytes, ASCII), so 3,960 + the 87-character heading = 4,047, and
+141 x 66 + its heading = 9,461 - within the cap, under Claude Code's 10,000. The first project runs board_hook.py at
+every SessionStart, no matcher (its .claude/settings.json), so the piece reaches it at its pin move.
+
+THE MUTATIONS (R35). drill.py from the copy, `--only notes/brief-hook/mutations.json --workers 2`: "rows 16: RED 16,
+GREEN 0, apart 0, EXIT 0, faults 0, timeouts 0". Each first `E` line (said.txt, in scratch) read against its rule:
+b1-b3 the quiet case named (startup; a subagent; "Explore"); b4 None for the whole brief; b5 the fault's line
+missing; b6-b7 the glob's forms; b8 "handed back whole" over the cap; b9 the first lines where the mark fits; b10
+"9588 <= 9500"; b11 a part under pi; b12 the report's line missing; b13, b14, b16 the brief not in the next request
+(StopIteration). b15 (`triggerTurn: true`) is red in the compaction inside the run - pi refuses it while working
+("Agent is already processing. Specify streamingBehavior ...") - not at the idle half; the row holds the rule
+either way (NOTE 1).
+
+THE PLAN'S PARTS (R64): start_reading_report.py (`brief_of`, `BRIEF_CAPS` per runner - condition 10 - `KEPT`,
+`_fit`, `handed_back`, the report's line); board_hook.py (`compacted`, its docstring line); pi_guard.ts
+(`session_compact`, its header); tests in test_board.py, test_reports.py, test_pi_role.py with tests/pi/; check_hook.py;
+the mutations and the manifest entry; README.md and docs/REFERENCE.md - each in the build. OWED, by record: the
+briefs' first line, the operator's with the pin move that brings the hook (#1072), and girsa-operator's in the first
+project at its pin move.
+
+MAIN SINCE. Main now carries the names check (bd5010e3). `git merge-tree --write-tree main 971d072`: one conflict,
+.claude/skills/mutation-drill/manifest.json - both pieces appended an entry; README.md and docs/REFERENCE.md merge
+clean. The landing keeps both entries (tests/test_mutation_drill.py holds the manifest to the tracked files); read at
+the landing check.
+
+LOW 1. The architect's condition 5 is built and held by no test. pi_guard.ts:225 steers the brief as
+`{customType: "mishmeret-hook", ..., display: false}`; no test names "mishmeret-hook" (`git grep` over tests/ and
+mishmeret/: only pi_guard.ts:240, the time line's), and no row changes it. Probed on a copy of its own
+(`<scratch>/bb/probe`, pi_guard.ts:225 changed by the Edit tool to `customType: "mishmeret-brief"` and `display:
+true`): the pi test -k steers_the_brief, "1 passed"; the whole tests/test_pi_role.py, "7 passed". If never fixed: a
+later change of the steered message's form passes the suite, and the readers of pi's session files meet a record
+kind they were not tested on - the case condition 5 names (the missed ring came from such a record). Fix: the pi test
+reads the compaction's entry in pi's session file (a custom_message, "mishmeret-hook", display false), and a row.
+
+NIT 1. The placeholder lines are 66 characters, not 64: check_hook.py's comment ("lines of 64 characters: 3,840 and
+29,440") and its printed sizes, the plan's "## The build" ("a 3,840-character brief", "a 29,440-character brief"),
+and test_board.py's `_brief` docstring and comments ("2,560", "57,600: twice 28,934" - 900 lines are 59,400) say 64.
+
+NOTE 1. Row b15 goes red before the test's idle half runs (above), so that half's "no third call" is not shown to
+see `triggerTurn: true` by itself. Nothing to change unless a later pi takes the option while working.
+
+R54. Net lines (`git diff --numstat e99f73a 971d072`): start_reading_report.py +61, board_hook.py +22, pi_guard.ts
++10, check_hook.py +85, tests +139 (and tests/pi +14), README and REFERENCE +15. Helpers R5 tried: the report's own
+glob (used by `brief_of`), board.ROLES (used), pi_guard's `run` and the time line's message form (used); no second
+path found.
+
+THE VERDICT: NOT YET - LOW 1, NIT 1 (NOTE 1). The case is run and holds under Claude Code (whole under the cap, a said part
+over it, no "Output too large"), and under pi by its test; the round comes back once.
+
 ## Scratch
 
+`<scratch>/bb/`: copy (971d072), probe (LOW 1's), ch/ (check_hook.py's scratch project and runs), drill/ and runs/.
 `<scratch>/bh/`: measure_cut.py (from e99f73a) and cut/ (its two runs); recount.py, hookctx.py, binscan.py (the bundle's strings - no size found there), gen.py, sizes.sh and
 their outputs; w7000/, w10500/, w15800/ (the size probes' folders). The probes' transcripts are in ~/.claude/projects
 under the scratch folders' names.
