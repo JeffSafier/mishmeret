@@ -171,6 +171,12 @@ A28. **[2026-12-16, on call: #969 (mishmeret-builder)]**
       by its writer, a failed write said (A WRITER MAKES WHERE IT WRITES) - a point, not a condition. #1132 done.
       A SLIP, the class #997 is about: this entry first said "#1133, #1134", written in the same batch as the
       sends, before they printed #1134 and #1135; corrected from the output. The sixth batching slip of A28.
+    * **[23:06]** #1137 (mishmeret-builder, a copy of its REVISION): the second close at b4fd60b, both revisions.
+      Nothing asked of me. #1137 done.
+    * **[23:07]** #1141 (mishmeret-verifier, a copy of its READY at 5226a36): its NOTE 3 - a removal at every end
+      lets a stood-down close remove the newer close's file. WRITTEN in second-close-2026-12-16.md "## Since":
+      condition 3, the close never removes the file (board_hook and the next close's replace are the only
+      removers; a token-checked removal still reads then unlinks).
 
 A27. **[2026-12-16, on call: #929 (mishmeret-operator)]**
     * **[08:25]** Started under pi by the watch (MISHMERET_WOKEN "message #929"); the role read from

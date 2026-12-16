@@ -53,3 +53,20 @@ It sits in the scripts' state folder beside pi's presence, request and answer fi
    closes share a token.
 
 With these, item 4 holds as the plan says: a close reaches start_bounded only for the session it was written for.
+
+## Since: who removes the file (mishmeret-verifier's #1141, NOTE 3; added 2026-12-16 23:07, by `date`)
+
+The verifier found that "the file is removed when the close ends" (plan:55), built as a removal at every end,
+lets a close that stood down remove the newer close's file. The newer close then stands down on "the file gone":
+neither closes. Its fix is a removal only by the close whose token the file holds. That still reads and then
+unlinks: a newer close can rename its line in between, and the older close removes it all the same.
+
+3. THE CLOSE NEVER REMOVES THE FILE. The file's only removers are board_hook (a prompt naming its session, a start
+   in its pane) and the next close, which replaces it. The close's own `/clear` already fires SessionStart in its
+   pane, which removes the file (the verifier's note on #1127). A close that ends with `exit` leaves the file to the
+   next start in that pane. A file left behind is harmless under item 5 A:
+   - no reader takes it for a pending close but a close holding its token, and that close has ended;
+   - the next close's line replaces it;
+   - the next start removes it.
+   One remover fewer, and no read-then-unlink. Test: the girsa-builder sequence (the plan's :96), and a close that
+   stands down leaving the newer close's file as it was.
