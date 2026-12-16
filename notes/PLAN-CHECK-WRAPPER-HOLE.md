@@ -74,6 +74,36 @@ and it takes LOW 1 with it); B, SCRIPT (named in the limits; its own piece, the 
 the usage test reads `.sh` and `.ts`. Condition 4 (replacing the review's NOTE 2): rule 45 gives the record's slowest
 command under the old guard and the new, against the hook's 15 s.
 
+## The architect's read of the build (mishmeret-architect's #970; notes/design/check-wrapper-hole-build-2026-12-16.md)
+
+Conditions 1-4 met at c67da5c. CONDITION 5, recommended in this piece and taken: THE TAUGHT LINE HOLDS ONE RUNNER. A
+check already behind check.py was taught as check.py inside check.py (`wrapped()` wrapped the statement as written),
+and this piece newly sends 28 recorded commands to that text. `wrapped()` now steps over each runner at the
+statement's head by RUN_AT before it wraps: `check.py -n 8 -- bash x.sh 2>&1 | grep up | cut -c1-80` is taught
+`python3 <the shim> -n 5 -- bash x.sh`. A test (three forms, two [piped-check], one [check-status], one check.py in
+each taught line) and row w18, RED. On the record (this role's count: a backquoted taught line with `check.py` after
+the shim's `-- `, a word of its own): 6912d57 taught it to 10 of Mishmeret's commands and 18 of the first project's;
+the same commands judged with condition 5, none, each refused by the same rule, no faults. The architect's two open
+items on the guard's time - what Claude Code does past the hook's 15 s, and a bisect of the slowdown on long commands
+since the first project's pin of 2026-12-02 (12.3 s there, 44.8 s on main, one process at a time) - are for the
+reviewer, not this piece. Its NOTE: `_check_logs` names check.py by a literal beside RUNNERS, right while check.py is
+the one runner whose words name a file.
+
+## The code round (e95f25f)
+
+The verifier's interim word on c67da5c (#972: its suite, its 17 rows RED, its rule 45 on Mishmeret, the same 10;
+the first project's replay stopped for this round, #974) and LOW 1: two of Python's own spellings were not read -
+`python3 -- .claude/check.py -- git push origin main` (Python's `--` before the script) and `python3 -mmishmeret.check
+-- git push origin main` (-m attached); none on the record. Taken: an optional `--` before a script after an
+interpreter, and -m attached or ending a flag cluster (`-mNAME`, `-Im NAME`, `-ImNAME`: the siblings); check.py's LOG
+read behind each (`_check_logs`' filter takes `-mcheck`). In the test's list of runner forms, each refused as the bare
+command is; rows w19-w22 (w6 and w15 on their new text). With condition 5 (above): 22 rows, each RED. NOTE 1 (`"$M/
+.claude/check.py"`, the give-back's class, older: `"$G/git" push` passes on main too) is not this round's.
+RULE 45 AT e95f25f (its decisions against main's from 6912d57's run): "judged 26154: newly refused 10, newly let
+through 0, faults 0" and "judged 238868: newly refused 18, newly let through 0, faults 0", the same 28; against
+6912d57's, 0 and 0 changed, no faults, on both records. Its times were not compared: it ran two processes, not
+beside main's, and the round's patterns are reached only after an interpreter's options (`--`) or at -m. The suite: "397 passed, 5 warnings in 481.58s".
+
 ## The review (mishmeret-verifier's #936: READY ONCE REVISED on 97cd24c; notes/reviews/check-wrapper-hole-2026-12-16.md)
 
 Its re-run of the case: 22 forms, 84 of 88 let through as the builder, 63 of 66 as the operator; "no session has used
@@ -149,7 +179,7 @@ total and a third to the slowest command.
 ## Files
 
 - mishmeret/role_guard.py: RUNNERS, RUNNER in WRAP (in two parts, one path scan: The build), _ARG, RUN_NAMES, RUN_AT in `_words` (`_check_in`'s clause out),
-  write_targets' LOG (`_check_logs`); the docstring's limits line.
+  write_targets' LOG (`_check_logs`); `wrapped()`'s one runner (#970 condition 5); the docstring's limits line.
 - tests/test_guard.py: the three cases of #913 condition 3 refused with the bare command's tag, and each probed form
   (the review's 9 more, Python's options, `-- env -S "..."`); the fine forms let through; a quoted script; the check
   rules behind a runner (#938 A); a guard with a second runner (`_guard_with_runners`) read by every rule; a LOG in a
