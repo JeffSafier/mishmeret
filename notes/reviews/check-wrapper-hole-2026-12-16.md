@@ -255,6 +255,12 @@ The architect's #979 (condition 5 at the round, MET; notes/design/check-wrapper-
 read after the runs above: agreed. Its correction of #970/#971 - its 8 on main were lane_check.py's taught lines, and
 the counts are 0 and 10 - is this review's count above.
 
+THE REBASED HEAD AND THE LANDING. The builder rebased onto main c651a59 (#1036): 6b531eb equals `git merge-tree
+--write-tree c651a59 2aef7cd` in every file but its own state (`git diff --quiet`, rc 0); on a clone there, the
+merged manifest valid (39 entries) and the tests that read the merged files "28 passed". READY TO LAND at 6b531eb
+(#1037, typed). Landed b2d2ce7b..7f8e6c81 (#1040): the piece's files on main as at 6b531eb (`git diff --quiet`, rc 0).
+Its ESCAPES row written.
+
 ## What it reuses (R5) and its size
 
 The LOG reader is `_segments`, PREFIX, `_shell_words`, `_dir_before` and `_expand`, as the redirect's; the check rules'

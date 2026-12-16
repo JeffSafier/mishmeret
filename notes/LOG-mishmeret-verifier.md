@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V271.** 2026-12-16 - #1036, the hole rebased onto main c651a59: 6b531eb equals the merge of 2aef7cd onto it but
+  the builder's state; the merged-file tests 28 passed; READY TO LAND (#1037, typed; copy #1038). Landed
+  b2d2ce7b..7f8e6c81 as checked (#1040); its ESCAPES row (this role's find, #907; stage the 12-03 and 12-14 checks
+  and the architect's 12-03 answer, #914).
+
 - **V270.** 2026-12-16 - #976, the check wrapper hole's code round at 2aef7cd: READY TO LAND (#1032, typed; copies
   #1033, #1034; notes/reviews/check-wrapper-hole-2026-12-16.md, landed c651a59). Rule 45 on both records: Mishmeret
   27,247 judged, 10 newly refused; the first project 241,616, 18 (girsa-operator's restart command, the plan's own

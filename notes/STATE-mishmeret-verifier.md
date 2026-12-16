@@ -5,10 +5,11 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V270 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- This role's notes through V271 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - Landed as checked, ESCAPES rows written (the log has each): through the hold fix (5f8c0e4) and own pin 68f4e21
-  (V259); the missed ring (3229050, V267); R64 in the review skill (a4501a2, V269 - no row, not a fault).
+  (V259); the missed ring (3229050, V267); the check wrapper's hole (7f8e6c8, V271); R64 in the review skill
+  (a4501a2, V269 - no row, not a fault).
 - R64 (a plan's parts each in the build, landed or owed) is on main; this role's sessions read the skill through the
   pin 68f4e21, so read R64 from main until the own pin move.
 - The drill's results: notes/reviews/mutation-drill/ (V221-V222). Board #80 A: the drill is
@@ -24,12 +25,9 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-0. The check wrapper hole: READY TO LAND at 2aef7cd (#1032, V270); when the builder lands it, `git diff --quiet
-   2aef7cd <landed>` over mishmeret/ and tests/, then its ESCAPES row (found by this role's probe, #907; stage: this
-   role's 12-03 and 12-14 checks, the architect's #914; test and fix commit from the landing).
-0a. OWED, by record (R64): the briefs' `--waiting-on` and `--for` lines, the operator's, at the next own pin move
+0. OWED, by record (R64): the briefs' `--waiting-on` and `--for` lines, the operator's, at the next own pin move
    (STATE-mishmeret-operator.md:59). Each checked as its own piece when on main.
-0b. With the builder, its pieces if taken: NOTE 3 (main's guard past the hook's 15 s on long commands, #1032, #1035);
+0a. With the builder, its pieces if taken: NOTE 3 (main's guard past the hook's 15 s on long commands, #1032, #1035);
    the missed ring's NOTE 1 (a typed /compact or `!` command reads as a turn, #1009). The builder's next is the names
    check before the hold (#1016).
 1. pi piece 1's live case: PASSED (V53) but a night run's close, not yet seen. pi piece 2's idle-limit step is read
@@ -39,16 +37,16 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    approve it at 62d8d6d (Board #6: refine first). **Waiting on the reviewer:** the route, once asked again.
 4. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its build checked once,
    against the design as amended on all four (#920, a6daff4). The drill's full run waits on the operator's word (#685).
-Done and on main through V270 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
+Done and on main through V271 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
 
 ## Scratch
 
 - `/private/tmp/claude-501/s/920405470343/scratchpad/`: js/ (#903, the job-slots case's probes), rd/ (the drill's
   round, #685). Keep.
-- `/private/tmp/claude-501/s/417927453744/scratchpad/`: cw2/ and cw2/r/ (the hole's copies and scripts: alone.sh,
-  hookrun.py, prof.py, live.py for NOTE 3), mr/ (the missed ring's), r64/, comp/ (counts). Disposable once the hole
-  lands. No private file kept: the transcript extracts and decision files are deleted.
-- `/private/tmp/claude-501/s/867090978369/scratchpad/cw/` (the hole's plan): disposable once the hole lands.
+- `/private/tmp/claude-501/s/417927453744/scratchpad/`: held.py (keep); cw2/r/ alone.sh, hookrun.py, prof.py,
+  live.py (NOTE 3's probes, keep until the builder takes it); the rest of cw2/, mr/, r64/, comp/ disposable (all
+  landed). No private file kept: the transcript extracts and decision files are deleted.
+- `/private/tmp/claude-501/s/867090978369/scratchpad/cw/` (the hole's plan): disposable (landed).
 
 ## How to resume
 
