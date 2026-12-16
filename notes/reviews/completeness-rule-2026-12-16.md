@@ -20,11 +20,14 @@ fix's ("the operator's line, asked of it when the piece lands"), case 3 below. T
    project's sessions and 38 in 17 of the first project's, in two days.
 2. NEVER LANDED. notes/PLAN-SECOND-SESSIONS.md:80: "The briefs' line (a second session's messages carry `--for`) is
    the operator's, at the landing". Second sessions landed (5347394); `grep -E -- "--for([^m]|$)"` over the four
-   briefs: none (docs/REFERENCE.md:465 has it).
-3. NEVER LANDED. The hold fix, notes/PLAN-HOLD-WAIT.md:58 and :81: finish.md's line "a refused notes landing is run
+   briefs: none (docs/REFERENCE.md:465 has it). The operator's answer (#992): owed on purpose, in its state, until
+   this project's own pin move - the pin 68f4e21 does not hold 5347394 (`git merge-base --is-ancestor`, rc 1) and its
+   board.py has no `--for`, so the line now would teach a flag that fails. Owed, then, on a record, not forgotten.
+3. NEVER LANDED, until this sweep. The hold fix, notes/PLAN-HOLD-WAIT.md:58 and :81: finish.md's line "a refused notes landing is run
    again after the release, before the session ends", the operator's, by #882 (04:10 today: "when the hold fix
    lands, I add its line ... in my own commit and send it to the verifier"). The hold fix landed (5f8c0e4);
-   .claude/commands/finish.md has no such line (`grep -n -i -E "hold|again after|release"`: none of it).
+   .claude/commands/finish.md had no such line (`grep -n -i -E "hold|again after|release"`: none of it). The
+   operator landed it on #989, ad2f593 (finish.md:35).
 
 So R2 and R58 as written pass each: the build's gate, measure and case hold, and nothing walks the plan's list.
 
@@ -33,11 +36,15 @@ So R2 and R58 as written pass each: the build's gate, measure and case hold, and
 ```
 +- (R64) A build's final check walks the plan's parts - its file list, each design item, each part it gives to another
 +  role - and the review marks each: in the build (its path in the diff), landed (the commit on the project's main that
-+  carries it), or owed (the message that handed it to its owner, by number). A part landed is read against the plan's
-+  words for it, and one the plan calls the same as another text is compared with that text whole (**WRITTEN IS NOT
-+  APPLIED**). A part in none of the three holds the verdict. An owed part stays in the verifier's state by that
-+  number until its commit is on main, checked then as its own piece (R58); the piece is called done only then.
++  carries it), or owed (the message that handed it to its owner, or the record naming what it waits for - a pin
++  move, another piece). A part landed is read against the plan's words for it, and one the plan calls the same as
++  another text is compared with that text whole (**WRITTEN IS NOT APPLIED**). A part in none of the three holds the
++  verdict. An owed part stays in the verifier's state by that
++  record until its commit is on main, checked then as its own piece (R58); the piece is called done only then.
 ```
+
+"Or the record naming what it waits for" is mishmeret-operator's #992: a part may wait on a pin move, not a message
+(case 2). Board #90's text predates it; the rest is as #90 says.
 
 AGAINST R58 (mishmeret-operator's #991): R58 makes a round's two owners' parts two pieces, each checked when it lands
 - once a part comes back as a piece. It names no list of what should come back: a part handed over by message that
