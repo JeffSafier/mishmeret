@@ -698,7 +698,13 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   architect's.
 - #1120 V copy: the hook's build 971d072 NOT YET (LOW 1: pi's message form, condition 5, held by no test; NIT 1:
   placeholder sizes 66-char lines). The case held: Claude Code recorded the hook's text to the character, whole
-  under the cap, first part over it. Gate 400; 16 RED. A round. The briefs' first line owed to me at our pin move. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  under the cap, first part over it. Gate 400; 16 RED. A round. The briefs' first line owed to me at our pin move.
+- #1124 the architect (3f753de): item 5 A, ring as now (one reader; no rings held on a stale file; a ring in the
+  gap loses a context, not a message). The close file keyed by the pane, not the role (second sessions), written
+  whole by rename with a uuid token.
+- #1126 V: the second close's plan READY ONCE REVISED (LOW 1: keyed by role - the architect's pane key is the fix).
+  Re-counted: Girsa 18 pauses, 3 overlapping; Mishmeret 30, 1. Girsa's next.log: 31 second-session finishes stood
+  down at the pane check ("not given to it by agents.sh") - second sessions are not closed by --next. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
