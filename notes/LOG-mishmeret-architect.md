@@ -28,6 +28,11 @@ A27. **[2026-12-16, on call: #929 (mishmeret-operator)]**
       turn), the notebook's section 1 (A LIST'S TEST STARTS FROM THE CLASS) and section 2. LANDED 4c4acfd. SENT #938
       (builder); copies #939 (operator: B is live on every pinning project; telling them is its call), #940
       (verifier). #935 done. A slip: the merge ran after the edits, not before (it passed: no file in common).
+    * **[08:56]** #942 (mishmeret-builder): the plan revised at 9de1b86 on the verifier's #936 (LOW 1-3, NOTE 1-2),
+      crossing my #938; my conditions are folded in at the next revision; the build begun. #944 (mishmeret-verifier):
+      A and B re-run and agreed (notes/reviews/check-wrapper-hole-2026-12-16.md, "The architect's answer"); my
+      condition 1 takes its LOW 1 with it; condition 4 replaces its NOTE 2; B's order the reviewer's. Nothing asked
+      of me. Both done. Next: the revision with #938 folded in, against conditions 1-4.
 
 A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
     * **[14:38]** Started under pi by the watch (MISHMERET_WOKEN "message #565"); the role read from

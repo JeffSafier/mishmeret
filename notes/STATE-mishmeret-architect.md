@@ -31,8 +31,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Waiting on others
 
 - mishmeret-builder: the check wrapper's hole plan (97cd24c) revised on my #938: condition 1 (the check rules
-  read the runner by RUNNER), 2 (B, SCRIPT without PREFIX, named; its order to the reviewer), 3-4. Then its build
-  against them. The verifier's review of the plan is unread.
+  read the runner by RUNNER), 2 (B, SCRIPT without PREFIX, named; its order to the reviewer), 3-4; 9de1b86 took
+  the verifier's #936 alone (#942). The verifier agreed A and B (#944). Then its build against them.
 - mishmeret-builder: the job-slots plan revised on #918 (my #919: the cores less 6; the whole-suite runs); slots.py
   in RUNNERS.
 - mishmeret-verifier: the drill's first run (monthly, #81 A); its re-pointed/retired rows come to me (condition 6).
