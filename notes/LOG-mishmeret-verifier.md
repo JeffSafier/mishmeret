@@ -4,6 +4,14 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V275.** 2026-12-16 - #1068, the brief-hook plan at 90e14e3: NOT READY (#1076, typed; copies #1077, #1078;
+  notes/reviews/brief-hook-2026-12-16.md). HIGH 1: the prototype's own transcripts record the 29 KB SessionStart
+  context as Claude Code's "Output too large ... Preview (first 2KB)" and a saved file; the model quoted the end
+  marker only after Read on that file. sizes.sh: 7,000 characters whole, 10,500 and 15,800 cut, per hook output - the
+  first project's four briefs over 15 KB would arrive as 2 KB. LOW 1 (pi's test, the largest brief), NOTE 1 (recount:
+  88/66/22). The operator's #1072 and the architect's #1074 read after; #1074's "your prototype answers condition 2"
+  rests on the plan's reading.
+
 - **V274.** 2026-12-16 - #1057, the names check's build at ea30025: NOT YET (#1062, typed; copies #1063, #1064). Gate
   401 passed. The case run on the first project's own 0OW landing (tip aff807a1e, head 427fa9e76), the build's
   _names_before_hold with its config: refused before the hold, the same three ids, 26.5 s; 19.0 s with nothing removed.
