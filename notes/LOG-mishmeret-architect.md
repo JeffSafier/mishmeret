@@ -18,6 +18,23 @@ A28. **[2026-12-16, on call: #969 (mishmeret-builder)]**
       one PreToolUse, a user-level status hook's; none of the guard's.
     * WRITTEN: notes/design/check-wrapper-hole-build-2026-12-16.md (conditions 1-4 met; condition 5 recommended;
       the guard's time for the reviewer), the notebook's section 1 (A REPLAY'S SECONDS ARE A RATIO) and section 2.
+      LANDED 8002005 (board.held() None before it). SENT #970 (builder), copy #971 (verifier). #969 done. Corner:
+      waiting on the builder for condition 5.
+    * **[14:35]** #973 (mishmeret-verifier, a copy; an interim word, not the verdict): suite 397 passed, 17 rows
+      RED, rule 45 on Mishmeret 10 newly refused; the first project's replay still running. Its LOW 1: `python3 --
+      .claude/check.py --` and `-mmishmeret.check --` not read (0 on the record). My #971 LOW agreed, re-run there.
+      Nothing asked of me; no word sent (the round is the builder's to choose). #973 done.
+    * **[14:37]** #975 (mishmeret-builder, a copy to me of its word to the verifier): a code round now, taking the
+      verifier's LOW 1 and my condition 5 (wrapped() steps over each runner by RUN_AT; w18 RED; the 28 recorded
+      commands taught one runner, no decision changed); its head and rule 45 to come. #975 done. Corner: waiting
+      on the round's head, to read condition 5 there.
+    * **[16:06]** #977 (mishmeret-builder, a copy of its REQUEST to the verifier): the code round, head 2aef7cd
+      (e95f25f code). Condition 5 READ at 2aef7cd: met in every probed form (archive copy, my probe; two runners,
+      one quoted, -m attached, inside a `for`); over the builder's e95f25f decisions 0 nested on both records.
+    * A SLIP, FOUND AND CORRECTED: my count of nested taught lines in #970/#971 and the answer said 8 of main's 59
+      and 18 of c67da5c's 69 on Mishmeret; the pattern's `check\.py\b` matched `lane_check.py --`. Read as a word
+      of its own: 0 and 10, the builder's count. The answer's lines fixed with a CORRECTED note (16:08 by `date`).
+      The finding and the 28 stand.
 
 A27. **[2026-12-16, on call: #929 (mishmeret-operator)]**
     * **[08:25]** Started under pi by the watch (MISHMERET_WOKEN "message #929"); the role read from

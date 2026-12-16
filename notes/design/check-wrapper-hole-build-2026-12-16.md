@@ -28,7 +28,7 @@ process at a time. Scratch only.
 4. MET as asked: the slowest command old and new, against the hook's 15 s (the plan's table). What the numbers
    mean is weighed under "The guard's time" below. It is not a condition on this piece.
 
-## A finding: the refusal teaches a wrapper inside the wrapper (LOW; older than the build, widened by it)
+## A finding: the refusal teaches a wrapper inside the wrapper (LOW; in the code before the build, on the record the build's alone)
 
 A check already run through check.py and refused is taught to wrap check.py in check.py. `wrapped()` (:3238) wraps
 the statement as written. It does not read a runner at its head. Probed on c67da5c, as the builder:
@@ -38,15 +38,20 @@ the statement as written. It does not read a runner at its head. Probed on c67da
         env -u X python -m pytest -q`
 
 The check-status refusal does the same: `python3 .claude/check.py -- pytest; python3 .claude/check.py -- git push
-origin main` is taught `check.py -n 5 -- python3 .claude/check.py -- pytest`. Main teaches it too
-(`check.py -n 5 -- pytest -q | tail -3`). Counted in the builder's decisions (a refusal whose taught line holds a
-second check.py before its `--`):
+origin main` is taught `check.py -n 5 -- python3 .claude/check.py -- pytest`. Main's code does it too, probed
+(`check.py -n 5 -- pytest -q | tail -3`), but no recorded command meets it there. Counted in the builder's
+decisions (a refusal whose taught line holds a second check.py before its `--`):
 
-- Mishmeret: 8 of main's 59 piped-check and check-status refusals; 18 of c67da5c's 69.
+- Mishmeret: 0 of main's 59 piped-check and check-status refusals; 10 of c67da5c's 69.
 - The first project: 0 of 4,159; 18 of 4,177.
 
+CORRECTED (2026-12-16 16:08, by `date`): the first version of this file and #970/#971 said 8 of main's 59 and 18 of
+c67da5c's 69 for Mishmeret. My pattern, `(?:check\.py|...)\b` after the taught `-- `, also matched
+`lane_check.py --`; those 8 are the lane check taught as itself. With the script's name read as a word of its own
+(`(?<![\w.-])(?:\S*/)?check\.py(?![\w.])`): 0 and 10, as the builder counted.
+
 So every one of the 28 commands this piece newly refuses is taught the nested line, the first project's operator
-restart line among them. No session on either record ran a check.py inside a check.py (0 of 26,154 and of
+restart line among them, and no other recorded command is. No session on either record ran a check.py inside a check.py (0 of 26,154 and of
 238,868), so sessions read past the line rather than copy it. The decision is right; the teaching is wrong. The
 fix is to drop the pipe, since check.py already prints its last lines and its own rc.
 
@@ -57,6 +62,25 @@ fix is to drop the pipe, since check.py already prints its last lines and its ow
    taken out, RED. This is ONE DEFINITION PER FACT OF A COMMAND: "what the check is" has one more reader, the
    teaching, and it did not read the runner. In this piece because the piece is what newly sends 28 recorded
    commands to that text. If it is left for later, the plan's limits say so.
+
+## Condition 5 at the code round (2aef7cd; #977)
+
+TAKEN AND MET. `wrapped()` steps over each runner at the statement's head by RUN_AT (`while r :=
+RUN_AT.match(text)`), before it wraps. Probed on an archive copy of 2aef7cd, each taught line holds one check.py:
+
+- `check.py -n 5 -- env -u X python -m pytest -q | cut` is taught `<shim> -n 5 -- env -u X python -m pytest -q`.
+- The operator's restart shape is taught `<shim> -n 5 -- bash scratch/restart.sh`.
+- The check-status form is taught `<shim> -n 5 -- pytest`.
+- `cd sub && "$PY" -I .claude/check.py LOG -n 5 -- python3 .claude/check.py -- pytest -q | tail -3`, two runners and
+  one quoted, is taught `cd sub && <shim> -n 5 -- pytest -q`.
+- `python3 -mmishmeret.check -- pytest -q | tail -3` is taught `<shim> -n 5 -- pytest -q`.
+- The same check inside a `for` is taught the check alone.
+
+On the record, the same pattern as above over the builder's e95f25f decisions: 0 of 69 and 0 of 4,177, each
+command refused by the same rule as at c67da5c. The round's test and row w18 hold it. The verifier's LOW 1 forms
+(`python3 -- .claude/check.py --`, `-mmishmeret.check`, `-Im mishmeret.check`) are refused [push] as the bare
+push; `python3 -m pytest_check -- git push origin main` and `python3 -mcheckers -- tests` are let through, as
+they are no runner.
 
 ## The guard's time (condition 4 weighed; not this piece's, a question for the reviewer)
 
@@ -106,7 +130,9 @@ one command at each step of a bisect (about 45 s a step). Neither blocks this pi
         python3 -I full.py old|new cases.json        # probe.py with the reason printed whole
         python3 -I tdec/decide.py <guard>/mishmeret <config> slow1.jsonl each t.jsonl   # one command; 2026-12-02's
                                                     # config (`git show 93943fb40:.mishmeret/config.json`) for fb81b3d
-        # the nested teaching, over the builder's {m,g}-{old4,new4}.jsonl:
-        re.compile(r"run it as `[^`]*check\.py -n 5 -- [^`]*(?:check\.py|-m \S*check)\b[^`]*--")
+        # the nested teaching, over the builder's {m,g}-{old4,new4,new6}.jsonl (corrected: the first version's
+        # `(?:check\.py|-m \S*check)\b` matched lane_check.py too):
+        re.compile(r"run it as `[^`]*check\.py -n 5 -- [^`]*(?:(?<![\w.-])(?:\S*/)?check\.py|-m ?(?:\w+\.)*check)"
+                   r"(?![\w.])[^`]*--")
         # a check.py inside a check.py, over cmds-m.jsonl and cmds-g.jsonl:
         re.compile(r"check\.py\b[^;&|\n]*?\s--\s+(?:\S*python[\d.]*\s+(?:-\S+\s+)*)?\S*check\.py\b[^;&|\n]*?\s--\s")

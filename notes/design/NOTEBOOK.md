@@ -417,9 +417,10 @@ At start read section 1 alone; the rest by section, on demand.
   definition, `_check_in`'s clause out. B (older, wider): SCRIPT reads no PREFIX, so `X=1 bash push.sh` and
   `nohup bash push.sh` go unread (56 commands on the record); named now, its own piece next, the reviewer's turn.
 - notes/design/check-wrapper-hole-build-2026-12-16.md - mishmeret-builder's #969 (a copy), the build at c67da5c
-  against conditions 1-4: all met. LOW, older and widened: a check already behind check.py is taught a check.py
-  inside a check.py (`wrapped()` reads no runner), all 28 newly refused commands among them; condition 5, one
-  runner in the taught line, recommended in this piece. The guard's time: the slowest command 12.3 s (fb81b3d),
+  against conditions 1-4: all met. LOW, in main's code but on the record the build's 28 alone (my first count
+  of 8 more on main matched lane_check.py; corrected): a check already behind check.py is taught a check.py
+  inside a check.py (`wrapped()` reads no runner); condition 5, one runner in the taught line - taken and met
+  at 2aef7cd (#977), 0 nested on both records. The guard's time: the slowest command 12.3 s (fb81b3d),
   44.8 s (main), 48.8 s (c67da5c), one at a time; 0 live guard timeouts on the record; what Claude Code does past
   15 s, unmeasured - the reviewer's.
 

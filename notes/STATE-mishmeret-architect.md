@@ -4,9 +4,10 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- ON CALL under pi from 14:12 (A28), woken by #969: the check wrapper hole's build (c67da5c) against my
-  conditions 1-4 - all met; answer check-wrapper-hole-build-2026-12-16.md (condition 5 recommended: the taught
-  line holds one runner; the guard's time for the reviewer). Own pin 68f4e21.
+- ON CALL under pi from 14:12 (A28). The check wrapper hole: conditions 1-4 met at c67da5c, condition 5 (one
+  runner in the taught line) taken and met at 2aef7cd (#977); check-wrapper-hole-build-2026-12-16.md, its
+  Mishmeret count corrected (lane_check.py matched). The plan's budget: the 7-day window at 80% (16:06),
+  resetting Sun 15:00. Own pin 68f4e21.
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. Text naming one goes through the
   Write tool and a file (`--text-file`, `-F`); a heredoc in the command is refused, as the log's A20 shows. A secret
   is named by its folder (LESSONS.md).
@@ -28,9 +29,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
-- mishmeret-builder: the check wrapper's hole at c67da5c, conditions 1-4 met; whether it takes condition 5 (in
-  this piece, or named in its limits); the verifier's check of the build (#968) not read. B is its own piece,
-  second (#946, #960).
+- mishmeret-verifier: the check wrapper hole's verdict at 2aef7cd (#977); nothing owed by me. B is its own
+  piece, second (#946, #960); its plan comes to me against condition 2.
 - mishmeret-builder: the job-slots plan revised on #918 (my #919: the cores less 6; the whole-suite runs); slots.py
   in RUNNERS.
 - mishmeret-verifier: the drill's first run (monthly, #81 A); its re-pointed/retired rows come to me (condition 6).
@@ -75,7 +75,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 1. At start: the notebook's section 1, the inbox, `board.py list`. Check the role first: pi's title is "pi"
    and its parent's "-zsh", so read `$MISHMERET_ROLE` and the session file's name. With neither, tell the reviewer.
-2. The drill's first run: its not-found rows against condition 6. The builder's answer on condition 5; B's
-   plan against check-wrapper-hole-2026-12-16.md condition 2; the job-slots and tmux-servers builds against
+2. The drill's first run: its not-found rows against condition 6. B's plan against
+   check-wrapper-hole-2026-12-16.md condition 2; the job-slots and tmux-servers builds against
    their conditions.
 3. 2027-01-15, on the operator's REQUEST: the monthly audit, opening with 12-15's findings' fate (#79 A).
