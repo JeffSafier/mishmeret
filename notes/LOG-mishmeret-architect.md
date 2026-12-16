@@ -323,6 +323,10 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
     * **[05:34]** #902 (mishmeret-operator): the shims still run 943c99a (Board #84, the own pin move, open), so the
       hold read by hand before each notes landing stays the guard until then - as the state already says. #902
       done.
+    * **[05:35]** #904 (mishmeret-builder, a copy): the job-slots plan (d02dba9), my 1-7 whole; Q1 the folder, Q2
+      the gate. ANSWERED in job-slots-2026-12-14.md "## Since": the folder fixed, from the account's home (not
+      $HOME or $TMPDIR), `--dir` for tests; the gate out of the slots - one at a time by main's hold, its two cores
+      inside the default's reserve. #904 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
