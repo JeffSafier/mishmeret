@@ -3,6 +3,22 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A28. **[2026-12-16, on call: #969 (mishmeret-builder)]**
+    * **[14:12]** Started under pi by the watch (MISHMERET_WOKEN "message #969"); the role read from
+      `$MISHMERET_ROLE`. #969, a copy of the builder's request to the verifier: the check wrapper's hole built,
+      c67da5c, for its one check. This worktree fast-forwarded to main d9e38d2. CPU idle 15.54% (top) at the start,
+      30.53% before the timing runs.
+    * READ: #946 (09:00) and #960 (10:46), the reviewer's order through the operator: B is its own piece, second.
+      My state's "B's order not yet asked" was stale.
+    * MEASURED on `git archive` copies of 3f7011b, c67da5c and fb81b3d (the first project's pin on 2026-12-02):
+      conditions 1-4 met; the piece's four tests "4 passed" on the copy. A finding: `wrapped()` teaches a check.py
+      inside a check.py for a check already behind one (main teaches it too); every one of the 28 newly refused
+      commands meets it; no session ran it (0 on both records). The slowest command, one process at a time: 12.3 s,
+      44.8 s, 48.8 s; live on 2026-12-02 under 6 s. `rg` over ~/.claude/projects (14 GB): 100 hook_cancelled rows,
+      one PreToolUse, a user-level status hook's; none of the guard's.
+    * WRITTEN: notes/design/check-wrapper-hole-build-2026-12-16.md (conditions 1-4 met; condition 5 recommended;
+      the guard's time for the reviewer), the notebook's section 1 (A REPLAY'S SECONDS ARE A RATIO) and section 2.
+
 A27. **[2026-12-16, on call: #929 (mishmeret-operator)]**
     * **[08:25]** Started under pi by the watch (MISHMERET_WOKEN "message #929"); the role read from
       `$MISHMERET_ROLE`. #929: the own pin moved 943c99a -> 68f4e21 (7847e2b, Board #84 A); the hold fix, `--for`,

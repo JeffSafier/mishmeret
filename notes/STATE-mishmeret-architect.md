@@ -4,9 +4,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- FINISHED 2026-12-16 (/finish-and-exit, begun 12:49); ran on call under pi from 08:25 (A27). Own pin 68f4e21
-  (7847e2b, #84 A). #935 answered: check-wrapper-hole-2026-12-16.md (LANDED 4c4acfd; #938, copies #939-940);
-  the brief's percentile line fixed by the operator (#930, e381e24). Inbox 0 open at the finish.
+- ON CALL under pi from 14:12 (A28), woken by #969: the check wrapper hole's build (c67da5c) against my
+  conditions 1-4 - all met; answer check-wrapper-hole-build-2026-12-16.md (condition 5 recommended: the taught
+  line holds one runner; the guard's time for the reviewer). Own pin 68f4e21.
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. Text naming one goes through the
   Write tool and a file (`--text-file`, `-F`); a heredoc in the command is refused, as the log's A20 shows. A secret
   is named by its folder (LESSONS.md).
@@ -14,9 +14,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   off.
 - `wc -c` this file and READ it before each commit, never in the same batch: over 6,000 turns main red (#390).
 - The guard keys and A12 are LANDED and pinned (b330abc); whether their builds took 1-7 and 1-12 is not read.
-- No background wait, run or server; no scratch. Deleted at the finish: /tmp/arch-cw (main 3f7011b's copy, the
-  probe and count scripts - their lines kept in check-wrapper-hole-2026-12-16.md's last section - and the extract
-  of the transcripts). The day before's /tmp/arch-wh and /tmp/arch-probe were already gone.
+- No background wait, run or server. Scratch: /tmp/arch-cw2 (copies of 3f7011b, c67da5c, fb81b3d; probe and
+  timing scripts - their lines kept in the answer's last section) and /tmp/arch-*.txt; deleted at the finish.
 - PRACTICE (A26's and A27's slips): a merge in a call of its own, before edits; `wc -c` alone after an edit; a
   command's output read before it is deleted, one file per command, never an `rm` beside land.py - nor in the same
   batch as any command whose output is unread (twice in A27).
@@ -29,9 +28,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
-- mishmeret-builder: the check wrapper's hole, built on its branch (a404efb, "#938 A"). Its plan text there
-  does not yet name B (condition 2), the .sh/.ts usage test (3) or the slowest command (4); the code is not
-  read. B's order is not yet asked of the reviewer (the builder's, per #938). The verifier agreed A and B (#944).
+- mishmeret-builder: the check wrapper's hole at c67da5c, conditions 1-4 met; whether it takes condition 5 (in
+  this piece, or named in its limits); the verifier's check of the build (#968) not read. B is its own piece,
+  second (#946, #960).
 - mishmeret-builder: the job-slots plan revised on #918 (my #919: the cores less 6; the whole-suite runs); slots.py
   in RUNNERS.
 - mishmeret-verifier: the drill's first run (monthly, #81 A); its re-pointed/retired rows come to me (condition 6).
@@ -48,8 +47,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## The reviewer's
 
-- B's order (SCRIPT reads no PREFIX; the builder asks it, #938): until it lands, a script run behind a prefix
-  goes unread on every pinning project.
+- The guard's time (check-wrapper-hole-build-2026-12-16.md): what Claude Code does past the hook's 15 s, not
+  measured (a probe with a sleeping hook); and fb81b3d..3f7011b made the slowest command 3.6 times slower
+  (a bisect). Neither blocks the piece; offered through the builder's copy, not yet asked on the Board.
 - The fresh-clone lockout's condition 10 (no-role allow, repair): it blocks that build.
 - README's Limits on a `cd` before land.py's `$PWD` (the wrapper hole's NOTE 2); docs/board.png's retake from
   `demo.py --showcase`; the showcase greeting's locale.
@@ -75,9 +75,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 1. At start: the notebook's section 1, the inbox, `board.py list`. Check the role first: pi's title is "pi"
    and its parent's "-zsh", so read `$MISHMERET_ROLE` and the session file's name. With neither, tell the reviewer.
-2. The drill's first run: its not-found rows against condition 6. The check wrapper's hole, revised and built,
-   against check-wrapper-hole-2026-12-16.md 1-4; B's piece when the reviewer sets it; the job-slots and
-   tmux-servers builds against their conditions.
+2. The drill's first run: its not-found rows against condition 6. The builder's answer on condition 5; B's
+   plan against check-wrapper-hole-2026-12-16.md condition 2; the job-slots and tmux-servers builds against
+   their conditions.
 3. 2027-01-15, on the operator's REQUEST: the monthly audit, opening with 12-15's findings' fate (#79 A).
-
-The session is ready to clear and exit.

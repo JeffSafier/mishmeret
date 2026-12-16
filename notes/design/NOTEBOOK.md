@@ -119,6 +119,11 @@ At start read section 1 alone; the rest by section, on demand.
   list cannot see the reader that should use the part and does not. The test walks the class (every pattern on
   BOUNDARY), and each member either uses the part or is named as not needing it. SCRIPT, a BOUNDARY pattern
   without PREFIX, left every script run behind a wrapper or an assignment unread (check-wrapper-hole-2026-12-16.md).
+- A REPLAY'S SECONDS ARE A RATIO, NOT THE HOOK'S CLOCK. Rule 45's times run two guards side by side, with git
+  lookups memoized, on whichever core the scheduler gives. They compare guards, not what a session waits for. The
+  live hook's time is read from the transcript (the call to its result) and from its `hook_cancelled` rows. The
+  first project's slowest command: 12.3 s replayed with 2026-12-02's guard, under 6 s live that day
+  (check-wrapper-hole-build-2026-12-16.md).
 
 ## 2. Questions and answers
 
@@ -411,6 +416,12 @@ At start read section 1 alone; the rest by section, on demand.
   A: the check rules' `_words` reads no runner, so `pytest; check.py -- git push` passes [check-status]; one
   definition, `_check_in`'s clause out. B (older, wider): SCRIPT reads no PREFIX, so `X=1 bash push.sh` and
   `nohup bash push.sh` go unread (56 commands on the record); named now, its own piece next, the reviewer's turn.
+- notes/design/check-wrapper-hole-build-2026-12-16.md - mishmeret-builder's #969 (a copy), the build at c67da5c
+  against conditions 1-4: all met. LOW, older and widened: a check already behind check.py is taught a check.py
+  inside a check.py (`wrapped()` reads no runner), all 28 newly refused commands among them; condition 5, one
+  runner in the taught line, recommended in this piece. The guard's time: the slowest command 12.3 s (fb81b3d),
+  44.8 s (main), 48.8 s (c67da5c), one at a time; 0 live guard timeouts on the record; what Claude Code does past
+  15 s, unmeasured - the reviewer's.
 
 ## 3. The reviewer's decisions on its advice
 
