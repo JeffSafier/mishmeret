@@ -115,6 +115,10 @@ At start read section 1 alone; the rest by section, on demand.
   by one function that every reader calls. The word reader's four HIGHs each came where two readers of quoting
   disagreed, and it misses case arms and function bodies, which BOUNDARY reads for git. What the reader cannot read
   and no session types is refused, not guessed (wrapper-hole-reading-rule-2026-12-15.md).
+- A LIST'S TEST STARTS FROM THE CLASS, NOT THE LIST'S MEMBERS. A test that holds each user of a part (PREFIX) to a
+  list cannot see the reader that should use the part and does not. The test walks the class (every pattern on
+  BOUNDARY), and each member either uses the part or is named as not needing it. SCRIPT, a BOUNDARY pattern
+  without PREFIX, left every script run behind a wrapper or an assignment unread (check-wrapper-hole-2026-12-16.md).
 
 ## 2. Questions and answers
 
@@ -402,6 +406,11 @@ At start read section 1 alone; the rest by section, on demand.
   only context lines loses the verdict): context in the id, or `-U0`? Keep the context. A false drop costs a short
   re-check; a false keep lands an unchecked combination, and this rebase crossed the same functions. My
   test-audit sentence "a clean rebase keeps the verdict" corrected. A finer proxy (`statements()`) only on a count.
+- notes/design/check-wrapper-hole-2026-12-16.md - mishmeret-builder's #935 (a copy), notes/PLAN-CHECK-WRAPPER-HOLE.md
+  at 97cd24c against my #913 conditions 1-3: met in shape (RUNNER in WRAP, read as nohup), not in "every rule".
+  A: the check rules' `_words` reads no runner, so `pytest; check.py -- git push` passes [check-status]; one
+  definition, `_check_in`'s clause out. B (older, wider): SCRIPT reads no PREFIX, so `X=1 bash push.sh` and
+  `nohup bash push.sh` go unread (56 commands on the record); named now, its own piece next, the reviewer's turn.
 
 ## 3. The reviewer's decisions on its advice
 
