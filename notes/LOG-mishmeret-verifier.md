@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V259.** 2026-12-16 08:21 (the hooks' "Now:") - the own pin move LANDED as checked: `git patch-id --stable`
+  550535422ef4 for f6acad0 and 7847e2b; 7847e2b on main (`merge-base --is-ancestor` rc 0), main moved 08:13:26
+  (reflog). #926: low resource mode on (the operator, idle 13.79%); no heavy job of mine; done. The operator's hold
+  still stood at 08:21 (its land.py's pytest of tests/ running), so this role's notes land after its release.
+
 - **V258.** 2026-12-16 08:00 (the hooks' "Now:") - #921, Mishmeret's own pin move 943c99a -> 68f4e21 (Board #84
   A, operator-own-pin-68f4e21 at f6acad0): READY TO LAND (#922, typed; notes/reviews/own-pin-68f4e21-2026-12-16.md).
   The four changed modules equal the checked heads 3d68319 and cdbd53f. Rule 45, Bash, 6,518: 0 / 0 / 0 faults.
