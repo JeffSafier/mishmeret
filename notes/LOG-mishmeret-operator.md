@@ -713,7 +713,13 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #1153 condition 3 in the plan (429a86f). #1155 V: the brief hook's round 8891c30 READY TO LAND (gate 400; 18 RED;
   pi's message form now tested). I pin at its landing; then our own pin move brings it, with the briefs' line.
 - #1157 the builder asked to land while Girsa runs a browser file again (beside its own mutations and a soak).
-  Idle 38.11% (23:36). Yes (#1158); Girsa told #7743 (if it wants quiet, the landing waits). #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  Idle 38.11% (23:36). Yes (#1158); Girsa told #7743 (if it wants quiet, the landing waits).
+- #1160 the rebase (631b1ed); #1162 V READY TO LAND carried to it. The reviewer (23:48): "move our pin once the hook
+  lands". Worktree operator-pin-hook: the four briefs' first line (#1071), --waiting-on, --for; each brief under
+  9,500 characters (wc -m: 5,475 to 7,043). The sha at the landing.
+- The builder landed the brief hook (main c37e73b); pinned c37e73b8.... The worktree brought onto main with
+  `git rebase --autostash` - a stash by another name, against the brief's no-stash rule; nothing lost; not again.
+  Pin move a87a658 (68f4e21 -> c37e73b; the briefs); --tools rc 0; 17 tests passed. To the verifier #1167. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
