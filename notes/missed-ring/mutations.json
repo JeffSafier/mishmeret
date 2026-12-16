@@ -1,3 +1,4 @@
 [
- ["r1 a compaction's summary read as a turn", "        if rec.get(\"isCompactSummary\"):\n            continue\n", "", "mishmeret/role_usage.py"]
+ ["r1 a compaction's summary read as a turn", "            if rec.get(\"isCompactSummary\"):\n                continue\n", "", "mishmeret/role_usage.py"],
+ ["r2 a walk that runs out reads no longer tail", "for size in (tail, 4 * 1024 * 1024):", "for size in (tail,):", "mishmeret/role_usage.py"]
 ]

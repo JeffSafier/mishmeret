@@ -2077,14 +2077,20 @@ def test_the_board_shows_a_role_idle_once_its_turn_ended(tmp_path, monkeypatch):
                                                                    message={"content": "This session is continued"}),
                rec(type="attachment"), rec(type="system", subtype="informational", tag="compacted_while_away")]
     tool_result = rec(type="user", message={"content": [{"type": "tool_result", "content": "placeholder"}]})
+    # the files a compaction attaches again after its summary may pass the short tail (the verifier's MEDIUM 1)
+    attached = [rec(type="attachment", content="x" * 100_000) for _ in range(4)]
     cases.update({"idle-compacted": ended + summary, "compacted-mid-turn": ended[:2] + [tool_result] + summary[:3],
-                  "compacted-then-prompted": ended + summary + [rec(type="user", message={"content": "a new prompt"})]})
+                  "compacted-then-prompted": ended + summary + [rec(type="user", message={"content": "a new prompt"})],
+                  "idle-compacted-long": ended + summary[:2] + attached + summary[3:],
+                  "compacted-mid-turn-long": ended[:2] + [tool_result] + summary[:2] + attached})
     for name, lines in cases.items():
         (sdir / f"{name}.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8")
     ru = bs.role_usage
     assert ru.turn_ended("ended") and ru.turn_ended("ended-then-sidechain") and ru.turn_ended("idle-compacted")
     assert not ru.turn_ended("prompted") and not ru.turn_ended("mid-turn") and not ru.turn_ended("no-such-session")
     assert not ru.turn_ended("compacted-mid-turn") and not ru.turn_ended("compacted-then-prompted")
+    assert ru.turn_ended("idle-compacted-long") and not ru.turn_ended("compacted-mid-turn-long")
+    assert sum(map(len, attached)) > 256 * 1024     # the attachments alone pass the short tail
     rows = [{"name": "ex-ui-steward", "status": "busy", "sessionId": "ended"},
             {"name": "ex-builder", "status": "busy", "sessionId": "mid-turn"},
             {"name": "ex-architect", "status": "idle", "sessionId": "ended"},

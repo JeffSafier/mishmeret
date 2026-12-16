@@ -167,18 +167,23 @@ def turn_ended(session_id, tail=256 * 1024):
     pi has no such transcript: its presence says (notes/PLAN-PI-FIRST-CLASS.md, item 3). A COMPACTION'S SUMMARY IS NO
     TURN (notes/PLAN-MISSED-RING.md): an idle compaction writes it, a `user` record, after the turn's end - read as a
     turn, a session with a background wait read busy for hours and the watch rang nothing into it (the first project's
-    girsa-builder, 2026-12-16); passed over, the walk reads what came before the compaction."""
+    girsa-builder, 2026-12-16); passed over, the walk reads what came before the compaction. A WALK THAT RUNS OUT reads
+    4 MB, as the module's other tail readers do: the files a compaction attaches again after its summary ran past 256 KB
+    in 12 of 73 idle compactions on the record (mishmeret-verifier's MEDIUM 1 on 46e6004)."""
     path = transcript(session_id)
     if not path:
         row = _pi(session_id)
         return bool(row) and row.get("status") == "idle"
-    for rec in tail_records(path, tail):
-        if rec.get("isCompactSummary"):
-            continue
-        if rec.get("type") in ("user", "assistant"):
-            return False
-        if rec.get("type") == "system" and rec.get("subtype") == "turn_duration":
-            return True
+    for size in (tail, 4 * 1024 * 1024):
+        for rec in tail_records(path, size):
+            if rec.get("isCompactSummary"):
+                continue
+            if rec.get("type") in ("user", "assistant"):
+                return False
+            if rec.get("type") == "system" and rec.get("subtype") == "turn_duration":
+                return True
+        if os.path.getsize(path) <= size:
+            break
     return False
 
 

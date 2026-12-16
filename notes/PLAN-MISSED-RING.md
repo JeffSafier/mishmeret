@@ -40,6 +40,22 @@ planned, and the Board reads a busy session after an idle compaction as Working 
 ended turn. Row r1 (notes/missed-ring/mutations.json, guard-measure's mutate.py on a snapshot): RED, the baseline
 passed. tests/test_mutation_drill.py, test_pi_piece.py and test_sessions.py: "129 passed". The suite: "394 passed, 5 warnings in 856.46s".
 
+## The code round (mishmeret-verifier's #1009: NOT YET on 46e6004, MEDIUM 1)
+
+MEDIUM 1: after its summary a compaction attaches again the files the session had read; in 12 of 73 idle compactions
+on the record they ran past turn_duration's 256 KB tail (261,576 to 484,944 bytes), so the walk met only attachments
+and answered "not ended". The prototype had cut just after the summary, before them. Taken: a walk that runs out
+reads 4 MB, as the module's other tail readers do (the verifier's timing: 5 to 22 ms at 4 MB, against 0.5 to 2 ms at
+256 KB - paid only when the short walk runs out). The test gains a transcript whose attachments alone pass the short
+tail, after an idle compaction (ended) and inside a turn (not ended); row r2 (the longer read taken out), RED, with r1.
+THE SWEEP at the round (every compaction in every project's transcripts, `rg -l '"compact_boundary"'`: 172 files;
+each transcript cut where the session stood, up to the first answer or prompt after the boundary, cuts with a
+command's meta record between left out as NOTE 1's): 69 idle compactions, all read ended; 234 compactions inside a
+turn (a tool's result or a prompt before the boundary), none reads ended; 81 compactions after an ended turn without
+the idle notice (a new prompt or a command next), all read ended - the session stood between turns. NOTE 1 (a typed
+`/compact` or `!` command leaves a meta `user` record read as a turn; main too) is not this piece's.
+The suite at the round: "394 passed, 5 warnings in 928.17s".
+
 ## Files
 
 - mishmeret/role_usage.py: turn_ended passes over a compaction's summary; its docstring.
