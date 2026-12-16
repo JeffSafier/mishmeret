@@ -105,3 +105,21 @@ refused with their bare forms' tags.
   And B, until its piece lands.
 - Not counted here: the first project's record, for A's `check.py -- git <gated step>` and for B's forms. The
   plan's rule 45 runs the whole of it at the build.
+
+## How it was measured (the scratch, deleted at this role's finish; kept here to run again)
+
+THE PROBE is guard-measure's probe.py, its `judge` from rules.py, its placeholder `fakes`, with one change: the
+`read` it passes hands back a script's body by its name, so refusal()'s and the check rules' one level into a script
+is exercised (probe.py's own read is empty):
+
+        BODIES = {"push.sh": "git push origin main\n", "kill.sh": "tmux kill-server\n"}
+        read = lambda p: BODIES.get(os.path.basename(p))
+        why = judge(rg, role, cmd, cwd, read, fakes)       # rg: the copy's role_guard.py, under tests/conftest.py
+
+THE COUNTS run over extract.py's output, each command masked by the copy's `rg.mask`:
+
+        SCRIPT_TAIL = r"(?:(?:bash|sh|zsh)\s+(?:-\w+\s+)*)?(\S+\.sh)(?![\w.])"
+        BEHIND = re.compile(rg.BOUNDARY + r"((?:(?:[A-Za-z_]\w*=(?:" + rg.WORD + r")?|" + rg.WRAP + r")\s+)+)"
+                            + SCRIPT_TAIL, re.M)
+        # B: a BEHIND match whose script word starts where no rg.SCRIPT match's does, and holds no `=`
+        # A: r"check\.py\b[^;&|\n]*?\s--\s+(?:\S*/)?git((?:\s+-[Cc]\s+\S+|\s+-\S+)*)\s+(" + "|".join(rg.GATED_STEPS) + r")\b"

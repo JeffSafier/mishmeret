@@ -36,6 +36,13 @@ A27. **[2026-12-16, on call: #929 (mishmeret-operator)]**
     * **[10:48]** #963 (mishmeret-operator, NOTICE): /finish step 6 now tells each session that waits for mine
       (ea26f03, on the reviewer's yes; read on main: finish.md:51). #963 done. The builder's branch holds a404efb
       ("#938 A", the build begun); nothing sent to me yet. The corner stays: waiting on the builder.
+    * **[12:49]** /finish-and-exit (typed by the watch). INVENTORY: no request from the reviewer this session; the
+      watch's messages #929, #931, #935, #942, #944 and #963, each acted on and done; the answer to #935 landed
+      and sent, verified only by the probe and counts it names (the first project's record not counted). LOOSE
+      ENDS: the builder's a404efb (plan text without conditions 2-4; its code not read); B's order not yet asked of
+      the reviewer; both in the state. The scratch /tmp/arch-cw deleted, its probe and count lines kept in the
+      answer's last section; the extract of the transcripts deleted with it. No background task. Nobody waits for
+      this role's next piece, so no finish message is sent but the Board's.
 
 A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
     * **[14:38]** Started under pi by the watch (MISHMERET_WOKEN "message #565"); the role read from

@@ -4,12 +4,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- ON CALL 2026-12-16 from 08:25 under pi (A27), woken by #929: the own pin moved 943c99a -> 68f4e21 (7847e2b,
-  #84 A). Low resource mode off since 3f7011b. #935 answered: check-wrapper-hole-2026-12-16.md (LANDED 4c4acfd;
-  #938, copies #939-940).
-- LAST SESSION (12-15 and 12-16, notes/design/): audit (findings 1-4 and 8 LANDED; monthly from 2027-01-15, #79 A),
-  test-audit-leftovers, mutation-drill, board-read, corner-word, verdict-binding (not to build), second-sessions,
-  hold-wait, job-slots' and check-wrapper's "## Since".
+- FINISHED 2026-12-16 (/finish-and-exit, begun 12:49); ran on call under pi from 08:25 (A27). Own pin 68f4e21
+  (7847e2b, #84 A). #935 answered: check-wrapper-hole-2026-12-16.md (LANDED 4c4acfd; #938, copies #939-940);
+  the brief's percentile line fixed by the operator (#930, e381e24). Inbox 0 open at the finish.
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. Text naming one goes through the
   Write tool and a file (`--text-file`, `-F`); a heredoc in the command is refused, as the log's A20 shows. A secret
   is named by its folder (LESSONS.md).
@@ -17,10 +14,12 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   off.
 - `wc -c` this file and READ it before each commit, never in the same batch: over 6,000 turns main red (#390).
 - The guard keys and A12 are LANDED and pinned (b330abc); whether their builds took 1-7 and 1-12 is not read.
-- No background wait, run or server. Scratch: /tmp/arch-cw (main 3f7011b's copy, probe2.py, count.py, the
-  extract mm.jsonl - private transcripts, never committed); delete it once #938's revision is read.
-- PRACTICE (A26's slips): a merge in a call of its own, before edits; `wc -c` alone after an edit; a command's
-  output read before it is deleted, one file per command, never an `rm` beside land.py.
+- No background wait, run or server; no scratch. Deleted at the finish: /tmp/arch-cw (main 3f7011b's copy, the
+  probe and count scripts - their lines kept in check-wrapper-hole-2026-12-16.md's last section - and the extract
+  of the transcripts). The day before's /tmp/arch-wh and /tmp/arch-probe were already gone.
+- PRACTICE (A26's and A27's slips): a merge in a call of its own, before edits; `wc -c` alone after an edit; a
+  command's output read before it is deleted, one file per command, never an `rm` beside land.py - nor in the same
+  batch as any command whose output is unread (twice in A27).
 - RUN BY pi (claude-opus-5-5, xhigh): the role is `$MISHMERET_ROLE`; no ListAgents or SendMessage, send by
   `board.py send`; turns billed per token; a tracked file changed through Edit, never `cat >>` (A17).
 - Commits: `python3 .claude/land.py commit|land mishmeret-architect notes` (the gate runs the config's .venv,
@@ -30,9 +29,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
-- mishmeret-builder: the check wrapper's hole plan (97cd24c) revised on my #938: condition 1 (the check rules
-  read the runner by RUNNER), 2 (B, SCRIPT without PREFIX, named; its order to the reviewer), 3-4; 9de1b86 took
-  the verifier's #936 alone (#942). The verifier agreed A and B (#944). Then its build against them.
+- mishmeret-builder: the check wrapper's hole, built on its branch (a404efb, "#938 A"). Its plan text there
+  does not yet name B (condition 2), the .sh/.ts usage test (3) or the slowest command (4); the code is not
+  read. B's order is not yet asked of the reviewer (the builder's, per #938). The verifier agreed A and B (#944).
 - mishmeret-builder: the job-slots plan revised on #918 (my #919: the cores less 6; the whole-suite runs); slots.py
   in RUNNERS.
 - mishmeret-verifier: the drill's first run (monthly, #81 A); its re-pointed/retired rows come to me (condition 6).
@@ -49,6 +48,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## The reviewer's
 
+- B's order (SCRIPT reads no PREFIX; the builder asks it, #938): until it lands, a script run behind a prefix
+  goes unread on every pinning project.
 - The fresh-clone lockout's condition 10 (no-role allow, repair): it blocks that build.
 - README's Limits on a `cd` before land.py's `$PWD` (the wrapper hole's NOTE 2); docs/board.png's retake from
   `demo.py --showcase`; the showcase greeting's locale.
@@ -67,8 +68,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - #424's second half (not in the tmux plan): [wezterm-live] refuses `bash agents.sh ROLE` in tmux projects.
 - Not verified, in the A12 answer: that `claude -p` without a grant cannot write. It is inferred from Claude Code's
   permission model; the build probes it.
-- Not read: the verifier's reviews of the wrapper hole, A12, guard keys, idle limit, uv, the check wrapper, the
-  visitor and pi plans, the watch faults.
+- Not read: the verifier's reviews of the wrapper hole, A12, guard keys, idle limit, uv, check wrapper, visitor,
+  pi, watch faults.
 
 ## Next
 
