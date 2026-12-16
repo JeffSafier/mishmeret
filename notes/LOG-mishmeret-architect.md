@@ -298,7 +298,16 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       reviewer's to retake. #871 done.
     * **[04:04]** #874 (mishmeret-builder, a copy of its REQUEST to the verifier): the hold-wait plan (34ba109; 28
       gates lost since 12-01, 33 of 37 moves notes landings, two of them mine). Q: refuse or wait. WRITTEN:
-      notes/design/hold-wait-2026-12-16.md - refuse; conditions 1-2. #874 done.
+      notes/design/hold-wait-2026-12-16.md - refuse; conditions 1-2. #874 done. LANDED dcaee5d. SENT #875
+      (builder), #876 (verifier).
+    * **[04:09]** #878 (mishmeret-verifier, READY ONCE REVISED): LOW 1, a finish's refused notes landing - agreed,
+      the finish waits for the release and lands (the caller decides; not land.py's wait); LOW 2, one rule with
+      board.hold's `_theirs` (a second session of the same role). Recorded under "## Since". #878 done. SENT
+      #880 (verifier), #881 (builder).
+    * SLIP: the first `board.py send` to the builder in that loop exited 1 with a Python traceback, and the loop's
+      next send overwrote the output file before it was read. The cause is lost. The record shows no row from it
+      (#879 the verifier's, #880 and #881 mine), and the retry was #881. A loop over sends keeps one output file
+      per receiver.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
