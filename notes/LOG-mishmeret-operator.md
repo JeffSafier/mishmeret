@@ -663,7 +663,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   a said cut (Girsa's briefs to 28,934 bytes; a runner's limit not measured); at a compaction only.
 - #1070 the builder: the hook's plan 90e14e3 to the verifier; prototype: 29,856 chars passed whole through a real
   /compact. My answer #1071 (copy #1072): the first line names both runners and keeps the read as fallback; it
-  changes with each project's pin move that brings the hook (ours mine, Girsa's girsa-operator's). #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  changes with each project's pin move that brings the hook (ours mine, Girsa's girsa-operator's).
+- #1075 the architect (5a06726): the builder's pi departure right (steer at once after a mid-run compaction);
+  conditions 4 (triggerTurn unset: an idle /compact wakes no role) and 5 (the time line's own customType).
+- #1077 V: the hook's plan NOT READY, HIGH 1 - the prototype's record shows Claude Code cuts a hook's context over
+  about 7-10 KB to a 2 KB preview and a path (7,000 chars whole; 10,500 cut). Mishmeret's briefs (5.2-6.7 KB) fit;
+  four of Girsa's six (15.7-28.9 KB) would not. The design's answer is the architect's; a revision follows. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
