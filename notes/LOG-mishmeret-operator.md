@@ -476,7 +476,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   go in the pin move's commit.
 - #908 V FINDING: a live guard hole - a command after check.py's `--` is judged by the check rules alone (push,
   tmux kill-server, a merge through land.py let through), in our pin, Girsa's and Norm's. Girsa #7207; Norm by the
-  clipboard; Board #86 (A: fix next, before #903's slots.py; #84 waits and takes it - recommended). #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  clipboard; Board #86 (A: fix next, before #903's slots.py; #84 waits and takes it - recommended).
+- #911: the builder asked the same as #87 (a wrapper PREFIX reads; A now, before job slots). #86 withdrawn for it.
+  #915 the architect's conditions 1-3 (a shipped runner is a wrapper; one list with a test; the case as its test). #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
