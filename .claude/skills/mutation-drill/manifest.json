@@ -85,6 +85,15 @@
   "how": "recorded: the piece's own run (notes/PLAN-CORNER-WORD.md); its page part needs Playwright"
  },
  {
+  "file": "notes/hold-wait/mutations.json",
+  "default": "mishmeret/land.py",
+  "selection": {
+   "mishmeret/board.py": ["tests/test_guard.py", "tests/test_board.py", "-k", "notes_move_of_main or hold"],
+   "mishmeret/land.py": ["tests/test_guard.py", "tests/test_board.py", "-k", "notes_move_of_main or hold"]
+  },
+  "how": "recorded: notes/PLAN-HOLD-WAIT.md's run (-- tests/test_guard.py tests/test_board.py -k \"notes_move_of_main or hold\" -q -x)"
+ },
+ {
   "file": "notes/demo-showcase/mutations.json",
   "default": "mishmeret/demo.py",
   "selection": {

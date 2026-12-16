@@ -168,6 +168,19 @@ def own_hold(role):
         return False
 
 
+def _hold_refusal(role):
+    """Why ROLE's notes move of main waits for a hold - board.py's one rule (notes/PLAN-HOLD-WAIT.md; Board #66 A: a
+    notes move inside another's landing threw its gate away, 28 times in 123 holds) - or None. Refused, never waited
+    for (the architect's #875). A Board that cannot be read lets the move go, said (its condition 2)."""
+    try:
+        import board as board_py
+        refusal = board_py.hold_refusal(board_py.held(), role, board_py._session()[0])
+    except Exception as e:
+        print(f"  the Board's hold could not be read ({type(e).__name__}: {e}) - main moved without it")
+        return None
+    return refusal and f"{refusal} - run this again after its release, before your session ends"
+
+
 def project_python():
     """The gate's Python (#102, the reviewer: "how can we prevent it from using sys python to start with?"): the config's
     `python`, from the main clone - a worktree may lack the venv, and the frozen gate runs in a copy - else this
@@ -427,6 +440,9 @@ def commit(role, kind, message, names, tests=None, because=None, cwd="."):
         with locked("committing"):
             if said(where.top, "rev-parse", "HEAD") != head or _staged(where.top) != staged:
                 raise Refused("HEAD or the staged names moved while the checks ran")
+            refusal = where.in_main and kind != "code" and _hold_refusal(role)   # a code one held main for its gate
+            if refusal:
+                raise Refused(refusal)
             done = git(where.top, "commit", "-q", "-F", fh.name)
         if done.returncode != 0:
             raise Refused(f"git commit: {(done.stderr or done.stdout).strip()}")
@@ -590,7 +606,10 @@ def land(role, kind, cwd=".", accept=(), plan=None, because=None):
 
 
 def _landing(role, kind, where, branch, accept=(), plan=None, because=None, copy=None):
-    tip = said(where.main_tree, "rev-parse", where.main_branch)
+    # MAIN'S TIP UNDER THE LOCK, after the hold (notes/PLAN-HOLD-WAIT.md, item 4): a notes move checks the hold and
+    # merges under it, so it either sees this landing's hold or is in this tip
+    with main_lock(where, f"{role}'s landing of {branch}, reading {where.main_branch}"):
+        tip = said(where.main_tree, "rev-parse", where.main_branch)
     # EVERY REPLAY CHECKED, HOWEVER IT WAS CONTINUED (girsa-verifier's MEDIUM 1 on the build: a stamp of the stop's files
     # failed open - a finished rebase onto a main that moved since looked like one taken back, and a second stop met by
     # a bare `git rebase --continue` was stamped by nothing). The stamp names the branch before its rebase and what it
@@ -647,6 +666,9 @@ def _landing(role, kind, where, branch, accept=(), plan=None, because=None, copy
     with main_lock(where, f"{role}'s landing of {branch}"):
         if said(where.top, "rev-parse", "HEAD") != head or said(where.main_tree, "rev-parse", where.main_branch) != tip:
             raise Refused(f"HEAD or {where.main_branch} moved while the gate ran: land again")
+        refusal = kind != "code" and _hold_refusal(role)       # a code landing holds main itself
+        if refusal:
+            raise Refused(refusal)
         # THE TOKEN on this one git process alone (the test audit's item 5): the ref hook lets a role but the operator
         # move main only as a fast-forward to exactly this sha
         merged = git(where.main_tree, "merge", "--ff-only", branch, env=dict(os.environ, MISHMERET_LANDING=head))

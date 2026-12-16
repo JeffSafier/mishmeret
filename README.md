@@ -131,7 +131,9 @@ Code role, and is counted in the token report and the means; `--resume` starts i
 **Landing**
 
 - **`land.py`**: every commit and every landing, one procedure. It runs the project's gate and lane check, holds main
-  while it lands, releases the hold on every exit (a signal included), and takes a round back to the verifier.
+  while it lands, releases the hold on every exit (a signal included), and takes a round back to the verifier. A notes
+  commit in the main tree or a notes landing is refused while another session holds main, so it never spoils that
+  landing's gate; run it again after the release.
 - **Pins**: a project runs the one Mishmeret commit its config names, from its own worktree, so the code every hook runs
   and the config it reads change together, in one commit.
 

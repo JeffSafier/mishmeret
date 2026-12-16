@@ -59,9 +59,26 @@ operator's own-pin hold) is in my 28; the one hold apart is not found - both cou
   the release, before the session ends - the operator's line, asked of it when the piece lands; the refusal says it
   meanwhile.
 - notes/hold-wait/mutations.json: each check taken out, RED.
-- docs/REFERENCE.md: land.py's paragraph on the hold.
+- README.md: land.py's line on the hold (where the hold is described; docs/REFERENCE.md has no paragraph on it).
 - .claude/skills/mutation-drill/manifest.json (Board #80 A): the rows' entry.
 - notes/PLAN-HOLD-WAIT.md (this), notes/LOG.md, notes/STATE-mishmeret-builder.md.
+
+## BUILT (on READY ONCE REVISED, #877, revised at 8a6aeaf; the architect's REFUSE, #875)
+
+- mishmeret/board.py: `hold_refusal(now, role, session)` - hold's own check moved out whole, a gone holder said
+  (its process's start no longer the hold's: "a R session frees it (board.py release --role R)"); `hold` calls it.
+- mishmeret/land.py: `_hold_refusal(role)` - the one rule on board.held() and the command's session, "- run this
+  again after its release, before your session ends" added; an unreadable Board said and let go. Checked inside the
+  main tree's lock: a main-tree notes commit at "committing" (after its HEAD check, before `git commit`), a notes
+  landing beside the "HEAD or main moved" check. A code commit or landing holds main itself, unchecked. `_landing`
+  reads main's tip under the lock ("..., reading main").
+- tests/test_guard.py, test_a_notes_move_of_main_is_refused_while_another_holds_main: under another role's hold the
+  main-tree commit refused in full words, main unmoved, nothing staged; the holder gone, said; its own role's hold
+  by another live session refused; the session's own hold commits; a notes landing refused under another's hold,
+  landed under none with the lock's two steps in order; an unreadable Board lets it land, said.
+- notes/hold-wait/mutations.json, 10 rows through mutate.py on a snapshot (`-- tests/test_guard.py
+  tests/test_board.py -k "notes_move_of_main or hold" -q -x`): BASELINE passed, 10 RED. The manifest's entry.
+- README.md's land.py line. finish.md's line: the operator's, asked when this lands.
 
 ## Not in it
 

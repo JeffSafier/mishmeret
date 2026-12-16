@@ -390,6 +390,20 @@ def _theirs(now, session):
     return None
 
 
+def hold_refusal(now, role, session):
+    """Why ROLE's command in SESSION may not take main or move it while NOW (held()'s answer) holds it - or None. ONE
+    RULE for the hold and every move of main (notes/PLAN-HOLD-WAIT.md; the verifier's LOW 2, #877): another role's
+    hold, or its own role's by another live session. A gone holder is said, with who frees it (its NOTE 2)."""
+    if not now:
+        return None
+    if now["role"] != role:
+        gone = now.get("pid") and now.get("started") and _started(now["pid"]) != now["started"]
+        return (f"main is held by {now['role']} since {now['ts']} ({now['why']}) - wait for its release" +
+                (f"; its session's process is gone: a {now['role']} session frees it (board.py release --role "
+                 f"{now['role']})" if gone else ""))
+    return _theirs(now, session)
+
+
 def hold(role, why):
     _check_role(role)
     if not why.strip():
@@ -398,10 +412,9 @@ def hold(role, why):
 
     def make(events):
         now = held(events)
-        if now and now["role"] != role:
-            raise ValueError(f"main is held by {now['role']} since {now['ts']} ({now['why']}) - wait for its release")
-        if now and _theirs(now, session):
-            raise ValueError(_theirs(now, session))
+        refusal = hold_refusal(now, role, session)
+        if refusal:
+            raise ValueError(refusal)
         event = {"type": "hold", "ts": _now(), "role": role, "why": why.strip()}
         event.update({k: v for k, v in (("session", session), ("pid", pid), ("started", started)) if v})
         if now and now.get("session") and now["session"] != session:

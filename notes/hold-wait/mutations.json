@@ -1,0 +1,12 @@
+[
+ ["h1 another role's hold not refused", "    if now[\"role\"] != role:\n        gone", "    if False:\n        gone", "mishmeret/board.py"],
+ ["h2 the session's own hold refused", "    if now[\"role\"] != role:\n        gone", "    if True:\n        gone", "mishmeret/board.py"],
+ ["h3 a gone holder not said", "{now['role']})\" if gone else \"\"))", "{now['role']})\" if False else \"\"))", "mishmeret/board.py"],
+ ["h4 its own role's other live session not refused", "    return _theirs(now, session)\n\n\ndef hold(", "    return None\n\n\ndef hold(", "mishmeret/board.py"],
+ ["h5 hold not asking the one rule", "        refusal = hold_refusal(now, role, session)", "        refusal = None", "mishmeret/board.py"],
+ ["h6 a main-tree notes commit not checked", "            refusal = where.in_main and kind != \"code\" and _hold_refusal(role)", "            refusal = None", "mishmeret/land.py"],
+ ["h7 a notes landing not checked", "        refusal = kind != \"code\" and _hold_refusal(role)", "        refusal = None", "mishmeret/land.py"],
+ ["h8 main's tip read outside the lock", "    with main_lock(where, f\"{role}'s landing of {branch}, reading {where.main_branch}\"):\n        tip =", "    if True:\n        tip =", "mishmeret/land.py"],
+ ["h9 an unreadable Board stops the move", "main moved without it\")\n        return None", "main moved without it\")\n        raise", "mishmeret/land.py"],
+ ["h10 the refusal says not to run again before the session ends", "    return refusal and f\"{refusal} - run this again after its release, before your session ends\"", "    return refusal", "mishmeret/land.py"]
+]

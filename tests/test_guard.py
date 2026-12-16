@@ -1858,6 +1858,78 @@ def test_a_refused_main_tree_commit_unstages_its_own_names_and_never_writes_head
     assert "NOT UNSTAGED: plan.md (placeholder lock) - unstage them: git reset -q -- plan.md" in capsys.readouterr().out
 
 
+def test_a_notes_move_of_main_is_refused_while_another_holds_main(tmp_path, monkeypatch, capsys):
+    """notes/PLAN-HOLD-WAIT.md (#480, Board #66 A): a notes move of main inside another's landing threw its gate away -
+    28 of 123 holds, 33 notes landings and 4 main-tree commits. Now a notes commit in the main tree and a notes landing
+    are refused, under the main tree's lock, by board.py's one rule (`hold_refusal`, `hold`'s own): another role's
+    hold, or its own role's by another live session; a gone holder is said; the session's own hold and none let it
+    through; an unreadable Board lets it go, said. A landing reads main's tip under the lock. Placeholder repository."""
+    land, main, tree, git, calls = _placeholder_clone_and_worktree(tmp_path, monkeypatch)
+    import board as board_py
+    monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", "session-this")
+    now = {}
+    monkeypatch.setattr(board_py, "held", lambda events=None: now.get("hold"))
+    monkeypatch.setattr(board_py, "_started", lambda pid: now.get("started", "then"))
+    hold = lambda role, session="session-other": {"type": "hold", "ts": "2030-01-02T11:58:00+02:00", "role": role,
+                                                  "why": "placeholder landing", "session": session, "pid": 7,
+                                                  "started": "then"}
+    message = tmp_path / "message.txt"
+    message.write_text("Placeholder notes\n", encoding="utf-8")
+    monkeypatch.setenv("CLAUDE_CODE_AGENT", "ex-operator")
+    (main / "plan.md").write_text("# A placeholder plan, changed\n", encoding="utf-8")
+    tip = git(main, "rev-parse", "main").strip()
+    commit = lambda: land.commit("ex-operator", "notes", str(message), ["plan.md"], cwd=str(main))
+    # ANOTHER ROLE'S HOLD, its process alive: refused, the holder, its why and since when named; nothing staged
+    now["hold"] = hold("ex-builder")
+    with pytest.raises(land.Refused) as e:
+        commit()
+    assert str(e.value) == ("main is held by ex-builder since 2030-01-02T11:58:00+02:00 (placeholder landing) - wait for "
+                            "its release - run this again after its release, before your session ends"), e.value
+    assert git(main, "rev-parse", "main").strip() == tip and git(main, "diff", "--cached", "--name-only") == ""
+    # ITS PROCESS GONE: said, with who frees it
+    now["started"] = "later"
+    with pytest.raises(land.Refused, match=r"its session's process is gone: a ex-builder session frees it \(board.py "
+                                           r"release --role ex-builder\)"):
+        commit()
+    # ITS OWN ROLE'S HOLD BY ANOTHER LIVE SESSION (a second session's): refused as `hold` refuses it
+    now.update(hold=hold("ex-operator"), started="then")
+    with pytest.raises(land.Refused, match="ex-operator's session session- since .* its process alive"):
+        commit()
+    assert git(main, "rev-parse", "main").strip() == tip
+    # THE SESSION'S OWN HOLD: committed
+    now["hold"] = hold("ex-operator", "session-this")
+    commit()
+    assert git(main, "rev-parse", "main").strip() != tip
+    # A NOTES LANDING under another role's hold: refused, main unmoved; with none, it lands - main's tip read under
+    # the main tree's lock
+    monkeypatch.setenv("CLAUDE_CODE_AGENT", "ex-builder")
+    (tree / "notes.md").write_text("placeholder notes\n", encoding="utf-8")
+    git(tree, "add", "notes.md")
+    git(tree, "commit", "-q", "-m", "placeholder: notes")
+    tip = git(main, "rev-parse", "main").strip()
+    now["hold"] = hold("ex-verifier")
+    with pytest.raises(land.Refused, match="main is held by ex-verifier since .* before your session ends"):
+        land.land("ex-builder", "notes", cwd=str(tree))
+    assert git(main, "rev-parse", "main").strip() == tip
+    steps, real_lock = [], land.main_lock
+    monkeypatch.setattr(land, "main_lock", lambda where, step: steps.append(step) or real_lock(where, step))
+    now["hold"] = None
+    head = land.land("ex-builder", "notes", cwd=str(tree))
+    assert git(main, "rev-parse", "main").strip() == head
+    assert steps == ["ex-builder's landing of feature, reading main", "ex-builder's landing of feature"], steps
+    # AN UNREADABLE BOARD lets the move go, said (the architect's condition 2, #875)
+    def unreadable(events=None):
+        raise OSError("placeholder: no Board")
+    monkeypatch.setattr(board_py, "held", unreadable)
+    (tree / "notes.md").write_text("placeholder notes, more\n", encoding="utf-8")
+    git(tree, "commit", "-q", "-am", "placeholder: more notes")
+    capsys.readouterr()
+    head = land.land("ex-builder", "notes", cwd=str(tree))
+    assert git(main, "rev-parse", "main").strip() == head
+    assert "the Board's hold could not be read (OSError: placeholder: no Board) - main moved without it" in \
+        capsys.readouterr().out
+
+
 def test_the_main_trees_lock_holds_a_landing_and_a_main_tree_commit_back_and_says_whom_they_wait_for(
         tmp_path, monkeypatch, capsys):
     """notes/PLAN-LAND-RACE.md, change 2: every git write land.py makes to the main tree is under one lock - a main-tree
