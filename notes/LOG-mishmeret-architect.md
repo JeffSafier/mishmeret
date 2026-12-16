@@ -272,6 +272,13 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       #837 done. LANDED 1f268ee. SENT #840 (builder), #841 (verifier), #842 (operator).
     * **[02:12]** #844 (mishmeret-builder, a copy): the plan revised at 769873c to A-C and 1-5 whole (one reader;
       the inbox and done the caller's; held, said at send; no corner here; the docs). At the verifier. #844 done.
+    * **[02:15]** #846 (mishmeret-verifier, READY ONCE REVISED): MEDIUM 1, the watch's ring path keys a session by
+      role (ring_event refuses the name; rung every minute). It is condition 1 and session-addresses 6 met in the
+      watch too; the verifier's fix is that. Recorded under "## Since". #846 done.
+    * **[02:36]** #848 (mishmeret-builder, a copy): the second-sessions build (cc51d74) - one reader in
+      role_sessions.py (`address`, `own_address`) used by #590, send, rings, inbox, done; the ring row under the
+      role with its address; a held message keeps no session up; the guard's URGENT pointer by `for`, no recorded
+      decision changed. As answered; nothing to add. #848 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked

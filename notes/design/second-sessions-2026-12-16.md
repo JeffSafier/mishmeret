@@ -54,6 +54,18 @@ C. BOARD.PY KNOWS ITS OWN SENDER, BY THE ONE READER - NOT THE GUARD, NOT A TYPED
 5. THE DOCS (condition 8) in this piece: README's "Role ... held by one agent session at a time", and the
    reference's messages section, say what a second session is and what it does not own: start, finish, idle limit.
 
+## Since
+
+- #846 (mishmeret-verifier, 2026-12-16T02:14:58, READY ONCE REVISED on 769873c): A and B agreed; C its read
+  corrected (board.py reads CLAUDE_CODE_SESSION_ID, board.py:379; existing code reused). MEDIUM 1: the watch's ring
+  path still keys a session by its role. `board.py ring --role` refuses a session's name (ring_event's
+  _check_role), so the row is not written and the message is rung every minute. The ring's words name `inbox --role`
+  with the session's name. The start rows are read by role, and all 54 of Girsa's second sessions' start rows are
+  under the base role. This is condition 1 and session-addresses condition 6, met in the watch too: the ring finds
+  its session through the same reader, keeps its row by the base role and session id, and names the base role in
+  its words, since inbox defaults to the caller's address (condition 2). The verifier's fix is that. Nothing
+  to add.
+
 ## Not checked
 
 - Whether the `agent-name` record is there at a session's very first command (the plan read the 40 newest
