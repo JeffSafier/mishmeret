@@ -676,7 +676,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #1088 the builder: the plan revised, e99f73a. Claude Code 2.1.349 keeps a hook context of 10,000 characters whole,
   cuts 10,001 (characters, not bytes); BRIEF_CAP 9,500. Under pi the brief goes whole. To the verifier.
 - #1091 the architect (b356e39): agreed; condition 10 - a cap per runner in one place (Claude Code 9,500, pi none),
-  pi's none tested at about 58,000 characters. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  pi's none tested at about 58,000 characters.
+- #1093 V: the hook's plan e99f73a READY (the cut re-run: 10,000 whole, 10,001 cut); the build next, checked once.
+- #1095 girsa-operator: girsa-builder's browser run to about 22:30 wants quiet; asked the verifier's drill paused.
+  Idle 20.28% (22:01); no drill process in ps. The verifier asked to hold heavy jobs till that run ends (#1096);
+  Girsa answered #7690. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
