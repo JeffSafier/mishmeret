@@ -262,6 +262,9 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       passes 27db81c8 (the shim runs the pin's board.py). The briefs' line is the operator's. #829 done.
     * **[01:44]** #831 (mishmeret-builder, a copy): #642's round (9301600) - a non-zero cp with no file taken as gone
       is refused ("saying nothing"), the standing view's one line; a kill -9 too. Nothing to add. #831 done.
+    * **[01:51]** #833 (mishmeret-verifier, a copy): #642's round READY TO LAND (9301600), no finding open. #833 done.
+    * **[02:06]** #836 (mishmeret-builder, a copy): #642 LANDED 339d664c..994b9b95 - the frozen gate's copy past a
+      file gone mid-copy, a silent or killed cp refused. Next per Board #85. #836 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
