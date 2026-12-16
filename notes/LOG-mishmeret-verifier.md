@@ -4,6 +4,9 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V286.** 2026-12-17 - #1177, the own pin move LANDED b79f9fb..5df8d57 as checked: patch-id 76cc92250844, equal to
+  c37e73b..a87a658's; on main, pinning c37e73b. The pin carries the hold fix: held.py retired.
+
 - **V285.** 2026-12-17 - #1167, Mishmeret's own pin move 68f4e21 -> c37e73b (operator-pin-hook a87a658): READY TO
   LAND (#1168, typed; copies #1169, #1170; notes/reviews/own-pin-c37e73b-2026-12-17.md). The briefs' three owed parts
   in (#1071's first line; --waiting-on N; --for ROLE-N); the case run: each brief handed back whole from the pin's

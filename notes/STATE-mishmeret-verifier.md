@@ -5,13 +5,12 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V285 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- This role's notes through V286 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
-- Landed as checked, ESCAPES rows written (the log has each): through the hold fix (5f8c0e4) and own pin 68f4e21
-  (V259); the missed ring (3229050, V267); the check wrapper's hole (7f8e6c8, V271); R64 in the review skill
-  (a4501a2, V269 - no row, not a fault).
-- R64 is on main. The own pin move to c37e73b (READY TO LAND, V285, #1168) carries it, the brief hook and the
-  hold fix; until it lands, read R64 from main and gate notes landings on held.py.
+- Landed as checked, ESCAPES rows written (the log has each): the missed ring (3229050, V267); the check wrapper's
+  hole (7f8e6c8, V271); the names check (V278); the brief hook (V284); R64 (a4501a2, V269 - no row, not a fault).
+- Own pin c37e73b (5df8d57, V286): it carries R64, the brief hook (briefs handed back at a compaction), the hold fix
+  (land.py waits on the hold itself), `--waiting-on N` and `--for ROLE-N`.
 - The drill's results: notes/reviews/mutation-drill/ (V221-V222). Board #80 A: the drill is
   `.claude/skills/mutation-drill/`. #81 A: this role runs it each month, on the operator's REQUEST on the 15th, after
   its word on the CPU.
@@ -25,12 +24,10 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-0. The own pin move (a87a658): READY TO LAND (V285, #1168). When it lands: the landed commit against a87a658
-   (`git patch-id`). The brief hook landed as checked (V284).
-0a. The second close: plan READY at b4fd60b (V281, #1142), the plan at 429a86f (#1152) its "## For the build". Its
-   build once, after the brief hook lands: the file per pane and the two-pane test; condition 3 (the close never
-   removes the file; a close standing down leaves the newer's file); closing/ made by finish_hook, no fixture making
-   it first (#1135); no read after /clear; the folder's place in README or REFERENCE; the replay RED on main.
+0. The second close's build (#1171, builder-second-close 77d59c4; code e9ee5a5): its one check, begun. Read and
+   R64-walked: every plan part in it. The measure RED on main's code (sc/onmain: 4 of 5, the first by an IndexError
+   - the two closes' stub lines interleaved; next.log shows the case). Left: the gate (sc/copy), the measure GREEN,
+   the 15 rows (any red only by that IndexError?), the verdict.
 0b. OWED, by record (R64): the first project's briefs' first line, girsa-operator's, at its pin move past c37e73b
    (#1072). Mishmeret's three owed brief parts are in a87a658 (V285).
 0c. With the builder, its pieces if taken: NOTE 3 (main's guard past the hook's 15 s on long commands, #1032, #1035);
@@ -42,25 +39,23 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    approve it at 62d8d6d (Board #6: refine first). **Waiting on the reviewer:** the route, once asked again.
 4. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its build checked once,
    against the design as amended on all four (#920, a6daff4). The drill's full run waits on the operator's word (#685).
-Done and on main through V285 (the log has each); the names check (V278) and the brief hook (V284) landed as checked. The tab icon (V17-V23) is done when the reviewer's tab shows it.
+Done and on main through V286 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
 
 ## Scratch
 
 - `/private/tmp/claude-501/s/920405470343/scratchpad/`: js/ (#903, the job-slots case's probes), rd/ (the drill's
   round, #685). Keep.
-- `/private/tmp/claude-501/s/417927453744/scratchpad/`: held.py (keep); cw2/r/ alone.sh, hookrun.py, prof.py,
-  live.py (NOTE 3's probes, keep until the builder takes it); the rest of cw2/, mr/, r64/, comp/ disposable (all
-  landed); bb/ disposable (the brief hook landed, checked); pin2/ (the pin move's copies, R50, rule 45's counts)
-  until it lands; sc/ (the second close's counts) until its build. No private file kept: the transcript extracts and decision files are deleted.
+- `/private/tmp/claude-501/s/417927453744/scratchpad/`: cw2/r/ alone.sh, hookrun.py, prof.py, live.py (NOTE 3's
+  probes, keep until the builder takes it); sc/ (the second close's counts and copies) until its landing; the rest
+  (held.py, cw2/, mr/, r64/, comp/, bb/, nb/, bh/, pin2/) disposable, all landed. No private file kept: the transcript extracts and decision files are deleted.
 - `/private/tmp/claude-501/s/867090978369/scratchpad/cw/` (the hole's plan): disposable (landed).
 
 ## How to resume
 
 - The start reads, then the inbox. Every message goes on the Board alone and the watch rings it; SendMessage carries
   only "URGENT: message #N" after a Board text beginning "URGENT:".
-- Before a notes landing: `board.held()` as a gate that exits 1 while another role holds main
-  (`/private/tmp/claude-501/s/417927453744/scratchpad/held.py`; V186, V234) - kept until the own pin passes the hold fix 5f8c0e4. An uncommitted review is set
-  aside (a patch and a copy), the file checked out, landed, the patch applied and `cmp`'d.
+- A notes landing: land.py waits on another role's hold itself (own pin past 5f8c0e4; held.py retired, V286). An
+  uncommitted review is set aside (a patch and a copy), the file checked out, landed, the patch applied and `cmp`'d.
 - A `git clone` copy is its own checkout, with no pin: run shimmed commands from a worktree, or set MISHMERET_DIR.
 - The guard refuses every command whose text names either file in `guard.sensitive_paths`: such a message or note
   goes as a file (`--text-file`, `-F`).
