@@ -32,6 +32,9 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "mishmeret"))
+import plat  # noqa: E402  (the operating system's differences)
+
 
 HERE = (".claude", "skills", "mutation-drill")     # the skill's place in a tree (Board #80 A)
 DEMO = "tests/test_visitor.py::test_the_demo_runs_to_its_end_and_leaves_nothing_behind"
@@ -154,12 +157,12 @@ def run_script(frozen, entry, scratch):
     head = {"file": entry["file"], "name": "(the script)", "target": None, "selection": None, "result": "FAULT"}
     # its own pytest runs have no limit: the script whole has SCRIPT_LIMIT, its group killed past it (#697 LOW 1)
     p = subprocess.Popen(["bash", os.path.join(frozen, entry["file"]), scratch, sys.executable, frozen],
-                         stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True)
+                         stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, **plat.group_kwargs())
     try:
         stdout, stderr = p.communicate(timeout=SCRIPT_LIMIT)
     except subprocess.TimeoutExpired:
         try:
-            os.killpg(p.pid, signal.SIGKILL)
+            plat.kill_group(p.pid, "kill")
         except (ProcessLookupError, PermissionError):    # gone, or exiting (macOS's EPERM, #687)
             pass
         p.communicate()

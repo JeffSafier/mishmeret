@@ -6,6 +6,7 @@ session scripts asks here, so the rest of the code holds no `if os.name` of its 
 the code it replaced did. Standard library only."""
 import os
 import shutil
+import signal
 import subprocess
 import sys
 import time
@@ -99,6 +100,31 @@ def spawn_detached(argv, log=None, **kw):
     finally:
         if log:
             out.close()
+def group_kwargs():
+    """Popen's keywords that start the child in a process group of its own, whole-killable by kill_group: a session of its
+    own on POSIX, a new process group on Windows."""
+    return {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if IS_WIN else {"start_new_session": True}
+def kill_group(pgid, how="kill"):
+    """`how` - "term", "kill" or "probe" - to the process group (on Windows the process tree) a group_kwargs child leads,
+    `pgid` its pid. Raises ProcessLookupError when there is none (PermissionError too, where POSIX says so), as os.killpg
+    does. "probe" only asks. Windows has no gentle signal for a console process: its "term" ends the tree as "kill" does."""
+    if not IS_WIN:
+        return os.killpg(pgid, {"term": signal.SIGTERM, "kill": signal.SIGKILL, "probe": 0}[how])
+    if how == "probe":
+        rows = processes()
+        found, grew = {int(pgid)}, True
+        while grew:                         # a tree outlives its leader: its members still name the leader as parent
+            grew = False
+            for pid, ppid, _ in rows:
+                if ppid in found and pid not in found:
+                    found.add(pid)
+                    grew = True
+        if len(found) > 1:
+            return
+        raise ProcessLookupError(pgid)
+    done = subprocess.run(["taskkill", "/T", "/F", "/PID", str(int(pgid))], capture_output=True, stdin=subprocess.DEVNULL)
+    if done.returncode != 0:
+        raise ProcessLookupError(pgid)
 def replace(src, dst, tries=40):
     """os.replace; on Windows a target another process has open refuses it for a moment, so it is tried again."""
     for n in range(tries):

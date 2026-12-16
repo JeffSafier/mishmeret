@@ -18,6 +18,8 @@ import sys
 import tempfile
 import time
 
+import plat
+
 USAGE = "usage: check.py [LOG] [-n N] -- COMMAND [ARG ...]"
 
 
@@ -35,7 +37,7 @@ def run_to_log(command, log=None, cwd=None, env=None, timeout=None):
         # audit's finding 8: a kill's EPERM had read as 126)
         try:
             proc = subprocess.Popen(command, cwd=cwd, env=env, stdout=out, stderr=subprocess.STDOUT,
-                                    stdin=subprocess.DEVNULL, start_new_session=timeout is not None)
+                                    stdin=subprocess.DEVNULL, **(plat.group_kwargs() if timeout is not None else {}))
         except FileNotFoundError as e:
             out.write(f"check.py: {e}\n".encode())
             return 127, out.name
@@ -72,7 +74,7 @@ STOPPING = []           # non-empty once stop_all() ran: a group started after i
 
 def _kill_now(pgid):
     try:
-        os.killpg(pgid, signal.SIGKILL)
+        plat.kill_group(pgid, "kill")
     except GONE:
         pass
 
@@ -89,18 +91,18 @@ def _kill_group(proc, grace=5):
     """SIGTERM to `proc`'s process group, SIGKILL after `grace` seconds if it is still there; then a check that nothing
     of the group is left (DO NOT MUTATE A TREE YOU ARE EDITING: a survivor would go on writing): what to log."""
     try:
-        os.killpg(proc.pid, signal.SIGTERM)
+        plat.kill_group(proc.pid, "term")
         try:
             proc.wait(timeout=grace)
         except subprocess.TimeoutExpired:
             pass
-        os.killpg(proc.pid, signal.SIGKILL)
+        plat.kill_group(proc.pid, "kill")
     except GONE:
         pass
     proc.wait()
     for _ in range(20):         # the group's last members go a moment after its leader
         try:
-            os.killpg(proc.pid, 0)
+            plat.kill_group(proc.pid, "probe")
         except GONE:
             return ""
         time.sleep(0.1)
