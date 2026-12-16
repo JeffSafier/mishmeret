@@ -10,13 +10,13 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - THE REF HOOK runs in this repository (Board #42 A; LANDED 4b76ab9, V131; installed 12-11 16:21). Its risks and the
   recovery line are in the brief (THE REF HOOK). guard.main is "main".
 - Pins by the full sha; every code landing pinned (newest 7f8e6c8 hole 1, a4501a2 R64, 3229050 missed ring);
-  notes-only heads are not. Girsa told of each (latest #6935).
+  notes-only heads are not; a prune keeps every pin a config names (#282). Girsa told of each (latest #6935).
 - origin main 9749475 (pushed on the reviewer's A in my pane, 12-16 21:24; 54 commits; scan PASS; read back).
   Every pin up to 7f8e6c8 is pushed. Before writing that a push makes something public, grep origin for it.
 - Girsa pins 5f8c0e4 (read 12-16 16:28); it moves to 7f8e6c8 on 12-17 (its #460 A; our push done).
 - Norm (~/work/sefaria-citation-normalizer) pins 943c99a (its .mishmeret/config.json, read 12-16 16:35); Board 8452.
   Pins, heads and pids here are notes: read each from its source before stating it (memory: live facts read live).
-- MISHMERET-ARCHITECT RUNS UNDER PI, on call, Board messages only; the watch starts it in %13.
+- MISHMERET-ARCHITECT RUNS UNDER PI, on call; the watch starts it.
 
 ## The builder's queue (the reviewer's turns)
 
@@ -36,11 +36,12 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   #123 (setup_project.py); the verifier's NOTE 1 on #68; pi session files' cleanup; V131 LOW 1's code half.
 - Branches: not merged builder-audit-fixes (in flight), builder-no-tmux (HELD); the builder's merged ones not
   deleted (theirs). Mine: operator-verdict-words (held); THE SUITE's LANDED b8879f8, removed.
-- Norm not told R7's default would start notes/reviews/ there (V160 NOTE 2).
-- BUILDER'S ORDER (hole 1 landed 7f8e6c8): names check (#89 A); script hole; second sessions; journal.
-- RULE-REACH PLAN (notes/design/rule-reach-2026-12-16.md): its order, the compaction answer wait on the reviewer; #90.
+- Norm not told R7's default starts notes/reviews/ there (V160 NOTE 2).
+- BUILDER'S ORDER (hole 1 landed 7f8e6c8): names check (#89 A); the brief by hook (3', #1059); script hole; second
+  sessions; journal.
+- COMPACTION (the reviewer, 12-16 21:25): the brief handed back by hook (the architect's 3') - to the builder #1059.
+  The rest of the rule-reach order (1a, 7, 2, 1b) waits on the reviewer.
 - WINDOWS (#950, #951): waits for the tester's report (message sent 12-16 10:22); then the plan's turn, asked.
-- A prune keeps every pin a config names (#282).
 
 ## Next
 
