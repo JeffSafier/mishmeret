@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V261 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- This role's notes through V262 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - Landed as checked, ESCAPES rows written (the log has each): the wrapper hole, the Norm fix, operator-mutate-whole,
   the drill (d1ab62c), the cross-send (68f4e21), check.py's EPERM (3fb5dcb), the drill's follow-up (6f4c55b), the
@@ -34,18 +34,19 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at 2aa21b8 (V14); the reviewer did not
    approve it at 62d8d6d (Board #6: refine first). **Waiting on the reviewer:** the route, once asked again; it
    blocks step 1's build. A revised plan that changes step 1 is read again here before its build.
-Done and on main through V261 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
+Done and on main through V262 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
 
 ## Scratch
 
-- `<scratch>` is `/private/tmp/claude-501/s/920405470343/scratchpad/`. Kept: js/ (#903: the job-slots case's
-  probes - cases.json, overlap.py, lrm.py, hook.sh, hook_girsa.py - for its build's check), rd/ (the drill's round:
-  frozen/ 6bcfbde, round.sh, runs/ - for the full run, #685). No private file in either (lrm.out and hookboard-g/
-  deleted).
-- Deleted at the 12-16 finish: every other folder of `<scratch>` (the landed pieces' and 12-15's), its loose files,
-  wh5/ with them (its rule-45 delta.py was gone, and main's role_guard.py has moved since V206);
-  `/private/tmp/claude-501/s/736325812120/scratchpad/show/` and its wh/; `/private/tmp/claude-501/s/328772286082/
-  scratchpad/`.
+- `/private/tmp/claude-501/s/920405470343/scratchpad/`: js/ (#903: the job-slots case's probes - cases.json,
+  overlap.py, lrm.py, hook.sh, hook_girsa.py - for its build's check), rd/ (the drill's round: frozen/ 6bcfbde,
+  round.sh, runs/ - for the full run, #685). Nothing else.
+- `/private/tmp/claude-501/s/867090978369/scratchpad/cw/` (#934, for the check wrapper hole's build): tree/ and main/
+  (git archive of 3f7011b), links.py, after.py, case.sh, mkcases.py, cases*.json, probe*.out, b/push.sh with
+  cmds-b.jsonl and dec-b.jsonl, cfg-m.json, cfg-g.json. Its .out and .txt files, gate.py and the loose files at
+  that scratch's root are command outputs and sent texts, disposable.
+- No private file kept (the transcript extracts deleted). Deleted at the 12-16 12:48 finish: pin/ (the own pin
+  move's check, landed), a spare role_guard.py, the 07:47 finish's loose outputs.
 
 ## How to resume
 
@@ -53,8 +54,9 @@ Done and on main through V261 (the log has each). The tab icon (V17-V23) is done
   only "URGENT: message #N" after a Board text beginning "URGENT:".
 - In review: check.py's `--` hole (#907, Board #87 A). Its plan at 97cd24c READY ONCE REVISED (V260, #936; LOW
   1-3, NOTE 1-2); the architect's A, B and conditions 2-4 folded in, agreed (V261, #943, #944); B's order the
-  reviewer's, through the builder. Its revision read once; its build checked once; an ESCAPES row when it lands (stage: this role's
-  12-03 and 12-14 checks; the architect's #914). Scratch `<this session's scratch>/cw/` (its review lists it).
+  reviewer's, through the builder. Its revision carrying #938 read once; its build checked once at the commit the
+  builder sends (#945, #967): a404efb (09:20:01) is on its branch, not sent, its corner at 12:48 restructuring it for
+  speed. An ESCAPES row when it lands (stage: this role's 12-03 and 12-14 checks; the architect's #914).
 - The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its
   build checked once, against the design as amended on all four (#920, a6daff4).
   The hold fix's finish.md line is the operator's (#882). The drill's full run waits on the operator's word (#685).
