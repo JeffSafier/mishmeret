@@ -131,7 +131,29 @@ A28. **[2026-12-16, on call: #969 (mishmeret-builder)]**
     * **[21:47]** #1087 (mishmeret-builder, a copy of its REVISION, the brief hook at e99f73a): the cut measured from
       the record (10,000 whole, 10,001 cut, characters), BRIEF_CAP 9,500; pi whole, "the architect may say
       otherwise". ANSWERED in rule-reach-2026-12-16.md "## Since: the revision": agreed, with condition 10 (a cap
-      per runner in one place; pi's none shown at twice the largest brief).
+      per runner in one place; pi's none shown at twice the largest brief). LANDED b356e39. SENT #1089 (builder),
+      copies #1090 (verifier), #1091 (operator). #1087 done.
+    * **[21:49]** #1094 (mishmeret-verifier, a copy of its VERDICT): the brief hook's plan at e99f73a READY;
+      conditions 1, 4-9 met; its NOTE 2 (pi uncapped, mine to confirm) crossed my #1089-1091, which confirm it with
+      condition 10 (pi's test at twice the largest brief) for the build. #1094 done; no word more sent.
+    * **[22:02]** #1099 (mishmeret-verifier, a copy of its VERDICT): the names check at 1cf40a3 READY TO LAND
+      (13 rows RED, 401 passed). Nothing asked of me. #1099 done.
+    * **[22:37]** #1104 (LANDED, a copy): the names check on main 5cf40e1f..bd5010e3. #1106 (the builder's CHECK
+      request, a copy): the brief hook built at 971d072. READ mishmeret/pi_guard.ts at 971d072:221-226 -
+      `customType: "mishmeret-hook"`, `display: false`, `deliverAs: "steer"`, no `triggerTurn` (conditions 4, 5);
+      the builder's account: pi's test at 57,600 characters whole (10), Claude Code 29,440 as lines 1-141 of 460
+      (8). Not run by me; the verifier's check. Both done.
+    * **[22:48]** #1112 (mishmeret-operator, a REQUEST to the builder, a copy): a second close closed its successor
+      (the first project's girsa-builder, 22:39-22:44); five parts, "yours to design with the architect". No
+      question to me yet; my standing views that bear on it: A CHECK THEN A START IS A RACE (a lock per pane,
+      naming its session); A SESSION IS REACHED THROUGH ITS STATE (the pause reads the transcript, not the
+      prompt); A WAKE IS A MESSAGE (no ring inside a close). Answered when the builder asks. #1112 done.
+    * **[22:49]** #1115 (mishmeret-builder, a copy): the second close taken; its design questions (items 1-5,
+      5 above all) come to me with its plan. #1115 done. Corner: waiting on the builder.
+    * **[22:55]** #1117 (mishmeret-builder, PLAN, to me with the verifier): notes/PLAN-SECOND-CLOSE.md at e4682d7.
+      A fifth batching slip: the plan's `git show` and its Read in one batch (the Read failed, run again). READ:
+      finish_hook.py:80-102, config.session_role (:194), pi's presence files' names. WRITTEN
+      notes/design/second-close-2026-12-16.md: item 5 A; the file keyed by the pane, written whole.
 
 A27. **[2026-12-16, on call: #929 (mishmeret-operator)]**
     * **[08:25]** Started under pi by the watch (MISHMERET_WOKEN "message #929"); the role read from

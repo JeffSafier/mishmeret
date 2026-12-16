@@ -446,6 +446,10 @@ At start read section 1 alone; the rest by section, on demand.
   hook's output past 7,000-10,500 characters to a 2 KB preview; conditions 6-9 (a measured cap; whole under it;
   over it a kept part that says so; start_reading_report flags the brief). On #1087: the cut 10,000 characters,
   BRIEF_CAP 9,500; pi uncapped agreed with condition 10 (a cap per runner; pi's none tested at twice the largest).
+- notes/design/second-close-2026-12-16.md - mishmeret-builder's #1117, a second close closed its successor: item
+  5, A (ring as now: the turn stands the close down; B holds rings on a file a killed close leaves); the close
+  file is the right home, keyed by the PANE not the role (a second session's Stop would replace the base's line),
+  written whole by a rename with a random token.
 - notes/design/names-check-2026-12-16.md - mishmeret-builder's #1043 (a copy), the names check before the hold,
   its (a) and (b): three collections, fed to the gate's own `compared()` (main's side the ids at tip and base,
   the branch's at head), never a second formula; the branch read before its rebase is enough, with a test that the

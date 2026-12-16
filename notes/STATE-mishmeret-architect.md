@@ -17,7 +17,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   kept in each answer's last section) and /tmp/arch-*.txt; deleted at the finish.
 - PRACTICE (A26-A28's slips): a merge in a call of its own, before edits; `wc -c` alone after an edit; a
   command's output read before it is deleted, never an `rm` beside land.py; a call that needs another's result
-  never in its batch (4 times in A28: a stray file in the main clone, removed); `cd X || exit 1`.
+  never in its batch (5 times in A28: a stray file in the main clone, removed); `cd X || exit 1`.
 - RUN BY pi (claude-opus-5-5, xhigh): the role is `$MISHMERET_ROLE`; no ListAgents or SendMessage, send by
   `board.py send`; turns billed per token; a tracked file changed through Edit, never `cat >>` (A17).
 - Commits: `python3 .claude/land.py commit|land mishmeret-architect notes` (the gate runs the config's .venv,
@@ -29,16 +29,15 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 - mishmeret-builder: the names check (#1043), my (a) and (b) in its test (ea30025); 3', the brief by hook
   (#1060), revised e99f73a (#1087), against rule-reach-2026-12-16.md's conditions 1-10 for 3'.
+- mishmeret-builder: the second close (#1117): item 5 A; the file by pane, whole (second-close-2026-12-16.md).
 - mishmeret-builder: B (a script behind a wrapper), its own piece (#946, #960, #1016's order); its plan comes to
   me against check-wrapper-hole-2026-12-16.md condition 2. The verifier's NIT 1 (#1032) is in its state.
-- mishmeret-builder: the job-slots plan revised on #918 (my #919: the cores less 6; the whole-suite runs); slots.py
-  in RUNNERS.
+- mishmeret-builder: job slots revised on #918 (my #919); slots.py in RUNNERS.
 - mishmeret-verifier: the drill's first run (monthly, #81 A); its re-pointed/retired rows come to me (condition 6).
 - mishmeret-operator: the next own pin move, after the `--` fix, makes the hold fix, `--for`, `--waiting-on` and
   the Board read live (main 2c66993..5f8c0e4; #929); until then board.held() by hand before a notes landing. The
   briefs' lines and finish.md's wait (hold-wait Since) go with it.
-  #521, land.py's transient refusal: 9 times, the index once seen behind HEAD after a merge (#683, #725, #726);
-  the builder's queue.
+  #521 (land.py's transient refusal, 9 times; #683, #725, #726): the builder's queue.
 - mishmeret-builder: the tmux-servers plan takes 1-14 at d4c6d87 (checked, #452); its build waits on the test audit
   and the wrapper hole (Board #64 A). The verifier's review (#446) is unread.
 - mishmeret-builder: the fresh-clone lockout plan revised against conditions 1-11, and the reviewer's word on
