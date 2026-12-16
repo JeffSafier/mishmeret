@@ -192,7 +192,7 @@ exits 1 when there is one: a pin bump runs it (`mishmeret-push-and-pin`).
 
 A command's words are read as the shell gives them (notes/PLAN-WRAPPER-HOLE.md). The mask a rule reads keeps quotes
 around blanks, and gives back a quoted or escaped word standing in command text - a name it reads (git, tmux, every
-wrapper; `g"it"`, `\nohup`), an assignment, an option with its value, `$'...'` decoded - so `env "X=1" git push` is
+wrapper and runner; `g"it"`, `\nohup`, `".claude/check.py"`), an assignment, an option with its value, `$'...'` decoded - so `env "X=1" git push` is
 git's push (`role_guard.PREFIX_READERS` names each pattern that reads a wrapper's words this way). The word reader
 reads env's split string (`-S`) as a command, env's `-C` and sudo's `-D` as a cd for the command after them, a role
 variable a statement sets, and board.py's and land.py's calls. land.py's land and commit are refused in the project's
@@ -278,7 +278,10 @@ taken as done) and a plugin of Mishmeret's own (`mishmeret/pytest_record/`) that
 `--tests` must pass a test in that record; a run that writes none is refused (`--version`, `--help`). A code landing
 runs main's gate beside the branch's, in parallel on a clone of main's tip, and refuses a branch that passes fewer
 tests than main or skips, xfails, deselects or no longer collects one that passed there (a test removed or renamed
-included), unless `--because` carries the reviewer's words. A LOG that cannot be written is said, nothing runs, exit 2. The guard reads `check.py ... -- <check>` as that check, and its piped-check and check-status
+included), unless `--because` carries the reviewer's words. A LOG that cannot be written is said, nothing runs, exit 2. The guard reads `check.py ... -- <check>` as that check;
+every other rule reads the command after check.py's `--` as it reads one after `nohup` (`role_guard.RUNNERS`, the one
+list of Mishmeret's scripts that run `-- COMMAND`: `check.py -- git push origin main` is refused as the push is), and
+its LOG as a file the command writes (notes/PLAN-CHECK-WRAPPER-HOLE.md). Its piped-check and check-status
 refusals print the refused command up to the check as written (a `cd`, a variable), then the check as the wrapper's
 line - naming the project's shim where it has one, else the `check.py` beside the guard itself. Where that line would
 not parse (`bash -n`: the check inside a `for`, an `if` or a `( )`), the refusal names the check alone as the wrapper's

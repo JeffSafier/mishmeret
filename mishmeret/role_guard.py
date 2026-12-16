@@ -28,8 +28,10 @@ the shell's keywords then, do, else, elif, if, while, until, ! and {, and after 
 or a heredoc's body: `grep "git push"` and a commit message saying "never git push --all" are words, not commands
 (the builder's and the verifier's probes). It
 is a guard on the ordinary forms, not a sandbox: `bash -c "..."`'s argument and git behind a wrapper of WRAP's list
-(timeout, nohup, env, sudo...), or by a path, are read; git hidden in a variable, behind a wrapper the list does not
-name, another interpreter or a deeper script is not.
+(timeout, nohup, env, sudo..., and Mishmeret's own runners, RUNNERS: `check.py ... -- git push`), or by a path, are
+read; git hidden in a variable, behind a wrapper the list does not name (a runner copied under another name, or its
+script in a variable; Python's long options before it), another interpreter or a deeper script is not; nor a
+script (SCRIPT) run behind a wrapper or an assignment (`nohup bash push.sh`; mishmeret-architect's #938, B).
 Anything it cannot judge runs - but a verb it cannot read (`git $V` with V set elsewhere) is not git's own, and is refused.
 
 WHO: the hook input's `agent_type` - the agent a session was started as (`claude --agent girsa-builder`). A SUBAGENT
@@ -118,7 +120,12 @@ NAMES = ("git", "tmux", "wezterm", "pkill", "killall", "taskkill", "cp", "cd", "
          "time", "command", "exec", "nice", "sudo", "xargs",    # land.py and board.py: the word reader's (_calls)
          "doas", "nohup", "setsid", "stdbuf", "caffeinate", "ionice", "taskpolicy", "arch", "unbuffer", "chronic",
          "watch", "timeout", "gtimeout", "chrt", "flock", "script")
-RUN_NAMES = frozenset(NAMES)        # read at run time: a later NAMES (the file tools' kinds) is another name's
+# MISHMERET'S OWN RUNNERS (mishmeret-verifier's #907; mishmeret-architect's #913 conditions 1-2;
+# notes/PLAN-CHECK-WRAPPER-HOLE.md): a shipped script that runs `-- COMMAND` is a wrapper - the words after its `--`
+# are a command every rule reads, through PREFIX (RUNNER, below). One list: a test fails on a shipped usage line taking
+# `-- COMMAND` whose script it lacks. Its names are given back by the mask, so a quoted script is read too
+RUNNERS = ("check.py",)
+RUN_NAMES = frozenset(NAMES + RUNNERS)      # read at run time: a later NAMES (the file tools' kinds) is another name's
 SHELL = r"""(?:\\|["'])?(?:\S*/)?(?:bash|sh|zsh|dash|ksh)["']?"""     # for the patterns that read the original text
 # what may stand before git and still run it (girsa-verifier's probe of 78b8088): assignments, and the WRAPPERS - each
 # a program that runs the rest of its line as a command, with its options (an option's argument too), bare or by a path
@@ -131,10 +138,20 @@ SHELL = r"""(?:\\|["'])?(?:\S*/)?(?:bash|sh|zsh|dash|ksh)["']?"""     # for the 
 WRAP_NAMES = ("env", "time", "command", "exec", "nice", "sudo", "doas", "xargs", "nohup", "setsid", "stdbuf",
               "caffeinate", "ionice", "taskpolicy", "arch", "unbuffer", "chronic", "watch")
 _ANY_WRAPPER = r"(?:\S*/)?(?:g?timeout|chrt|flock|script|" + "|".join(WRAP_NAMES) + r")(?![^\s;&|()<>])"
-_ARG = r"(?!-|[A-Za-z_]\w*=|" + _ANY_WRAPPER + r")" + WORD
+# A RUNNER: an interpreter or none (the script run directly) - a python by any name or path, a variable, or a quoted
+# word (the mask's `"   "` for `"$PY"`) - with its options as Python takes them (a flag cluster, -W or -X and its
+# argument at its end: the review's LOW 2 on 97cd24c), then the runner's script by any path or `-m <package.>NAME`,
+# its own words, and its `--`. Its words end at the first `--`, so it parses one way
+_RUN_SCRIPT = (r"(?:(?:\S*/)?(?:" + "|".join(map(re.escape, RUNNERS)) + r")|-m\s+(?:\w+\.)*(?:"
+               + "|".join(re.escape(n[:-3]) for n in RUNNERS) + r"))(?![^\s;&|()<>])")
+_PY_OPT = r"""-(?:[bBdEiIOPqRsSuvx]+(?![^\s;&|()<>])|[bBdEiIOPqRsSuvx]*[WX](?:[^\s;&|()<>]+|\s+""" + WORD + "))"
+_RUN_HEAD = (r"""(?:(?:(?:\S*/)?python[\d.]*|\$\{?\w+\}?|"[^"]*"|'[^']*')(?:\s+""" + _PY_OPT + r")*\s+)?"
+             + _RUN_SCRIPT)
+RUNNER = _RUN_HEAD + r"(?:\s+(?!--(?![^\s;&|()<>]))" + WORD + r")*\s+--(?![^\s;&|()<>])"
+_ARG = r"(?!-|[A-Za-z_]\w*=|" + _ANY_WRAPPER + "|" + _RUN_HEAD + r")" + WORD
 _OPTS = r"(?:\s+-" + WORD + r"(?:\s+" + _ARG + r")?)*"
 WRAP = (r"(?:\S*/)?(?:(?:g?timeout|chrt)" + _OPTS + r"\s+" + _ARG + r"|(?:flock|script)" + _OPTS + r"\s+" + _ARG
-        + r"|(?:" + "|".join(WRAP_NAMES) + r")" + _OPTS + r")")
+        + r"|(?:" + "|".join(WRAP_NAMES) + r")" + _OPTS + "|" + RUNNER + r")")
 PREFIX = r"(?:(?:[A-Za-z_]\w*=(?:" + WORD + r")?|" + WRAP + "|" + REDIR + r")\s+)*"
 # WHO READS THROUGH PREFIX, over the mask (mishmeret-architect's condition 3, notes/PLAN-WRAPPER-HOLE.md): each pattern
 # below compiles it, and reads a quoted or escaped wrapper's word as the mask gives it back (_give_back). A test holds
@@ -2255,6 +2272,29 @@ def _other_writes(prog, text):
     return out
 
 
+# CHECK.PY'S LOG (notes/PLAN-CHECK-WRAPPER-HOLE.md item 5; the review's LOW 3 on 97cd24c): check.py truncates it, a
+# write no rule had read. Each runner in a statement's lead (as `_leads` finds env there), its words before its `--`
+RUN_WORDS = re.compile(r"(?<!\S)(" + _RUN_HEAD + r")((?:\s+(?!--(?![^\s;&|()<>]))" + WORD + r")*)\s+--(?![^\s;&|()<>])")
+
+
+def _check_logs(command, masked):
+    """(where its statement starts, its LOG as written) for each check.py a statement's lead runs, its words read as
+    check.py's main reads them: `[LOG] [-n N]`; another runner's words are its own (`slots.py run`)."""
+    for start, at, _, _, tx, jn in _segments(command, masked):
+        at -= start
+        k = at + len(jn[at:]) - len(jn[at:].lstrip())
+        lead = re.match(PREFIX, jn[k:]).group(0)
+        for r in RUN_WORDS.finditer(lead):
+            if not re.search(r"(?:^|[\s/.])check(?:\.py)?$", r.group(1).rstrip()):
+                continue
+            i, j = k + r.start(2), k + r.end(2)
+            head = _shell_words(tx[i:j], jn[i:j])
+            if len(head) >= 2 and head[-2] == "-n" and head[-1].isdigit():
+                head = head[:-2]
+            if len(head) == 1 and not head[0].startswith("-"):
+                yield start, head[0]
+
+
 def write_targets(command, cwd):
     """Each (program, kind, path) `command` writes, from `cwd`: the reader every write rule judges (the comment
     above)."""
@@ -2329,6 +2369,8 @@ def write_targets(command, cwd):
     for m in REDIRECT_TO.finditer(masked):
         name = _expand(_word(command[m.start(1):m.end(1)]), command[:m.start()])
         yield A_REDIRECT, CONTENT, os.path.join(_dir_before(command, masked, m.start(), cwd), name)
+    for at, log in _check_logs(command, masked):
+        yield "check.py", CONTENT, os.path.join(_dir_before(command, masked, at, cwd), _expand(log, command[:at]))
     for m in shell_c(command, masked):          # `bash -c "..."`: its argument is a command
         yield from write_targets(shell_arg(m), _dir_before(command, masked, m.start(), cwd))
 
@@ -2939,6 +2981,10 @@ CASE_LEAD = re.compile(r"^\s*(?:case\s.*?\sin\s+)?" + CASE_PATTERN)
 # a wrapper (PREFIX's list) before the program, with its options: `nohup pytest | tail` is pytest's (message #67's sweep)
 WRAP_HEAD = re.compile(r"(?:\S*/)?(?:g?timeout|chrt|flock|script|" + "|".join(WRAP_NAMES) + r")")
 WRAP_WHOLE = re.compile(WRAP)
+# a runner at a statement's head, read by RUNNER itself - one definition of its extent for every rule (mishmeret-
+# architect's #938 condition 1: the check rules had read check.py by a clause of their own, and `pytest; python3
+# .claude/check.py -- git push origin main` passed the check-status rule)
+RUN_AT = re.compile(RUNNER + r"(?=\s|$)")
 
 
 def _words(stmt):
@@ -2966,6 +3012,8 @@ def _words(stmt):
             if k is None:
                 break
             words = words[k:]
+        elif (r := RUN_AT.match(" ".join(words))):     # a runner (RUNNERS), its extent RUNNER's: through its `--`
+            words = words[len(r.group(0).split()):]
         else:
             break
     return words, lead
@@ -2976,10 +3024,8 @@ def _check_in(stmt):
     words, _ = _words(stmt)
     if not words:
         return None
-    # the wrapper runs its command as it is (notes/PLAN-CHECK-WRAPPER.md): `check.py [LOG] [-n N] -- <check>` is that check
-    bare = [w for w in words if w not in ("-I", "-u", "-B", "-q")]      # a python's flags, as below (NIT 1)
-    if "--" in bare and "check.py" in map(os.path.basename, bare[:2]):
-        return _check_in(" ".join(bare[bare.index("--") + 1:]))
+    # the wrapper runs its command as it is (notes/PLAN-CHECK-WRAPPER.md): `check.py [LOG] [-n N] -- <check>` is that
+    # check - _words steps over it as over any runner (notes/PLAN-CHECK-WRAPPER-HOLE.md)
     prog = os.path.basename(words[0])
     if prog in CHECKS:
         return prog

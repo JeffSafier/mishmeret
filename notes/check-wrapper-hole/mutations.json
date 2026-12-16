@@ -1,0 +1,17 @@
+[
+ ["w1 no runner in WRAP", "_OPTS + \"|\" + RUNNER + r\")\")", "_OPTS + r\")\")", "mishmeret/role_guard.py"],
+ ["w2 a quoted script not given back", "RUN_NAMES = frozenset(NAMES + RUNNERS)", "RUN_NAMES = frozenset(NAMES)", "mishmeret/role_guard.py"],
+ ["w3 an option's argument may be a runner's head", "_ANY_WRAPPER + \"|\" + _RUN_HEAD + r\")\" + WORD", "_ANY_WRAPPER + r\")\" + WORD", "mishmeret/role_guard.py"],
+ ["w4 -W/-X and their argument not read", "|[bBdEiIOPqRsSuvx]*[WX](?:[^\\s;&|()<>]+|\\s+\"\"\" + WORD + \"))\"", ")\"\"\"", "mishmeret/role_guard.py"],
+ ["w5 a flag cluster not read", "-(?:[bBdEiIOPqRsSuvx]+(?![^\\s;&|()<>])|", "-(?:[bBdEiIOPqRsSuvx](?![^\\s;&|()<>])|", "mishmeret/role_guard.py"],
+ ["w6 no -m form", "r\")|-m\\s+(?:\\w+\\.)*(?:\"", "r\")|-M\\s+(?:\\w+\\.)*(?:\"", "mishmeret/role_guard.py"],
+ ["w7 no python as the interpreter", "(?:(?:(?:\\S*/)?python[\\d.]*|", "(?:(?:(?:\\S*/)?pythonQ|", "mishmeret/role_guard.py"],
+ ["w8 no variable as the interpreter", "|\\$\\{?\\w+\\}?|\"[^\"]*\"", "|\"[^\"]*\"", "mishmeret/role_guard.py"],
+ ["w9 no quoted word as the interpreter", "|\"[^\"]*\"|'[^']*')(?:\\s+", ")(?:\\s+", "mishmeret/role_guard.py"],
+ ["w10 the script run directly not read", "(?:\\s+\"\"\" + _PY_OPT + r\")*\\s+)?\"", "(?:\\s+\"\"\" + _PY_OPT + r\")*\\s+)\"", "mishmeret/role_guard.py"],
+ ["w11 the check rules step over no runner", "elif (r := RUN_AT.match(\" \".join(words))):", "elif False and (r := RUN_AT.match(\" \".join(words))):", "mishmeret/role_guard.py"],
+ ["w12 check.py's LOG not a write", "        yield \"check.py\", CONTENT, os.path.join(_dir_before(command, masked, at, cwd), _expand(log, command[:at]))", "        continue", "mishmeret/role_guard.py"],
+ ["w13 check.py's -n N read as its LOG", "                head = head[:-2]\n            if len(head) == 1", "                pass\n            if len(head) == 1", "mishmeret/role_guard.py"],
+ ["w14 a LOG option read as a LOG", "if len(head) == 1 and not head[0].startswith(\"-\"):", "if len(head) == 1:", "mishmeret/role_guard.py"],
+ ["w15 another runner's words read as check.py's LOG", "if not re.search(r\"(?:^|[\\s/.])check(?:\\.py)?$\", r.group(1).rstrip()):", "if False:", "mishmeret/role_guard.py"]
+]

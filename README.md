@@ -185,7 +185,9 @@ Code role, and is counted in the token report and the means; `--resume` starts i
 ## Limits
 
 The guard reads a command's words. It is a guard on the ordinary forms, not a sandbox: git hidden in a variable,
-another interpreter or a deeper script is not read, which is why the ref hook judges what git actually writes. Every
+another interpreter or a deeper script is not read, which is why the ref hook judges what git actually writes. A
+script the guard reads one level into (`bash push.sh`) is not read behind a wrapper or an assignment (`nohup bash
+push.sh`, `X=1 bash push.sh`, `check.py -- bash push.sh`; notes/design/check-wrapper-hole-2026-12-16.md, B). Every
 session runs as the same user, so the channel between projects stops a mistaken sender, not a lying one, and a path a
 project's `guard.sensitive_paths` closes stops a mistaken read, not a determined one - a role's own script that opens
 it passes, and only the projects that list it close it. A model session a role starts runs without the guard unless

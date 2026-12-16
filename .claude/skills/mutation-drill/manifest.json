@@ -94,6 +94,15 @@
   "how": "recorded: notes/PLAN-HOLD-WAIT.md's run (-- tests/test_guard.py tests/test_board.py -k \"notes_move_of_main or hold\" -q -x)"
  },
  {
+  "file": "notes/check-wrapper-hole/mutations.json",
+  "default": "mishmeret/role_guard.py",
+  "selection": {
+   "mishmeret/role_guard.py": ["tests/test_guard.py", "-k",
+                               "runners_dashes or shipped_script_that_runs or check_pys_log or judged_as_that_check"]
+  },
+  "how": "recorded: notes/PLAN-CHECK-WRAPPER-HOLE.md's run (-- tests/test_guard.py -k \"runners_dashes or shipped_script_that_runs or check_pys_log or judged_as_that_check\" -q -x)"
+ },
+ {
   "file": "notes/demo-showcase/mutations.json",
   "default": "mishmeret/demo.py",
   "selection": {

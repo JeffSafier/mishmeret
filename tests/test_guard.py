@@ -3677,6 +3677,130 @@ def test_a_check_run_through_the_wrapper_is_judged_as_that_check():
     assert status("python3 -I -u .claude/check.py -- pytest -q; git commit -m x")
 
 
+def test_a_command_after_a_runners_dashes_is_judged_as_it_is_bare():
+    """mishmeret-verifier's #907, mishmeret-architect's #913 conditions 1 and 3 (notes/PLAN-CHECK-WRAPPER-HOLE.md): a
+    command after check.py's `--` was judged by the check rules alone - `python3 .claude/check.py -n 5 -- git push
+    origin main` passed where the push is refused. A shipped runner (RUNNERS) is a wrapper: behind each form of it, a
+    command is refused as it is bare, with the same reason and tag, and a fine one runs. Placeholder paths."""
+    rg = _fresh_guard()
+    ours = lambda p: os.path.normpath(p).startswith("/work/book")
+    main = lambda p: ours(p) and "/work/book-" not in os.path.normpath(p)
+    say = lambda c, role="ex-builder", cwd="/work/book-builder": (
+        rg.refusal(role, c, cwd, main_tree=main, read=lambda p: None, project_tree=ours, guarded=ours)
+        or rg.tmux_refusal(c, "/work/elsewhere", lambda p: None))
+    bad = {"git push origin main": "[push]", "tmux kill-server": "[tmux-live]", "pkill tmux": "[tmux-kill]",
+           "git -C /work/book merge --ff-only x": "[through-land]", "git commit -m x": "[through-land]"}
+    runners = ("python3 .claude/check.py -n 5 --", "python3 /work/book/.claude/check.py /tmp/log -n 0 --",
+               "/work/book/.venv/bin/python -I .claude/check.py --", ".claude/check.py --", "python3 mishmeret/check.py --",
+               "nohup python3 .claude/check.py --", "$PY .claude/check.py --", '"$PY" .claude/check.py --',
+               "${PY} -u .claude/check.py --", '"python3" .claude/check.py --', 'python3 ".claude/check.py" --',
+               "python3 -m mishmeret.check --", "sudo python3 .claude/check.py --",
+               "python3 /work/pins/abc/mishmeret/check.py --", "python3 .claude/check.py -- env X=1",
+               "python3 .claude/check.py -- timeout 5", "python3 .claude/check.py -- python3 .claude/check.py --",
+               # Python's options as it takes them (the review's LOW 2 on 97cd24c)
+               "python3 -W ignore .claude/check.py --", "python3 -Wignore .claude/check.py --",
+               "python3 -X dev .claude/check.py --", "python3 -IB .claude/check.py --",
+               "python3 -IW ignore .claude/check.py --", "python3 -u -B -I .claude/check.py LOG -n 0 --")
+    for cmd, tag in bad.items():
+        bare = say(cmd)
+        assert bare and tag in bare, cmd
+        for r in runners:
+            assert say(f"{r} {cmd}") == bare, (r, cmd)
+            assert say(f"{r} {cmd} 2>&1; echo done") == say(f"{cmd} 2>&1; echo done"), (r, cmd)
+        assert say(f"bash -c 'python3 .claude/check.py -- {cmd}'") == bare, cmd
+    # the operator's own: its push runs bare and wrapped alike; a commit in the main tree is refused both ways
+    assert say("git push origin main", "ex-operator", "/work/book") is None
+    assert say("python3 .claude/check.py -- git push origin main", "ex-operator", "/work/book") is None
+    # the word reader's leads: env's -S string after the dashes (the review's NOTE 1)
+    assert "[push]" in (say('python3 .claude/check.py -- env -S "git push origin main"') or "")
+    for fine in ("pytest -q", "git status", "python3 -m pytest tests/ -q", "git log --oneline -3", "make test",
+                 "echo git push origin main"):
+        for r in runners:
+            assert say(f"{r} {fine}") is None, (r, fine)
+    # a python that runs no runner: `-c`'s code is the program, the script's name is an argument
+    assert say("python3 -c 'print(1)' .claude/check.py -- git push origin main") is None
+    # one parse per repeat (MEDIUM 1 on 7f50d2f): an option's argument is never a runner's head
+    script = ("import sys; sys.path.insert(0, sys.argv[1]); import role_guard as rg\n"
+              "for rep in ('stdbuf -oL python3 check.py -- ', 'stdbuf -oL $PY check.py x -- ',\n"
+              "            'nice -n 5 python3 -I .claude/check.py LOG -n 5 -- '):\n"
+              "    assert rg.tmux_refusal(rep * 40 + 'tmux kill-server', '/w', lambda p: None), rep\n"
+              "    assert rg.tmux_refusal(rep * 40 + 'echo ok', '/w', lambda p: None) is None, rep\n")
+    import subprocess
+    subprocess.run([sys.executable, "-c", script, PKG], check=True, timeout=10)
+    # the check rules step over a runner as every rule does (mishmeret-architect's #938 A): a gated step after one
+    status = lambda c: rg.check_status_refusal(c, "/work/elsewhere", read=lambda p: None)
+    assert "[check-status]" in (status("pytest; git push origin main") or "")
+    for cmd in ("pytest; python3 .claude/check.py -- git push origin main",
+                "python3 .claude/check.py -- pytest; python3 .claude/check.py -- git push origin main",
+                "python3 -W ignore .claude/check.py -- pytest -q; nohup python3 .claude/check.py -- git commit -m x"):
+        assert "[check-status]" in (status(cmd) or ""), cmd
+    assert status("python3 .claude/check.py -- pytest && python3 .claude/check.py -- git push origin main") is None
+    # a second runner is read from RUNNERS alone, by every rule and the check rules (the review's LOW 1)
+    piped = lambda g, c: g.piped_check_refusal(c, "/work/elsewhere", read=lambda p: None)
+    two = _guard_with_runners("check.py", "slots.py")
+    for g, refused in ((rg, False), (two, True)):
+        assert bool(piped(g, "python3 slots.py run --take 3 -- pytest -q | tail -3")) is refused
+        assert bool(g.refusal("ex-builder", "python3 slots.py run --take 3 -- git push origin main", "/work/book-builder",
+                              main_tree=main, read=lambda p: None, project_tree=ours, guarded=ours)) is refused
+        assert bool(g.tmux_refusal("slots.py run -- tmux kill-server", "/w", lambda p: None)) is refused
+
+
+def _guard_with_runners(*names):
+    """The guard with RUNNERS holding `names`: every reader of a runner is built from the list."""
+    import types
+    path = os.path.join(PKG, "role_guard.py")
+    src, old = open(path, encoding="utf-8").read(), 'RUNNERS = ("check.py",)'
+    assert src.count(old) == 1
+    rg = types.ModuleType("role_guard_runners")
+    rg.__file__ = path
+    exec(compile(src.replace(old, f"RUNNERS = {names!r}"), path, "exec"), rg.__dict__)
+    return rg
+
+
+def test_every_shipped_script_that_runs_a_command_is_a_runner():
+    """mishmeret-architect's #913 condition 2: one list of runners, and the next cannot ship unread - every usage line
+    of a shipped script that takes `-- COMMAND` (or `-- CMD`) names a script RUNNERS holds; Python, shell and
+    TypeScript files alike (#938 condition 3)."""
+    rg = _fresh_guard()
+    usage = re.compile(r"([\w-]+\.(?:py|sh|ts))\b[^\"'\n]*\s--\s+(?:COMMAND|CMD)\b")
+    found = set()
+    for folder, _, names in os.walk(PKG):
+        for n in names:
+            if n.endswith((".py", ".sh", ".ts")):
+                found |= set(usage.findall(open(os.path.join(folder, n), encoding="utf-8").read()))
+    assert "check.py" in found                      # the reader reads: check.py's own usage line is found
+    assert found <= set(rg.RUNNERS), found - set(rg.RUNNERS)
+
+
+def test_check_pys_log_is_a_write(tmp_path):
+    """The review's LOW 3 on 97cd24c (notes/PLAN-CHECK-WRAPPER-HOLE.md item 5): check.py truncates its LOG, and no rule
+    read it - `python3 .claude/check.py <a file in a hand-over folder> -- true` ran where `true > <that file>` is
+    refused. The LOG, read as check.py reads its words, is written content. A temporary folder stands for ~/Downloads."""
+    rg = _fresh_guard()
+    root = os.path.realpath(tmp_path)
+    H, w = os.path.join(root, "H"), os.path.join(root, "w")
+    os.makedirs(H)
+    os.makedirs(w)
+    open(f"{H}/theirs.txt", "w").close()
+    open(f"{H}/-x", "w").close()                            # an option is no LOG: check.py refuses it unrun
+    no = lambda c: rg.handover_refusal(c, w, (H,))
+    assert no(f"true > {H}/theirs.txt")
+    for cmd in (f"python3 .claude/check.py {H}/theirs.txt -- true", f"python3 .claude/check.py {H}/theirs.txt -n 5 -- true",
+                f'nohup python3 -I .claude/check.py "{H}/theirs.txt" -- true', f"cd {H} && .claude/check.py theirs.txt -- true",
+                f"L={H}/theirs.txt; python3 .claude/check.py $L -- true", f"python3 -m mishmeret.check {H}/theirs.txt -- true",
+                f"python3 .claude/check.py {w}/log -- python3 .claude/check.py {H}/theirs.txt -- true"):
+        assert "[handover]" in (no(cmd) or ""), cmd
+    for cmd in (f"python3 .claude/check.py {w}/log -- true", f"python3 .claude/check.py -n 5 -- true",
+                f"python3 .claude/check.py {H}/new.txt -- true", f"python3 .claude/check.py -- cat {H}/theirs.txt",
+                f"echo python3 .claude/check.py {H}/theirs.txt -- true", f"cd {H} && python3 .claude/check.py -x -- true"):
+        assert no(cmd) is None, cmd
+    # another runner's words are its own: `slots.py run` names no LOG (a file named `run` there is untouched)
+    open(f"{H}/run", "w").close()
+    two = _guard_with_runners("check.py", "slots.py")
+    assert two.handover_refusal(f"cd {H} && python3 slots.py run -- true", w, (H,)) is None
+    assert two.handover_refusal(f"cd {H} && python3 .claude/check.py run -- true", w, (H,))
+
+
 def test_each_refusal_is_a_row_of_the_boards_record_and_never_a_word_of_the_command(tmp_path, monkeypatch, capsys):
     """mishmeret-architect's condition 3: where the Board is, a row - its time, role (None for a session with none,
     never dropped), tag and session id; `untagged` for a text with no tag; a fault writing it leaves the refusal; with
