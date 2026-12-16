@@ -567,7 +567,13 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   line - owed on purpose till our pin has 5347394 (not in 68f4e21, checked). Answered #992.
 - #990 girsa-operator: a second missed ring, a BASE session (girsa-builder, messages since 12-15 23:50 unrung);
   common: compacted while idle, background waits. To the builder #994 as a watch fault; its turn asked. Girsa
-  answered (ring by hand meanwhile). I guessed #993 in the draft again; caught before sending. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  answered (ring by hand meanwhile). I guessed #993 in the draft again; caught before sending.
+- The reviewer (16:45): "you are running fable, an experiment" - are the misses unusual, attributable? Read: every
+  assistant row of this session (3,757) and of every Mishmeret session is labelled claude-opus-5-5, so the record
+  cannot compare models. The class recurs (O07: "said from memory, not the record"); this session is the longest
+  operator session (12-14 05:55 to now, several compactions), the number-before-print slip about 8 times. Brainstorm
+  given in the pane; top three: board.py refuses a #N not yet issued; live values out of the state (the command
+  that reads them instead); each miss kept as a tagged row, so sessions and models can be compared. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
