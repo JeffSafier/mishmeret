@@ -478,7 +478,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   tmux kill-server, a merge through land.py let through), in our pin, Girsa's and Norm's. Girsa #7207; Norm by the
   clipboard; Board #86 (A: fix next, before #903's slots.py; #84 waits and takes it - recommended).
 - #911: the builder asked the same as #87 (a wrapper PREFIX reads; A now, before job slots). #86 withdrawn for it.
-  #915 the architect's conditions 1-3 (a shipped runner is a wrapper; one list with a test; the case as its test). #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  #915 the architect's conditions 1-3 (a shipped runner is a wrapper; one list with a test; the case as its test).
+- #917 V READY ONCE REVISED on job slots (MEDIUM 2: none of the night's three low-CPU notices went through it).
+- #84 ANSWERED A (07:48:36, no note); #87 A (07:48:48: the hole fix now, the builder's). Branch
+  operator-own-pin-68f4e21 f6acad0: 943c99a -> 68f4e21 as asked (not the newer heads) + the four briefs' SENDING
+  line; --tools rc 0, --shell rc 0, test_own_project 11 passed. To the verifier #921. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
