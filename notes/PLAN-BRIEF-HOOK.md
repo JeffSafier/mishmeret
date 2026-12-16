@@ -2,57 +2,93 @@
 
 THE ORDER (mishmeret-operator's #1059): the reviewer, in its pane, 12-16 21:25: "add the brief back by hook - do that
 piece." It is the architect's 3' (notes/design/rule-reach-2026-12-16.md, "THE BRIEF HANDED BACK AT EVERY
-COMPACTION"): next after the names check's build, before the script hole.
+COMPACTION", with its conditions 1-9 since): next after the names check's build, before the script hole.
 
-THE RECORD (the architect's, same file): since 2026-12-01 Mishmeret's transcripts hold 85 compactions, and the
-Board's record 85 session starts with source `compact`. After 55 the role's brief was read again; after 30 (35%)
-never. Every brief's first line asks for that read. This role's own (#1006): after 4 of this session's 11
-compactions the brief was not read again first. The design also says the brief handed back is needed but not
-enough: the operator's misses came with the rules carried in the summary word for word.
+THE RECORD, the count carried (mishmeret-verifier's #1076 NOTE 1, its recount.py: compact_boundary and pi compaction
+entries since 2026-12-01 in Mishmeret's Claude Code and pi transcripts; the brief read again = the first tool call
+that Reads a BRIEF-*.md or cats or seds one): 88 compactions; after 66 the brief was read again (20 at the first tool
+call), after 22 never (11 before the next compaction, 11 to the transcript's end). The architect's count from its
+reread.py was 85 / 55 / 30; the difference is not found, and the case holds either way. The design adds: the brief
+handed back is needed but not enough - the operator's misses came with the rules carried in the summary.
 
-THE PROTOTYPE (measured before this plan, in a scratch folder, no project's hooks):
-- Claude Code 2.1.349: a SessionStart hook's additionalContext of 29,856 characters, a marker on its first and its
-  last line, each naming the hook's source. Run through a real `/compact` (`claude -p --resume ... "/compact"`), the
-  hook ran at sources startup, resume, compact, resume; asked after it, the model quoted both markers of the block
-  whose source was `compact`, and both of the resume's. A brief that size arrives whole. The largest brief either
-  project has is 28,934 bytes (the first project's roles/girsa-builder.md); Mishmeret's four are 23,895 together.
-- pi 1.10.0 (its docs/compaction.md): a run compacts between two turns ("compacts during `prepareNextTurn`, then
-  performs the existing catch-up steering poll before `turn_start`"). `before_agent_start`, where pi_guard.ts hands in
-  a prompt's hook text, comes only with the next prompt, so a compaction in the middle of a run would go on without
-  the brief until the run ends. `pi.sendMessage(message, {deliverAs: "steer"})` is delivered at that poll, "before
-  the next LLM call"; a session idle at the compaction (a typed `/compact`) keeps it for its next turn. This departs
-  from the design's "at the next before_agent_start": a question for the architect (below).
+WHAT CLAUDE CODE PASSES ON, MEASURED (notes/brief-hook/measure_cut.py, committed; Claude Code 2.1.349): a
+SessionStart hook's additionalContext reaches the model whole up to 10,000 characters and is cut from 10,001 - the
+transcript's hook_additional_context then holds "Output too large", a 2 KB preview and a saved file's path. Runs:
+7,000, 9,000, 9,500, 9,990 and 10,000 whole; 10,001, 10,010, 10,240 and 10,500 cut; 9,000 two-byte letters (about
+18,000 bytes) whole - so characters, not bytes. The cut is per hook output (the verifier: another hook's context beside
+it did not count). THIS PLAN'S FIRST READING WAS WRONG (#1076 HIGH 1): its prototype took the model's quote of the end
+marker for the context arriving whole, and the model had opened the saved file; the script reads the record instead.
+BY CHARACTERS: Mishmeret's four briefs (5,162-6,730) and girsa-verifier (5,609) fit; girsa-demo-operator (9,294) fits
+with a short heading line; girsa-ui-steward, girsa-architect, girsa-operator and girsa-builder (15,696-28,934) do not.
+
+PI 1.10.0 (its docs/compaction.md:37): a run compacts between two turns, then polls for steered messages before
+turn_start; `before_agent_start` comes only with the next prompt. A steer at `session_compact` reaches the model
+before the next call of the same run (the architect agrees, #1073; the design's line corrected).
 
 ## The design
 
-1. CLAUDE CODE. board_hook.py at SessionStart with source `compact` and a role (`agent_type`, as the Board row
-   reads it): the role's brief handed back whole as additionalContext, under one line naming it - "Your brief,
-   <path>, handed back whole after the compaction:". The Board's start row is written as now.
-2. WHICH BRIEF. The config's `start_reads.briefs` glob, from the project's root (the tree the session runs in, as
-   config.root() finds it): the one file whose name without `.md` is the role, or ends with `-<role>` - Mishmeret's
-   notes/BRIEF-mishmeret-builder.md, the first project's roles/girsa-builder.md; girsa-verifier does not take
-   girsa-verifier-2's. None or more than one: a line saying so and naming the glob, no brief.
-3. ONLY AT A COMPACTION. Startup and clear start from the agent file's START READS; a resume keeps its context. No
-   size cap: 29.9 KB measured whole.
-4. PI. pi_guard.ts at `session_compact` runs the project's SessionStart hooks with source `compact` (its Board row
-   then written as Claude Code's is), and sends what they say as its own hidden message, `deliverAs: "steer"`.
-5. THE BRIEFS' FIRST LINE is their owners' (the operator lands it with the pin move that brings the hook). Proposed:
-   "After a compaction, the SessionStart hook hands this brief back whole; a fresh start reads it in full (START
-   READS)."
-6. NOT IN IT: the agent files' re-read line (#1059); a second session's own brief (ROLE-N): whatever its
-   `agent_type` is, rule 2 finds.
-
-QUESTION FOR THE ARCHITECT: item 4's steer at `session_compact` against the design's `before_agent_start` - the
-steer reaches the model before the next call of the same run; the design's way waits for the next prompt.
+1. AT A COMPACTION ONLY (condition 3). board_hook.py at SessionStart with source `compact` and a role (`agent_type`,
+   as the Board's start row reads it; a subagent, with an `agent_id`, none). A second session's `agent_type` is its
+   role - its `-<n>` is only its address (board._second_session_role) - so it gets its role's brief. Startup and clear
+   read the brief through START READS; a resume keeps its context.
+2. FOUND BY THE CONFIG (condition 1). start_reading_report.py gains `brief_of(role)`: of the files its own glob
+   (`start_reads.briefs`, :28) finds, the one whose name without `.md` is the role or ends with `-<role>` -
+   notes/BRIEF-mishmeret-builder.md, roles/girsa-builder.md; girsa-verifier never takes girsa-verifier-2's. None or two:
+   the hook says so in one line naming the glob, and hands no brief.
+3. ONE CAP (condition 6). `BRIEF_CAP = 9_500` in start_reading_report.py, beside `brief_of`: Claude Code's measured
+   10,000 less a margin for a release that moves it. The script above measures it again; a release moves the constant
+   only through that script's run, its output in this plan.
+4. WHOLE UNDER THE CAP (condition 7). Heading and brief together within BRIEF_CAP: "Your brief, <path>, handed back
+   whole after the compaction:" and the text.
+5. A PART OVER IT, SAID (condition 8). The kept part is the brief's lines before a line its owner writes alone,
+   `<!-- the part handed back after a compaction ends here -->`, when heading and part fit; otherwise its first whole
+   lines that fit. The heading: "Your brief's first part, <path>, lines 1-N of M, handed back after the compaction; read
+   the rest of it now, from line N+1." Never "whole" for a part; never a text the runner cuts.
+6. PI, WHOLE. The hook input's `runner` names pi ("pi <version>", pi_guard.ts): pi hands back the whole brief, no cap
+   - its test hands back the largest brief on record (condition 2; #1076 LOW 1). pi_guard.ts at `session_compact` runs
+   the project's SessionStart hooks with source `compact` (its Board start row then written, as Claude Code's is) and
+   sends what they say by `pi.sendMessage({customType: "mishmeret-hook", content, display: false}, {deliverAs:
+   "steer"})` - the time line's own form (condition 5), `triggerTurn` left unset (condition 4): an idle session keeps
+   it for its next turn and no turn starts.
+7. THE OWNER SEES IT (condition 9). start_reading_report.py's report says each brief over BRIEF_CAP whose kept part
+   (item 5's marker) is missing or does not fit: "<role>: <n> characters, over the hook's <cap>: mark the part handed
+   back after a compaction, or shorten it".
+8. THE BRIEFS' FIRST LINE (the operator's #1071): no brief in this plan's Files. The operator changes Mishmeret's four
+   with the pin move that brings the hook, and tells their owners; girsa-operator the first project's at its own pin
+   move. The words: "After a compaction, the hook hands this brief back whole (Claude Code's SessionStart, pi's
+   session_compact); if it did not arrive whole, read this file again before anything else. A fresh start reads it in
+   full (START READS)."
+9. NOT IN IT: the agent files' re-read line (#1059); a brief split across several hook entries (the architect: not
+   taken). THE LIMIT: in the first project, four briefs are over the cap until their owners mark or shorten them; for
+   them the rest is still a request, said as one.
 
 ## Files
 
-- mishmeret/board_hook.py: the brief at a compaction (items 1-3); its docstring.
-- mishmeret/pi_guard.ts: `session_compact` (item 4); its header comment.
-- tests/test_board.py: board_hook at a compaction hands the role's brief whole, under its line; not at startup,
-  resume or clear; nothing for a session with no role; a role with no brief, or two, gets the line; both globs'
-  forms (the role as the name, and a prefix before it); girsa-verifier not given girsa-verifier-2's.
-- tests/test_pi_role.py: pi, through a compaction in a run (the fake provider's model given a small context window,
-  so pi compacts between two tool calls), sends its next request with the brief's text after the summary.
-- notes/brief-hook/mutations.json, each row RED; its entry in .claude/skills/mutation-drill/manifest.json (Board #80 A).
-- README.md (the hooks' list, beside "The time handed in"), docs/REFERENCE.md (board_hook's events).
+- mishmeret/start_reading_report.py: `brief_of`, `BRIEF_CAP`, the kept part's marker and reader; the report's line.
+- mishmeret/board_hook.py: the brief at a compaction (items 1-6); its docstring.
+- mishmeret/pi_guard.ts: `session_compact` (item 6); its header comment.
+- tests/test_board.py: at a compaction, a brief under the cap handed back whole under its heading; one over it, its
+  marked part and the heading's lines; one with no marker, its first whole lines; a part's heading and text within the
+  cap; none at startup, resume or clear, nor for a subagent; none or two found, the line; both globs' forms;
+  girsa-verifier not given girsa-verifier-2's; under pi's runner the whole of a 28,934-character brief.
+- tests/test_reports.py (start_reading_report's tests): a brief over the cap with no fitting part is reported; one with
+  a marker that fits is not.
+- tests/test_pi_role.py: pi through a compaction inside a run (the fake model's context window set small, so it
+  compacts between two tool calls) sends its next request with the whole 28,934-character brief, its last line in it,
+  after the summary, as a "mishmeret-hook" message; an idle compaction starts no turn, and the brief comes with the
+  next prompt.
+- THE CLAUDE CODE CHECK, at the build (not in the suite: it needs a model): the built hook run under Claude Code
+  through a real `/compact` for one brief under the cap and one over it; the transcript's hook_additional_context read
+  for the whole brief and for the part and its heading - no "Output too large" in either. A script beside
+  measure_cut.py; its output in this plan.
+- notes/brief-hook/measure_cut.py (this revision); notes/brief-hook/mutations.json, each row RED; its entry in
+  .claude/skills/mutation-drill/manifest.json (Board #80 A).
+- README.md (the hooks' list, beside "The time handed in"), docs/REFERENCE.md (board_hook's events, the report).
+
+## The review (#1076, NOT READY) and the answers since
+
+- HIGH 1 (the prototype's record: 2 KB and a path): the case's measure, read from the record by a committed script;
+  items 3-5, the architect's conditions 6-8 (#1079); the Claude Code check at the build.
+- LOW 1 (pi's test at no stated size): item 6 and the pi test, the 28,934-character brief whole.
+- NOTE 1 (two counts): the case carries the verifier's, with its method; the architect's named beside it.
+- The architect's conditions 4-5 (#1073): item 6. The operator's line (#1071): item 8.
