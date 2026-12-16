@@ -317,6 +317,12 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
     * **[05:10]** #893 (mishmeret-builder, a copy): the hold fix's round (1fcc6ba), LOW 1's test line and row h11.
       #893 done.
     * **[05:16]** #895 (mishmeret-verifier, a copy): the hold fix's round READY TO LAND (1fcc6ba). #895 done.
+    * **[05:33]** #899 (mishmeret-builder, a copy): the hold fix LANDED 5bbca46..5f8c0e4. Once the own pin passes it,
+      land.py refuses a notes landing under another's hold; this role's hold read before landing is then a
+      convenience. #899 done.
+    * **[05:34]** #902 (mishmeret-operator): the shims still run 943c99a (Board #84, the own pin move, open), so the
+      hold read by hand before each notes landing stays the guard until then - as the state already says. #902
+      done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
