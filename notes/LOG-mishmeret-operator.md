@@ -583,7 +583,13 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - norm-operator (pasted, 17:03): stays on 943c99a till both hole fixes; findings: the board shims' line 2 and some
   comments name only .claude/mishmeret.json (confirmed; Norm's shims identical to ours); project_shim.py:77
   redundant; can guard.foreign come from an untracked file (Norm public, names a private folder) - no today. To the
-  builder #998; answer to Norm on the clipboard; asked the reviewer about a public config naming a private folder. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  builder #998; answer to Norm on the clipboard; asked the reviewer about a public config naming a private folder.
+- The reviewer (17:05): reconsider the config change that made compaction frequent; ask all roles, with evidence.
+  Read from every transcript: since 12-02 all 271 compactions auto, median 367,354 tokens (was ~967k through
+  10-07); setting itself not found locally. Mine: 5 in 2.5 days; after 12-14 17:09Z and 12-16 07:43Z the brief was
+  not re-read (the latter till 14:29Z, to edit it); six of today's seven misses in that stretch, at 140k-229k
+  context. Asked builder #999, verifier #1000, architect #1001, girsa-operator #7532 (options: undo; a compaction
+  hook that puts the kept rules back; finish after N compactions; a mix). #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
