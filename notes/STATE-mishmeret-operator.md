@@ -38,8 +38,10 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - Branches: not merged builder-audit-fixes (in flight), builder-no-tmux (HELD); the builder's merged ones not
   deleted (theirs). Mine: operator-verdict-words (held); THE SUITE's LANDED b8879f8, removed.
 - Norm not told R7's default would start notes/reviews/ there (V160 NOTE 2).
+- BUILDER'S ORDER (#960, #996): missed-ring fix (#995) next; check.py -- hole; script hole; second sessions; journal.
+- RULES-OVERLOOKED PLAN at the architect (#997; the reviewer's yes to 1, 2, 7). Board #88, #89, #90 open (waits).
 - WINDOWS (#950, #951): waits for the tester's report (message sent 12-16 10:22); then the plan's turn, asked.
-- A prune keeps every pin a config names (each clone's and worktree's, #282).
+- A prune keeps every pin a config names (#282).
 
 ## Next
 

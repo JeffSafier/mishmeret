@@ -577,7 +577,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #993 V: R64 shaped against R58 (7807984); #90 unchanged. #995 the builder FOUND the missed rings: turn_ended
   (role_usage) stops at an idle compaction's summary `user` record (no turn_duration), so a session with background
   waits stays busy and unrung - girsa-builder 7 hours. One-line fix measured on a copy; turn asked of the reviewer.
-  Girsa told (with the builder's idleCompaction workaround, unchecked by me). #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  Girsa told (with the builder's idleCompaction workaround, unchecked by me).
+- The reviewer (16:53): "next. yes to all three. send them all to the arch to draw up a compr. plan." The
+  missed-ring fix next - builder #996; the seven ideas (1, 2, 7 yes) to the architect for one plan #997; Girsa told. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
