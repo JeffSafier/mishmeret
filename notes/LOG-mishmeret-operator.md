@@ -495,7 +495,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #937 V READY ONCE REVISED on the check.py -- hole's plan (LOW 1-3). #939 the architect: finding A (the check rules
   stop at the runner, in this piece) and B, a second live hole in every pinning project - a script behind a wrapper
   or an assignment (X=1, env, nohup, timeout) is never read; 56 of 26,455 commands so. Girsa #7303; Norm (both
-  holes, replacing the first notice) by the clipboard. B is its own piece next; the builder asks its turn. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  holes, replacing the first notice) by the clipboard. B is its own piece next; the builder asks its turn.
+- The reviewer (09:00) re-pasted the action-journal request: discussed - #445 of 12-14, never given a turn, no plan
+  yet. I proposed it after the two guard holes; the reviewer: "yes". To the builder #946 (check.py hole -> script
+  hole -> the journal plan; job slots' place against them not asked). Then "also": tasks that close themselves
+  (a reviewer item with a --check). Not discussed before; to the builder #948 as the same plan's question 8 (my
+  reading), with who runs the check (outside every guard if the watch or server runs it). #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
