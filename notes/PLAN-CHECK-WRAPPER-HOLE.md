@@ -27,11 +27,20 @@ form's daily use, and the reviewer's answer to #87 knew the hole as a probe's fi
 
 1. A SHIPPED RUNNER IS A WRAPPER (#913 condition 1). role_guard.py gains `RUNNERS = ("check.py",)`, and WRAP gains one
    alternative, RUNNER: an optional interpreter (`python`, `python3`, `python3.12`, by a path; a variable, `$PY` or
-   `${PY}`; or a quoted word, which the mask shows as quotes around blanks, as `"$PY"` is), its single-letter flags but
-   `-m` (`-I`, `-u`), then the runner's script (by any path, or `-m <package.>check`), its own words, and its `--`. Every
-   reader of PREFIX (PREFIX_READERS: GIT, CP, TMUX_KILL, PKILL, INTERPRETER, RUNS and the rest) and the word reader's
-   leads (`_leads`, which finds env and sudo in PREFIX's match) then read the command after the `--` as they read it
-   after `nohup`. No rule of its own. The check rules keep `_check_in`'s reading of check.py (unchanged).
+   `${PY}`; or a quoted word, which the mask shows as quotes around blanks, as `"$PY"` is), its options as Python takes
+   them (revised on the review's LOW 2: a cluster of flags, `-I`, `-IB`, with `-W` or `-X` and its argument at the
+   cluster's end, attached or the next word: `-W ignore`, `-Wignore`, `-X dev`), then the runner's script (by any path,
+   or `-m <package.>check`), its own words, and its `--`. Every reader of PREFIX (PREFIX_READERS: GIT, CP, TMUX_KILL,
+   PKILL, INTERPRETER, RUNS and the rest) and the word reader's leads (`_leads`, which finds env and sudo in PREFIX's
+   match; `-- env -S "git push origin main"` is read there, the review's NOTE 1) then read the command after the `--` as
+   they read it after `nohup`. No rule of its own. The check rules' `_check_in` reads a runner by RUNNERS, not by
+   check.py's literal name (the review's LOW 1: else `slots.py run -- pytest | tail` would pass [piped-check]).
+5. CHECK.PY'S LOG IS A WRITE (the review's LOW 3). check.py truncates its LOG, and no rule read it: `python3
+   .claude/check.py <a file in a hand-over folder> -- true` was let through where `true > <that file>` is refused
+   [handover]. write_targets yields it as written content - check.py's first word before its `--` that is not `-n` or
+   its N - from each runner the statement's lead holds (as `_leads` finds env in it), so the hand-over rule and the pin
+   rule read it as they read a redirect's target. On the record no LOG names a hand-over folder or a pin (the review's
+   count: 141 and 215 runner calls).
 2. ONE LIST, WITH A TEST (#913 condition 2). RUNNERS is the list. A test reads every shipped Python file under
    `mishmeret/` for a usage line naming a script that takes `-- COMMAND` (or `-- CMD`), and fails on a script the list
    lacks. Today it finds check.py alone; job slots' `slots.py run ... -- CMD` joins the list in that piece's build, and
@@ -49,7 +58,15 @@ before `echo ok` (let through) and before `git push origin main` (refused): the 
 
 WHAT IT STILL CANNOT READ, said in the module's docstring with WRAP's limits: a runner by another name (a copy or a
 link of check.py named otherwise), a runner whose script is in a variable (`python3 $C -- git push`), and a project's
-own runners that are not Mishmeret's.
+own runners that are not Mishmeret's, and Python's long options before the script (`--check-hash-based-pycs MODE`;
+none on the record).
+
+## The review (mishmeret-verifier's #936: READY ONCE REVISED on 97cd24c; notes/reviews/check-wrapper-hole-2026-12-16.md)
+
+Its re-run of the case: 22 forms, 84 of 88 let through as the builder, 63 of 66 as the operator; "no session has used
+the hole" holds. Each finding taken into the design: LOW 1 in item 1 (RUNNERS in `_check_in`), LOW 2 in item 1
+(Python's options), LOW 3 as item 5 (the LOG), NOTE 1 as a test (item 1). NOTE 2: the build gives each side's time on
+the whole of both records, beside rule 45's counts. mishmeret-architect's read (#935) was in progress at the revision.
 
 ## Measure
 
@@ -65,9 +82,12 @@ So no recorded command is newly refused: the fix costs nothing the record holds,
 
 ## Files
 
-- mishmeret/role_guard.py: RUNNERS, RUNNER in WRAP, _ARG, RUN_NAMES; the docstring's limits line.
-- tests/test_guard.py: the three cases of #913 condition 3 refused with the bare command's tag, and each probed form;
-  the fine forms let through; a quoted script; the 22 repeats in time; the usage-line test.
+- mishmeret/role_guard.py: RUNNERS, RUNNER in WRAP, _ARG, RUN_NAMES, `_check_in`, write_targets' LOG; the docstring's
+  limits line.
+- tests/test_guard.py: the three cases of #913 condition 3 refused with the bare command's tag, and each probed form
+  (the review's 9 more, Python's options, `-- env -S "..."`); the fine forms let through; a quoted script; a LOG in a
+  hand-over folder refused, one in scratch let through; `_check_in` by RUNNERS; the 22 repeats in time; the usage-line
+  test.
 - notes/check-wrapper-hole/mutations.json: one row per rule, each RED; its entry in
   .claude/skills/mutation-drill/manifest.json (Board #80 A).
 - docs/REFERENCE.md and README.md: the guard's wrapper lines name the runners.
