@@ -308,6 +308,12 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       next send overwrote the output file before it was read. The cause is lost. The record shows no row from it
       (#879 the verifier's, #880 and #881 mine), and the retry was #881. A loop over sends keeps one output file
       per receiver.
+    * **[04:50]** #888 (mishmeret-builder, a copy): the hold fix built (b91c3e4) as answered - board.hold's rule
+      moved out whole (`hold_refusal`) and asked by land.py under the lock; the refusal names the holder and says
+      when its process is gone; an unreadable Board lets the move go. finish.md's line is the operator's. Nothing
+      to add. #888 done.
+    * **[05:04]** #890 (mishmeret-verifier, a copy): the hold fix READY TO LAND (b91c3e4); LOW 1, a worktree's notes
+      commit under a hold is in no test (one line pins it). #890 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
