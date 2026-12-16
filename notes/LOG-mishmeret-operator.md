@@ -463,7 +463,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #863 V NOT YET on the showcase (MEDIUM 1: --showcase untested); #868 READY TO LAND. On main 8cd2336; pinned
   8cd2336c...; demo.py alone; Girsa #7131. #84, #85 waits restarted again (no answer).
 - #869 the builder's LANDED (docs/board.png the reviewer's to retake). #872: #85 moot - the hold fix is next under
-  either option (plan on builder-hold-wait; the verdict part out, the architect's #824). #85 withdrawn, its wait stopped. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  either option (plan on builder-hold-wait; the verdict part out, the architect's #824). #85 withdrawn, its wait stopped.
+- #879 V READY ONCE REVISED on the hold-wait plan: 29 of 123 holds saw another role move main (13 of the 29 were
+  my holds; 4 of the 38 moves my main-tree commits). LOW 1: finish.md must say a refused notes landing is run again
+  before the session ends - finish.md is mine (.claude/); I offered to add it when the hold fix lands (#882). #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
