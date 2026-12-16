@@ -94,7 +94,41 @@ READY ONCE REVISED: LOW 1-3, NOTE 1-2, with the architect's (a) and its (b) cond
 (#89 A); the design is sound; the revision is the folder's removal, the measure and its order, and the two texts. The
 revision is read once; the build is checked once, at its final commit.
 
+## The revision at 0d952ff1c866 (#1051): READY
+
+One commit on 30504da, notes/PLAN-NAMES-CHECK.md alone (`git diff --stat 30504da builder-names-check`), read at its
+commit (`git show 0d952ff:notes/PLAN-NAMES-CHECK.md`, R46). Each finding, where it is met:
+
+- LOW 1: item 1 - inside land()'s `try`, after the folder is made and before `_held`; its clone `<copy>/names`, apart
+  from `tip` and `main`; test 10. Met.
+- LOW 2: THE CHECK'S OWN COST carries this role's figures and girsa-operator's (#1047, read on the Board: 12.57 s real,
+  then 4.47 s warm - cited as sent); item 2 collects the head and the base side by side and the tip only when the base
+  holds an id the head lacks (test 11). Its 18 s and 36 s are this role's clone 0.3 + checkout 3.5 + collection 14.3 s,
+  and that plus a checkout and a collection - the arithmetic holds; two collections at once may each run longer, and
+  the plan measures again at the build. Met.
+- LOW 3: Files names README.md:85-87, the landing skill's step 3 (`sed -n 14,24p`: line 24 is in step 3), REFERENCE's
+  steps and land.py's docstring. `git grep` on main for the texts that give the order ("takes the hold, rebases",
+  "main is held, the branch is rebased", "the gate runs beside", "runs main's gate beside", "under the hold",
+  "before the hold"; reviews, logs, states, designs and plans left out) finds README.md:86, docs/REFERENCE.md:279, the
+  skill's :19 and :24, and a test's docstring (tests/test_guard.py:2829) - the skill's :19 is the main tree's commit,
+  not a landing. Met.
+- NOTE 1: item 3 (main's side only ids `collected` at the base and the tip; the head's record whole); tests 5 and 6,
+  each a row. The builder's probe, re-run (`<scratch>/nc/probe/`, Mishmeret's venv Python, an ini's `addopts = -k "not
+  test_b"`, `--collect-only`): rc 0; `pytest_deselected` got test_b, `pytest_collection_finish` saw test_a and test_c
+  ("2/3 tests collected (1 deselected)"). Met.
+- NOTE 2: items 4 and 5. Met.
+- The architect's (a) is item 3; its (b) condition is test 9. Met.
+
+Two notes for the build, neither holding the verdict:
+
+- NOTE 3. The two collections side by side: a stop (Ctrl-C) in one should stop the other, as `_gate_beside_main` does
+  (`check.stop_all()` before the join, V167 MEDIUM 1) - one pattern for both (R5). Else the join waits out the base's
+  collection, about 14 s in the first project, and the `finally` removes the folder under it.
+- NOTE 4. Main's tip is read without the lock (item 1). The one way left for the early check to refuse what the gate
+  lets through: main removes the very test the branch removes between that read and the hold - the gate, on the new
+  tip, finds it on neither side. A second landing clears it. Worth one line in WHAT IT STILL CANNOT READ; no test.
+
 ## Scratch
 
 `<scratch>/nc/`: refusals.py, files.txt, gtime.sh and their outputs; g/ (a clone of the first project's repository,
-checked out - deleted at this review's end).
+checked out - deleted at this review's end); probe/ (NOTE 1's re-run - deleted).

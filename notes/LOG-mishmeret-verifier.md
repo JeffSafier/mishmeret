@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V273.** 2026-12-16 - #1051, the names check's plan revised at 0d952ff: READY (#1053, typed; copies #1054, #1055;
+  the review's section "The revision at 0d952ff1c866"). LOW 1-3 and NOTE 1-2 met, the architect's (a) and (b) too; the
+  builder's hook probe re-run (an ini's -k: deselected, then collection_finish without it). NOTE 3 (a stop in one
+  collection stops the other, check.stop_all) and NOTE 4 (the tip read without the lock) for the build.
+
 - **V272.** 2026-12-16 - #1042, the names check's plan at 30504da: READY ONCE REVISED (#1048, typed; copies #1049,
   #1050; notes/reviews/names-check-2026-12-16.md). The case: one real refusal on the record (the first project,
   10:36:55Z). LOW 1 (a refusal before the hold skips the landing folder's removal), LOW 2 (the whole check measured on
