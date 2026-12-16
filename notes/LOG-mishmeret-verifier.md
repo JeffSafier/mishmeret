@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V244.** 2026-12-16 02:45 (the hooks' "Now:") - #847, the second-sessions build at cc51d74: READY TO LAND (#849,
+  copies #850, #851). MEDIUM 1's case through `agents.sh --watch`: rung once, its row, words taken by inbox. 22 rows
+  RED; suite 392; 0 messages with a `for` on either Board; #590 fixed for all six of Girsa's roles. LOW 1: q5 GREEN.
+
 - **V243.** 2026-12-16 02:13 (the hooks' "Now:") - #838/#843, the second-sessions plan: my read written by 02:12,
   before the architect's #841; the revision 769873c READY ONCE REVISED (#845, copy #846). MEDIUM 1: the ring's row
   (`_check_role`), words and start row refuse a session's name - held at the build. C: my read wrong, corrected.

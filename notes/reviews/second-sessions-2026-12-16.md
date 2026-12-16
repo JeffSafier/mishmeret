@@ -1,4 +1,4 @@
-# second-sessions (#838, #843): the plan - READY ONCE REVISED at 769873c
+# second-sessions (#838, #843, #847): the plan READY ONCE REVISED at 769873c; the build READY TO LAND at cc51d74
 
 mishmeret-verifier, 2026-12-16, written by 02:12 (`date`). notes/PLAN-SECOND-SESSIONS.md on builder-second-sessions,
 head a8a99a9. Girsa runs second sessions of its roles (`--agent <role> --name <role>-<n>`); Mishmeret knows a session
@@ -65,6 +65,41 @@ loop - a second session rung for its message, its ring row written, not rung aga
 given accepted by `inbox`. NIT 1 stands (line 26). The build changes the role guard (`message_refusal`): rule 45 by
 the guard-measure skill at its check.
 
+## The build (#847) at cc51d74: READY TO LAND
+
+On a copy (`git clone -s`, checked out at cc51d74); `git merge-tree --write-tree main cc51d74`: rc 0.
+
+- MEDIUM 1's case through the watch's own loop (`<scratch>/sb/test_probe_second_ring.py`, run in the copy's tests/
+  beside test_sessions' stubs, then removed): `agents.sh --watch` twice, an idle `ex-builder-2` (its pane tagged so,
+  its transcript naming it) and a message for it, and one for the role's own session not running. The log:
+  "ex-builder-2: the watch: rang it (message #1)" once; one ring row, role `ex-builder`, session `b2`, address
+  `ex-builder-2`; the words typed into %6 "board.py inbox --role ex-builder"; `inbox` run as that session lists #1
+  alone and "1 open for other sessions of ex-builder (--all)". Message #2 not rung. 1 passed.
+- The builder's 22 rows by the manifest's selection (mutate.py): BASELINE passed, 22 RED.
+- My probes: q5b (rings() skips by role) RED; q8 (the URGENT pointer taken to the role or the session) RED; q5
+  GREEN - LOW 1 below.
+- The suite (`python -m pytest -p no:cacheprovider tests/ -q`, the copy clean): 392 passed, as the builder's.
+- The guard's measure: message_refusal is outside rule 45 (rules.py's LEFT_OUT: "a SendMessage's, not a command's");
+  its new expression differs from the old only for a message with a `for`. Re-run (`<scratch>/sb/measure.py`): 0 of
+  848 messages on Mishmeret's Board and 0 of 7,117 on Girsa's have one, so no recorded decision changes.
+- The note's "Not checked": of Girsa's 1,195 transcripts the new reader gives 973 the role, 16 a second session, 206
+  none; all 16 record their agent-name before their first user record.
+- #590 on Girsa's record (`<scratch>/sb/names_new.py`): the new latest_sessions equals the rule for all six roles
+  (main took girsa-verifier's and girsa-builder's wrongly).
+- A transcript is found in the config's tree's folder alone (role_usage.transcript): every session, a second one
+  too, starts in the main clone (agents.sh's `cd`), and the 7 second sessions of my 40 were there. Not a finding.
+- The page's open count (board_server.py:880) is the role's, every session's: the architect's B ("the role's corner
+  counts it").
+- NIT 1 is gone; README's Role line and REFERENCE's "A SECOND SESSION" paragraph say what it does not own.
+
+### LOW 1: rings() with a second session listed before the role's own
+
+rings() keeps one ring per session name (`seen.add(name)`). Recording the role instead (q5, `seen.add(role)`) skips
+the role's own session whenever its second session comes first in the running list; the test lists the role's own
+first (tests/test_board.py:864), so q5 stays GREEN. The code is right; the test sees one order. A case with the
+second session listed first pins it.
+
 ## Scratch
 
 `<scratch>/ss/`: plan.md, msgs.py, names.py, live.py and their outputs (counts, ids' first 8 characters, names).
+`<scratch>/sb/`: the copy c/, the case, the rows split by file, probes q5/q5b/q8, measure.py, names_new.py, outputs.
