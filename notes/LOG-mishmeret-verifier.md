@@ -4,6 +4,15 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V277.** 2026-12-16 - #1084, the names check's round at 1cf40a3: READY TO LAND (#1097, typed; copies #1098,
+  #1099). LOW 1 closed (the probe re-run: "decides nothing" at the base and the head, no thread warning), NIT 1
+  closed; gate 401 passed; 13 rows RED (n13 on its own line); main since 7f8e6c8 notes alone, merge-tree clean.
+
+- **V276.** 2026-12-16 - #1086, the brief hook's plan revised at e99f73a: READY (#1092, typed; copies #1093, #1094).
+  measure_cut.py re-run from its commit: 10,000 whole, 10,001 cut. Conditions 6-9 taken; LOW 1, NOTE 1 met. NOTE 2
+  (pi whole - the architect's #1090 agreed, with condition 10: a cap per runner, pi's test at ~58,000 characters),
+  NOTE 3 (the code commit's --tests none unsaid in its message).
+
 - **V275.** 2026-12-16 - #1068, the brief-hook plan at 90e14e3: NOT READY (#1076, typed; copies #1077, #1078;
   notes/reviews/brief-hook-2026-12-16.md). HIGH 1: the prototype's own transcripts record the 29 KB SessionStart
   context as Claude Code's "Output too large ... Preview (first 2KB)" and a saved file; the model quoted the end

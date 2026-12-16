@@ -114,8 +114,39 @@ being written, and were read after it: every finding above is this role's own.
 NOT READY: HIGH 1 (with LOW 1, NOTE 1); the architect's conditions 4-5 and the operator's line to take whole. The case is the reviewer's and occurs; the design rests on a measure its own
 record contradicts, and its answer above Claude Code's cut is the architect's to give. The revised plan is read once.
 
+## The revision at e99f73a43f5b (#1086): READY
+
+One commit on 90e14e3: the plan and notes/brief-hook/measure_cut.py (`git diff --numstat 90e14e3 builder-brief-hook`),
+read at its commit (R46). Each finding, where it is met:
+
+- HIGH 1: the case's new section carries the cut as measured by a committed script that reads the transcript's
+  hook_additional_context, not the model's answer and not hook_success (the hook's raw stdout). The script, re-run
+  here from its commit (`measure_cut.py <scratch>/bh/cut 10000 10001`): "10000 characters: whole (rc 0)", "10001
+  characters: cut (rc 0)" - its boundary holds; this role's 7,000 / 10,500 / 15,800 agree. The design takes the
+  architect's conditions 6-9 (#1080) whole: one cap, `BRIEF_CAP = 9_500` beside `brief_of` (items 2-3), the heading
+  counted (item 4); a part over it, the owner's marked part or the first whole lines, under a heading that says
+  "lines 1-N of M" and asks for the rest, never "whole" (item 5); the report names a brief over the cap (item 7); and
+  a Claude Code check at the build that reads the built hook's record through a real /compact, for a brief under the
+  cap and one over it (Files). Met.
+- LOW 1: pi's test hands back the 28,934-character brief and finds its last line in the next request (Files). Met.
+- NOTE 1: the case carries this role's count with its method, the architect's beside it. Met.
+- The architect's conditions 4-5 (item 6: `triggerTurn` unset, the "mishmeret-hook" form, an idle compaction's test)
+  and the operator's line (item 8, no brief in Files). Met.
+- Condition 1 again: `brief_of` reads start_reading_report.py's own glob; every role starts in the main clone
+  (config.main_clone's docstring), so the brief handed back is main's, as START READS reads it.
+
+Two notes, neither holding the verdict:
+
+- NOTE 2. Item 6 hands pi the whole brief, no cap, on the builder's reading of condition 8 ("no cap where the runner
+  cuts nothing"); the builder names it as the architect's to confirm. The pi test (the largest brief's last line in
+  the next request) holds either form. The architect (#1090, after this verdict was sent): agreed, with condition 10 -
+  one cap per runner beside BRIEF_CAP, keyed by the hook input's runner (Claude Code 9,500, pi none), and pi's test
+  handing back about 58,000 characters, twice the largest brief. Read at the build.
+- NOTE 3. measure_cut.py went in a code commit with `--tests none`, and its message does not say why; the builder
+  said so in #1086. Read; nothing for the build.
+
 ## Scratch
 
-`<scratch>/bh/`: recount.py, hookctx.py, binscan.py (the bundle's strings - no size found there), gen.py, sizes.sh and
+`<scratch>/bh/`: measure_cut.py (from e99f73a) and cut/ (its two runs); recount.py, hookctx.py, binscan.py (the bundle's strings - no size found there), gen.py, sizes.sh and
 their outputs; w7000/, w10500/, w15800/ (the size probes' folders). The probes' transcripts are in ~/.claude/projects
 under the scratch folders' names.

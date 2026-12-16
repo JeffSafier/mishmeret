@@ -193,6 +193,32 @@ THE VERDICT: NOT YET - LOW 1, NIT 1. The case is caught before the hold, on the 
 every rule but LOW 1's is held by a RED row. The round comes back once (LOW 1's fix, a test of each side, its row;
 NIT 1); read then with the four tests, the new row and the gate.
 
+## The round at 1cf40a317c54 (#1084): READY TO LAND
+
+One commit on ea30025 (`git log ea30025..builder-names-check`): land.py 2 lines, the test's failure loop, row n13,
+NIT 1's two lines, the plan's section "The code round", the builder's state. Checked on `<scratch>/nb/copy3`, a
+`clone -s` checked out at 1cf40a317c54158ac07a34e64429d2094f1deadb (`git rev-parse HEAD`).
+
+- LOW 1: `collect` takes any `Exception` as a failed collection, said with its type (land.py:339-340); a
+  KeyboardInterrupt still goes through the stop path. This role's probe, re-run on copy2 moved to 1cf40a3: at the
+  base, "the collection at the base ...: ValueError: placeholder: a record half written - it decides nothing, the
+  gates do"; at the head, the same for the head; no PytestUnhandledThreadExceptionWarning. The test's loop runs the
+  base at exit 1, a Refused and a ValueError, and the head at a ValueError, each refused by the gate beside main.
+  Closed.
+- NIT 1: tests/test_guard.py:1769 `noon = `; the skill's step 3 lines joined. Closed.
+- THE GATE: `land.py gate --tree <scratch>/nb/copy3`, rc 0, "401 passed, 4 warnings in 386.86s".
+- THE MUTATIONS: drill.py `--only notes/names-check/mutations.json --workers 2` on copy3: "rows 13: RED 13, GREEN 0,
+  apart 0, EXIT 0, faults 0, timeouts 0". n13 (only `Refused` caught) and n7 fail in
+  test_the_names_before_the_hold_leave_mains_own_changes_to_main, their first `E` line the assertion whose words
+  ("the collection at the ... decides nothing") the lost error leaves out - each for its own rule.
+- MAIN SINCE: main e75e5fa; `git diff --name-only 7f8e6c8 main` over mishmeret/, tests/, .claude/, README.md and
+  docs/ is empty (notes alone since), and `git merge-tree --write-tree main 1cf40a3` is clean (rc 0) - the gate on
+  the branch is the gate on its rebase.
+
+THE VERDICT: READY TO LAND at 1cf40a317c54. Net lines (R54) since ea30025: land.py 0 (2 changed), tests +3; the whole
+piece's as at ea30025. The landing carries the reviewer's words for the hook (Board #91 A) and the mutation-drill
+skill (#80 A), as the commit does.
+
 ## Scratch
 
 `<scratch>/nc/`: refusals.py, files.txt, gtime.sh and their outputs; g/ (a clone of the first project's repository,
