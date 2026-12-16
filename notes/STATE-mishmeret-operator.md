@@ -9,7 +9,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   landing already runs the new land.py. Keep .pins/b330abc while a branch or server names it.
 - THE REF HOOK runs in this repository (Board #42 A; LANDED 4b76ab9, V131; installed 12-11 16:21). Its risks and the
   recovery line are in the brief (THE REF HOOK). guard.main is "main".
-- Pins by the full sha; every code landing pinned (newest 994b9b9 copy fix, 27db81c corner word, 2c66993, 68f4e21);
+- Pins by the full sha; every code landing pinned (newest 5347394 second sessions, 994b9b9, 27db81c, 2c66993, 68f4e21);
   notes-only heads are not. Girsa told of each (latest #6935).
 - origin main 559a21a (pushed on the reviewer's "push" in my pane, 12-15 21:31; 114 commits; scan PASS 41 paths;
   read back). Every pin up to 43c2b5c (943c99a, the Norm fix) is pushed. Before writing that a push makes something public, grep origin for it.
