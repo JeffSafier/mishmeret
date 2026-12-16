@@ -69,3 +69,13 @@ for 3) until it landed.
 Recommended: each done plan's parts given to another role, read once against main - by hand over the 75 plans' file
 lists and design items, since the pattern above misses some; not a second check of every part each plan built. This
 role's, one pass, on the reviewer's yes. The two never landed (2, 3) are the operator's, sent with this proposal.
+The pass, on the reviewer's A: notes/reviews/completeness-pass-2026-12-16.md.
+
+# The landing check, operator-r64 at f919c76 (#1019): READY TO LAND
+
+- R64 in the skill at f919c76 against this file's rule (the diff block's lines without their "+"): `cmp` rc 0.
+- The same commit: README.md:179 "(63" to "(64", BRIEF-mishmeret-verifier.md:43 "R1-R63" to "R1-R64". The other
+  "63"s are history (notes/design/NOTEBOOK.md:161, notes/design/review-skill-2026-12-03.md:32; `git grep`).
+- The gate's frozen form on a clone at f919c76 (`land.py gate --tree`): "exit 0: 394 passed, 4 warnings in 880.41s".
+- Main's 8 commits since the branch's base a341546 touch none of the three files (`git diff --quiet`, rc 0).
+- Sent typed, #1026.
