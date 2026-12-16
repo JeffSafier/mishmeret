@@ -119,6 +119,9 @@ Code role, and is counted in the token report and the means; `--resume` starts i
   with the files they source. A tool it does not know, an MCP tool included, is refused until the project names its
   owners. A project's secrets (`guard.sensitive_paths`) no session reads, under either runner; its gated scripts
   (`guard.scripts`) only their listed roles run.
+- **The check wrapper** (`check.py`): a check piped into `tail` shows `tail`'s exit status, so the guard refuses it.
+  The roles run a check as `python3 .claude/check.py -n N -- <command>` instead: its own status, the full output in a
+  log, and the last N lines, in one step.
 - **The ref hook** (`ref_hook.py`): git's own `reference-transaction` hook, judging every ref update by the guard's
   rule whatever made it, a script or a form the guard cannot read. It fails closed: with its shim or pin missing,
   it refuses.
