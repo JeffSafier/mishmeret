@@ -338,7 +338,24 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
     * **[05:41]** #918 (mishmeret-verifier, READY ONCE REVISED on the slots plan): its LOW 1 shows MY #906 wrong -
       "one gate pair at a time" is per project, not the Mac (55 of 124 holds overlapped Girsa's). AMENDED in
       job-slots "## Since": the default the cores less 6; condition 6's callers the whole-suite runs (its MEDIUM 2);
-      MEDIUM 1 the check wrapper's list. #918 done.
+      MEDIUM 1 the check wrapper's list. #918 done. LANDED a6daff4. SENT #919 (builder), #920 (verifier).
+    * **[07:43, 2026-12-16]** THE FINISH (/finish-and-exit). The reviewer's requests this session, in order:
+      - "op is waiting for you" (14:43): DONE, the operator's corner was stale (#568).
+      - "run a full audit; the last; the options" (14:53): DONE, laid out with the record (14:53).
+      - "A go. B leftovers go C ... D can wait ... E go operator" (15:00; "budget is available"): A DONE
+        (audit-2026-12-15.md; findings 1-4 picked and LANDED: 68f4e21, 8370090, 2c66993f, 27db81c8; 8 found later,
+        LANDED ee936d8); B DONE (test-audit-leftovers, ESCAPES.md begun 776e773, #79 A monthly); C to the
+        operator, the drill BUILT and LANDED, its first run NOT DONE (the verifier's, monthly); E DONE by the
+        operator (#577, Board #76 A); D waits as asked.
+      - Then on call: design answers to #608, #738, #752, #761, #820, #837, #874, #904, #909 (files under
+        notes/design/), each landed and sent.
+      - CORRECTIONS of mine on the record: the audit's finding 1 measure (#695), its fixes 1 and 4 (#689, #752),
+        board-read's mechanism (#747: the wheel missed), condition 1's reason (#742), the slots gate (#918), the
+        test-audit sentence on a clean rebase (#820), #725's guess (#726).
+    * Loose ends: inbox 0 open. No background task. Scratch from 12-15 deleted, each looked at first: /tmp/arch-wh
+      (its counts were in the wrapper-hole answer, the build checked and pinned) and /tmp/arch-probe (its probe
+      copied into audit-2026-12-15.md's finding 8). Open items are in the state: Board #84 and #87 the reviewer's;
+      the drill's first run; #521's cause unknown.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked

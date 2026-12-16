@@ -4,13 +4,13 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- ON CALL 2026-12-15 from 14:38 under pi, woken by #565 (A26); before, ran 10:11-14:12 (A25). Own pin 943c99a (#682).
-- THE REVIEWER'S AUDIT (15:00; A26): audit-2026-12-15.md and test-audit-leftovers-2026-12-15.md (1-6), both
-  answered. C after the Norm fix (#577, #582); E done.
-- ANSWERED and sent: #555/#557/#563, wrapper-hole-reading-rule-2026-12-15.md 1-14 (#558, #560, #564);
-  #498 (wrapper hole 1-4, taken at 81bf414), #428/#437 (tmux servers 1-14, taken
-  at d4c6d87), job slots 1-7 (#520, taken #524), #381 (session addresses 1-8), #302 (fresh-clone lockout 1-11),
-  #333/#350 (test-audit code 1-16), #329/#331/#341 (secrets homes 1-7).
+- FINISHED 2026-12-16 (/finish-and-exit, begun 07:43); ran on call under pi from 12-15 14:38 (A26). Own pin
+  943c99a; Board #84 (the move past 68f4e21) is open.
+- THIS SESSION, landed and sent (notes/design/, 12-15 and 12-16): audit (findings 1-4 and 8 LANDED; monthly from
+  2027-01-15, #79 A), test-audit-leftovers (ESCAPES.md begun), mutation-drill (built; #80 A, #81 A), board-read,
+  corner-word, verdict-binding, second-sessions, hold-wait (each built and LANDED but verdict-binding: not to build),
+  job-slots' and check-wrapper's "## Since". Earlier: wrapper hole, tmux servers, session addresses, fresh-clone
+  lockout, test-audit code, secrets homes.
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. Text naming one goes through the
   Write tool and a file (`--text-file`, `-F`); a heredoc in the command is refused, as the log's A20 shows. A secret
   is named by its folder (LESSONS.md).
@@ -18,40 +18,39 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   off.
 - `wc -c` this file and READ it before each commit, never in the same batch: over 6,000 turns main red (#390).
 - The guard keys and A12 are LANDED and pinned (b330abc); whether their builds took 1-7 and 1-12 is not read.
-- No background wait, run or server. KEPT in /tmp/arch-wh until the verifier checks the build: p1-p5.json and
-  outputs, count*.py and outputs (the answer's counts). Deleted at the finish: the rest, /private/tmp/arch-* (9).
+- No background wait, run or server; no scratch (deleted at the finish: /tmp/arch-wh, /tmp/arch-probe - its probe
+  copied into audit-2026-12-15.md's finding 8).
+- PRACTICE (A26's slips): a merge in a call of its own, before edits; `wc -c` alone after an edit; a command's
+  output read before it is deleted, one file per command, never an `rm` beside land.py.
 - RUN BY pi (claude-opus-5-5, xhigh): the role is `$MISHMERET_ROLE`; no ListAgents or SendMessage, send by
   `board.py send`; turns billed per token; a tracked file changed through Edit, never `cat >>` (A17).
 - Commits: `python3 .claude/land.py commit|land mishmeret-architect notes` (the gate runs the config's .venv,
   8370090, #602), from `~/work/mishmeret-architect`, main merged first (`git merge --ff-only main`). BEFORE A
   LAND: the page's `held`; another holding main, wait (#809; land.py refuses it past 5f8c0e4). Logs batched.
-- THE DESIGN ANSWERS IN FORCE (notes/design/, the notebook's section 2): job slots, wrapper hole, tmux servers,
-  session addresses, secrets homes, test-audit code, fresh-clone lockout, A12 gaps, guard keys, idle limit (+ m4),
-  pi package, watch faults, visitor, timeout manager, pi piece 2, pi first-class, uv, one live reader, and older.
+- THE DESIGN ANSWERS IN FORCE: notes/design/, listed in the notebook's section 2.
 
 ## Waiting on others
 
-- mishmeret-builder: the job-slots plan (Board #68 A, after #480 and #510) against conditions 1-7 (#520).
-- The wrapper hole: LANDED (d9659a5) and PINNED (943c99a, #682): #562 and #64 closed in the running guard; their
-  ESCAPES rows are the verifier's. Checked against 1-14 by the verifier.
-- land.py's transient "uncommitted changes" (four times); #521 stands. Audit 12-15 finding 2 is done (8370090).
-- Second sessions (#837): LANDED 53473940 by second-sessions-2026-12-16.md; live at the next own pin move.
+- mishmeret-builder: the job-slots plan revised on #918 (my #919: the cores less 6; the whole-suite runs); the
+  check.py `--` hole's fix (Board #87) against check-wrapper's Since 1-3, slots.py in its runners' list.
+- mishmeret-verifier: the drill's first run (monthly, #81 A); its re-pointed/retired rows come to me (condition 6).
+- mishmeret-operator: the own pin move (#84) makes `--waiting-on`, `--for` and the hold fix live; the briefs'
+  lines and finish.md's wait (hold-wait Since) go with it. #521, land.py's transient refusal: 9 times, the index
+  once seen behind HEAD after a merge (#683, #725, #726); the builder's queue.
 - mishmeret-builder: the tmux-servers plan takes 1-14 at d4c6d87 (checked, #452); its build waits on the test audit
   and the wrapper hole (Board #64 A). The verifier's review (#446) is unread.
 - mishmeret-builder: the fresh-clone lockout plan revised against conditions 1-11, and the reviewer's word on
   condition 10. The verifier's review of the plan is unread.
-- ESCAPES.md begun (776e773). Audit 12-15 (#593): 1-4 LANDED (4: 27db81c8; `--waiting-on N`
-  mine to use once the own pin passes it); 8 (#637) unset. Monthly audits from 2027-01-15 (#79 A; the briefs' lines, 422d3a6).
-- The drill (#608): #80 A, #81 A; the first run's re-pointed/retired rows to me (6). Answered too: board-read
-  (#738/#747, reuse _parsed), corner-word (#752: the named #N); plans at the builder.
-- check.py's EPERM (audit's 8, #637): /tmp/arch-probe kept until the fix is checked.
 - mishmeret-builder: the secrets piece (conditions 1-6; its turn not set).
 
 ## The reviewer's
 
-- The fresh-clone lockout's condition 10: whether to depart from the reviewer's pasted report (no-role allow,
-  repair). The builder asks; it blocks that build.
-- mishmeret-builder: whether the visitor plan took conditions 1-10 (#85). Not yet read.
+- Board #84 (the own pin move) and #87 (the check.py `--` hole: now or after job slots; the hole is open on both
+  projects until it lands).
+- The fresh-clone lockout's condition 10 (no-role allow, repair): it blocks that build.
+- README's Limits on a `cd` before land.py's `$PWD` (the wrapper hole's NOTE 2); docs/board.png's retake from
+  `demo.py --showcase`; the showcase greeting's locale.
+- Not read: whether the visitor plan took conditions 1-10 (#85).
 
 ## Open, not the reviewer's
 
@@ -73,9 +72,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 1. At start: the notebook's section 1, the inbox, `board.py list`. Check the role first: pi's title is "pi"
    and its parent's "-zsh", so read `$MISHMERET_ROLE` and the session file's name. With neither, tell the reviewer.
-2. The drill's first run: its not-found rows against condition 6. The second-sessions build against its 1-5; the
-   tmux-servers or job-slots build against 1-14 or 1-7.
-3. If the builder revises the fresh-clone or the test audit plan, check it against its conditions. The likely
-   next questions are the timeout manager's plan and uv after pi.
+2. The drill's first run: its not-found rows against condition 6. The check.py `--` fix against
+   check-wrapper's Since 1-3; the job-slots and tmux-servers builds against their conditions.
+3. 2027-01-15, on the operator's REQUEST: the monthly audit, opening with 12-15's findings' fate (#79 A).
 
 The session is ready to clear and exit.
