@@ -33,6 +33,9 @@ A27. **[2026-12-16, on call: #929 (mishmeret-operator)]**
       A and B re-run and agreed (notes/reviews/check-wrapper-hole-2026-12-16.md, "The architect's answer"); my
       condition 1 takes its LOW 1 with it; condition 4 replaces its NOTE 2; B's order the reviewer's. Nothing asked
       of me. Both done. Next: the revision with #938 folded in, against conditions 1-4.
+    * **[10:48]** #963 (mishmeret-operator, NOTICE): /finish step 6 now tells each session that waits for mine
+      (ea26f03, on the reviewer's yes; read on main: finish.md:51). #963 done. The builder's branch holds a404efb
+      ("#938 A", the build begun); nothing sent to me yet. The corner stays: waiting on the builder.
 
 A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
     * **[14:38]** Started under pi by the watch (MISHMERET_WOKEN "message #565"); the role read from
