@@ -535,7 +535,13 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   roles #961-#963, Girsa #7329.
 - #964 girsa-operator: the gate beside main refuses a landing that removes tests on purpose only after both gates
   (15 min of hold): (1) names first, (2) the verifier's verdict naming each removed test instead of the reviewer's
-  words. Confirmed (land.py:253-296). To the builder #965; (2) asked of the reviewer. Girsa answered. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  words. Confirmed (land.py:253-296). To the builder #965; (2) asked of the reviewer. Girsa answered.
+- #966 the builder weighed #965 (names first ~40 lines; the verdict ~60). The reviewer: "put on the board" (16:19):
+  Board #88 (who may let a test removal through, rec. A: the reviewer alone), #89 (the names check's turn, rec. A:
+  after the check.py hole). Waits running.
+- The reviewer (16:19): Girsa's #7498, a second session's finish overwrote the builders' shared status - not on our
+  todo. As I read main (not run): finished records session_of_role(role), the role's own session, not the second
+  one (board.py:1495-1499, 616-621). To the builder #980, with the second-sessions request. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
