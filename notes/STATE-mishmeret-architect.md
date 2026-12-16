@@ -11,15 +11,13 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. Text naming one goes through the
   Write tool and a file (`--text-file`, `-F`); a heredoc in the command is refused, as the log's A20 shows. A secret
   is named by its folder (LESSONS.md).
-- A refusal saying "the operator installs it again" (the ref hook) goes to the operator; hooks are never switched
-  off.
+- The ref hook's "the operator installs it again" goes to the operator; hooks are never switched off.
 - `wc -c` this file and READ it before each commit, never in the same batch: over 6,000 turns main red (#390).
-- The guard keys and A12 are LANDED and pinned (b330abc); whether their builds took 1-7 and 1-12 is not read.
 - No background wait, run or server. Scratch: /tmp/arch-cw2, /tmp/arch-rr (both answers' scripts; their lines
   kept in each answer's last section) and /tmp/arch-*.txt; deleted at the finish.
 - PRACTICE (A26-A28's slips): a merge in a call of its own, before edits; `wc -c` alone after an edit; a
   command's output read before it is deleted, never an `rm` beside land.py; a call that needs another's result
-  never in its batch (twice in A28: a stray file in the main clone, removed); `cd X || exit 1`.
+  never in its batch (4 times in A28: a stray file in the main clone, removed); `cd X || exit 1`.
 - RUN BY pi (claude-opus-5-5, xhigh): the role is `$MISHMERET_ROLE`; no ListAgents or SendMessage, send by
   `board.py send`; turns billed per token; a tracked file changed through Edit, never `cat >>` (A17).
 - Commits: `python3 .claude/land.py commit|land mishmeret-architect notes` (the gate runs the config's .venv,
@@ -29,6 +27,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
+- mishmeret-builder: the names check (#1043): my (a) three collections fed to `compared()`, (b) a one-way test
+  (names-check-2026-12-16.md); the verifier's review not read.
 - mishmeret-builder: B (a script behind a wrapper), its own piece (#946, #960, #1016's order); its plan comes to
   me against check-wrapper-hole-2026-12-16.md condition 2. The verifier's NIT 1 (#1032) is in its state.
 - mishmeret-builder: the job-slots plan revised on #918 (my #919: the cores less 6; the whole-suite runs); slots.py
@@ -69,7 +69,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - Not verified, in the A12 answer: that `claude -p` without a grant cannot write. It is inferred from Claude Code's
   permission model; the build probes it.
 - Not read: the verifier's reviews of the wrapper hole, A12, guard keys, idle limit, uv, check wrapper, visitor,
-  pi, watch faults.
+  pi, watch faults; whether A12's and the guard keys' builds (pinned b330abc) took 1-12 and 1-7.
 
 ## Next
 

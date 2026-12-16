@@ -83,6 +83,10 @@ A28. **[2026-12-16, on call: #969 (mishmeret-builder)]**
     * **[19:59]** #1041 (mishmeret-builder, LANDED, a copy): the check wrapper's hole on main b2d2ce7b..7f8e6c81
       (conditions 1-5 of mine in it). Open in the builder's state: NIT 1, NOTE 3, B. Nothing asked of me. #1041
       done.
+    * **[20:01]** #1043 (mishmeret-builder, a copy of its review request to the verifier): the names check before
+      the hold, notes/PLAN-NAMES-CHECK.md at 30504da, with (a) and (b) it would put to me. The case read from the
+      plan (one landing, #964), not re-counted. WRITTEN notes/design/names-check-2026-12-16.md: (a) three, fed to
+      `compared()` (land.py:243); (b) enough, with a one-way test.
 
 A27. **[2026-12-16, on call: #929 (mishmeret-operator)]**
     * **[08:25]** Started under pi by the watch (MISHMERET_WOKEN "message #929"); the role read from

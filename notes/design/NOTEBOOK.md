@@ -436,6 +436,10 @@ At start read section 1 alone; the rest by section, on demand.
   5 and 6 not now. Since (#1001, compaction): keep the threshold with 3', the brief handed back at every
   compaction by board_hook's SessionStart (source `compact`) and pi's `session_compact` - 30 of 85 compactions
   since 12-01 had no brief read after them; first in the order.
+- notes/design/names-check-2026-12-16.md - mishmeret-builder's #1043 (a copy), the names check before the hold,
+  its (a) and (b): three collections, fed to the gate's own `compared()` (main's side the ids at tip and base,
+  the branch's at head), never a second formula; the branch read before its rebase is enough, with a test that the
+  early refusal is a subset of the gate's.
 
 ## 3. The reviewer's decisions on its advice
 
