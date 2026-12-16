@@ -1,0 +1,3 @@
+[
+ ["r1 a compaction's summary read as a turn", "        if rec.get(\"isCompactSummary\"):\n            continue\n", "", "mishmeret/role_usage.py"]
+]

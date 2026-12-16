@@ -164,12 +164,17 @@ def turn_ended(session_id, tail=256 * 1024):
     WORSE THAN A "?"). `claude
     agents` calls a session busy while a background task of its own runs (a `board.py wait`, a watcher loop), though its
     turn has ended (the reviewer, 2026-10-26: "ui says working in the title bar but idle in the body"). A session run by
-    pi has no such transcript: its presence says (notes/PLAN-PI-FIRST-CLASS.md, item 3)."""
+    pi has no such transcript: its presence says (notes/PLAN-PI-FIRST-CLASS.md, item 3). A COMPACTION'S SUMMARY IS NO
+    TURN (notes/PLAN-MISSED-RING.md): an idle compaction writes it, a `user` record, after the turn's end - read as a
+    turn, a session with a background wait read busy for hours and the watch rang nothing into it (the first project's
+    girsa-builder, 2026-12-16); passed over, the walk reads what came before the compaction."""
     path = transcript(session_id)
     if not path:
         row = _pi(session_id)
         return bool(row) and row.get("status") == "idle"
     for rec in tail_records(path, tail):
+        if rec.get("isCompactSummary"):
+            continue
         if rec.get("type") in ("user", "assistant"):
             return False
         if rec.get("type") == "system" and rec.get("subtype") == "turn_duration":

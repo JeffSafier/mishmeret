@@ -889,5 +889,13 @@
    ]
   },
   "how": "the drill's own rows; the manifest's test left out (it needs git; drill.py's CLONE)"
+ },
+ {
+  "file": "notes/missed-ring/mutations.json",
+  "default": "mishmeret/role_usage.py",
+  "selection": {
+   "mishmeret/role_usage.py": ["tests/test_board.py", "-k", "idle_once_its_turn_ended"]
+  },
+  "how": "recorded: notes/PLAN-MISSED-RING.md's run (-- tests/test_board.py -k idle_once_its_turn_ended -q -x)"
  }
 ]

@@ -2071,18 +2071,29 @@ def test_the_board_shows_a_role_idle_once_its_turn_ended(tmp_path, monkeypatch):
     cases = {"ended": ended, "ended-then-sidechain": ended + [rec(type="assistant", isSidechain=True)],
              "prompted": ended + [rec(type="user", message={"content": "a new prompt"})],
              "mid-turn": ended[:2] + [rec(type="assistant", message={"stop_reason": "tool_use"})]}
+    # A COMPACTION'S SUMMARY IS NO TURN (notes/PLAN-MISSED-RING.md): an idle compaction, as Claude Code wrote it on
+    # 2026-12-16, after an ended turn; a compaction inside a turn (after a tool's result); a prompt after an idle one
+    summary = [rec(type="system", subtype="compact_boundary"), rec(type="user", isCompactSummary=True,
+                                                                   message={"content": "This session is continued"}),
+               rec(type="attachment"), rec(type="system", subtype="informational", tag="compacted_while_away")]
+    tool_result = rec(type="user", message={"content": [{"type": "tool_result", "content": "placeholder"}]})
+    cases.update({"idle-compacted": ended + summary, "compacted-mid-turn": ended[:2] + [tool_result] + summary[:3],
+                  "compacted-then-prompted": ended + summary + [rec(type="user", message={"content": "a new prompt"})]})
     for name, lines in cases.items():
         (sdir / f"{name}.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8")
     ru = bs.role_usage
-    assert ru.turn_ended("ended") and ru.turn_ended("ended-then-sidechain")
+    assert ru.turn_ended("ended") and ru.turn_ended("ended-then-sidechain") and ru.turn_ended("idle-compacted")
     assert not ru.turn_ended("prompted") and not ru.turn_ended("mid-turn") and not ru.turn_ended("no-such-session")
+    assert not ru.turn_ended("compacted-mid-turn") and not ru.turn_ended("compacted-then-prompted")
     rows = [{"name": "ex-ui-steward", "status": "busy", "sessionId": "ended"},
             {"name": "ex-builder", "status": "busy", "sessionId": "mid-turn"},
-            {"name": "ex-architect", "status": "idle", "sessionId": "ended"}]
+            {"name": "ex-architect", "status": "idle", "sessionId": "ended"},
+            {"name": "ex-verifier", "status": "busy", "sessionId": "idle-compacted"}]
     monkeypatch.setattr(bs.board, "live_agents", lambda: rows)
     live = bs.Live._read()
-    assert (live["ex-ui-steward"]["status"], live["ex-builder"]["status"], live["ex-architect"]["status"]) \
-        == ("background", "busy", "idle")       # its own task still running: a state of its own (the last #201 item)
+    assert (live["ex-ui-steward"]["status"], live["ex-builder"]["status"], live["ex-architect"]["status"],
+            live["ex-verifier"]["status"]) \
+        == ("background", "busy", "idle", "background")     # its own task still running: a state of its own (#201)
     bd = bs.board
     with pytest.raises(SystemExit):
         bd.main(["status", "--role", "ex-builder", "--still"])
