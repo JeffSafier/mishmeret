@@ -26,7 +26,7 @@ fix's ("the operator's line, asked of it when the piece lands"), case 3 below. T
    lands, I add its line ... in my own commit and send it to the verifier"). The hold fix landed (5f8c0e4);
    .claude/commands/finish.md has no such line (`grep -n -i -E "hold|again after|release"`: none of it).
 
-So R2 as written passes each: the build's gate, measure and case hold, and nothing walks the plan's list.
+So R2 and R58 as written pass each: the build's gate, measure and case hold, and nothing walks the plan's list.
 
 ## The rule (a diff of mishmeret/skills/mishmeret-review/SKILL.md, after R63)
 
@@ -36,15 +36,20 @@ So R2 as written passes each: the build's gate, measure and case hold, and nothi
 +  carries it), or owed (the message that handed it to its owner, by number). A part landed is read against the plan's
 +  words for it, and one the plan calls the same as another text is compared with that text whole (**WRITTEN IS NOT
 +  APPLIED**). A part in none of the three holds the verdict. An owed part stays in the verifier's state by that
-+  number until its commit is on main and read; the piece is called done only then.
++  number until its commit is on main, checked then as its own piece (R58); the piece is called done only then.
 ```
+
+AGAINST R58 (mishmeret-operator's #991): R58 makes a round's two owners' parts two pieces, each checked when it lands
+- once a part comes back as a piece. It names no list of what should come back: a part handed over by message that
+never comes back (cases 2 and 3), and a part in the build that says less than the plan (case 1), meet no check. R64
+is that list; at an owed part's landing, R58's check is the one it gets.
 
 The same commit: README.md:179, "(63 numbered rules)" to 64; notes/BRIEF-mishmeret-verifier.md:43, "R1-R63" to R1-R64.
 R64 names neither `land.py` nor a gate, so tests/test_shipped_skills.py's landing-only line is unchanged (its test
 reads each rule for `land\.py|\bgate\b`).
 
 Against the three cases: 1 is caught by "compared with that text whole" (the briefs against the refusal's rule); 2
-and 3 by "owed ... until its commit is on main and read" - each would sit in this role's state by its number (#882
+and 3 by "owed ... until its commit is on main" - each would sit in this role's state by its number (#882
 for 3) until it landed.
 
 ## Done pieces
