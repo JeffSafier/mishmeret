@@ -4,6 +4,21 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V282.** 2026-12-16 - #1128, the brief hook's round at 8891c30: READY TO LAND (#1154, typed; copies #1155,
+  #1156). LOW 1 fixed (the probe red at 8891c30 on the session file's entry; passed at 971d072); NIT 1 fixed. Gate 400
+  passed; 18 rows RED (b13, b14, b16 one assertion sooner, the same rule). No product file since 971d072. At the
+  landing: manifest.json both entries, the builder's state its own.
+
+- **V281.** 2026-12-16 - #1131, the second close's revised plan at 5226a36: READY (#1139, typed; copies #1140,
+  #1141). LOW 1 taken (the file per pane, the two-pane test); the architect's condition 2 and item 5 A taken; pi runs
+  both events (pi_guard.ts:215, :224). NOTE 1 not taken - carried to the build. NOTE 3: the file removed only by the
+  close holding its token (an EXIT-trap removal would stand both closes down; the girsa-builder test is RED under it).
+  The builder's #1136 crossed it: READY again at the head b4fd60b (#1142; copies #1143, #1144), NOTE 1 taken there;
+  NOTE 3 and the architect's #1135 (finish_hook makes closing/, no fixture makes it first) for the build. The
+  architect's #1146, condition 3 (the close never removes the file - NOTE 3's fix still read then unlinked, a race
+  not run before it was sent, R37): agreed, NOTE 3 replaced (#1148; copies #1149, #1150). The plan at 429a86f
+  (#1152) takes condition 3 and #1135 in "## For the build"; read, no new verdict.
+
 - **V280.** 2026-12-16 - #1116, the second close's plan at e4682d7: READY ONCE REVISED (#1125, typed; copies #1126,
   #1127; notes/reviews/second-close-2026-12-16.md). The case re-run (overlap.py: 3 of 18, 1 of 30; two successors
   closed). LOW 1: the close file keyed by role - a second session's finish (31 on record, none inside a base pause)

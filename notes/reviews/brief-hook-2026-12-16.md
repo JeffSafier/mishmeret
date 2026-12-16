@@ -211,9 +211,37 @@ path found.
 THE VERDICT: NOT YET - LOW 1, NIT 1 (NOTE 1). The case is run and holds under Claude Code (whole under the cap, a said part
 over it, no "Output too large"), and under pi by its test; the round comes back once.
 
+## The round at 8891c3022673 (#1128): READY TO LAND
+
+builder-brief-hook at 8891c30 (`git rev-parse`): three state commits (54a1033, e6d84ca, 09a7c6b) and the round on
+971d072. `git diff --numstat 971d072 8891c30`: notes/PLAN-BRIEF-HOOK.md +13 -5, the builder's state +19 -13,
+check_hook.py +3 -3, mutations.json +3 -1, tests/test_board.py +4 -4, tests/test_pi_role.py +16 -5; no product file.
+
+- LOW 1: FIXED. `pi_run` takes `sessions` (`--session-dir`, else `--no-session` as before); the compaction test reads
+  pi's session file for the brief's one entry, `[("custom_message", "mishmeret-hook", False, True)]`. LOW 1's own
+  probe re-run on the probe copy checked out at 8891c30 (pi_guard.ts:225 changed to customType "mishmeret-brief",
+  display true): `-k steers_the_brief` rc 1, its `E` line the entry's `'customType': 'mishmeret-brief'` and
+  `'display': True`. At 971d072 the same change passed ("1 passed").
+- NIT 1: FIXED - check_hook.py's comment and both printed sizes (n x 66), the plan's two sizes (3,960, 30,360, the
+  run's printed 64 x n said), test_board.py's `_brief` docstring and comments (2,640; 59,400), the part's bound (+ 66).
+- NOTE 1: nothing to change; none changed.
+- The gate: `land.py gate --tree <a clone -s at 8891c30>`, rc 0, "400 passed, 5 warnings in 681.66s".
+- THE MUTATIONS: drill.py from copy2, `--only notes/brief-hook/mutations.json --workers 2`: "rows 18: RED 18, GREEN
+  0, apart 0, EXIT 0, faults 0, timeouts 0", rc 0. b1-b12 and b15 on the same first `E` lines as at 971d072. b13,
+  b14, b16 now red one assertion sooner, on the session file's entry (`AssertionError: []`, no brief in the run)
+  where they read StopIteration - the same rule. b17 and b18 on the new entry (`'customType': 'mishmeret-brief'`;
+  `'mishmeret-hook'` with display true).
+- At the landing: `git merge-tree --write-tree main 8891c30` conflicts in .claude/skills/mutation-drill/manifest.json
+  (both entries kept) and notes/STATE-mishmeret-builder.md (the builder's to keep).
+
+R54: the round's net lines - tests +11 (test_pi_role +11, test_board 0), check_hook.py 0, rows +2; helpers tried: the
+pi test's own `pi_run` (widened, not copied) and pi's own session file (`--session-dir`); no second path found.
+
+THE VERDICT: READY TO LAND (NOTE 1 stands as a note).
+
 ## Scratch
 
-`<scratch>/bb/`: copy (971d072), probe (LOW 1's), ch/ (check_hook.py's scratch project and runs), drill/ and runs/.
+`<scratch>/bb/`: copy2 (8891c30; gate2.out, drill2/, runs2/), copy (971d072), probe (LOW 1's), ch/ (check_hook.py's scratch project and runs), drill/ and runs/.
 `<scratch>/bh/`: measure_cut.py (from e99f73a) and cut/ (its two runs); recount.py, hookctx.py, binscan.py (the bundle's strings - no size found there), gen.py, sizes.sh and
 their outputs; w7000/, w10500/, w15800/ (the size probes' folders). The probes' transcripts are in ~/.claude/projects
 under the scratch folders' names.

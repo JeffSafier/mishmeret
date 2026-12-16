@@ -72,6 +72,55 @@ READY ONCE REVISED: LOW 1 (the architect's condition 1 its fix), NOTE 1-2; the a
 to take whole. The case occurs (two successors closed on 12-16, both in the first project); the
 design answers it. The revision is read once; the build is checked once, at its final commit.
 
+## The revision at 5226a36886b6 (#1131): READY
+
+One commit on e4682d7, the plan alone (`git diff --numstat`: notes/PLAN-SECOND-CLOSE.md +25 -18), read at its commit
+(`git show 5226a36:notes/PLAN-SECOND-CLOSE.md`).
+
+- LOW 1: TAKEN. `<state_dir>/closing/<pane>` (plan:43-46); board_hook removes its pane's file at UserPromptSubmit when
+  it names this session, and at SessionStart; another pane's close stands (:59-62); the two-pane test (:98-99) and
+  test_board's "another pane's file stays" (:100-101).
+- The architect's condition 2: taken (:50-52, rename in the same folder, uuid4().hex). Item 5 A: taken (:69-73).
+- Under pi: "pi_guard.ts already runs both events through the same hook" - main's pi_guard.ts:215 (SessionStart) and
+  :224 (UserPromptSubmit), `git grep`.
+- The close's own /clear: `--next` reads "each second of its pause, before /clear, and pi's close request" (:53) -
+  no read after /clear, so the SessionStart its own /clear fires harms nothing. Holds.
+- NOTE 1: NOT TAKEN. "outside every repository" stands (:78). Carried to the build: its README or REFERENCE line says
+  the state folder's place as it is (inside the tree, git-ignored).
+- NOTE 3 (new). "The file is removed when the close ends" (:55) does not say by which close. Built as a removal at
+  every end (an EXIT trap), a close standing down on another's token removes the newer close's file, and that close
+  then stands down on "the file gone" (:95): neither closes - the case itself. The plan's girsa-builder test (:96, one
+  /clear and one start) is RED under that reading, so the build is held; the build says it: removed only by the close
+  whose token it holds.
+
+THE VERDICT: READY - NOTE 1 (carried to the build), NOTE 3. The build is checked once, at its final commit.
+
+## The plan's head at b4fd60bbd3f7 (#1136): READY
+
+The builder's second revision (#1136) went out before #1139 reached it: 51a335a, 8ee6aae, b4fd60b on 5226a36
+(`git log`; notes/PLAN-SECOND-CLOSE.md alone, +13 -6). NOTE 1 taken (the state folder inside the tree, git-ignored,
+both named); the close's own /clear said in item 1 (no read after /clear). NOTE 3 came after it and is the build's.
+
+The architect's #1135 (after the plan's READY, on 5226a36): `<state_dir>/closing/` is a new folder - finish_hook
+makes it before its first write, a failed write is said in next.log, and no test makes the folder first (a fixture
+that does hides a writer that never makes it). AGREED: read at the build (R49), with NOTE 3.
+
+THE VERDICT: READY at b4fd60b (#1139's word, its head moved); NOTE 3 and #1135's folder for the build.
+
+The architect's #1146 (notes/design/second-close-2026-12-16.md, "## Since: who removes the file", b296f9b): NOTE 3's
+fix still reads, then unlinks - a newer close renaming its line in between is removed all the same (a check-then-
+write race in this role's own suggestion, not run for it before it was sent, R37). CONDITION 3: the close never
+removes the file; its removers are board_hook (a prompt naming its session, a start in its pane) and the next close's
+rename. AGREED, and it replaces NOTE 3's fix. Read for each end: Claude Code's close types /clear, whose SessionStart
+removes it; pi's close quits and starts, whose SessionStart runs through main's pi_guard.ts:215; an `exit`, or a
+close standing down, leaves it, and under A no reader acts on it but a close holding its token. At the build: the
+girsa-builder test, and a close standing down leaving the newer close's file as it was.
+
+The plan at 429a86f290b9 (#1152; 033d81d, 429a86f on b4fd60b, the plan alone, +16 -4): condition 3 in item 1 and
+Files ("removes it never"), and "## For the build" - condition 3 with its two tests, the writer making its folder
+(#1135), the folder's place in README or REFERENCE. Each is a point agreed above; no new verdict (a notes-only change
+taking them). The build is read against this section.
+
 ## Scratch
 
 `<scratch>/sc/`: overlap.py, second.py and their outputs.
