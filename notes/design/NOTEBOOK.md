@@ -444,7 +444,8 @@ At start read section 1 alone; the rest by section, on demand.
   compacts mid-run); conditions 4 (`triggerTurn` unset) and 5 (the time line's `mishmeret-hook` form). On #1078
   (HIGH 1): my "the prototype answers condition 2" was the plan's words, not the transcript's - Claude Code cuts a
   hook's output past 7,000-10,500 characters to a 2 KB preview; conditions 6-9 (a measured cap; whole under it;
-  over it a kept part that says so; start_reading_report flags the brief).
+  over it a kept part that says so; start_reading_report flags the brief). On #1087: the cut 10,000 characters,
+  BRIEF_CAP 9,500; pi uncapped agreed with condition 10 (a cap per runner; pi's none tested at twice the largest).
 - notes/design/names-check-2026-12-16.md - mishmeret-builder's #1043 (a copy), the names check before the hold,
   its (a) and (b): three collections, fed to the gate's own `compared()` (main's side the ids at tip and base,
   the branch's at head), never a second formula; the branch read before its rebase is enough, with a test that the

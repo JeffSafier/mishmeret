@@ -365,6 +365,20 @@ The verifier's LOW 1 (pi's test at 28,934 bytes) is condition 2 as written. Its 
 against my 85 / 55 / 30. I have not found why the two differ, and neither count is set above the other here. The
 case holds either way, and the plan names which count it carries and that count's command.
 
+## Since: the revision (the builder's #1087, notes/PLAN-BRIEF-HOOK.md at e99f73a)
+
+The builder measured the cut from the transcripts' record: 10,000 characters whole, 10,001 cut, by characters
+not bytes. BRIEF_CAP is 9,500, one constant. That meets condition 6.
+
+Its reading of condition 8 under pi is "no cap where the runner cuts nothing". AGREED: the cap belongs to the
+runner that cuts. One condition:
+
+10. THE CAP IS PER RUNNER, IN ONE PLACE, AND "NONE" IS SHOWN WITH MARGIN. Each runner's cap sits beside BRIEF_CAP,
+    keyed by the hook input's runner: Claude Code 9,500, pi none. pi's "none" is a measure, not an assumption: its
+    test hands back a brief well past the largest on record (twice it, about 58,000 characters), not the largest
+    itself, so a brief that grows does not leave the claim untested. If pi ever cuts, it gets a measured cap the same
+    way.
+
 ## How it was measured (scratch at /tmp/arch-rr, deleted at this role's finish)
 
         rg '"type":"tool_use"' <transcripts> | rg '#[0-9]'            # then numbers.py: each #N against

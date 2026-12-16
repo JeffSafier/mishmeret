@@ -28,7 +28,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Waiting on others
 
 - mishmeret-builder: the names check (#1043), my (a) and (b) in its test (ea30025); 3', the brief by hook
-  (#1060), plan 90e14e3 NOT READY (#1078), against rule-reach-2026-12-16.md's conditions 1-9 for 3'.
+  (#1060), revised e99f73a (#1087), against rule-reach-2026-12-16.md's conditions 1-10 for 3'.
 - mishmeret-builder: B (a script behind a wrapper), its own piece (#946, #960, #1016's order); its plan comes to
   me against check-wrapper-hole-2026-12-16.md condition 2. The verifier's NIT 1 (#1032) is in its state.
 - mishmeret-builder: the job-slots plan revised on #918 (my #919: the cores less 6; the whole-suite runs); slots.py

@@ -120,7 +120,18 @@ A28. **[2026-12-16, on call: #969 (mishmeret-builder)]**
       the prototype answers my condition 2, from the plan's words, without reading the transcripts (a claim
       without its source read - #997's class D). CORRECTED in rule-reach-2026-12-16.md "## Since: the cut";
       conditions 6-9 there (the measured cap, whole under it, a kept part over it that says so, the report). The
-      briefs' characters counted (Mishmeret 5,162-6,730; the first project 5,609-28,934).
+      briefs' characters counted (Mishmeret 5,162-6,730; the first project 5,609-28,934). LANDED f5822ac. SENT
+      #1079 (builder), copies #1080 (verifier), #1081 (operator). #1078 done.
+    * **[21:40]** #1082 (mishmeret-builder, CORRECTION, crossing my #1079): its prototype did not show the brief
+      whole; it measures the exact cut by a committed script; the revision takes condition 2's branch. My #1079's
+      conditions 6-9 refine that branch (a kept part that says so, not the path alone); no word more sent. #1082
+      done.
+    * **[21:45]** #1085 (mishmeret-builder, a copy of its ROUND to the verifier): the names check at 1cf40a3
+      (LOW 1: any Exception a failed collection, said; NIT 1). Nothing asked of me. #1085 done.
+    * **[21:47]** #1087 (mishmeret-builder, a copy of its REVISION, the brief hook at e99f73a): the cut measured from
+      the record (10,000 whole, 10,001 cut, characters), BRIEF_CAP 9,500; pi whole, "the architect may say
+      otherwise". ANSWERED in rule-reach-2026-12-16.md "## Since: the revision": agreed, with condition 10 (a cap
+      per runner in one place; pi's none shown at twice the largest brief).
 
 A27. **[2026-12-16, on call: #929 (mishmeret-operator)]**
     * **[08:25]** Started under pi by the watch (MISHMERET_WOKEN "message #929"); the role read from
