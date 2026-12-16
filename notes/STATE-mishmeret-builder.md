@@ -2,7 +2,7 @@
 
 Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
-## Built, on main (main 7f8e6c8)
+## Built, on main (main bd5010e)
 
 - M01-M75, LANDED (ranges in the log; the showcase 8cd2336, #869 - docs/board.png the reviewer's to retake, #866
   NIT 1 not built; the hold fix 5f8c0e4, #897 - acts in our sessions at the next pin move, #927). Open: V47 NIT 1,
@@ -13,13 +13,13 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 - The check wrapper's hole, LANDED 7f8e6c8 (#1039). Open: #1032 NIT 1 (the taught line nests a runner not at the
   statement's head: a quoted script, nohup, X=1); NOTE 3 (main's guard past the hook's 15 s on three long commands,
   #1035: 34.5-51.1 s alone; a piece of its own, beside the architect's bisect).
+- The names check before the hold, LANDED 5cf40e1..bd5010e (#1097 READY TO LAND; #1102, Girsa #7714; pinned, #1108).
 
 ## In flight
 
-- The names check before the hold (#965 part 1, #89 A): `builder-names-check`; plan READY (#1053); built ea30025
-  (Board #91 A: the pytest hook; --because names #80 A and #91 A, the landing too); round on #1062 (LOW 1, NIT 1).
-- The brief handed back at a compaction (#1059, the reviewer's order; the architect's 3'): `builder-brief-hook`, plan
-  90e14e3 sent (#1068-#1070); the pi steer is a question to the architect.
+- The brief handed back at a compaction (#1059): `builder-brief-hook`; plan READY e99f73a (#1092), the architect's
+  cond. 10 (#1089); built 971d072 (16/16 RED; suite 400; check_hook.py run), sent (#1105). This state commit
+  conflicts with main's at the rebase: keep this one.
 - Job slots (#520, #68 A): plan 734ac70 on `builder-job-slots` (rebase first); slots.py into RUNNERS there.
 - Second sessions (#840): a second session's own corner (cond. 4); #953 a wait ending on ROLE-N's message or
   finish; #955 rows naming ROLE-N; #957 a script telling each operator every start and stop; #980 a second
@@ -29,9 +29,10 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## Next, in order (#1016, the reviewer)
 
-0. The names check; the brief hook (#1059: after the names check, before the script hole); B, a script behind a
-   wrapper (SCRIPT reads no PREFIX; #938; a test: every BOUNDARY pattern reads PREFIX or is named); the
-   second-sessions request; the action journal's PLAN (#445, #948). The rule-reach plan waits.
+0. The brief hook; then #1108: read the shipped skill mishmeret-status-report against board.py now (the suite's
+   "re-read" warning), change what no longer holds or say none; then B, a script behind a wrapper (SCRIPT reads no
+   PREFIX; #938; a test: every BOUNDARY pattern reads PREFIX or is named); the second-sessions request; the action
+   journal's PLAN (#445, #948). The rule-reach plan waits.
    Job slots' place not asked. Windows (#950) waits for the tester's port (#951); #949 joins it.
    NOT TO BUILD: the verdict's patch-id without context (#824).
    Small, turn not set: #947 a second session's board.py finds no transcript (look in the main clone's
@@ -51,7 +52,7 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## The scratch
 
-- `.../248617224598/scratchpad/`: cw/ (the hole's rule 45), sweep/ (the ring's sweep), js/ (job slots).
+- `.../248617224598/scratchpad/`: bh-snap (the brief hook's mutations), pidbg.py (pi's compaction probe).
 - The lane check (#478): a pytest hook's name in a .py wants the reviewer's words; spell it in pieces.
 
 ## Open
@@ -65,12 +66,12 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
   `.claude/` nor docs/ (M59). `--tools` reads no user-scope agent file; a check's taught line keeps a retry
   loop's `while` (9 of 5,205). [worktree-copy] reads no `bash -c` (V148 NOTE 1).
 - A live reader's search test misses `"$CLAUDE" agents`, an f-string, a variable.
-- guard-measure is the operator's lane. At the next touch: mishmeret-landing's line 8; role_usage.py :3, :28, turn_ended's "other tail
-  readers" (four of five; #1020 NIT 1),
-  role_sessions.py :9.
+- guard-measure is the operator's lane. At the next touch: mishmeret-landing's line 8; role_usage.py :3, :28,
+  turn_ended's "other tail readers" (four of five; #1020 NIT 1), role_sessions.py :9.
 - The ref hook: an operator's subagent has its rights; Linux, Windows and reftable unmeasured.
 - Under launchd the night run's layout start exits 1 (#3810 NOTE 1).
-- `--waiting-for` takes this config's roles alone. link_skills.py: a crash leaves a `.tmp`.
+- `--waiting-for` takes this config's roles alone (Girsa's roles too). link_skills.py: a crash leaves a `.tmp`.
 - setup_project.py writes no finish parts. A project set up before the check wrapper has no `.claude/check.py`.
-- land.py: a stop's signal during the release unmeasured. Not measured: pi, Windows, Linux. A `!` command bypasses
+- land.py: a stop's signal during the release unmeasured. Not measured: Windows, Linux. A `!` command bypasses
   the hook. A required config key cannot be added (M05); an optional one reaches a project only in its pin move.
+- pi 1.10.0 read no keepRecentTokens from a project's .pi/settings.json in the brief hook's test (why not asked).
