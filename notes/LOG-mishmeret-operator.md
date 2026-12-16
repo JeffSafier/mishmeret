@@ -704,7 +704,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   whole by rename with a uuid token.
 - #1126 V: the second close's plan READY ONCE REVISED (LOW 1: keyed by role - the architect's pane key is the fix).
   Re-counted: Girsa 18 pauses, 3 overlapping; Mishmeret 30, 1. Girsa's next.log: 31 second-session finishes stood
-  down at the pane check ("not given to it by agents.sh") - second sessions are not closed by --next. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  down at the pane check ("not given to it by agents.sh") - second sessions are not closed by --next.
+- #1130 the hook's round 8891c30 to the verifier (pi's message form tested; 18 RED). #1133/#1138 the second close's
+  plan revised (5226a36, b4fd60b). #1140 V: READY at 5226a36 (NOTE 3: a close removes the file only when it holds
+  its own token, else neither closes). The build after the hook lands. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
