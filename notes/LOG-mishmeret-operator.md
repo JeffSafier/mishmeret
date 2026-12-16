@@ -655,7 +655,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   ls-remote 9749475. Girsa told.
 - The reviewer (21:25): "add the brief back by hook - do that piece." The code is mishmeret/ (board_hook.py,
   pi_guard.ts): the builder's. To it #1059 (copies #1060, #1061), after the names check build, before the script
-  hole. The agent-file re-read line asked: my answer, not needed for the Claude Code roles once the hook lands. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  hole. The agent-file re-read line asked: my answer, not needed for the Claude Code roles once the hook lands.
+- #1063 V copy: the names check's build ea30025 NOT YET (LOW 1: collect() catches Refused alone - another error
+  prints a false "collects every test" or ends before the hold; NIT 1). On Girsa's own 10:36 landing it refused
+  before the hold with the same three ids, in 26.5 s. A round, back to the verifier once.
+- #1066 the architect, 3' conditions (d60e7d9): the brief found by the config's start_reads glob; the whole brief or
+  a said cut (Girsa's briefs to 28,934 bytes; a runner's limit not measured); at a compaction only. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
