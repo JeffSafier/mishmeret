@@ -51,10 +51,12 @@ Done and on main through V259 (the log has each). The tab icon (V17-V23) is done
 
 - The start reads, then the inbox. Every message goes on the Board alone and the watch rings it; SendMessage carries
   only "URGENT: message #N" after a Board text beginning "URGENT:".
-- Nothing in check. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its
-  build checked once, against the design as amended on all four (#920, a6daff4). Check.py's `--` hole (#907):
-  its fix the builder's (Board #87 A, the operator's #921); an ESCAPES row when it lands (stage: this role's 12-03 and 12-14 checks;
-  the architect's #914).
+- In review: check.py's `--` hole (#907, Board #87 A). Its plan at 97cd24c READY ONCE REVISED (V260, #936; LOW
+  1-3, NOTE 1-2); the architect's read in progress (#935): fold it into the review, copy it the verdict, then land the
+  review (R57). Its revision read once; its build checked once; an ESCAPES row when it lands (stage: this role's
+  12-03 and 12-14 checks; the architect's #914). Scratch `<this session's scratch>/cw/` (its review lists it).
+- The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its
+  build checked once, against the design as amended on all four (#920, a6daff4).
   The hold fix's finish.md line is the operator's (#882). The drill's full run waits on the operator's word (#685).
   On the reviewer: the no-tmux route (Next 2), the lessons' suggestions.
 - Before a notes landing: `board.held()` as a gate that exits 1 while another role holds main, never a print (V186,
