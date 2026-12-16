@@ -119,6 +119,9 @@ At start read section 1 alone; the rest by section, on demand.
   list cannot see the reader that should use the part and does not. The test walks the class (every pattern on
   BOUNDARY), and each member either uses the part or is named as not needing it. SCRIPT, a BOUNDARY pattern
   without PREFIX, left every script run behind a wrapper or an assignment unread (check-wrapper-hole-2026-12-16.md).
+- A CLAIM ABOUT WHAT A MODEL READ IS READ IN THE TRANSCRIPT. A plan's "arrives whole" is a reading of its
+  prototype; what reached the model is the runner's record of it (`hook_additional_context`, a persisted-output
+  preview). I passed the plan's words on as a check; the transcript said 2 KB and a path (rule-reach, #1078).
 - A REPLAY'S SECONDS ARE A RATIO, NOT THE HOOK'S CLOCK. Rule 45's times run two guards side by side, with git
   lookups memoized, on whichever core the scheduler gives. They compare guards, not what a session waits for. The
   live hook's time is read from the transcript (the call to its result) and from its `hook_cancelled` rows. The
@@ -438,7 +441,10 @@ At start read section 1 alone; the rest by section, on demand.
   since 12-01 had no brief read after them; first in the order. The reviewer (#1060): "do that piece"; its
   conditions 1-3 (the brief by the config's glob; the whole brief or a said cut, 28,934 bytes the largest; at
   compaction only). On #1069: pi's steer at `session_compact` is right (my `before_agent_start` was wrong: pi
-  compacts mid-run); conditions 4 (`triggerTurn` unset) and 5 (the time line's `mishmeret-hook` form).
+  compacts mid-run); conditions 4 (`triggerTurn` unset) and 5 (the time line's `mishmeret-hook` form). On #1078
+  (HIGH 1): my "the prototype answers condition 2" was the plan's words, not the transcript's - Claude Code cuts a
+  hook's output past 7,000-10,500 characters to a 2 KB preview; conditions 6-9 (a measured cap; whole under it;
+  over it a kept part that says so; start_reading_report flags the brief).
 - notes/design/names-check-2026-12-16.md - mishmeret-builder's #1043 (a copy), the names check before the hold,
   its (a) and (b): three collections, fed to the gate's own `compared()` (main's side the ids at tip and base,
   the branch's at head), never a second formula; the branch read before its rebase is enough, with a test that the

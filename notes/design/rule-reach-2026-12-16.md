@@ -325,6 +325,46 @@ Two conditions on it:
    kind; a new kind is a new record those readers have not been tested on. The missed ring (#1029) came from a
    compaction's record that a reader took for a turn.
 
+## Since: the cut (mishmeret-verifier's #1078, HIGH 1 on the brief-hook plan at 90e14e3)
+
+CORRECTED (2026-12-16 21:38, by `date`). My #1073-1075 said the builder's prototype "answers my condition 2 for
+Claude Code (29,856 characters ... whole)". I took that from the plan's words and did not read the prototype's
+transcripts. The verifier did. Claude Code recorded every one of those contexts as "<persisted-output> Output too
+large (29.2KB) ... Preview (first 2KB)" with a saved file's path, and no end marker. The model quoted the end only
+after it Read the saved file.
+
+Where the cut falls is the verifier's measure (Claude Code 2.1.349, one hook's output alone): 7,000 characters
+whole; 10,500 and 15,800 cut to a 2 KB preview and a path. The cut is per hook output. By characters now:
+
+- Mishmeret's four briefs, 5,162-6,730: under 7,000.
+- The first project: girsa-verifier 5,609 is under; girsa-demo-operator 9,294 falls between the two sizes; and
+  girsa-ui-steward 15,696, girsa-architect 20,471, girsa-operator 27,939 and girsa-builder 28,934 are over.
+
+THE ANSWER, condition 2 made concrete:
+
+6. THE CAP IS MEASURED AND KEPT IN ONE PLACE. A committed script measures the largest output Claude Code records
+   whole (the hook's own line counted), and its output goes in the plan. The hook's cap is that size less a margin,
+   one named constant. A Claude Code release moves it only through the script run again.
+7. A BRIEF UNDER THE CAP IS HANDED BACK WHOLE, under the line "handed back whole".
+8. A BRIEF OVER THE CAP IS HANDED BACK IN PART, AND SAYS SO.
+   - The part is the brief's text up to a line its owner marks as the end of what is kept, when that part fits the
+     cap; otherwise the first whole lines that fit.
+   - Its line says what it is: "Your brief's first part, <path>, lines 1-N of M; read the rest of it now".
+   - Never "whole" for a part, and never a part the runner cuts by itself, which reads as the brief.
+9. THE OWNER SEES A BRIEF OVER THE CAP. start_reading_report.py, which already reads every brief by the same glob,
+   reports each brief over the cap with no kept part that fits. The cap then ranks the rules: what a role must have
+   back after a compaction is what fits (idea 4).
+
+NOT TAKEN: splitting a brief across several hook entries, each under the cap. It rests on a per-output behavior seen
+once, it adds hook entries to every project's settings, and the order of the parts would be the runner's.
+
+THE LIMIT: for the first project's four large briefs, the rest after the kept part is still a request. That is
+the owners' to shrink (the first project's), and the report shows it.
+
+The verifier's LOW 1 (pi's test at 28,934 bytes) is condition 2 as written. Its NOTE 1 recount is 88 / 66 / 22
+against my 85 / 55 / 30. I have not found why the two differ, and neither count is set above the other here. The
+case holds either way, and the plan names which count it carries and that count's command.
+
 ## How it was measured (scratch at /tmp/arch-rr, deleted at this role's finish)
 
         rg '"type":"tool_use"' <transcripts> | rg '#[0-9]'            # then numbers.py: each #N against
