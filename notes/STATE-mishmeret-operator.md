@@ -4,7 +4,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 ## Now (2026-12-14, O14)
 
-- MISHMERET'S OWN PIN is 68f4e21 (7847e2b, #84 A); the Board's server runs it (pid 2009, 12-16 08:24:35). The main
+- MISHMERET'S OWN PIN is c37e73b (5df8d57, the reviewer 12-16 23:48); the server runs it (pid 59362, 12-17 00:23:50). The main
   clone's config binds every role's guard at once; a worktree's config governs its land.py - a pin move's own
   landing already runs the new land.py. Keep .pins/b330abc while a branch or server names it.
 - THE REF HOOK runs in this repository (Board #42 A; LANDED 4b76ab9, V131; installed 12-11 16:21). Its risks and the
@@ -52,9 +52,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
    launchd com.mishmeret.board-record (commit_record.py; errors to commit_record.log). Girsa's done (#519); Norm via clipboard.
 4. At each landing: the new head's pin at once; girsa-operator told what it brings. The drill READY TO LAND (#698);
    LANDED d1ab62c (pinned); results folder notes/reviews/mutation-drill/ LANDED e4220d2; run waits my CPU word.
-   OWN PIN MOVE (the reviewer, 12-16 23:48: "move our pin once the hook lands"): worktree ~/work/mishmeret-operator-pin
-   (branch operator-pin-hook) a87a658: 68f4e21 -> c37e73b, the four briefs' first line, --waiting-on, --for;
-   --tools rc 0; at the verifier (#1167); then land, server restart, roles and Girsa told. Shims' line 2 (#1004): the builder's list.
+   OWN PIN MOVE to c37e73b LANDED 5df8d57 (pinned), briefs' line, --waiting-on, --for in; roles #1176-#1178, Girsa told. Shims' line 2 (#1004): the builder's list.
    The 15th: REQUESTs to the architect (audit) and the verifier (drill, #81 A).
    OWN PYTHON LANDED 8370090 (pinned; #600-#602, Girsa #6896): the config's python is the main clone's .venv
    (3.15.2; pytest 9.2.0, playwright 1.65.2); commits by plain python3 .claude/land.py. Old branches rebase first.

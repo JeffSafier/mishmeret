@@ -719,7 +719,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   9,500 characters (wc -m: 5,475 to 7,043). The sha at the landing.
 - The builder landed the brief hook (main c37e73b); pinned c37e73b8.... The worktree brought onto main with
   `git rebase --autostash` - a stash by another name, against the brief's no-stash rule; nothing lost; not again.
-  Pin move a87a658 (68f4e21 -> c37e73b; the briefs); --tools rc 0; 17 tests passed. To the verifier #1167. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  Pin move a87a658 (68f4e21 -> c37e73b; the briefs); --tools rc 0; 17 tests passed. To the verifier #1167.
+- #1164 the hook's LANDED; Girsa told #7759 (four of its briefs over the cap; its first line owed at its move).
+  #1168 V READY TO LAND on the pin move. LANDED b79f9fb..5df8d57 (three gates 404); pinned 5df8d574...; server pid
+  2009 stopped, 59362 started 00:23:50, page 200. Roles #1176-#1178; Girsa told. Worktree removed.
+- #1173 the second close's build e9ee5a5 to the verifier (411 passed; 15 RED). #1174 the status-report skill holds;
+  three additions, yes (#1175), after the second close. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
