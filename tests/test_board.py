@@ -2563,7 +2563,7 @@ def test_a_corner_older_than_two_hours_reads_as_old_on_the_page(tmp_path, monkey
 
 
 def _brief(n, mark_at=None):
-    """A placeholder brief of `n` lines of 64 characters, the owner's mark before line `mark_at` (1-based)."""
+    """A placeholder brief of `n` lines of 66 characters, the owner's mark before line `mark_at` (1-based)."""
     import start_reading_report as srr
     lines = [f"{f'Line {i:05d}: a placeholder rule of the brief, kept short and plain':<63}\n" for i in range(1, n + 1)]
     if mark_at:
@@ -2588,12 +2588,12 @@ def test_a_compaction_hands_the_role_its_brief_back(tmp_path, monkeypatch):
     roles.mkdir()
     cap = srr.BRIEF_CAPS["claude"]
     assert cap == 9_500 and srr.BRIEF_CAPS["pi"] is None
-    (roles / "ex-builder.md").write_text(_brief(40), encoding="utf-8")                 # 2,560: whole
+    (roles / "ex-builder.md").write_text(_brief(40), encoding="utf-8")                 # 2,640: whole
     (roles / "ex-operator.md").write_text(_brief(400, mark_at=31), encoding="utf-8")   # its mark after line 30
     (roles / "ex-verifier.md").write_text(_brief(400, mark_at=300), encoding="utf-8")  # a mark too late to fit
     (roles / "ex-demo-operator.md").write_text(_brief(3), encoding="utf-8")
     (roles / "ex-verifier-2.md").write_text("not ex-verifier's\n", encoding="utf-8")
-    (roles / "ex-architect.md").write_text(_brief(900), encoding="utf-8")              # 57,600: twice 28,934
+    (roles / "ex-architect.md").write_text(_brief(900), encoding="utf-8")              # 59,400: over twice 28,934
     (roles / "ex-notes-ex-ui-steward.md").write_text(_brief(2), encoding="utf-8")      # a prefix before the role
     back = lambda role, runner=None: srr.handed_back(role, runner, repo=str(proj))
     whole = back("ex-builder")
@@ -2604,7 +2604,7 @@ def test_a_compaction_hands_the_role_its_brief_back(tmp_path, monkeypatch):
     assert marked.endswith(_brief(30)) and srr.KEPT not in marked
     first = back("ex-verifier")                         # no fitting mark: its first whole lines, the whole within cap
     n = int(first.split("lines 1-")[1].split(" ")[0])
-    assert len(first) <= cap < len(first) + 64 and first.endswith(_brief(n)) and "not ex-verifier's" not in first
+    assert len(first) <= cap < len(first) + 66 and first.endswith(_brief(n)) and "not ex-verifier's" not in first
     assert "whole" not in first.split("\n")[0] and "of 401" in first
     assert back("ex-demo-operator").endswith(_brief(3)) and back("ex-ui-steward").endswith(_brief(2))
     assert back("ex-architect", "pi 1.10.0") == ("Your brief, .claude/roles/ex-architect.md, handed back whole after "

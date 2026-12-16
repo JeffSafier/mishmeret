@@ -23,7 +23,7 @@ env = dict(os.environ, MISHMERET_CONFIG=sys.argv[2], MISHMERET_BOARD_DIR=sys.arg
 out = subprocess.run([sys.executable, sys.argv[4]], input=json.dumps(data), capture_output=True, text=True, env=env)
 sys.stdout.write(out.stdout)
 '''
-BRIEFS = {"mishmeret-builder": 60, "mishmeret-operator": 460}     # lines of 64 characters: 3,840 and 29,440
+BRIEFS = {"mishmeret-builder": 60, "mishmeret-operator": 460}     # lines of 66 characters: 3,960 and 30,360
 
 
 def line(i):
@@ -69,14 +69,14 @@ def main(scratch):
                            stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=300)
         att = recorded(sid)
         if att is None:
-            print(f"{role} ({n * 64:,} characters): no brief recorded")
+            print(f"{role} ({n * 66:,} characters): no brief recorded")
             continue
         text = json.dumps(att)
         content = att.get("content")       # each SessionStart hook's text: a plugin's own may stand beside ours
         content = next(c for c in ([content] if isinstance(content, str) else content) if "Your brief" in c)
         heading = content.split("\n")[0]
         kept = sum(f"Line {i:05d}:" in content for i in range(1, n + 1))
-        print(f"{role} ({n * 64:,} characters): {len(content):,} recorded, 'Output too large' "
+        print(f"{role} ({n * 66:,} characters): {len(content):,} recorded, 'Output too large' "
               f"{'IN' if 'Output too large' in text else 'not in'} it, lines 1-{kept} of {n} in it; "
               f"heading: {heading}")
 

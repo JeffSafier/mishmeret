@@ -14,5 +14,7 @@
  ["b13 pi hands nothing in at a compaction", "    if (said.length) pi.sendMessage(", "    if (false) pi.sendMessage(", "mishmeret/pi_guard.ts"],
  ["b14 pi's brief waits for the next prompt", "{ deliverAs: \"steer\" });", "{ deliverAs: \"nextTurn\" });", "mishmeret/pi_guard.ts"],
  ["b15 pi's idle compaction starts a turn", "{ deliverAs: \"steer\" });", "{ deliverAs: \"steer\", triggerTurn: true });", "mishmeret/pi_guard.ts"],
- ["b16 pi's runner not named", "    const said = run(\"SessionStart\", { source: \"compact\", runner: `pi ${VERSION}` });", "    const said = run(\"SessionStart\", { source: \"compact\" });", "mishmeret/pi_guard.ts"]
+ ["b16 pi's runner not named", "    const said = run(\"SessionStart\", { source: \"compact\", runner: `pi ${VERSION}` });", "    const said = run(\"SessionStart\", { source: \"compact\" });", "mishmeret/pi_guard.ts"],
+ ["b17 the brief another kind of message", "    if (said.length) pi.sendMessage({ customType: \"mishmeret-hook\",", "    if (said.length) pi.sendMessage({ customType: \"mishmeret-brief\",", "mishmeret/pi_guard.ts"],
+ ["b18 the brief shown on pi's screen", "content: said.join(\"\\n\"), display: false },\n", "content: said.join(\"\\n\"), display: true },\n", "mishmeret/pi_guard.ts"]
 ]

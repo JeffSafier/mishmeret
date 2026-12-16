@@ -102,15 +102,23 @@ before the next call of the same run (the architect agrees, #1073; the design's 
 
 - THE CLAUDE CODE CHECK, `python3 notes/brief-hook/check_hook.py <scratch>` (Claude Code 2.1.349, haiku; the built
   board_hook.py as the SessionStart hook, a real `/compact`; the transcript's hook_additional_context read), its
-  output as run:
-  - a 3,840-character brief: 4,047 recorded, "Output too large" not in it, lines 1-60 of 60; heading "Your brief,
+  output as run (its lines 66 characters; the run printed 64 x n, 3,840 and 29,440 - corrected, #1119 NIT 1):
+  - a 3,960-character brief: 4,047 recorded, "Output too large" not in it, lines 1-60 of 60; heading "Your brief,
     notes/BRIEF-mishmeret-builder.md, handed back whole after the compaction:"
-  - a 29,440-character brief, no mark: 9,461 recorded, "Output too large" not in it, lines 1-141 of 460; heading
+  - a 30,360-character brief, no mark: 9,461 recorded, "Output too large" not in it, lines 1-141 of 460; heading
     "Your brief's first part, notes/BRIEF-mishmeret-operator.md, lines 1-141 of 460, handed back after the
     compaction; read the rest of it now, from line 142:"
 - PI'S COMPACTION IN A TEST: pi 1.10.0 compacts only when it has something older than `keepRecentTokens` (20,000) to
   cut; it did not read that setting from the project's `.pi/settings.json` here, so the test sets it to 1 in an agent
   folder of its own (`PI_CODING_AGENT_DIR`). A typed `/compact` under `pi -p` goes to the model as text, so the idle
   case compacts from an `input` handler (tests/pi/compact_at_input.ts) and waits for it.
-- THE MUTATIONS, notes/brief-hook/mutations.json: 16 rows (board_hook 5, start_reading_report 7, pi_guard.ts 4),
-  16 RED on a snapshot.
+- THE MUTATIONS, notes/brief-hook/mutations.json: 18 rows (board_hook 5, start_reading_report 7, pi_guard.ts 6),
+  18 RED on a snapshot.
+
+## The code round (#1119, NOT YET at 971d072)
+
+- LOW 1 (condition 5 held by no test): the pi test keeps pi's session file (`pi_run`'s `sessions`, a
+  `--session-dir`; else `--no-session` as before) and reads the brief's one entry there: a `custom_message`,
+  "mishmeret-hook", display false, whole. Rows b17 (another customType) and b18 (display true), both RED.
+- NIT 1: the placeholder lines are 66 characters: check_hook.py's comment and sizes, this plan's two sizes, and
+  test_board.py's `_brief` docstring and comments corrected.

@@ -39,8 +39,10 @@ def project(root, hook=True):
     return str(root)
 
 
-def pi_run(tmp_path, proj, script, *extra, role="ex-builder", agent_env="ex-operator", more=(), first_body=False):
-    """pi's tool results, in the script's order, for `script` run in `proj` with the guard extension (and `extra`)."""
+def pi_run(tmp_path, proj, script, *extra, role="ex-builder", agent_env="ex-operator", more=(), first_body=False,
+           sessions=None):
+    """pi's tool results, in the script's order, for `script` run in `proj` with the guard extension (and `extra`);
+    `sessions`, a folder where pi keeps its session file (else --no-session)."""
     port = socket.socket()
     port.bind(("127.0.0.1", 0))
     number = port.getsockname()[1]
@@ -53,7 +55,8 @@ def pi_run(tmp_path, proj, script, *extra, role="ex-builder", agent_env="ex-oper
     try:
         time.sleep(0.5)
         args = [PI, "-p", "--no-extensions", "--no-skills", "--no-context-files", "--no-mcp", "--offline",
-                "--no-session", "-e", os.path.join(HERE, "pi", "fake.ts"), "-e", os.path.join(PKG, "pi_guard.ts")]
+                *(["--session-dir", str(sessions)] if sessions else ["--no-session"]),
+                "-e", os.path.join(HERE, "pi", "fake.ts"), "-e", os.path.join(PKG, "pi_guard.ts")]
         for e in extra:
             args += ["-e", e]
         args += ["--provider", "fake", "--model", "fake-chat", "--name", "ex-builder"] + list(more)
@@ -220,7 +223,8 @@ def test_a_compaction_in_a_pi_run_steers_the_brief_in_whole_before_the_next_call
     """notes/PLAN-BRIEF-HOOK.md item 6 (mishmeret-architect's conditions 2, 4, 5, 10): pi compacts between two tool
     calls of one run (the fake provider reports the context past pi's threshold), runs the project's SessionStart hooks
     with source `compact`, and steers what they say into the next request of the same run - whole at about 58,000
-    characters (twice the largest brief on record), its last line in it, as the time line's own message. A start
+    characters (twice the largest brief on record), its last line in it, as the time line's own message - in pi's
+    session file a custom_message, "mishmeret-hook", not displayed (condition 5). A start
     hands nothing back. An idle compaction starts no turn: the brief comes with the next prompt. Real pi, a fake
     provider, a stand-in hook."""
     proj = project(tmp_path / "proj")
@@ -242,9 +246,16 @@ def test_a_compaction_in_a_pi_run_steers_the_brief_in_whole_before_the_next_call
     (tmp_path / "agent" / "settings.json").write_text(json.dumps({"compaction": {"keepRecentTokens": 1}}),
                                                       encoding="utf-8")
     monkeypatch.setenv("PI_CODING_AGENT_DIR", str(tmp_path / "agent"))
-    pi_run(tmp_path, proj, [["bash", {"command": "echo one"}], ["bash", {"command": "echo two"}]])
+    pi_run(tmp_path, proj, [["bash", {"command": "echo one"}], ["bash", {"command": "echo two"}]],
+           sessions=tmp_path / "sessions")
     fired = (tmp_path / "fired.txt").read_text().split()
     assert fired.count("compact") == 1, fired
+    # ITS FORM IN PI'S SESSION FILE (condition 5; #1119 LOW 1): the time line's own kind, hidden from the screen
+    kept = [json.loads(line) for f in (tmp_path / "sessions").rglob("*.jsonl")
+            for line in f.read_text(encoding="utf-8").splitlines()]
+    entries = [e for e in kept if "BRIEF-FIRST-LINE" in json.dumps(e)]
+    assert [(e["type"], e.get("customType"), e.get("display"), e["content"].endswith("BRIEF-LAST-LINE"))
+            for e in entries] == [("custom_message", "mishmeret-hook", False, True)], entries
     bodies = [json.loads(json.loads(line)["body"]) for line in (tmp_path / "server.log").read_text().splitlines()]
     calls = [b for b in bodies if "tools" in b]
     texts = [json.dumps(b["messages"]) for b in calls]
