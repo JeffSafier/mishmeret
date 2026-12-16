@@ -11,10 +11,9 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   recovery line are in the brief (THE REF HOOK). guard.main is "main".
 - Pins by the full sha; every code landing pinned (newest 7f8e6c8 hole 1, a4501a2 R64, 3229050 missed ring);
   notes-only heads are not. Girsa told of each (latest #6935).
-- origin main f82e6eb (pushed on the reviewer's "push", 12-16 16:40; 20 commits, docs and notes; scan PASS; read
-  back). Every pin up to 7847e2b is pushed. Before writing that a push makes something public, grep origin for it.
-- Girsa pins 5f8c0e4, the newest code (read from its .mishmeret/config.json, 12-16 16:28; not from a message): its
-  next move after the two hole fixes.
+- origin main 9749475 (pushed on the reviewer's A in my pane, 12-16 21:24; 54 commits; scan PASS; read back).
+  Every pin up to 7f8e6c8 is pushed. Before writing that a push makes something public, grep origin for it.
+- Girsa pins 5f8c0e4 (read 12-16 16:28); it moves to 7f8e6c8 on 12-17 (its #460 A; our push done).
 - Norm (~/work/sefaria-citation-normalizer) pins 943c99a (its .mishmeret/config.json, read 12-16 16:35); Board 8452.
   Pins, heads and pids here are notes: read each from its source before stating it (memory: live facts read live).
 - MISHMERET-ARCHITECT RUNS UNDER PI, on call, Board messages only; the watch starts it in %13.

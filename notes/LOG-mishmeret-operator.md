@@ -650,7 +650,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   without the lock) for the build.
 - #1056 girsa-operator: Girsa's #460 A (20:56) - it moves to 7f8e6c8 on 12-17 and pushes only once 7f8e6c8 is on our
   origin. Fetched: origin f82e6eb, main 9749475, 54 commits, 31 paths, no code after 7f8e6c8. Scan PASS; secret name,
-  home path, names 0 in lines and messages. Put to the reviewer: Board #92 (A push 9749475, recommended). #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  home path, names 0 in lines and messages. Put to the reviewer: Board #92 (A push 9749475, recommended).
+- The reviewer's A in my pane (21:24): #92 withdrawn naming it; origin still f82e6eb; PUSHED f82e6eb..9749475;
+  ls-remote 9749475. Girsa told. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
