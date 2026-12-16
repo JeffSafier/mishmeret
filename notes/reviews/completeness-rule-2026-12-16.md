@@ -39,9 +39,14 @@ So R2 and R58 as written pass each: the build's gate, measure and case hold, and
 +  carries it), or owed (the message that handed it to its owner, or the record naming what it waits for - a pin
 +  move, another piece). A part landed is read against the plan's words for it, and one the plan calls the same as
 +  another text is compared with that text whole (**WRITTEN IS NOT APPLIED**). A part in none of the three holds the
-+  verdict. An owed part stays in the verifier's state by that
-+  record until its commit is on main, checked then as its own piece (R58); the piece is called done only then.
++  verdict. An owed part stays in the verifier's state by that record until its commit is on main, checked then as
++  its own piece (R58); the piece is called done only then.
 ```
+
+THE REVIEWER'S WORD: Board #90 answered A, "R64 and one pass" (the Board's answer row, 2026-12-16T18:17:49+02:00).
+R64 is the operator's to write into the skill (lanes.txt: the verifier writes notes/reviews/ and its own state and
+log), with README.md:179's "(63" and BRIEF-mishmeret-verifier.md:43's "R1-R63" in the same commit. The pass over the
+done plans is this role's.
 
 "Or the record naming what it waits for" is mishmeret-operator's #992: a part may wait on a pin move, not a message
 (case 2). Board #90's text predates it; the rest is as #90 says.
