@@ -605,7 +605,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #1010 V copy: the missed-ring build 46e6004 NOT YET, MEDIUM 1 alone - turn_ended reads a 256 KB tail; after an
   idle compaction the re-attached files run past it in 12 of 73 cases, still missed. Fix run: a longer tail (4 MB as
   the module's other readers; 12 fixed, no mid-turn read ended). NOTE 1: a typed /compact or ! command leaves an
-  isMeta record read as a turn (3 of 76); a piece of its own. One code round back to the verifier. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  isMeta record read as a turn (3 of 76); a piece of its own. One code round back to the verifier.
+- #1012 the architect's plan for #997: notes/design/rule-reach-2026-12-16.md (d5d6d03). Order: 1a guard refuses a
+  #N ahead of the record (~117 recorded writes, 1 false); 7 board.py miss; 2 config.py --facts, states hold reads;
+  1b in-place widened (redirect, tee, cp, unnamed Python writes; rule 45 first); 4 after a month. 5, 6 not now.
+  To the reviewer. Its compaction answer (#1001) still due. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
