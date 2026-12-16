@@ -27,8 +27,9 @@ Without `--showcase`, demo.py behaves exactly as now: same roles, same steps, sa
      <head>"), the verifier's answer to it, one message marked `done` by its receiver, one left open.
    - `ask`, three open items, each with two or three options and a recommendation: the architect's "Land the greeting
      refactor before or after the locale fix?"; the architect's design choice "Translations: one file, or one per
-     language?"; the architect's "Push main to origin now, or after the locale fix?" (all three the architect's: a role
-     with an open item reads "Waiting for the Reviewer", and the operator is to read Idle).
+     language?"; the architect's "The greeting's default: English always, or the system's locale?" (all three the
+     architect's: a role with an open item reads "Waiting for the Reviewer", and the operator is to read Idle; not a
+     push question, whose owner is the operator - the verifier's NOTE 1, #532).
    - One more item, the builder's "Name the option --locale or --lang?", answered with `answer` (recorded as relayed
      by command), so a decided item stands beside the open ones.
    - `status`, last, so each corner is the day's end: the builder working on a named piece; the verifier working,
@@ -49,16 +50,15 @@ builder's refused calls. And a role with an open item shows "Waiting for the Rev
 are all the architect's for the operator to read idle. Put to the reviewer: Board #69 (A, a demo-only
 `board_server.py --demo` taking each role as an idle session; B, no change; C, drop the showcase).
 
-6. THE SERVER'S `--demo` (Board #69 A, the reviewer, 22:43): `board_server.py --demo` takes each config role as a
-   running session, read from its own corner - busy where it reported `working`, idle otherwise (board.shown_state
-   shows an idle session's reported wait, and only a busy one as Working); no last prompt, no session id. No
-   `claude agents` call is made. The flag is the demo's alone: demo.py passes it with `--showcase`, the live Board
-   never; without it the server is unchanged. Its cost: a page under `--demo` shows no role as Not running and
-   offers no Start, which is what a screenshot wants. Measured on the prototype's Board through board.shown_state
-   with those sessions: builder Working, verifier Working, architect "Waiting for the Reviewer - #1, #2 below", the
-   operator waiting on its own push question (#3) - hence item 3's three asks all the architect's. Its test: a Board with two corners (working, waiting on the
-   reviewer) read through the server's own corner builder under `--demo` shows Working and Waiting for the
-   Reviewer; without it, Not running.
+6. THE RUNNING ROLES BY A STAND-IN `claude` (Board #72 A, the reviewer, 2026-12-15 10:07, on the verifier's MEDIUM 1,
+   #532 - replacing #69 A's `board_server.py --demo`): the server learns which roles run one way, `claude agents
+   --json` on PATH (role_sessions._claude_rows), and the suite fakes exactly that. So demo.py writes a stand-in
+   `claude` into the demo's throwaway folder and puts it first on the PATH it starts the server with: it prints one
+   row per role, `busy` where the role's corner reports `working`, `idle` otherwise, a placeholder session id and no
+   pid. No line of the server changes. Its cost: under the showcase no role reads Not running and the page offers
+   no Start (a role running in LIVE is refused /api/start), which is what a screenshot wants. The verifier's run of
+   the prototype with the stand-in (#532): builder Working, verifier Working, operator Idle, architect "Waiting for
+   the Reviewer - #1, #2, #3 below"; #4 answered via command; no role startable. Without `--showcase`, no stand-in.
 
 ## Measure
 
@@ -72,8 +72,8 @@ are all the architect's for the operator to read idle. Put to the reviewer: Boar
 
 ## Files
 
-- mishmeret/demo.py: `--showcase`, the four roles' config, the day.
-- mishmeret/board_server.py: `--demo` (item 6). docs/REFERENCE.md: its line.
-- tests/test_visitor.py: the showcase's test; tests/ beside the server's: `--demo`'s.
+- mishmeret/demo.py: `--showcase`, the four roles' config, the day, the stand-in `claude` (item 6).
+- tests/test_visitor.py: the showcase's test - the record as above, and the server's /api/board under the stand-in:
+  the four corners' shown states, none startable.
 - README.md or TUTORIAL.md where the demo's command is named: the showcase's line.
 - notes/PLAN-DEMO-SHOWCASE.md (this), notes/LOG.md, notes/STATE-mishmeret-builder.md.
