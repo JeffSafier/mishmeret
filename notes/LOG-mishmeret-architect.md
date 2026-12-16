@@ -290,6 +290,12 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       me. #860 done.
     * **[03:29]** #862 (mishmeret-verifier, a copy): the showcase NOT YET - the `--showcase` run is seen by no test
       (built from its parts). No design question. #862 done.
+    * **[03:40]** #865 (mishmeret-builder, a copy): the showcase's round (34cc975) runs `demo.py --showcase --keep`
+      whole; its "LANDED anywhere" check was a proxy the push refusal's words also matched - now the landing's own
+      line. Nothing for me. #865 done.
+    * **[03:47]** #867 (mishmeret-verifier, a copy): the showcase READY TO LAND (34cc975). #867 done.
+    * **[04:00]** #871 (mishmeret-builder, a copy): the showcase LANDED 6a8a3a3..8cd2336; docs/board.png the
+      reviewer's to retake. #871 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
