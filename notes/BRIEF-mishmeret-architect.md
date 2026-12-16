@@ -47,7 +47,7 @@ it into the receiver's session when idle, or starts it. SendMessage only for wha
 to end: the Board message's text beginning "URGENT:", then SendMessage the receiver, by its role's name, "URGENT:
 message #N"; it reads #N on the Board. Under pi you have no SendMessage, and a role run by pi has none to receive:
 the ring is its one doorbell. Where no watch rings, `board.py send` says what does. To another project's role
-(`--to Girsa/<role>`), the copy send prints, until that project's pin rings.
+(`--to Girsa/<role>`), the copy send prints, while that project's watch does not ring.
 
 RULES KEPT FROM THE FIRST PROJECT'S BUILDER: a count or an id in a message is copied from output on screen; when you
 act on a command's result, its output goes to a file, its own status is read, then the file (with tail, head or grep,

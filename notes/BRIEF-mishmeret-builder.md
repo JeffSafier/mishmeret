@@ -29,10 +29,10 @@ the watch rings it into the receiver's session when idle, or starts it. SendMess
 receiver's turn to end: the Board message's text beginning "URGENT:", then SendMessage the receiver, by its role's
 name, "URGENT: message #N"; it reads #N on the Board. A role run by pi has no SendMessage: the ring is its one
 doorbell. Where no watch rings, `board.py send` says what does. To another project's role (`--to Girsa/<role>`), the
-copy send prints, until that project's pin rings. A project that pins Mishmeret moves its own pin, by its own
-operator (the first project's girsa-operator). A look on the Board's page is girsa-ui-steward's (the first project's):
-ask it before building one. Until Mishmeret's own roles run, the first project's girsa-verifier, girsa-architect and
-girsa-operator do their parts. When one piece lands, take the next.
+copy send prints, while that project's watch does not ring. A project that pins Mishmeret moves its own pin, by its
+own operator (the first project's girsa-operator). A look on the Board's page is girsa-ui-steward's (the first
+project's): ask it before building one. Until Mishmeret's own roles run, the first project's girsa-verifier,
+girsa-architect and girsa-operator do their parts. When one piece lands, take the next.
 
 COMMITS: through `land.py commit` - the guard refuses a plain `git commit` here:
 `python3 .claude/land.py commit mishmeret-builder code|notes -F MSG FILES... --tests "tests/..."` (the gate runs the
