@@ -4,6 +4,43 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V270.** 2026-12-16 - #976, the check wrapper hole's code round at 2aef7cd: READY TO LAND (#1032, typed; copies
+  #1033, #1034; notes/reviews/check-wrapper-hole-2026-12-16.md, landed c651a59). Rule 45 on both records: Mishmeret
+  27,247 judged, 10 newly refused; the first project 241,616, 18 (girsa-operator's restart command, the plan's own
+  count), each refused bare on main; 0 newly let through. NIT 1 (the taught line nests behind a quoted script, nohup
+  or an assignment; 0 on the record). NOTE 3, main's: three of the first project's commands take 34.5-51.1 s in the
+  guard alone (43.56 s through main()), past the hook's 15 s; what Claude Code does then is not on the record. #1035:
+  the three by session and time. The private extracts deleted (cw2/, cw2/r/, cw/'s cmds-b and dec-b).
+
+- **V269.** 2026-12-16 - #1019, R64's landing check at operator-r64 f919c76: READY TO LAND (#1026, typed). The
+  rule `cmp` rc 0 against the proposal; the gate's frozen form 394 passed. Landed a4501a2, the three files as checked
+  (#1031). It reaches this role's sessions at the next own pin move; read from main till then.
+
+- **V268.** 2026-12-16 - Board #90 answered A (18:17:49): #1017 to the operator (R64's text, its two companions).
+  The one pass over the done plans (notes/reviews/completeness-pass-2026-12-16.md): 16 parts, 13 landed, 2 owed on
+  the operator's record (the briefs' --waiting-on and --for lines, next own pin move), 1 in none - the pi agent
+  file's brief line (#1023), landed 39136d9 (#1024), read against the plan's words.
+
+- **V267.** 2026-12-16 - #1014, the missed ring's round at 18f965a: READY TO LAND (#1020, typed; copies #1021,
+  #1022). MEDIUM 1 fixed on both sweeps; the builder's sweep re-run with its own figures; r1, r2 RED; the suite 394.
+  Landed 3229050, the code as checked (#1028); its ESCAPES row (girsa-operator's find), landed a94f3b8.
+
+- **V266.** 2026-12-16 - #1007, the missed ring's plan and build at 46e6004: NOT YET (#1009, typed; copies #1010,
+  #1011). The case read right; every compaction on the record cut and judged by the module's own turn_ended: none
+  inside a turn reads ended; MEDIUM 1, 12 of 73 idle compactions still read busy (the files attached again pass the
+  256 KB tail); NOTE 1 (a typed /compact or `!` command; main too).
+
+- **V265.** 2026-12-16 - #1000 (the reviewer's question on compaction, through the operator): #1002, option (b),
+  from this role's 39 compactions: refusals per 1,000 calls 2.4 with the brief read at once, 8.7 with it never read.
+
+- **V264.** 2026-12-16 - #987, the completeness rule: R64 proposed (notes/reviews/completeness-rule-2026-12-16.md),
+  Board #90 asked; #989 (two owed parts) and #993 (against R58, #991) to the operator; #992's wording taken.
+
+- **V263.** 2026-12-16 - #968, the check wrapper hole's build at c67da5c: checked, no verdict - LOW 1 (`python3 --`
+  and `-mmishmeret.check` not read), NOTE 1-2; #972 to the builder, #973 to the architect; a code round on #974, the
+  first project's replay stopped at its word. Self-noted slips this session: an until-loop wait begun and stopped
+  (R21), and a scratch script changed by `sed` (R56), the Edit tool after.
+
 - **V262.** 2026-12-16 12:48 (the hooks' "Now:") - the session's finish. #962 (the operator: /finish step 6's rule,
   ea26f03) read, done. The builder's a404efb (09:20:01, its build of the check wrapper hole) is on its branch, not
   sent; its corner at 12:48 says it is restructuring the build because the runner made the guard about 30% slower. #945 stands: the
