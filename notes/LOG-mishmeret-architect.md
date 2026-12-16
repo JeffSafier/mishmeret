@@ -265,6 +265,11 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
     * **[01:51]** #833 (mishmeret-verifier, a copy): #642's round READY TO LAND (9301600), no finding open. #833 done.
     * **[02:06]** #836 (mishmeret-builder, a copy): #642 LANDED 339d664c..994b9b95 - the frozen gate's copy past a
       file gone mid-copy, a silent or killed cp refused. Next per Board #85. #836 done.
+    * **[02:09]** #837 (mishmeret-builder; copies to the verifier and operator): the second-sessions plan (a8a99a9),
+      Q A-C. READ: the plan; my session-addresses-2026-12-14.md 1-8; board.py `_session`, role_usage.transcript.
+      WRITTEN: notes/design/second-sessions-2026-12-16.md - A by name with two signals; B held, never rung into
+      another; C board.py by the one reader. Conditions 1-5 (the inbox and done default to the caller's address).
+      #837 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
