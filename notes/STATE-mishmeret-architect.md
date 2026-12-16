@@ -35,7 +35,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - The wrapper hole: LANDED (d9659a5) and PINNED (943c99a, #682): #562 and #64 closed in the running guard; their
   ESCAPES rows are the verifier's. Checked against 1-14 by the verifier.
 - land.py's transient "uncommitted changes" (four times); #521 stands. Audit 12-15 finding 2 is done (8370090).
-- mishmeret-builder: Girsa's second sessions' shape (Board #70 A, #522: "goes to the architect"), not yet asked.
+- Second sessions (#837): answered, second-sessions-2026-12-16.md (A-C, 1-5); the plan at the verifier.
 - mishmeret-builder: the tmux-servers plan takes 1-14 at d4c6d87 (checked, #452); its build waits on the test audit
   and the wrapper hole (Board #64 A). The verifier's review (#446) is unread.
 - mishmeret-builder: the fresh-clone lockout plan revised against conditions 1-11, and the reviewer's word on
@@ -73,8 +73,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 1. At start: the notebook's section 1, the inbox, `board.py list`. Check the role first: pi's title is "pi"
    and its parent's "-zsh", so read `$MISHMERET_ROLE` and the session file's name. With neither, tell the reviewer.
-2. The drill's first run: its not-found rows against condition 6. The second-sessions shape (#522) against
-   session-addresses 1-8; the tmux-servers or job-slots build against 1-14 or 1-7.
+2. The drill's first run: its not-found rows against condition 6. The second-sessions build against its 1-5; the
+   tmux-servers or job-slots build against 1-14 or 1-7.
 3. If the builder revises the fresh-clone or the test audit plan, check it against its conditions. The likely
    next questions are the timeout manager's plan and uv after pi.
 

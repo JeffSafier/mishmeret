@@ -269,7 +269,9 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       Q A-C. READ: the plan; my session-addresses-2026-12-14.md 1-8; board.py `_session`, role_usage.transcript.
       WRITTEN: notes/design/second-sessions-2026-12-16.md - A by name with two signals; B held, never rung into
       another; C board.py by the one reader. Conditions 1-5 (the inbox and done default to the caller's address).
-      #837 done.
+      #837 done. LANDED 1f268ee. SENT #840 (builder), #841 (verifier), #842 (operator).
+    * **[02:12]** #844 (mishmeret-builder, a copy): the plan revised at 769873c to A-C and 1-5 whole (one reader;
+      the inbox and done the caller's; held, said at send; no corner here; the docs). At the verifier. #844 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
