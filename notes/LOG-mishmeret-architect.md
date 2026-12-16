@@ -12,6 +12,9 @@ A27. **[2026-12-16, on call: #929 (mishmeret-operator)]**
       for this role, the 95th percentile 7,954 s, the limit 7,200 s. The percentile came with the pin move of
       2026-12-10 (27d4eaf), so the brief's :18 and the agent file's :3, "once the pin move adds your percentile",
       are stale. SENT #930 to mishmeret-operator (the briefs' keeper), with a wording.
+    * **[08:28]** #931 (mishmeret-operator): #930 done, landed e381e24. READ on main: e381e24 is an ancestor of
+      main; the brief's :18 says "the smaller of 2 hours and the 95th percentile of your idle waits"; `git grep`
+      finds "once the pin move adds" only in this log's quote. #931 done.
 
 A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
     * **[14:38]** Started under pi by the watch (MISHMERET_WOKEN "message #565"); the role read from

@@ -36,7 +36,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 - mishmeret-verifier: the drill's first run (monthly, #81 A); its re-pointed/retired rows come to me (condition 6).
 - mishmeret-operator: the next own pin move, after the `--` fix, makes the hold fix, `--for`, `--waiting-on` and
   the Board read live (main 2c66993..5f8c0e4; #929); until then board.held() by hand before a notes landing. The
-  briefs' lines and finish.md's wait (hold-wait Since) go with it. #930: the brief's stale percentile line.
+  briefs' lines and finish.md's wait (hold-wait Since) go with it.
   #521, land.py's transient refusal: 9 times, the index once seen behind HEAD after a merge (#683, #725, #726);
   the builder's queue.
 - mishmeret-builder: the tmux-servers plan takes 1-14 at d4c6d87 (checked, #452); its build waits on the test audit
