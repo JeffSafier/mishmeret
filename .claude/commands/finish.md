@@ -48,6 +48,9 @@ file's size, what your log holds, what you land - is your brief's, `notes/BRIEF-
    Board item or file; then the bullets of what is left open and the first thing the next session does - written to a
    file and posted with `python3 .claude/board/board.py finished --role <your role> --summary-file <the file>`. The
    corner says Finished with it until the role's next session starts.
+   **And tell each session that waits for yours** - one you promised a next piece, your paired verifier or builder -
+   with `board.py send`: that you have finished, and what it no longer waits for. The Board tells it nothing (the
+   first project's case of 12-16: a verifier waited three hours for a plan from a session that had finished).
 
 7. **Stop your background waits.** Stop every background task of your own that only waits - a `board.py wait`, a
    Monitor - with TaskStop. A running background task makes `claude agents` show the session busy, so nothing finds it
