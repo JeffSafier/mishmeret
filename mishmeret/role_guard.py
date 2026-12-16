@@ -141,17 +141,25 @@ _ANY_WRAPPER = r"(?:\S*/)?(?:g?timeout|chrt|flock|script|" + "|".join(WRAP_NAMES
 # A RUNNER: an interpreter or none (the script run directly) - a python by any name or path, a variable, or a quoted
 # word (the mask's `"   "` for `"$PY"`) - with its options as Python takes them (a flag cluster, -W or -X and its
 # argument at its end: the review's LOW 2 on 97cd24c), then the runner's script by any path or `-m <package.>NAME`,
-# its own words, and its `--`. Its words end at the first `--`, so it parses one way
-_RUN_SCRIPT = (r"(?:(?:\S*/)?(?:" + "|".join(map(re.escape, RUNNERS)) + r")|-m\s+(?:\w+\.)*(?:"
-               + "|".join(re.escape(n[:-3]) for n in RUNNERS) + r"))(?![^\s;&|()<>])")
+# its own words, and its `--`. Its words end at the first `--`, so it parses one way. ONE SCAN OF A PATH: a head led by
+# a path (a python, or the script run directly) reads its path in WRAP's own `(?:\S*/)?`, a bare head (a variable, a
+# quoted word, -m) none - as a separate alternative, its two path scans at every command start had made every PREFIX
+# reader a third slower on the first project's record (notes/PLAN-CHECK-WRAPPER-HOLE.md, The build)
+_RUN_NAME = r"(?:" + "|".join(map(re.escape, RUNNERS)) + r")(?![^\s;&|()<>])"
+_RUN_M = r"-m\s+(?:\w+\.)*(?:" + "|".join(re.escape(n[:-3]) for n in RUNNERS) + r")(?![^\s;&|()<>])"
+_RUN_SCRIPT = r"(?:(?:\S*/)?" + _RUN_NAME + "|" + _RUN_M + ")"
 _PY_OPT = r"""-(?:[bBdEiIOPqRsSuvx]+(?![^\s;&|()<>])|[bBdEiIOPqRsSuvx]*[WX](?:[^\s;&|()<>]+|\s+""" + WORD + "))"
-_RUN_HEAD = (r"""(?:(?:(?:\S*/)?python[\d.]*|\$\{?\w+\}?|"[^"]*"|'[^']*')(?:\s+""" + _PY_OPT + r")*\s+)?"
-             + _RUN_SCRIPT)
-RUNNER = _RUN_HEAD + r"(?:\s+(?!--(?![^\s;&|()<>]))" + WORD + r")*\s+--(?![^\s;&|()<>])"
+_PY_OPTS = r"(?:\s+" + _PY_OPT + r")*\s+"
+_RUN_PATHED = r"(?:python[\d.]*" + _PY_OPTS + _RUN_SCRIPT + "|" + _RUN_NAME + ")"
+_RUN_BARE = r"""(?:(?:\$\{?\w+\}?|"[^"]*"|'[^']*')""" + _PY_OPTS + _RUN_SCRIPT + "|" + _RUN_M + ")"
+_RUN_HEAD = r"(?:(?:\S*/)?" + _RUN_PATHED + "|" + _RUN_BARE + ")"
+_RUN_REST = r"(?:\s+(?!--(?![^\s;&|()<>]))" + WORD + r")*\s+--(?![^\s;&|()<>])"
+RUNNER = _RUN_HEAD + _RUN_REST
 _ARG = r"(?!-|[A-Za-z_]\w*=|" + _ANY_WRAPPER + "|" + _RUN_HEAD + r")" + WORD
 _OPTS = r"(?:\s+-" + WORD + r"(?:\s+" + _ARG + r")?)*"
-WRAP = (r"(?:\S*/)?(?:(?:g?timeout|chrt)" + _OPTS + r"\s+" + _ARG + r"|(?:flock|script)" + _OPTS + r"\s+" + _ARG
-        + r"|(?:" + "|".join(WRAP_NAMES) + r")" + _OPTS + "|" + RUNNER + r")")
+WRAP = (r"(?:(?:\S*/)?(?:(?:g?timeout|chrt)" + _OPTS + r"\s+" + _ARG + r"|(?:flock|script)" + _OPTS + r"\s+" + _ARG
+        + r"|(?:" + "|".join(WRAP_NAMES) + r")" + _OPTS + "|" + _RUN_PATHED + _RUN_REST + ")|" + _RUN_BARE + _RUN_REST
+        + ")")
 PREFIX = r"(?:(?:[A-Za-z_]\w*=(?:" + WORD + r")?|" + WRAP + "|" + REDIR + r")\s+)*"
 # WHO READS THROUGH PREFIX, over the mask (mishmeret-architect's condition 3, notes/PLAN-WRAPPER-HOLE.md): each pattern
 # below compiles it, and reads a quoted or escaped wrapper's word as the mask gives it back (_give_back). A test holds
