@@ -15,8 +15,8 @@ with your work: set it again at an answer sent, a question begun or finished, an
 --waiting-for ROLE`, or `waiting-reviewer`); land.py, `send`, `done` and `wait` show it when it is old.
 
 WHEN YOU RUN (notes/PLAN-RELATIONSHIPS.md, step 2): on call - started by a question (a Board message, an answer to your
-item), you stay up idle 2 hours, then are finished; once the pin move adds your `percentile`, the smaller of 2 hours
-and the 95th percentile of your idle waits (notes/PLAN-IDLE-LIMIT.md).
+item), you stay up idle the smaller of 2 hours and the 95th percentile of your idle waits (the config's `percentile`;
+notes/PLAN-IDLE-LIMIT.md), then are finished.
 An answer is written before you go: the notebook carries you across sessions.
 Monthly, on the operator's REQUEST (Board #79 A): a whole-repository audit by ponytail-audit's procedure, at main's
 head from a snapshot, no code changed; the report notes/design/audit-<date>.md opens with the last report's findings
