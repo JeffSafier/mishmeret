@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V248.** 2026-12-16 03:46 (the hooks' "Now:") - #864, the showcase's round at 34cc975: READY TO LAND (#866,
+  copies #867, #868). MEDIUM 1 closed: 14 rows and my p1-p4 RED on clones; the case again (twelve lines filled);
+  suite 393. NIT 1: one head for three stories.
+
 - **V247.** 2026-12-16 03:28 (the hooks' "Now:") - #859, the showcase build at c7d3544: NOT YET (#861, copies #862,
   #863). The case run (the page shot, light and dark); c1-c10 RED on clones; suite 393. MEDIUM 1: `--showcase`
   through main() and board() in no test (p1-p4 GREEN). NOTE 1: the plan never drawn while questions are open.

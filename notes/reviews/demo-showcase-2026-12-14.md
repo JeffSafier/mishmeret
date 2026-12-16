@@ -1,4 +1,4 @@
-# The demo's showcase: the plan's review; the build (#859) NOT YET at c7d3544
+# The demo's showcase: the plan's review; the build NOT YET at c7d3544, its round READY TO LAND at 34cc975
 
 notes/PLAN-DEMO-SHOWCASE.md at 7577bf3 (builder-demo-showcase, on main ab03ebc), mishmeret-builder's #526. It was
 read once, while rule 45 on the wrapper hole's round ran, and is sent after that round's verdict, as #526 asks.
@@ -149,3 +149,26 @@ page's look is the reviewer's, with docs/board.png; said here as seen.
 
 `<scratch>/sc/`: frozen/ and case/ (clones at c7d3544), rows.py, probes.json, rows.out, case.sh, shot.py, the
 screenshots, the outputs.
+
+## The round (#864) at 34cc975: READY TO LAND
+
+One commit on c7d3544: demo.py (DAY_END's three lines, no plan step), the test, mutations.json, the plan, the
+builder's state. `git merge-tree --write-tree main 34cc975`: rc 0.
+
+- MEDIUM 1: the test now runs `demo.py --showcase --keep` as a subprocess and reads /api/board from the demo's own
+  server at its "the page:" line, then sends Enter. The rows on clones (`<scratch>/sc/rows.py`, frozen2/ at
+  34cc975): BASELINE 0; c1-c6 and c8-c15 RED (14), and my p1-p4 under tests/test_visitor.py whole RED (4).
+- NOTE 1: the plan step dropped, with row c7. NOTE 2: each corner gives now, done and next; the test asserts all
+  twelve (row c15).
+- The case again (`<scratch>/sc/case.sh` at 34cc975, `<scratch>/sc/r2/`): the four corners as before, every line of
+  the twelve filled, none startable, three questions open. Enter after 90 s: rc 0, "land.py land builder code ...:
+  rc 0", its folder removed.
+- The suite on a clone at 34cc975 (`python -m pytest -p no:cacheprovider tests/ -q -rs`): 393 passed, none
+  skipped.
+
+### NIT 1: one head for three stories
+
+The day's words take one head for the landed commit, the verifier's "checking the greeting's build at" and the
+builder's request about the locale option still being built: the shot reads f8fbd4a twice (the operator's "pinned
+main at" and the verifier's check), and the request, on the record, names it too. A reader of the screenshot may
+notice; the fiction's coherence, not a fault.
