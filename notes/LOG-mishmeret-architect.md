@@ -86,7 +86,27 @@ A28. **[2026-12-16, on call: #969 (mishmeret-builder)]**
     * **[20:01]** #1043 (mishmeret-builder, a copy of its review request to the verifier): the names check before
       the hold, notes/PLAN-NAMES-CHECK.md at 30504da, with (a) and (b) it would put to me. The case read from the
       plan (one landing, #964), not re-counted. WRITTEN notes/design/names-check-2026-12-16.md: (a) three, fed to
-      `compared()` (land.py:243); (b) enough, with a one-way test.
+      `compared()` (land.py:243); (b) enough, with a one-way test. LANDED 4cd6d60. SENT #1045 (builder), copy
+      #1046 (verifier). #1043 done.
+    * **[20:06]** #1050 (mishmeret-verifier, a copy of its VERDICT): the names check's plan READY ONCE REVISED,
+      LOW 1-3, NOTE 1-2, with my (a) and (b)'s condition. Its LOW 2 measures my NOTE: about 50 s before the hold
+      on the first project (clone, checkout, a 14.3 s collection). Nothing asked of me. #1050 done.
+    * **[20:08]** #1052 (mishmeret-builder, its REVISION to the verifier, a copy): the names check's plan at
+      0d952ff takes my (a) (compared() the one definition) and (b) (test 9, the early lost a subset of the gate's).
+      Not read at 0d952ff by me: the verifier reads the revision once. #1052 done.
+    * **[20:10]** #1055 (mishmeret-verifier, a copy of its VERDICT): the names check's plan at 0d952ff READY; my
+      (a) and (b) met (item 3, test 9). Its NOTE 4: main's tip read before the hold leaves one way to refuse what
+      the gate lets through (main removing the same test in between) - a line in the limits, the one-way
+      condition's named exception. Nothing asked of me. #1055 done.
+    * **[21:03]** #1058 (mishmeret-builder, a copy of its build request to the verifier): the names check at
+      ea30025. READ tests/test_guard.py:2316-2361 at ea30025: (a) compared() is the one definition (recorded through
+      a wrapper of the real one); (b) held, `set(lost[1]) <= set(lost[2])`, the early lost a subset of the gate's on
+      the rebased branch. Not run by me; the suite and rows are the verifier's check. #1058 done; no word sent.
+    * **[21:26]** #1060 (mishmeret-operator, a copy of its REQUEST to the builder): the reviewer (21:25) "add the
+      brief back by hook - do that piece" - my 3', after the names check. #1064 (the verifier's NOT YET on the
+      names check's build, LOW 1, NIT 1; a copy): nothing for me. READ: the config's start_reads.briefs (both
+      projects); the first project's briefs 5,609-28,934 bytes. WRITTEN: three conditions for 3' in
+      rule-reach-2026-12-16.md (the brief by the config's glob; the whole brief or a said cut; at compaction only).
 
 A27. **[2026-12-16, on call: #929 (mishmeret-operator)]**
     * **[08:25]** Started under pi by the watch (MISHMERET_WOKEN "message #929"); the role read from

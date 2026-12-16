@@ -285,6 +285,21 @@ WEIGHED AGAINST THE OPERATOR'S OPTIONS.
 In the order: 3' goes first, before 1a. It is one hook's line under each runner, and it removes the overlooked
 re-read outright.
 
+CONDITIONS FOR 3' (added 2026-12-16 21:27, by `date`, on #1060: the reviewer's "add the brief back by hook - do
+that piece"):
+
+1. THE BRIEF IS FOUND BY THE CONFIG, NOT A SPELLING. The brief's path comes from the config's `start_reads.briefs`
+   glob (Mishmeret `notes/BRIEF-mishmeret-*.md`, the first project `roles/girsa-*.md`), through the reader
+   start_reading_report.py already has (:28, :54). It is never a second spelling of `notes/BRIEF-<role>.md`. A
+   second session (`<role>-<n>`) gets its role's brief, by the one function that reads a session's role.
+2. THE WHOLE BRIEF ARRIVES, OR THE HOOK SAYS IT DID NOT. The first project's briefs reach 28,934 bytes
+   (roles/girsa-builder.md; four of its six are over 15,000). Whether each runner passes a context that long whole
+   is not measured here. The test hands back the largest brief on record and checks that its last line is in what
+   the model next reads, under each runner. Where a runner cuts it, the hook hands back the brief's path with a line
+   saying to read it whole: never a silent cut, which reads as the whole brief.
+3. AT A COMPACTION ONLY. The hook fires at Claude Code's SessionStart with source `compact` and at pi's
+   `session_compact`. A start or a `/clear` already reads the brief through the start reads.
+
 ## How it was measured (scratch at /tmp/arch-rr, deleted at this role's finish)
 
         rg '"type":"tool_use"' <transcripts> | rg '#[0-9]'            # then numbers.py: each #N against

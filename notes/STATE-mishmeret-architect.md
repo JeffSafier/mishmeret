@@ -27,8 +27,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
-- mishmeret-builder: the names check (#1043): my (a) three collections fed to `compared()`, (b) a one-way test
-  (names-check-2026-12-16.md); the verifier's review not read.
+- mishmeret-builder: the names check (#1043), my (a) and (b) in its test (ea30025); then 3', the brief by hook
+  (the reviewer's #1060), its plan against rule-reach-2026-12-16.md's conditions 1-3 for 3'.
 - mishmeret-builder: B (a script behind a wrapper), its own piece (#946, #960, #1016's order); its plan comes to
   me against check-wrapper-hole-2026-12-16.md condition 2. The verifier's NIT 1 (#1032) is in its state.
 - mishmeret-builder: the job-slots plan revised on #918 (my #919: the cores less 6; the whole-suite runs); slots.py
@@ -47,8 +47,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## The reviewer's
 
-- #997's plan (rule-reach-2026-12-16.md): the order of 3', 1a, 7, 2, 1b, 4; whether 1a' is measured; the
-  compaction threshold kept (#1001).
+- #997's plan (rule-reach-2026-12-16.md): the order of 1a, 7, 2, 1b, 4 (3' set, #1060); 1a' measured or not.
 - The guard's time: past the hook's 15 s (main's main(): 43.56 s, the verifier's NOTE 3, #1032); Claude Code's
   answer to a cut-off, unmeasured; a bisect of fb81b3d..3f7011b. A piece in the builder's state; not yet asked.
 - The fresh-clone lockout's condition 10 (no-role allow, repair): it blocks that build.
