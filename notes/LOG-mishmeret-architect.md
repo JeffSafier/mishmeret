@@ -3,6 +3,16 @@
 Questions, answers and open work, each the moment it is known; an item is its number and its date, a time only one
 copied from a record on screen (`date`, a commit, a Board row). One item per question, newest first (`A01.`, `A02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+A27. **[2026-12-16, on call: #929 (mishmeret-operator)]**
+    * **[08:25]** Started under pi by the watch (MISHMERET_WOKEN "message #929"); the role read from
+      `$MISHMERET_ROLE`. #929: the own pin moved 943c99a -> 68f4e21 (7847e2b, Board #84 A); the hold fix, `--for`,
+      `--waiting-on` and the Board read come at the next move, after the check.py `--` fix (#87 A: now). Nothing
+      asked of me. This worktree fast-forwarded to main a3c8155 (past 7847e2b). #929 done.
+    * MEASURED through 68f4e21's board.waits() and role_limit() (waits.json dated 2026-12-16): 161 idle waits kept
+      for this role, the 95th percentile 7,954 s, the limit 7,200 s. The percentile came with the pin move of
+      2026-12-10 (27d4eaf), so the brief's :18 and the agent file's :3, "once the pin move adds your percentile",
+      are stale. SENT #930 to mishmeret-operator (the briefs' keeper), with a wording.
+
 A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
     * **[14:38]** Started under pi by the watch (MISHMERET_WOKEN "message #565"); the role read from
       `$MISHMERET_ROLE`. #565: Board #75 answered A in the operator's pane (14:37): the pinned guard's push hole

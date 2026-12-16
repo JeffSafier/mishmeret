@@ -4,8 +4,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Now
 
-- FINISHED 2026-12-16 (/finish-and-exit, begun 07:43); ran on call under pi from 12-15 14:38 (A26). Own pin
-  943c99a; Board #84 (the move past 68f4e21) is open.
+- ON CALL 2026-12-16 from 08:25 under pi (A27), woken by #929: the own pin moved 943c99a -> 68f4e21 (7847e2b,
+  #84 A). Low resource mode is on (the operator's a3c8155): no long or heavy job.
 - THIS SESSION, landed and sent (notes/design/, 12-15 and 12-16): audit (findings 1-4 and 8 LANDED; monthly from
   2027-01-15, #79 A), test-audit-leftovers (ESCAPES.md begun), mutation-drill (built; #80 A, #81 A), board-read,
   corner-word, verdict-binding, second-sessions, hold-wait (each built and LANDED but verdict-binding: not to build),
@@ -32,11 +32,13 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Waiting on others
 
 - mishmeret-builder: the job-slots plan revised on #918 (my #919: the cores less 6; the whole-suite runs); the
-  check.py `--` hole's fix (Board #87) against check-wrapper's Since 1-3, slots.py in its runners' list.
+  check.py `--` hole's fix (Board #87 A: now) against check-wrapper's Since 1-3, slots.py in its runners' list.
 - mishmeret-verifier: the drill's first run (monthly, #81 A); its re-pointed/retired rows come to me (condition 6).
-- mishmeret-operator: the own pin move (#84) makes `--waiting-on`, `--for` and the hold fix live; the briefs'
-  lines and finish.md's wait (hold-wait Since) go with it. #521, land.py's transient refusal: 9 times, the index
-  once seen behind HEAD after a merge (#683, #725, #726); the builder's queue.
+- mishmeret-operator: the next own pin move, after the `--` fix, makes the hold fix, `--for`, `--waiting-on` and
+  the Board read live (main 2c66993..5f8c0e4; #929); until then board.held() by hand before a notes landing. The
+  briefs' lines and finish.md's wait (hold-wait Since) go with it. #930: the brief's stale percentile line.
+  #521, land.py's transient refusal: 9 times, the index once seen behind HEAD after a merge (#683, #725, #726);
+  the builder's queue.
 - mishmeret-builder: the tmux-servers plan takes 1-14 at d4c6d87 (checked, #452); its build waits on the test audit
   and the wrapper hole (Board #64 A). The verifier's review (#446) is unread.
 - mishmeret-builder: the fresh-clone lockout plan revised against conditions 1-11, and the reviewer's word on
@@ -45,8 +47,6 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## The reviewer's
 
-- Board #84 (the own pin move) and #87 (the check.py `--` hole: now or after job slots; the hole is open on both
-  projects until it lands).
 - The fresh-clone lockout's condition 10 (no-role allow, repair): it blocks that build.
 - README's Limits on a `cd` before land.py's `$PWD` (the wrapper hole's NOTE 2); docs/board.png's retake from
   `demo.py --showcase`; the showcase greeting's locale.
