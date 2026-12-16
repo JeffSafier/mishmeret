@@ -452,7 +452,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   design question - so #85 A's "with the verdict item" waits on that answer; the hold fix alone stands.
 - #827 the builder LANDED the corner word (audit 4), 0f9d141..27db81c; pinned 27db81c8...; board.py,
   board_server.py; Girsa #7098. Its briefs' line (--waiting-on N) is mine, but our pin 943c99a's board.py has no
-  --waiting-on: it goes in the own pin move's commit with the SENDING line, the pin then 27db81c (#84 named 68f4e21). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  --waiting-on: it goes in the own pin move's commit with the SENDING line, the pin then 27db81c (#84 named 68f4e21).
+- #834 the builder LANDED #642 (the frozen copy past a vanished file), 339d664..994b9b9; pinned 994b9b95...;
+  land.py alone; Girsa #7107 (their #641 finding). The builder next: #85's order. #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
