@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V243.** 2026-12-16 02:13 (the hooks' "Now:") - #838/#843, the second-sessions plan: my read written by 02:12,
+  before the architect's #841; the revision 769873c READY ONCE REVISED (#845, copy #846). MEDIUM 1: the ring's row
+  (`_check_role`), words and start row refuse a session's name - held at the build. C: my read wrong, corrected.
+
 - **V242.** 2026-12-16 02:06 (the hooks' "Now:") - #835: the frozen copy landed 339d664c..994b9b95 as checked (three
   `=`). Its ESCAPES row: the race came in with the ring temp in the main clone (effe427, my V100 check), beside the
   frozen gate's whole copy.
