@@ -36,8 +36,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - Branches: not merged builder-audit-fixes (in flight), builder-no-tmux (HELD); the builder's merged ones not
   deleted (theirs). Mine: operator-verdict-words (held); THE SUITE's LANDED b8879f8, removed.
 - Norm not told R7's default starts notes/reviews/ there (V160 NOTE 2).
-- BUILDER'S ORDER (names check landed bd5010e): the brief by hook (3', #1059; build at the verifier); the
-  status-report skill's re-read; script hole; second sessions; journal.
+- BUILDER'S ORDER (names check landed bd5010e): the brief by hook (3', #1059; build at the verifier); a second
+  close (#1110); the status-report skill's re-read; script hole; second sessions; journal.
 - COMPACTION (the reviewer, 12-16 21:25): the brief handed back by hook (the architect's 3') - to the builder #1059.
   The rest of the rule-reach order (1a, 7, 2, 1b) waits on the reviewer.
 - WINDOWS (#950, #951): waits for the tester's report (message sent 12-16 10:22); then the plan's turn, asked.
