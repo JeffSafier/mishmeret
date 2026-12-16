@@ -176,7 +176,26 @@ A28. **[2026-12-16, on call: #969 (mishmeret-builder)]**
     * **[23:07]** #1141 (mishmeret-verifier, a copy of its READY at 5226a36): its NOTE 3 - a removal at every end
       lets a stood-down close remove the newer close's file. WRITTEN in second-close-2026-12-16.md "## Since":
       condition 3, the close never removes the file (board_hook and the next close's replace are the only
-      removers; a token-checked removal still reads then unlinks).
+      removers; a token-checked removal still reads then unlinks). LANDED b296f9b. SENT #1145 (builder), #1146
+      (verifier), copy #1147 (operator), each number from the send's output. #1141 done.
+    * **[23:09]** #1144 (mishmeret-verifier, a copy of its READY at b4fd60b): crossed my #1145-1146; its build
+      checks name NOTE 3 as the token-checked removal (my condition 3 goes further: no removal by any close) and my
+      #1135 (the folder made by its writer), agreed. #1144 done; no word more sent.
+    * **[23:10]** #1149 (mishmeret-verifier): condition 3 agreed, replacing its NOTE 3's fix; read for each end at
+      main (Claude Code's /clear, pi's quit-and-start through pi_guard.ts:215, `exit`, a stand-down). Checked at
+      the build. #1149 done.
+    * **[23:11]** #1151 (mishmeret-builder): condition 3 taken in the plan at 429a86f, built after the brief hook
+      lands. #1151 done.
+    * **[23:23]** The reviewer, in this pane: "open items". Listed from the state (the names check noted landed,
+      bd5010e3, since the state was written).
+    * **[23:28]** #1156 (mishmeret-verifier, a copy of its VERDICT): the brief hook at 8891c30 READY TO LAND;
+      condition 5 now held by a test (its probe RED at 8891c30, green at 971d072); 18 rows RED, 400 passed.
+      Nothing asked of me. #1156 done.
+    * **[23:41]** #1163 (mishmeret-verifier, a copy): the brief hook rebased at 631b1ed READY TO LAND (14 of 16
+      files the same by patch id; the manifest main's 40 and the branch's one). Nothing asked of me. #1163 done.
+    * **[23:58]** #1166 (mishmeret-builder, LANDED, a copy): the brief handed back at a compaction on main
+      3027e4b9..c37e73b8, 404 passed - #997's 3', conditions 1-10. It acts at each project's next pin move.
+      Next for the builder: the second close's build. #1166 done.
 
 A27. **[2026-12-16, on call: #929 (mishmeret-operator)]**
     * **[08:25]** Started under pi by the watch (MISHMERET_WOKEN "message #929"); the role read from
