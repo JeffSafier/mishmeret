@@ -631,7 +631,15 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #1027 the builder: LANDED 9c8ef9e..3229050 (pinned above); NOTE 1 (/compact or ! read as a turn) not fixed, a
   piece if the reviewer wants. #1030 Girsa: waits and moves once with the hole fixes (rings by hand meanwhile); if
   the holes slip past 12-17, it moves for the rings alone; the pin must be on origin first.
-- R64 LANDED 3229050..a4501a2 (three gates 394); pinned a4501a22...; worktree removed. Verifier and Girsa told. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+- R64 LANDED 3229050..a4501a2 (three gates 394); pinned a4501a22...; worktree removed. Verifier and Girsa told.
+- #1033 V copy: the check.py -- hole's round 2aef7cd READY TO LAND. Rule 45: Mishmeret 27,247 judged, 10 newly
+  refused (builder's piped checks); Girsa 241,616, 18 newly refused (girsa-operator's piped checks); 0 let through.
+  NOTE 3 (main's guard): three long commands (27k-37k chars) take 35-51 s in the guard against a 15 s hook limit;
+  what Claude Code does on a cut-off is unknown; a piece of its own. I pin when the builder lands.
+- #1038 V: READY TO LAND at the rebased head 6b531eb. #1039 the builder LANDED b2d2ce7..7f8e6c8; pinned
+  7f8e6c81...; beyond Girsa's 5f8c0e4: 3 files. Girsa #7615 (18 of its operator's restart commands newly refused,
+  piped checks; the second hole after the names check, so it may move for the rings and this hole now). Norm not
+  told yet: it moves once with both holes. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.

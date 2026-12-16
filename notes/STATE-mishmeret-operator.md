@@ -9,7 +9,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   landing already runs the new land.py. Keep .pins/b330abc while a branch or server names it.
 - THE REF HOOK runs in this repository (Board #42 A; LANDED 4b76ab9, V131; installed 12-11 16:21). Its risks and the
   recovery line are in the brief (THE REF HOOK). guard.main is "main".
-- Pins by the full sha; every code landing pinned (newest a4501a2 R64, 3229050 missed ring, 5f8c0e4 hold fix);
+- Pins by the full sha; every code landing pinned (newest 7f8e6c8 hole 1, a4501a2 R64, 3229050 missed ring);
   notes-only heads are not. Girsa told of each (latest #6935).
 - origin main f82e6eb (pushed on the reviewer's "push", 12-16 16:40; 20 commits, docs and notes; scan PASS; read
   back). Every pin up to 7847e2b is pushed. Before writing that a push makes something public, grep origin for it.
@@ -38,7 +38,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - Branches: not merged builder-audit-fixes (in flight), builder-no-tmux (HELD); the builder's merged ones not
   deleted (theirs). Mine: operator-verdict-words (held); THE SUITE's LANDED b8879f8, removed.
 - Norm not told R7's default would start notes/reviews/ there (V160 NOTE 2).
-- BUILDER'S ORDER: check.py -- hole; names check (#89 A); script hole; second sessions; journal.
+- BUILDER'S ORDER (hole 1 landed 7f8e6c8): names check (#89 A); script hole; second sessions; journal.
 - RULE-REACH PLAN (notes/design/rule-reach-2026-12-16.md): its order, the compaction answer wait on the reviewer; #90.
 - WINDOWS (#950, #951): waits for the tester's report (message sent 12-16 10:22); then the plan's turn, asked.
 - A prune keeps every pin a config names (#282).
