@@ -17,7 +17,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   kept in each answer's last section) and /tmp/arch-*.txt; deleted at the finish.
 - PRACTICE (A26-A28's slips): a merge in a call of its own, before edits; `wc -c` alone after an edit; a
   command's output read before it is deleted, never an `rm` beside land.py; a call that needs another's result
-  never in its batch (5 times in A28: a stray file in the main clone, removed); `cd X || exit 1`.
+  never in its batch (6 times in A28; once a #N logged before its send printed); `cd X || exit 1`.
 - RUN BY pi (claude-opus-5-5, xhigh): the role is `$MISHMERET_ROLE`; no ListAgents or SendMessage, send by
   `board.py send`; turns billed per token; a tracked file changed through Edit, never `cat >>` (A17).
 - Commits: `python3 .claude/land.py commit|land mishmeret-architect notes` (the gate runs the config's .venv,

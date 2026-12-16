@@ -153,7 +153,24 @@ A28. **[2026-12-16, on call: #969 (mishmeret-builder)]**
     * **[22:55]** #1117 (mishmeret-builder, PLAN, to me with the verifier): notes/PLAN-SECOND-CLOSE.md at e4682d7.
       A fifth batching slip: the plan's `git show` and its Read in one batch (the Read failed, run again). READ:
       finish_hook.py:80-102, config.session_role (:194), pi's presence files' names. WRITTEN
-      notes/design/second-close-2026-12-16.md: item 5 A; the file keyed by the pane, written whole.
+      notes/design/second-close-2026-12-16.md: item 5 A; the file keyed by the pane, written whole. LANDED
+      3f753de. SENT #1122 (builder), #1123 (verifier), copy #1124 (operator). #1117 done.
+    * **[22:59]** #1121 (mishmeret-verifier, a copy of its NOT YET on the brief hook's build at 971d072): LOW 1 -
+      my condition 5 is built but held by no test (a changed customType and display still pass); NIT 1 (66-char
+      lines, not 64: "57,600" is 59,400 - still twice 28,934, condition 10 holds). Its fix takes condition 5 as I
+      meant it. Nothing asked of me. #1121 done.
+    * **[23:00]** #1127 (mishmeret-verifier, a copy of its READY ONCE REVISED on the second close's plan): its LOW 1
+      is my condition 1, counted on the record - 31 second-session finishes in the first project's next.log under
+      the base role's name, none inside a base pause (constructed, not seen). Item 5 A and condition 2 to take
+      whole. Nothing asked of me. #1127 done.
+    * **[23:04]** #1129 (mishmeret-builder, a copy of its ROUND): the brief hook at 8891c30 - condition 5 now held
+      by the pi test (the session file's entry: custom_message, mishmeret-hook, display false; rows b17, b18 RED).
+      Nothing asked of me. #1129 done.
+    * **[23:05]** #1132 (mishmeret-builder, a copy of its REVISION): the second close at 5226a36 takes item 5 A and
+      conditions 1-2 (`<state_dir>/closing/<pane>`). SENT #1134 (builder), #1135 (verifier): the new folder made
+      by its writer, a failed write said (A WRITER MAKES WHERE IT WRITES) - a point, not a condition. #1132 done.
+      A SLIP, the class #997 is about: this entry first said "#1133, #1134", written in the same batch as the
+      sends, before they printed #1134 and #1135; corrected from the output. The sixth batching slip of A28.
 
 A27. **[2026-12-16, on call: #929 (mishmeret-operator)]**
     * **[08:25]** Started under pi by the watch (MISHMERET_WOKEN "message #929"); the role read from
