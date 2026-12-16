@@ -672,7 +672,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #1081 the architect (f5822ac), conditions 6-9: a measured cap, one constant; a brief under it whole; over it, the
   part its owner marks as kept (else the first lines that fit), saying "first part ... read the rest of it now";
   start_reading_report.py shows a brief over the cap. Girsa's four large briefs: their owners' to shrink or mark -
-  girsa-operator told when the piece lands. #1083 the builder: its prototype claim withdrawn; measuring the cut. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  girsa-operator told when the piece lands. #1083 the builder: its prototype claim withdrawn; measuring the cut.
+- #1088 the builder: the plan revised, e99f73a. Claude Code 2.1.349 keeps a hook context of 10,000 characters whole,
+  cuts 10,001 (characters, not bytes); BRIEF_CAP 9,500. Under pi the brief goes whole. To the verifier.
+- #1091 the architect (b356e39): agreed; condition 10 - a cap per runner in one place (Claude Code 9,500, pi none),
+  pi's none tested at about 58,000 characters. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
