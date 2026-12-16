@@ -4,6 +4,15 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V285.** 2026-12-17 - #1167, Mishmeret's own pin move 68f4e21 -> c37e73b (operator-pin-hook a87a658): READY TO
+  LAND (#1168, typed; copies #1169, #1170; notes/reviews/own-pin-c37e73b-2026-12-17.md). The briefs' three owed parts
+  in (#1071's first line; --waiting-on N; --for ROLE-N); the case run: each brief handed back whole from the pin's
+  board_hook, Claude Code and pi. R50 on a clone, rc 0 through both pins' land.py. The guard's move covered by V244
+  and V270; rule 45 since #976 (6,935): 10 newly refused, the hole's intended 10, 0 let through, 0 faults.
+
+- **V284.** 2026-12-16 - #1165, the brief hook LANDED 3027e4b9..c37e73b8 as checked: patch-id 0663b2d4d998, equal to
+  f94aeef..631b1ed's; c37e73b on main. No escape, no ESCAPES row.
+
 - **V283.** 2026-12-16 - #1159, the brief hook rebased onto main f94aeef (land.py refused: no patch-id matched
   8891c30 after the manifest's resolution): READY TO LAND at 631b1ed (#1161, typed; copies #1162, #1163). Per file
   14 of 16 the same (patch-id --verbatim); the manifest main's 40 then the piece's entry, in order; main touched none
