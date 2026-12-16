@@ -80,6 +80,10 @@ operator's own-pin hold) is in my 28; the one hold apart is not found - both cou
   tests/test_board.py -k "notes_move_of_main or hold" -q -x`): BASELINE passed, 10 RED. The manifest's entry.
 - README.md's land.py line. finish.md's line: the operator's, asked when this lands.
 
+THE ROUND (READY TO LAND with LOW 1, #889): a notes commit in a role's own worktree under another's hold goes on -
+one line in the test; the verifier's q3 (the commit's check without `where.in_main`) is row h11. 11 rows: BASELINE
+passed, 11 RED.
+
 ## Not in it
 
 - The verdict matched on changed lines alone (#812): NOT TO BUILD (the architect's #824).

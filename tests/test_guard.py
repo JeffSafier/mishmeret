@@ -1903,11 +1903,12 @@ def test_a_notes_move_of_main_is_refused_while_another_holds_main(tmp_path, monk
     # A NOTES LANDING under another role's hold: refused, main unmoved; with none, it lands - main's tip read under
     # the main tree's lock
     monkeypatch.setenv("CLAUDE_CODE_AGENT", "ex-builder")
-    (tree / "notes.md").write_text("placeholder notes\n", encoding="utf-8")
-    git(tree, "add", "notes.md")
-    git(tree, "commit", "-q", "-m", "placeholder: notes")
     tip = git(main, "rev-parse", "main").strip()
     now["hold"] = hold("ex-verifier")
+    # A NOTES COMMIT IN A ROLE'S OWN WORKTREE moves no main: it goes on under another's hold (the verifier's LOW 1, #889)
+    (tree / "notes.md").write_text("placeholder notes\n", encoding="utf-8")
+    land.commit("ex-builder", "notes", str(message), ["notes.md"], cwd=str(tree))
+    assert git(tree, "log", "-1", "--format=%s").strip() == "Placeholder notes"
     with pytest.raises(land.Refused, match="main is held by ex-verifier since .* before your session ends"):
         land.land("ex-builder", "notes", cwd=str(tree))
     assert git(main, "rev-parse", "main").strip() == tip
