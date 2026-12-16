@@ -4,6 +4,9 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V254.** 2026-12-16 05:15 (the hooks' "Now:") - #892, the hold fix's round at 1fcc6ba (a test and its row):
+  READY TO LAND (#894, copies #895, #896). LOW 1 closed; 13 rows RED (h11 my q3); test_guard and test_board 125.
+
 - **V253.** 2026-12-16 05:03 (the hooks' "Now:") - #887, the hold fix's build at b91c3e4: READY TO LAND (#889,
   copies #890, #891). The case through the real Board; h1-h10 and q5 RED; suite 394 (run once idle was 31.7%). LOW
   1: q3 GREEN (a worktree's notes commit under a hold in no test). finish.md's line open (the operator's, #882).
