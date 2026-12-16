@@ -83,7 +83,8 @@ JSON loads); the round's commit new. Checked on `<scratch>/fz3/c`.
 - The case through the new code (`measure.py`, 100 copies): 1 taken past a gone file, 0 refused, 0 missing a file.
 - `git merge-tree --write-tree main 9301600`: rc 0 (main e0f692a). The suite: 391 passed (358 s).
 
-No finding open.
+No finding open. Landed 339d664c..994b9b95 as checked: `git range-diff` of the three commits, each `=`. Its ESCAPES
+row is written: the race came in with the ring temp (effe427, the watch faults, this role's V100).
 
 ## Scratch
 

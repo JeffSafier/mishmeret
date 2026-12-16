@@ -4,6 +4,10 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V242.** 2026-12-16 02:06 (the hooks' "Now:") - #835: the frozen copy landed 339d664c..994b9b95 as checked (three
+  `=`). Its ESCAPES row: the race came in with the ring temp in the main clone (effe427, my V100 check), beside the
+  frozen gate's whole copy.
+
 - **V241.** 2026-12-16 01:50 (the hooks' "Now:") - #830, #642's round at 9301600: READY TO LAND (#832, copy #833).
   MEDIUM 1 closed (silent.py: exit 1 and -9 refused); f1-f9 RED; the case 100 copies, 0 refused, 0 missing; the suite
   391. #828 read (the corner word landed; the briefs' --waiting-on line is the operator's).
