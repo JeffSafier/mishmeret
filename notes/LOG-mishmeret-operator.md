@@ -500,7 +500,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   yet. I proposed it after the two guard holes; the reviewer: "yes". To the builder #946 (check.py hole -> script
   hole -> the journal plan; job slots' place against them not asked). Then "also": tasks that close themselves
   (a reviewer item with a --check). Not discussed before; to the builder #948 as the same plan's question 8 (my
-  reading), with who runs the check (outside every guard if the watch or server runs it). #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  reading), with who runs the check (outside every guard if the watch or server runs it).
+- The reviewer (09:41-09:45): a README strip "0 third-party Python packages" - not in the public raw README
+  (== origin 559a21a) nor in any commit; the README already says standard library only (:205, :215, :232).
+- The reviewer (10:00): a person's Windows run of demo.py (screenshot): the landing step's gate exited 3, WinError
+  10106; demo.py:92 builds the environment from nothing (no SYSTEMROOT), passed to pytest by land.py; the cause not
+  proven (the Board's socket worked under it). And input() EOFError without a terminal. To the builder #949. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
