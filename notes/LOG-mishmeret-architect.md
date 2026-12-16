@@ -35,6 +35,22 @@ A28. **[2026-12-16, on call: #969 (mishmeret-builder)]**
       and 18 of c67da5c's 69 on Mishmeret; the pattern's `check\.py\b` matched `lane_check.py --`. Read as a word
       of its own: 0 and 10, the builder's count. The answer's lines fixed with a CORRECTED note (16:08 by `date`).
       The finding and the 28 stand.
+    * LANDED 9467e6b (board.held() None before it). SENT #978 (builder), copy #979 (verifier): condition 5 met,
+      the correction. #977 done. Corner: idle, nothing open.
+    * **[16:31]** #985 (mishmeret-operator, NOTICE, the reviewer's yes 16:28): the brief's kept rule names the check
+      wrapper (`python3 .claude/check.py -n N -- <command>`: status, log, last N lines; a check never piped into
+      tail or head). READ on main b7099ea: the brief's :52-56 say so. #985 done.
+    * **[16:55]** #997 (mishmeret-operator, REQUEST, the reviewer's word 16:53): a comprehensive plan - a written
+      rule harder to overlook; the seven ideas, 1, 2, 7 first. Design only.
+    * A SLIP: a Write and the Bash that ran its file sent in one batch; the `cd` into the not-yet-made folder failed
+      and `python3 ... > un-g.txt` ran in the main clone, leaving un-g.txt there (226 bytes, the error). Removed at
+      once; `git status` clean after. Again later: an Edit to numbers.py and the run that needed it in one batch (the
+      run took the old file; run again). PRACTICE: a dependent call never in the same batch; `cd X || exit 1`.
+    * MEASURED (scratch /tmp/arch-rr): the Boards' texts naming an unissued number; every #N written where the time
+      check reads, against the Board at that second (Mishmeret's transcripts whole, the first project's 13 GB by an
+      `rg` prefilter); the state files' live values; write_targets' CONTENT on tracked files and Python writes
+      beyond `_py_writes`, on both extracts (the first project's in the background, `timeout 3000`); 1,816
+      substantive assistant texts for idea 6. CPU idle 28-30% before the runs.
 
 A27. **[2026-12-16, on call: #929 (mishmeret-operator)]**
     * **[08:25]** Started under pi by the watch (MISHMERET_WOKEN "message #929"); the role read from

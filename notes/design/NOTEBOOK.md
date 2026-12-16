@@ -124,6 +124,11 @@ At start read section 1 alone; the rest by section, on demand.
   live hook's time is read from the transcript (the call to its result) and from its `hook_cancelled` rows. The
   first project's slowest command: 12.3 s replayed with 2026-12-02's guard, under 6 s live that day
   (check-wrapper-hole-build-2026-12-16.md).
+- WHERE A RULE'S SOURCE CAN BE READ AT THE ACTION, THE RULE IS A CHECK. A time is checked against the clock, an id
+  against the Board's record, a pin against the config. The time check is the template: the lines a call adds, read
+  once. A number written before its send is a time written ahead of the clock: 117 such writes on the two records,
+  one false. What no code can read (a claim without its source read) stays a sentence, counted
+  (rule-reach-2026-12-16.md).
 
 ## 2. Questions and answers
 
@@ -423,6 +428,12 @@ At start read section 1 alone; the rest by section, on demand.
   at 2aef7cd (#977), 0 nested on both records. The guard's time: the slowest command 12.3 s (fb81b3d),
   44.8 s (main), 48.8 s (c67da5c), one at a time; 0 live guard timeouts on the record; what Claude Code does past
   15 s, unmeasured - the reviewer's.
+- notes/design/rule-reach-2026-12-16.md - mishmeret-operator's #997, the reviewer's "draw up a compr. plan": a
+  written rule harder to overlook, the seven ideas. Case counted: ids written ahead of the record (26 and 91 writes,
+  one false), behind it (3 of the operator's 6), live values in state files, tracked files changed by a script (72
+  and 57 on Mishmeret). Order: 1a (the guard: an id ahead of the record, beside the time check), 7 (miss rows), 2
+  (`config.py --facts`, the state check), 1b (in-place widened, rule 45 first), 4 later by 7's counts; 3 folded in;
+  5 and 6 not now.
 
 ## 3. The reviewer's decisions on its advice
 
