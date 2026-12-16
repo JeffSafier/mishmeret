@@ -906,5 +906,14 @@
    "mishmeret/role_usage.py": ["tests/test_board.py", "-k", "idle_once_its_turn_ended"]
   },
   "how": "recorded: notes/PLAN-MISSED-RING.md's run (-- tests/test_board.py -k idle_once_its_turn_ended -q -x)"
+ },
+ {
+  "file": "notes/names-check/mutations.json",
+  "default": "mishmeret/land.py",
+  "selection": {
+   "mishmeret/land.py": ["tests/test_guard.py", "-k", "removed_is_refused_before or mains_own_changes or collection_only_under or bases_collection"],
+   "mishmeret/pytest_record/pytest_record.py": ["tests/test_guard.py", "-k", "removed_is_refused_before or mains_own_changes or collection_only_under or bases_collection"]
+  },
+  "how": "recorded: notes/PLAN-NAMES-CHECK.md's run (-- tests/test_guard.py -k '<the four tests>' -q -x)"
  }
 ]

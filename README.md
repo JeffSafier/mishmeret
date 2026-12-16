@@ -82,9 +82,9 @@ flowchart LR
    lane check and the tests the change touches.
 4. The verifier checks the build on a copy: the case first, every check run, each new test shown to fail with its fix
    taken out.
-5. The builder lands it through `land.py land`: the verifier's READY TO LAND for its head is read from the Board, main
-   is held, the branch is rebased, the gate runs beside main's and is compared with it test by test, main moves
-   forward, and the hold is released.
+5. The builder lands it through `land.py land`: the verifier's READY TO LAND for its head is read from the Board, the
+   tests are collected to refuse one the branch removed before main is held, main is held, the branch is rebased,
+   the gate runs beside main's and is compared with it test by test, main moves forward, and the hold is released.
 6. The operator pins main's new head and tells each project that pins Mishmeret what the landing brings. A push waits
    for the reviewer's word.
 

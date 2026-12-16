@@ -21,7 +21,8 @@ alone) a code commit takes the reviewer's words (`land.verdict`) and runs the la
 `--tests` not read; the message's times checked by the role guard's own function; HEAD
 unmoved; `git commit -F`.
 `land` (in a worktree): a code landing of the role the config's `land.planned` names gives its plan (`--plan`,
-committed); a code landing, the verifier's READY TO LAND typed on the Board for its head (`land.verdict`); the hold
+committed); a code landing, the verifier's READY TO LAND typed on the Board for its head (`land.verdict`); the names
+before the hold (code: a test the branch removed, by a collection, refused before main is held); the hold
 (code); the rebase as its own step - stopped, the rule printed; every commit the rebase replayed
 checked against the three versions git merged it from, however the rebase was continued; the base on main's tip; the
 range's lane check, with the plan (its `## The case`); the landing gate, main's beside it and compared test by test
@@ -258,9 +259,7 @@ def _gate_beside_main(where, tip, because, copy):
     xfailed, deselected or not collected on it - narrowing in any form, an ini's `-k`, a conftest's skip, a file
     renamed out of pytest's pattern alike. A stop in this gate kills main's too (check.stop_all). Same machine, both
     runs: no tolerance (condition 11)."""
-    base = os.path.join(copy, "tip")
-    said(copy, "clone", "-q", "-s", "--no-checkout", where.main_tree, base)
-    said(base, "checkout", "-q", "--detach", tip)
+    base = _clone_at(where, os.path.join(copy, "tip"), tip)
     on_main, on_branch, main_side = {}, {}, {}
 
     def run_main():
@@ -288,13 +287,86 @@ def _gate_beside_main(where, tip, because, copy):
     if n >= m and not lost:
         print(f"  the gate against {where.main_branch}: the branch passes {n} tests, {where.main_branch} {m}")
         return
-    why = (f"the branch passes {n} tests and {where.main_branch} {m}" + (
-        f"; passed on {where.main_branch} and skipped, xfailed, deselected or not collected here ({len(lost)}): "
-        + ", ".join(lost[:10]) + (" ..." if len(lost) > 10 else "") if lost else ""))
+    _narrowed("THE GATE", f"the branch passes {n} tests and {where.main_branch} {m}" + (
+        f"; passed on {where.main_branch} and skipped, xfailed, deselected or not collected here {_listed(lost)}"
+        if lost else ""), because)
+
+
+def _clone_at(where, folder, sha):
+    """A clone of the main tree in `folder`, checked out detached at `sha` - the gate beside main's and the names
+    before the hold's, one way made (mishmeret-verifier's #1048 NOTE 2)."""
+    said(os.path.dirname(folder), "clone", "-q", "-s", "--no-checkout", where.main_tree, folder)
+    said(folder, "checkout", "-q", "--detach", sha)
+    return folder
+
+
+def _listed(ids):
+    return f"({len(ids)}): " + ", ".join(ids[:10]) + (" ..." if len(ids) > 10 else "")
+
+
+def _narrowed(step, why, because):
+    """The narrowed suite's words, the gate beside main's and the names before the hold's (#1048 NOTE 2): refused
+    unless `because` carries the reviewer's words; said with them."""
     if not because:
         raise Refused(f"{why} - the suite narrowed: restore the tests, or land with the reviewer's words "
                       f"(--because '<their words>')")
-    print(f"  THE GATE, ON THE REVIEWER'S WORD ({because}): {why}")
+    print(f"  {step}, ON THE REVIEWER'S WORD ({because}): {why}")
+
+
+def collect_names(tree, record, label):
+    """The landing set collected in `tree`, not run (`--collect-only`; pytest_record writes each id `collected` or
+    `deselected`): its exit status."""
+    return run_pytest(label, tree, [*GATE_SETS["landing"], "--collect-only"],
+                      dict(os.environ, **GATE_ENV.get("landing", {})), record)
+
+
+def _names_before_hold(where, because, copy):
+    """THE NAMES BEFORE THE HOLD (notes/PLAN-NAMES-CHECK.md; girsa-operator's #964, the reviewer's #89 A): a test the
+    branch removed - deleted, renamed, moved, or deselected at its head - refused before main is held, by the gate's
+    own compared(), in a collection's seconds rather than after both gates. The head (its worktree) and the branch's
+    merge base with main (a clone in `copy`, removed with it) are collected side by side; main's tip only when the
+    base collects a test the head does not (#1048 LOW 2). Main's side is each id collected at both the base and the
+    tip, so main's newer test and main's own removal are not the branch's (the architect's #1045). It only refuses:
+    a collection that fails decides nothing, and the gate beside main reads the rebased branch after it."""
+    tip = said(where.main_tree, "rev-parse", where.main_branch)        # read again under the hold, by the gate
+    base = said(where.top, "merge-base", "HEAD", tip)
+    clone = os.path.join(copy, "names")
+    records, failed = {"head": {}, "base": {}, "tip": {}}, []
+
+    def collect(at, tree, sha):
+        try:
+            rc = collect_names(tree, records[at], f"names at the {at} {sha[:8]}")
+        except Refused as e:            # run_pytest's: exit 0 with no record
+            rc = str(e)
+        if rc:
+            failed.append(f"the collection at the {at} {sha[:8]}: {rc}")
+    _clone_at(where, clone, base)
+    beside = threading.Thread(target=collect, args=("base", clone, base))
+    beside.start()
+    try:
+        collect("head", where.top, said(where.top, "rev-parse", "HEAD"))
+    except BaseException:
+        check.stop_all()
+        raise
+    finally:
+        beside.join()
+    ids = lambda at: {i for i, v in records[at].items() if v == "collected"}
+    if not failed and not ids("base") - ids("head"):
+        print("  the names before the hold: the head collects every test the base does")
+        return
+    if not failed:
+        said(clone, "checkout", "-q", "--detach", tip)
+        collect("tip", clone, tip)
+    if failed:      # an import error at the base, a timeout: the gates decide, as before this check
+        print(f"  the names before the hold: {failed[0]} - it decides nothing, the gates do")
+        return
+    lost = compared({i: "passed" for i in ids("base") & ids("tip")}, records["head"])[2]
+    if not lost:
+        print(f"  the names before the hold: the head collects every test {where.main_branch} and the base both do")
+        return
+    _narrowed("THE NAMES", f"before the hold, the branch's head deselects or no longer collects tests "
+                           f"{where.main_branch} {tip[:8]} and the branch's base {base[:8]} both collect "
+                           f"{_listed(lost)}", because)
 
 
 def time_refusal(text, now=None):
@@ -597,6 +669,7 @@ def land(role, kind, cwd=".", accept=(), plan=None, because=None):
         named = f" (plan {plan})" if plan else ""            # the plan where every role reads it (girsa-verifier's LOW 1)
         copy = tempfile.mkdtemp(prefix=f"{_CFG['project'].lower()}-land-")      # for the frozen gate
         try:
+            _names_before_hold(where, because, copy)        # inside the try: its clone goes with the folder (#1048)
             return _held(where.main_tree, role, f"{branch}{named}: {subject}",
                          lambda: _landing(role, kind, where, branch, accept, plan, because, copy),
                          f"the branch is LANDED on {where.main_branch} - do not land it again")

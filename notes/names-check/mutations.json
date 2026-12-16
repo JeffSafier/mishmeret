@@ -1,0 +1,14 @@
+[
+ ["n1 no names before the hold", "            _names_before_hold(where, because, copy)        # inside the try", "            pass  # inside the try", "mishmeret/land.py"],
+ ["n2 the check before the try: its clone left on a refusal", "        try:\n            _names_before_hold(where, because, copy)        # inside the try", "        _names_before_hold(where, because, copy)\n        try:\n            pass  # inside the try", "mishmeret/land.py"],
+ ["n3 main's tip collected every time", "    if not failed and not ids(\"base\") - ids(\"head\"):", "    if False:", "mishmeret/land.py"],
+ ["n4 two collections: main's side the base alone", "    lost = compared({i: \"passed\" for i in ids(\"base\") & ids(\"tip\")}", "    lost = compared({i: \"passed\" for i in ids(\"base\")}", "mishmeret/land.py"],
+ ["n5 a deselected id read as collected", "    ids = lambda at: {i for i, v in records[at].items() if v == \"collected\"}", "    ids = lambda at: set(records[at])", "mishmeret/land.py"],
+ ["n6 a failed collection decides", "        if rc:\n            failed.append(", "        if False:\n            failed.append(", "mishmeret/land.py"],
+ ["n7 run_pytest's refusal not caught", "        except Refused as e:            # run_pytest's", "        except OSError as e:            # run_pytest's", "mishmeret/land.py"],
+ ["n8 the early refusal only said", "    _narrowed(\"THE NAMES\", f\"before the hold", "    print(\"THE NAMES\", f\"before the hold", "mishmeret/land.py"],
+ ["n9 a stop leaves the base's collection running", "        collect(\"head\", where.top, said(where.top, \"rev-parse\", \"HEAD\"))\n    except BaseException:\n        check.stop_all()", "        collect(\"head\", where.top, said(where.top, \"rev-parse\", \"HEAD\"))\n    except BaseException:\n        pass", "mishmeret/land.py"],
+ ["n10 the reviewer's words not read", "    if not because:\n        raise Refused(f\"{why} - the suite narrowed", "    if True:\n        raise Refused(f\"{why} - the suite narrowed", "mishmeret/land.py"],
+ ["n11 the record writes no collection", "            _seen[item.nodeid] = \"collected\"", "            pass", "mishmeret/pytest_record/pytest_record.py"],
+ ["n12 the record writes collected in a run too", "    if session.config.option.collectonly:", "    if True:", "mishmeret/pytest_record/pytest_record.py"]
+]

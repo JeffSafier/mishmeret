@@ -25,7 +25,9 @@ and refuses a `git commit` in the project's repository, and a landing `git merge
    range's lanes, runs the gate with main's beside it (code), merges with `--ff-only`, then runs the gate again on a
    frozen copy of the main tree, and releases the hold. A branch that passes fewer tests than main, or skips, xfails,
    deselects or no longer collects one that passed there (a test removed or renamed included), is refused unless
-   `--because` carries the reviewer's words. A release that
+   `--because` carries the reviewer's words. A code landing collects the tests before it takes the hold (the branch's
+   head, its base, main's tip), and refuses a test the branch removed there, in seconds, on the same words. A release
+   that
    fails is said, `MAIN IS STILL HELD`, and land.py exits non-zero though the
    branch is LANDED: do not land it again - run `board.py release --role ROLE`.
 4. A STOPPED REBASE: resolve, then `land.py check-conflict FILE...` before `git add` and `git rebase --continue`, each a

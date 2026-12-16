@@ -278,8 +278,12 @@ taken as done) and a plugin of Mishmeret's own (`mishmeret/pytest_record/`) that
 `--tests` must pass a test in that record; a run that writes none is refused (`--version`, `--help`). A code landing
 runs main's gate beside the branch's, in parallel on a clone of main's tip, and refuses a branch that passes fewer
 tests than main or skips, xfails, deselects or no longer collects one that passed there (a test removed or renamed
-included), unless `--because` carries the reviewer's words. A LOG that cannot be written is said, nothing runs, exit 2. The guard reads `check.py ... -- <check>` as that check;
-every other rule reads the command after check.py's `--` as it reads one after `nohup` (`role_guard.RUNNERS`, the one
+included), unless `--because` carries the reviewer's words. Before the hold, it collects the landing set without
+running it (`--collect-only`) at the branch's head, at its merge base with main, and - when the base collects a test
+the head does not - at main's tip, and refuses a test collected at both the base and the tip that the head no longer
+collects or deselects, on the same words; a collection that fails decides nothing, the gates do
+(notes/PLAN-NAMES-CHECK.md). A LOG that cannot be written is said, nothing runs, exit 2. The guard reads `check.py
+... -- <check>` as that check; every other rule reads the command after check.py's `--` as it reads one after `nohup` (`role_guard.RUNNERS`, the one
 list of Mishmeret's scripts that run `-- COMMAND`: `check.py -- git push origin main` is refused as the push is), and
 its LOG as a file the command writes (notes/PLAN-CHECK-WRAPPER-HOLE.md). Its piped-check and check-status
 refusals print the refused command up to the check as written (a `cd`, a variable), then the check as the wrapper's

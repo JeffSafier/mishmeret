@@ -1764,7 +1764,9 @@ def _placeholder_clone_and_worktree(tmp_path, monkeypatch, gate_rc=0, hold_rc=0)
     monkeypatch.setattr(land, "lane_check", lambda repo, role, **kw: (0, "PASS"))
     monkeypatch.setattr(land, "board", board)
     monkeypatch.setattr(land, "run_gate", lambda tree, name, *_: calls["gate"].append(tree) or gate_rc)
-    noon = datetime.datetime(2030, 1, 2, 12, 0, tzinfo=datetime.timezone(datetime.timedelta(hours=2)))
+    # the names before the hold: their own tests put the real check back (_names_landing)
+    monkeypatch.setattr(land, "_names_before_hold", lambda where, because, copy: None)
+    noon =datetime.datetime(2030, 1, 2, 12, 0, tzinfo=datetime.timezone(datetime.timedelta(hours=2)))
     monkeypatch.setattr(land, "time_refusal", lambda text, real=land.time_refusal: real(text, noon))
     return land, main, tree, git, calls
 
@@ -2242,6 +2244,158 @@ def test_land_compares_the_gate_with_mains_test_by_test(tmp_path, monkeypatch, c
     # V167 MEDIUM 2: a file renamed out of pytest's pattern, a trivial test added - its ids not collected at all
     renamed = {"t_a": "passed", "t_c": "passed"}
     assert land.compared({"t_a": "passed", "q::t_d": "passed"}, renamed) == (2, 2, ["q::t_d"])
+
+
+def _names_landing(tmp_path, monkeypatch, files):
+    """The fixture of the names before the hold (notes/PLAN-NAMES-CHECK.md): a placeholder main and worktree, the check
+    itself and real pytest collections, `files` ({path: text}) committed on main as the base, the worktree rebased onto
+    it; each collection's label kept in `labels`, and the landing's own folder in `made`."""
+    real = _land()._names_before_hold
+    land, main, tree, git, calls = _placeholder_clone_and_worktree(tmp_path, monkeypatch)
+    monkeypatch.setattr(land, "_names_before_hold", real)
+    monkeypatch.setitem(land.GATE_SETS, "landing", ["tests"])
+    monkeypatch.setattr(land, "_frozen_gate", lambda where, copy: None)
+    for path, text in files.items():
+        (main / path).parent.mkdir(exist_ok=True)
+        (main / path).write_text(text, encoding="utf-8")
+    git(main, "add", ".")
+    git(main, "commit", "-q", "-m", "placeholder: the base's tests")
+    git(tree, "rebase", "-q", "main")
+    labels, made = [], []
+    monkeypatch.setattr(land, "collect_names", lambda t, record, label, real=land.collect_names: labels.append(
+        label.split()[3]) or real(t, record, label))
+    monkeypatch.setattr(land.tempfile, "mkdtemp", lambda real=land.tempfile.mkdtemp, **kw: made.append(real(**kw))
+                        or made[-1])
+    return land, main, tree, git, calls, labels, made
+
+
+_TWO = "def test_a():\n    pass\n\n\ndef test_b():\n    pass\n"
+
+
+def test_a_test_the_branch_removed_is_refused_before_the_hold(tmp_path, monkeypatch, capsys):
+    """notes/PLAN-NAMES-CHECK.md (#965, the reviewer's #89 A; #1048): a test the branch removed - deleted, renamed, or
+    deselected by an ini's `-k` - is refused before main is held, no gate run, the landing's folder removed with its
+    clone (LOW 1); main's tip is collected only when the base holds a test the head lacks (LOW 2); with the reviewer's
+    words it is said, and the landing goes on. Real pytest, a placeholder repository."""
+    land, main, tree, git, calls, labels, made = _names_landing(tmp_path, monkeypatch, {"tests/test_p.py": _TWO})
+    tip = git(main, "rev-parse", "main").strip()
+    named = (r"before the hold, the branch's head deselects or no longer collects tests main [0-9a-f]{8} and the "
+             r"branch's base [0-9a-f]{8} both collect \(1\): tests/test_p.py::test_b - the suite narrowed")
+    for i, (what, text) in enumerate((("deleted", "def test_a():\n    pass\n"),
+                                      ("renamed", _TWO.replace("test_b", "test_b2")))):
+        (tree / "tests" / "test_p.py").write_text(text, encoding="utf-8")
+        git(tree, "commit", "-q", "-am", f"placeholder: test_b {what}")
+        with pytest.raises(land.Refused, match=named):
+            land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
+        assert calls["board"] == [] and calls["gate"] == [], (what, calls)    # never held, no gate run
+        assert sorted(labels[:2]) == ["base", "head"] and labels[2:] == ["tip"], (what, labels)
+        assert len(made) == i + 1 and not os.path.exists(made[-1]), (what, made)
+        assert git(main, "rev-parse", "main").strip() == tip
+        labels.clear()
+    git(tree, "reset", "-q", "--hard", "HEAD~2")
+    (tree / "pytest.ini").write_text("[pytest]\naddopts = -k 'not test_a'\n", encoding="utf-8")
+    git(tree, "add", "pytest.ini")
+    git(tree, "commit", "-q", "-m", "placeholder: an ini's -k")
+    with pytest.raises(land.Refused, match=r"both collect \(1\): tests/test_p.py::test_a - the suite narrowed"):
+        land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
+    capsys.readouterr()
+    head = land.land("ex-builder", "code", cwd=str(tree), plan="plan.md", because="placeholder words")
+    assert git(main, "rev-parse", "main").strip() == head and "hold" in calls["board"]
+    assert "THE NAMES, ON THE REVIEWER'S WORD (placeholder words): before the hold, " in capsys.readouterr().out
+    # nothing removed: the base holds nothing the head lacks - main's tip is not collected
+    labels.clear()
+    (tree / "tests" / "test_q.py").write_text("def test_q():\n    pass\n", encoding="utf-8")
+    git(tree, "add", "tests/test_q.py")
+    git(tree, "commit", "-q", "-m", "placeholder: a test added")
+    capsys.readouterr()
+    land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
+    assert sorted(labels) == ["base", "head"], labels
+    assert "the names before the hold: the head collects every test the base does" in capsys.readouterr().out
+
+
+def test_the_names_before_the_hold_leave_mains_own_changes_to_main(tmp_path, monkeypatch, capsys):
+    """notes/PLAN-NAMES-CHECK.md (#1045, the architect's (a) and (b); #1048 NOTE 1): main's newer test, and main's own
+    removal since the base - made on the branch too, where base and head alone would read it as the branch's - are not
+    the branch's; the branch's removal and rename are; the early check's lost
+    ids are a subset of the gate's, on the gates' real outcomes for the rebased branch; a collection that fails
+    decides nothing, left to the gates. Real pytest, a placeholder repository."""
+    one = lambda name: f"def {name}():\n    pass\n"
+    real_gate = _land().run_gate                                # before the fixture puts its stand-in there
+    land, main, tree, git, calls, labels, made = _names_landing(tmp_path, monkeypatch, {
+        f"tests/test_{n}.py": one(f"test_{n}") for n in "abce"})
+    git(tree, "rm", "-q", "tests/test_b.py")                                    # the branch's removal
+    (tree / "tests" / "test_c.py").write_text(one("test_c2"), encoding="utf-8")       # the branch's rename
+    git(tree, "rm", "-q", "tests/test_e.py")                                    # main's own removal, made here too
+    git(tree, "commit", "-q", "-am", "placeholder: test_b out, test_c renamed, test_e out")
+    (main / "tests" / "test_n.py").write_text(one("test_n"), encoding="utf-8")        # main's newer test
+    git(main, "add", "tests/test_n.py")
+    git(main, "rm", "-q", "tests/test_e.py")                                    # main's own removal
+    git(main, "commit", "-q", "-m", "placeholder: main moves on")
+    lost = []
+    monkeypatch.setattr(land, "compared", lambda m, b, real=land.compared: lost.append(real(m, b)[2]) or real(m, b))
+    with pytest.raises(land.Refused, match=r"both collect \(2\): tests/test_b.py::test_b, tests/test_c.py::test_c - "):
+        land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
+    assert lost == [["tests/test_b.py::test_b", "tests/test_c.py::test_c"]], lost
+    monkeypatch.setattr(land, "run_gate", real_gate)
+    land.land("ex-builder", "code", cwd=str(tree), plan="plan.md", because="placeholder words")
+    assert len(lost) == 3 and lost[1] == lost[0] and set(lost[1]) <= set(lost[2]), lost    # the architect's (b)
+    # a collection that fails decides nothing: the gates do
+    git(tree, "rm", "-q", "tests/test_a.py")
+    git(tree, "commit", "-q", "-m", "placeholder: test_a out")
+
+    def no_record():
+        raise land.Refused("placeholder: no record")
+    collect = land.collect_names
+    for fails in (lambda: 1, no_record):
+        monkeypatch.setattr(land, "collect_names", lambda t, record, label, f=fails: (
+            f() if label.split()[3] == "base" else collect(t, record, label)))
+        capsys.readouterr()
+        with pytest.raises(land.Refused, match=r"passed on main and skipped, xfailed, deselected or not collected here "
+                                               r"\(1\): tests/test_a.py::test_a"):
+            land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
+        out = capsys.readouterr().out
+        assert "the names before the hold: the collection at the base " in out and "decides nothing" in out, out
+
+
+def test_the_record_reads_a_collection_only_under_collect_only(tmp_path, monkeypatch):
+    """notes/PLAN-NAMES-CHECK.md item 8: pytest_record writes `collected` for each test a `--collect-only` collects and
+    `deselected` beside it; a run that runs the tests writes their outcomes alone, as the gate reads them."""
+    land = _land()
+    (tmp_path / "tests").mkdir()
+    (tmp_path / "tests" / "test_p.py").write_text(_TWO, encoding="utf-8")
+    (tmp_path / "pytest.ini").write_text("[pytest]\naddopts = -k 'not test_b'\n", encoding="utf-8")
+    collected, ran = {}, {}
+    assert land.run_pytest("placeholder", str(tmp_path), ["tests", "--collect-only"], None, collected) == 0
+    assert collected == {"tests/test_p.py::test_a": "collected", "tests/test_p.py::test_b": "deselected"}, collected
+    assert land.run_pytest("placeholder", str(tmp_path), ["tests"], None, ran) == 0
+    assert ran == {"tests/test_p.py::test_a": "passed", "tests/test_p.py::test_b": "deselected"}, ran
+    # a run cut short (-x): the tests it never ran are absent, not `collected` - lost to compared(), as before
+    (tmp_path / "tests" / "test_x.py").write_text("def test_f():\n    assert 0\n\n\ndef test_g():\n    pass\n",
+                                                  encoding="utf-8")
+    cut = {}
+    assert land.run_pytest("placeholder", str(tmp_path), ["tests/test_x.py", "-x"], None, cut) == 1
+    assert cut == {"tests/test_x.py::test_f": "failed"}, cut
+
+
+def test_a_stop_in_the_names_before_the_hold_kills_the_bases_collection(tmp_path, monkeypatch):
+    """notes/PLAN-NAMES-CHECK.md: the base's collection runs beside the head's; a stop in the head's kills it
+    (check.stop_all, as the gate beside main's does), so the landing ends now, not when a slow collection does."""
+    import time
+    import check as check_py
+    monkeypatch.setattr(check_py, "STOPPING", [])
+    land, main, tree, git, calls, labels, made = _names_landing(tmp_path, monkeypatch, {
+        "tests/conftest.py": "import time\ntime.sleep(60)\n", "tests/test_p.py": _TWO})
+    collect = land.collect_names
+
+    def stopped(t, record, label):
+        if label.split()[3] == "head":
+            raise KeyboardInterrupt
+        return collect(t, record, label)
+    monkeypatch.setattr(land, "collect_names", stopped)
+    started = time.monotonic()
+    with pytest.raises(KeyboardInterrupt):
+        land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
+    assert time.monotonic() - started < 20 and calls["board"] == [] and not os.path.exists(made[-1])
 
 
 def test_a_code_landing_needs_the_verifiers_typed_ready_to_land_on_its_head(tmp_path, monkeypatch):

@@ -62,6 +62,32 @@ the branch's removal (notes/design/names-check-2026-12-16.md, 4cd6d60).
 
 WHAT IT STILL CANNOT READ: a test the branch keeps by name but empties; a conftest that collects differently at run
 time; a skip decided at run time (item 6). The early check reads the branch before its rebase; the gate reads it after.
+Main's tip is read without the lock (#1053 NOTE 4): main removing the very test the branch removes, between that read
+and the hold, is the one way left for the early check to refuse what the gate lets through - a second landing clears
+it; no test.
+
+## The build
+
+- land.py: `_names_before_hold` (items 1-4, 6-7), called in land()'s `try` before `_held`; `collect_names`, one
+  collection, the function the tests replace; `_clone_at`, the one clone (the gate beside main's too); `_listed` and
+  `_narrowed`, the narrowed suite's words for both (the gate's text unchanged). A stop in the head's collection kills
+  the base's (`check.stop_all()`, the gate beside main's pattern; #1053 NOTE 3). The module docstring's `land` names it.
+- pytest_record: `pytest_collection_finish` writes `collected` under --collect-only alone.
+- The landing tests' fixture replaces `_names_before_hold` (none of the 22 landings there removes a test); the four new
+  tests put the real one back (`_names_landing`): 1-3, 6, 10, 11 in
+  test_a_test_the_branch_removed_is_refused_before_the_hold; 4, 5, 7, 9 in
+  test_the_names_before_the_hold_leave_mains_own_changes_to_main (main's own removal made on the branch too - the case
+  where base and head alone would refuse what the gate lets through); 8 in
+  test_the_record_reads_a_collection_only_under_collect_only, with a run cut short by `-x` (its unrun test absent, not
+  `collected`); the stop in test_a_stop_in_the_names_before_the_hold_kills_the_bases_collection.
+- MUTATIONS: notes/names-check/mutations.json, 12 rows on a snapshot - baseline passed, all 12 RED, each on the
+  failure meant for it (n1 no check, n2 the check before the `try`, n3 the tip every time, n4 the base alone as main's
+  side, n5 a deselected id read as collected, n6 a failed collection deciding, n7 run_pytest's refusal not caught, n8
+  the refusal only said, n9 no stop_all - 61.7 s against 20, n10 the words not read, n11 no `collected`, n12
+  `collected` in a run too).
+- THE CHECK'S COST ON MISHMERET (this branch against main 7f8e6c8): the head and the base, with the clone and its
+  checkout, 3.32 s ("401 tests collected in 0.15s", "397 tests collected in 0.91s"); the tip, when needed, 0.39 s more.
+  The first project's is the verifier's figure (the case): its tree is the guard's foreign for this role.
 
 ## The review (#1048, READY ONCE REVISED) and where each is met
 
