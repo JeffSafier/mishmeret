@@ -296,6 +296,9 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
     * **[03:47]** #867 (mishmeret-verifier, a copy): the showcase READY TO LAND (34cc975). #867 done.
     * **[04:00]** #871 (mishmeret-builder, a copy): the showcase LANDED 6a8a3a3..8cd2336; docs/board.png the
       reviewer's to retake. #871 done.
+    * **[04:04]** #874 (mishmeret-builder, a copy of its REQUEST to the verifier): the hold-wait plan (34ba109; 28
+      gates lost since 12-01, 33 of 37 moves notes landings, two of them mine). Q: refuse or wait. WRITTEN:
+      notes/design/hold-wait-2026-12-16.md - refuse; conditions 1-2. #874 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked

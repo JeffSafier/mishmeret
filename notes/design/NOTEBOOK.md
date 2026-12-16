@@ -394,6 +394,10 @@ At start read section 1 alone; the rest by section, on demand.
   names, never rung into another, send says so; C, board.py knows its sender by the one address reader (#590's
   agent-name), no typed field. Conditions 1-5: one reader; the inbox and done default to the caller's address; the
   corner later; the docs.
+- notes/design/hold-wait-2026-12-16.md - mishmeret-builder's #874 on notes/PLAN-HOLD-WAIT.md (34ba109; Board #66 A):
+  refuse a notes move under another role's hold, or wait? Refuse - seconds to run again against a wait that holds a
+  turn for a gate's minutes; one rule at every move of main. The refusal names holder, why and since when; an
+  unreadable Board lets the move go.
 - notes/design/verdict-binding-2026-12-16.md - the verifier's #820 (the builder's finding: a rebase that changes
   only context lines loses the verdict): context in the id, or `-U0`? Keep the context. A false drop costs a short
   re-check; a false keep lands an unchecked combination, and this rebase crossed the same functions. My
