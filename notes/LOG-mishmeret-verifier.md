@@ -4,6 +4,12 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V272.** 2026-12-16 - #1042, the names check's plan at 30504da: READY ONCE REVISED (#1048, typed; copies #1049,
+  #1050; notes/reviews/names-check-2026-12-16.md). The case: one real refusal on the record (the first project,
+  10:36:55Z). LOW 1 (a refusal before the hold skips the landing folder's removal), LOW 2 (the whole check measured on
+  the first project, about 50 s: clone 0.3, checkout 3.5, collection 14.3 s), LOW 3 (R64: README.md:85-87 and the
+  landing skill's order), NOTE 1-2. The architect's #1046 (compared() itself; (b)'s subset test) read after, agreed.
+
 - **V271.** 2026-12-16 - #1036, the hole rebased onto main c651a59: 6b531eb equals the merge of 2aef7cd onto it but
   the builder's state; the merged-file tests 28 passed; READY TO LAND (#1037, typed; copy #1038). Landed
   b2d2ce7b..7f8e6c81 as checked (#1040); its ESCAPES row (this role's find, #907; stage the 12-03 and 12-14 checks
