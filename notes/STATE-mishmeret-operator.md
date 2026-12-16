@@ -4,7 +4,7 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 
 ## Now (2026-12-14, O14)
 
-- MISHMERET'S OWN PIN is 943c99a (43c2b5c, #83 B); the Board's server runs it (pid 8357, 12-15 21:06:36). The main
+- MISHMERET'S OWN PIN is 68f4e21 (7847e2b, #84 A); the Board's server runs it (pid 2009, 12-16 08:24:35). The main
   clone's config binds every role's guard at once; a worktree's config governs its land.py - a pin move's own
   landing already runs the new land.py. Keep .pins/b330abc while a branch or server names it.
 - THE REF HOOK runs in this repository (Board #42 A; LANDED 4b76ab9, V131; installed 12-11 16:21). Its risks and the
@@ -55,13 +55,13 @@ Rewritten in place when it changes and at the end of a session; the log is `note
    launchd com.mishmeret.board-record (commit_record.py; errors to commit_record.log). Girsa's done (#519); Norm via clipboard.
 4. At each landing: the new head's pin at once; girsa-operator told what it brings. The drill READY TO LAND (#698);
    LANDED d1ab62c (pinned); results folder notes/reviews/mutation-drill/ LANDED e4220d2; run waits my CPU word.
-   OWN PIN to 68f4e21 (#84 A) at the verifier (f6acad0, #921), SENDING line in; next move: --waiting-on, --for, finish.md. Open: --sh pin-missing test.
+   NEXT OWN PIN MOVE after the check.py -- hole (#87 A): briefs' --waiting-on, --for lines and finish.md's line. Open: --sh pin-missing test.
    The 15th: REQUESTs to the architect (audit) and the verifier (drill, #81 A).
    OWN PYTHON LANDED 8370090 (pinned; #600-#602, Girsa #6896): the config's python is the main clone's .venv
    (3.15.2; pytest 9.2.0, playwright 1.65.2); commits by plain python3 .claude/land.py. Old branches rebase first.
    THE MONTHLY AUDIT (#79 A): a REQUEST to the architect on the 15th; NEXT 2027-01-15.
 5. THE CPU (the reviewer, #431): I check CPU idle (top's 2nd sample), not the load average (it read 14 at 52% idle);
-   idle < 15% twice a minute apart = LOW RESOURCE MODE to the roles and girsa-operator; off at > 30%. OFF since
-   12-16 04:37:56 (42.79%; #885, #886, #7155; on 04:15:58-04:37:56, Girsa's 3 suites). Written in ~/work/CLAUDE.md "Machine load" (#65 A, 16:56).
+   idle < 15% twice a minute apart = LOW RESOURCE MODE to the roles and girsa-operator; off at > 30%. ON since
+   12-16 08:19:19 (13.79%; fseventsd; #925, #926, #7290); a watch waits for 2 over 30%. Written in ~/work/CLAUDE.md "Machine load" (#65 A, 16:56).
 
 The session is ready to clear and exit.

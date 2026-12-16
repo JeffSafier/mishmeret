@@ -482,7 +482,14 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #917 V READY ONCE REVISED on job slots (MEDIUM 2: none of the night's three low-CPU notices went through it).
 - #84 ANSWERED A (07:48:36, no note); #87 A (07:48:48: the hole fix now, the builder's). Branch
   operator-own-pin-68f4e21 f6acad0: 943c99a -> 68f4e21 as asked (not the newer heads) + the four briefs' SENDING
-  line; --tools rc 0, --shell rc 0, test_own_project 11 passed. To the verifier #921. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  line; --tools rc 0, --shell rc 0, test_own_project 11 passed. To the verifier #921.
+- #922 V READY TO LAND (rule 45: 6,518 commands 0 changed; 52 of 56 SendMessages to Girsa refused while it rings).
+  LANDED c73707d..7847e2b (394 x3); pinned 7847e2b3...; server stopped (8357), started (pid 2009, 08:24:35, page
+  200). Worktree and branch removed. Roles #927-#929, Girsa #7296.
+- #923 girsa-operator: land.py commit refuses a non-ASCII file name (git quotes it; land.py:339 reads no -z).
+  To the builder #924; Girsa answered #7289.
+- LOW RESOURCE MODE ON: 13.79% at 08:19:19, fresh 16.56%; fseventsd 109%, the builder's guard-measure (2 workers),
+  my pin landing's gates. #925, #926, #7290. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
