@@ -557,7 +557,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   scan PASS; secret name, home path, names 0. PUSHED by full sha; ls-remote f82e6eb.
 - #981 the builder: #980 taken into the second-sessions request. #986 girsa-operator: the wrapper line waits for
   its next pin (no shim, and the -- hole); a --for message to girsa-verifier-3 never rang (no ring row; the session
-  read busy while idle) - to the builder #988; Girsa answered #7514. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  read busy while idle) - to the builder #988; Girsa answered #7514.
+- The reviewer (16:41): "two other misses just now by this session." Found on a re-read: (1) "no rule walks a plan's
+  parts" - said after reading R2 and a grep, not the whole skill; R58 covers part of it; the verifier corrected #991.
+  (2) #7510 sent Girsa's roles to `.claude/check.py` "with the path your shim gives" without checking Girsa has the
+  shim (it has none) or weighing the open `--` hole - girsa-operator caught both (#986). Asked the reviewer which two. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
