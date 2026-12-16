@@ -549,7 +549,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   LANDED 8c358e8..b7099ea (5672f71's message says the plan's brief part was "never done": wrong - a9f50b3 put the
   rule in the briefs on 12-06, without the wrapper; a rewrap by script broke the Edit-only rule, restored, redone by
   Edit). Roles #983-#985. Girsa: the same for its briefs, and its pin 5f8c0e4 is the newest code - wait for the
-  two hole fixes. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  two hole fixes.
+- The reviewer (16:35): "yes" - the completeness rule asked of the verifier (#987). And: "you told me something from
+  state w/o checking it" (Girsa's pin). A memory saved (live facts read live). Norm's pin read: 943c99a, as my 10:15
+  notice said (it was not read then either); the state's b330abc was stale, fixed. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.

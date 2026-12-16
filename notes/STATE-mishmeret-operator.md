@@ -15,8 +15,8 @@ Rewritten in place when it changes and at the end of a session; the log is `note
   for 3 conditional skips, the reviewer's yes; read back). Every pin up to 7847e2b is pushed. Before writing that a push makes something public, grep origin for it.
 - Girsa pins 5f8c0e4, the newest code (read from its .mishmeret/config.json, 12-16 16:28; not from a message): its
   next move after the two hole fixes.
-- Norm (~/work/sefaria-citation-normalizer) pins b330abc; Board 8452. The --sh fix LANDED 943c99a (pinned); its six
-  steps to norm-operator by the reviewer's clipboard (12-15 19:37); its pin move and steps are its own.
+- Norm (~/work/sefaria-citation-normalizer) pins 943c99a (its .mishmeret/config.json, read 12-16 16:35); Board 8452.
+  Pins, heads and pids here are notes: read each from its source before stating it (memory: live facts read live).
 - MISHMERET-ARCHITECT RUNS UNDER PI, on call, Board messages only; the watch starts it in %13.
 
 ## The builder's queue (the reviewer's turns)
