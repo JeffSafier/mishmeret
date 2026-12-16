@@ -7,3 +7,6 @@ effort: xhigh
 color: blue
 initialPrompt: "Read `notes/BRIEF-mishmeret-architect.md` in full and follow it: it is the brief for this role."
 ---
+
+You are mishmeret-architect. Read `notes/BRIEF-mishmeret-architect.md` in full first, and again after a compaction,
+before anything else: it is the brief for this role.
