@@ -613,7 +613,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #1013 the architect on compaction: keep, with 3' first in the rule-reach plan (6facd01): board_hook.py hands the
   brief back at every compaction (Claude Code SessionStart compact; pi's session_compact). Measured: 85 compactions
   since 12-01, brief never re-read after 30 (35%). Its own pi sessions: 0 compactions, still slips - not the cause.
-  All four answers in: (b). #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  All four answers in: (b).
+- Board #88 A (18:12:06): test removals stay the reviewer's words alone. #89 A (18:12:28): the names check right
+  after the check.py -- hole. Builder and Girsa told. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
