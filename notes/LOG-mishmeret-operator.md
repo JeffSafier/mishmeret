@@ -639,7 +639,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #1038 V: READY TO LAND at the rebased head 6b531eb. #1039 the builder LANDED b2d2ce7..7f8e6c8; pinned
   7f8e6c81...; beyond Girsa's 5f8c0e4: 3 files. Girsa #7615 (18 of its operator's restart commands newly refused,
   piped checks; the second hole after the names check, so it may move for the rings and this hole now). Norm not
-  told yet: it moves once with both holes. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  told yet: it moves once with both holes.
+- #1044 girsa-operator: the move to 7f8e6c8 put to the reviewer on Girsa's Board #460 (for 12-17); if A, it tells
+  me and 7f8e6c8's push is the reviewer's word to me. Its restart line now through the wrapper, no pipe.
+- #1049 V copy: the names check's plan READY ONCE REVISED (LOW 1-3). LOW 2: the check costs about 50 s before the
+  hold at each of Girsa's code landings (clone, checkout, collection), not "seconds" - the landing role's wait, not
+  main's. LOW 3 (R64 at work): README and the landing skill state the old order of steps. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
