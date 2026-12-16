@@ -579,7 +579,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   waits stays busy and unrung - girsa-builder 7 hours. One-line fix measured on a copy; turn asked of the reviewer.
   Girsa told (with the builder's idleCompaction workaround, unchecked by me).
 - The reviewer (16:53): "next. yes to all three. send them all to the arch to draw up a compr. plan." The
-  missed-ring fix next - builder #996; the seven ideas (1, 2, 7 yes) to the architect for one plan #997; Girsa told. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  missed-ring fix next - builder #996; the seven ideas (1, 2, 7 yes) to the architect for one plan #997; Girsa told.
+- norm-operator (pasted, 17:03): stays on 943c99a till both hole fixes; findings: the board shims' line 2 and some
+  comments name only .claude/mishmeret.json (confirmed; Norm's shims identical to ours); project_shim.py:77
+  redundant; can guard.foreign come from an untracked file (Norm public, names a private folder) - no today. To the
+  builder #998; answer to Norm on the clipboard; asked the reviewer about a public config naming a private folder. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
