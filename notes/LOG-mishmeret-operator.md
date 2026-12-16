@@ -473,7 +473,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #891, #896 V READY TO LAND on the hold fix; #897 the builder LANDED it, 5bbca46..5f8c0e4; pinned 5f8c0e44...;
   land.py, board.py; Girsa #7200. Its "from now on" is wrong for us: .claude/land.py is a shim running our pin's
   land.py (943c99a) - the fix acts only after #84. Corrected #900-#902; finish.md's line and the briefs' hold habit
-  go in the pin move's commit. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  go in the pin move's commit.
+- #908 V FINDING: a live guard hole - a command after check.py's `--` is judged by the check rules alone (push,
+  tmux kill-server, a merge through land.py let through), in our pin, Girsa's and Norm's. Girsa #7207; Norm by the
+  clipboard; Board #86 (A: fix next, before #903's slots.py; #84 waits and takes it - recommended). #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
