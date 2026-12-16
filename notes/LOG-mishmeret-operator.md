@@ -505,7 +505,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   (== origin 559a21a) nor in any commit; the README already says standard library only (:205, :215, :232).
 - The reviewer (10:00): a person's Windows run of demo.py (screenshot): the landing step's gate exited 3, WinError
   10106; demo.py:92 builds the environment from nothing (no SYSTEMROOT), passed to pytest by land.py; the cause not
-  proven (the Board's socket worked under it). And input() EOFError without a terminal. To the builder #949. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  proven (the Board's socket worked under it). And input() EOFError without a terminal. To the builder #949.
+- The reviewer (10:02): "want this to work on wind. willing to test there" - native Windows, a tester there. A
+  public fork has a one-commit Windows port (a plat.py; 549 behind main; read by API only). To the builder #950, plan
+  first, with questions (the guard on Windows paths first); its turn asked of the reviewer. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
