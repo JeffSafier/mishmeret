@@ -522,7 +522,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - Norm by the clipboard (10:15): the push; stay on 943c99a, move once when both hole fixes land; the two holes again.
 - The reviewer (10:22): the message sent to the Windows tester. Their report is awaited.
 - #952 girsa-operator: a waiter on a second session is not told of its finish (a second session owns no corner;
-  REFERENCE.md:469-470, confirmed). To the builder to weigh #953, turn not set; Girsa answered #7322. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  REFERENCE.md:469-470, confirmed). To the builder to weigh #953, turn not set; Girsa answered #7322.
+- #954 girsa-operator, added to it: the operator not told when a second session starts or ends; session rows carry
+  the role, not ROLE-N. To the builder #955 with #953. Girsa answered (a stopgap watch of its own, its call). #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
