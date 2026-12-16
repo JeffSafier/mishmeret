@@ -27,8 +27,7 @@ and refuses a `git commit` in the project's repository, and a landing `git merge
    deselects or no longer collects one that passed there (a test removed or renamed included), is refused unless
    `--because` carries the reviewer's words. A code landing collects the tests before it takes the hold (the branch's
    head, its base, main's tip), and refuses a test the branch removed there, in seconds, on the same words. A release
-   that
-   fails is said, `MAIN IS STILL HELD`, and land.py exits non-zero though the
+   that fails is said, `MAIN IS STILL HELD`, and land.py exits non-zero though the
    branch is LANDED: do not land it again - run `board.py release --role ROLE`.
 4. A STOPPED REBASE: resolve, then `land.py check-conflict FILE...` before `git add` and `git rebase --continue`, each a
    command of its own; then land again.

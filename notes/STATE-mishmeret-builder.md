@@ -16,7 +16,10 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## In flight
 
-- The names check before the hold (#965 part 1, #89 A): `builder-names-check`, a plan first.
+- The names check before the hold (#965 part 1, #89 A): `builder-names-check`; plan READY (#1053); built ea30025
+  (Board #91 A: the pytest hook; --because names #80 A and #91 A, the landing too); round on #1062 (LOW 1, NIT 1).
+- The brief handed back at a compaction (#1059, the reviewer's order; the architect's 3'): `builder-brief-hook`, plan
+  90e14e3 sent (#1068-#1070); the pi steer is a question to the architect.
 - Job slots (#520, #68 A): plan 734ac70 on `builder-job-slots` (rebase first); slots.py into RUNNERS there.
 - Second sessions (#840): a second session's own corner (cond. 4); #953 a wait ending on ROLE-N's message or
   finish; #955 rows naming ROLE-N; #957 a script telling each operator every start and stop; #980 a second
@@ -26,8 +29,9 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## Next, in order (#1016, the reviewer)
 
-0. The names check before the hold (#965 part 1, #89 A; part 2 dropped, #88 A); B, a script behind a wrapper (SCRIPT reads no PREFIX; #938; a test: every BOUNDARY pattern reads PREFIX or
-   is named); the second-sessions request; the action journal's PLAN (#445, #948). The rule-reach plan waits.
+0. The names check; the brief hook (#1059: after the names check, before the script hole); B, a script behind a
+   wrapper (SCRIPT reads no PREFIX; #938; a test: every BOUNDARY pattern reads PREFIX or is named); the
+   second-sessions request; the action journal's PLAN (#445, #948). The rule-reach plan waits.
    Job slots' place not asked. Windows (#950) waits for the tester's port (#951); #949 joins it.
    NOT TO BUILD: the verdict's patch-id without context (#824).
    Small, turn not set: #947 a second session's board.py finds no transcript (look in the main clone's

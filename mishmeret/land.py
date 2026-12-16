@@ -336,8 +336,8 @@ def _names_before_hold(where, because, copy):
     def collect(at, tree, sha):
         try:
             rc = collect_names(tree, records[at], f"names at the {at} {sha[:8]}")
-        except Refused as e:            # run_pytest's: exit 0 with no record
-            rc = str(e)
+        except Exception as e:      # run_pytest's refusal, a record unread, an OSError (#1062 LOW 1)
+            rc = f"{type(e).__name__}: {e}"
         if rc:
             failed.append(f"the collection at the {at} {sha[:8]}: {rc}")
     _clone_at(where, clone, base)

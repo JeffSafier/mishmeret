@@ -89,6 +89,15 @@ it; no test.
   checkout, 3.32 s ("401 tests collected in 0.15s", "397 tests collected in 0.91s"); the tip, when needed, 0.39 s more.
   The first project's is the verifier's figure (the case): its tree is the guard's foreign for this role.
 
+## The code round (#1062, NOT YET at ea30025: LOW 1, NIT 1)
+
+- LOW 1: collect() caught run_pytest's Refused alone; any other error (a record unread, an OSError) died with the base's
+  thread - the check then said "the head collects every test the base does" - or ended the landing at the head's. It
+  now takes any Exception as a failed collection, said with its type, and the gates decide. The test's failure loop
+  runs each side: the base at exit 1, a Refused and a ValueError, and the head at a ValueError. Row n13 (only Refused
+  caught) beside n7: 13 rows on a new snapshot, baseline passed, all RED.
+- NIT 1: the fixture's `noon =` spacing; the landing skill's step 3 lines joined again.
+
 ## The review (#1048, READY ONCE REVISED) and where each is met
 
 - LOW 1, the landing's folder left on a refusal before the hold: item 1 (inside the `try`; its own clone name).

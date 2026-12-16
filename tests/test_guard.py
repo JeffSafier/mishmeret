@@ -1766,7 +1766,7 @@ def _placeholder_clone_and_worktree(tmp_path, monkeypatch, gate_rc=0, hold_rc=0)
     monkeypatch.setattr(land, "run_gate", lambda tree, name, *_: calls["gate"].append(tree) or gate_rc)
     # the names before the hold: their own tests put the real check back (_names_landing)
     monkeypatch.setattr(land, "_names_before_hold", lambda where, because, copy: None)
-    noon =datetime.datetime(2030, 1, 2, 12, 0, tzinfo=datetime.timezone(datetime.timedelta(hours=2)))
+    noon = datetime.datetime(2030, 1, 2, 12, 0, tzinfo=datetime.timezone(datetime.timedelta(hours=2)))
     monkeypatch.setattr(land, "time_refusal", lambda text, real=land.time_refusal: real(text, noon))
     return land, main, tree, git, calls
 
@@ -2345,16 +2345,19 @@ def test_the_names_before_the_hold_leave_mains_own_changes_to_main(tmp_path, mon
 
     def no_record():
         raise land.Refused("placeholder: no record")
+
+    def unread():       # #1062 LOW 1: anything else run_pytest may raise - a record unread, an OSError
+        raise ValueError("placeholder: a record unread")
     collect = land.collect_names
-    for fails in (lambda: 1, no_record):
-        monkeypatch.setattr(land, "collect_names", lambda t, record, label, f=fails: (
-            f() if label.split()[3] == "base" else collect(t, record, label)))
+    for side, fails in (("base", lambda: 1), ("base", no_record), ("base", unread), ("head", unread)):
+        monkeypatch.setattr(land, "collect_names", lambda t, record, label, s=side, f=fails: (
+            f() if label.split()[3] == s else collect(t, record, label)))
         capsys.readouterr()
         with pytest.raises(land.Refused, match=r"passed on main and skipped, xfailed, deselected or not collected here "
                                                r"\(1\): tests/test_a.py::test_a"):
             land.land("ex-builder", "code", cwd=str(tree), plan="plan.md")
         out = capsys.readouterr().out
-        assert "the names before the hold: the collection at the base " in out and "decides nothing" in out, out
+        assert f"the names before the hold: the collection at the {side} " in out and "decides nothing" in out, out
 
 
 def test_the_record_reads_a_collection_only_under_collect_only(tmp_path, monkeypatch):
