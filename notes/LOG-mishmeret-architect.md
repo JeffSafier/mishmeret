@@ -332,7 +332,13 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
       (12-03) made check.py every role's way and never required that the guard read past its `--`, so this is an
       escape at my stage too. WRITTEN under check-wrapper-2026-12-03.md "## Since": a shipped runner is a wrapper,
       through STARTS; one list with a test over every shipped usage taking `-- COMMAND`; the case as its test. #909
-      done.
+      done. LANDED aeca138 (as 720d7c1). SENT #913 (builder), #914 (verifier), #915 (operator).
+    * **[05:40]** #912 (mishmeret-builder, crossing #913): the fix as a wrapper PREFIX reads (my condition 1); its
+      turn Board #87 (A now, before the slots' build, recommended). My #913 adds the list and its test. #912 done.
+    * **[05:41]** #918 (mishmeret-verifier, READY ONCE REVISED on the slots plan): its LOW 1 shows MY #906 wrong -
+      "one gate pair at a time" is per project, not the Mac (55 of 124 holds overlapped Girsa's). AMENDED in
+      job-slots "## Since": the default the cores less 6; condition 6's callers the whole-suite runs (its MEDIUM 2);
+      MEDIUM 1 the check wrapper's list. #918 done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked
