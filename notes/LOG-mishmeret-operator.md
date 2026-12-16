@@ -573,7 +573,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   cannot compare models. The class recurs (O07: "said from memory, not the record"); this session is the longest
   operator session (12-14 05:55 to now, several compactions), the number-before-print slip about 8 times. Brainstorm
   given in the pane; top three: board.py refuses a #N not yet issued; live values out of the state (the command
-  that reads them instead); each miss kept as a tagged row, so sessions and models can be compared. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  that reads them instead); each miss kept as a tagged row, so sessions and models can be compared.
+- #993 V: R64 shaped against R58 (7807984); #90 unchanged. #995 the builder FOUND the missed rings: turn_ended
+  (role_usage) stops at an idle compaction's summary `user` record (no turn_duration), so a session with background
+  waits stays busy and unrung - girsa-builder 7 hours. One-line fix measured on a copy; turn asked of the reviewer.
+  Girsa told (with the builder's idleCompaction workaround, unchecked by me). #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
