@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V282 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- This role's notes through V283 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - Landed as checked, ESCAPES rows written (the log has each): through the hold fix (5f8c0e4) and own pin 68f4e21
   (V259); the missed ring (3229050, V267); the check wrapper's hole (7f8e6c8, V271); R64 in the review skill
@@ -25,8 +25,8 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 
 ## Next
 
-0. The brief hook: READY TO LAND at 8891c30 (V282, #1154). When it lands: the landed range's code, tests and rows
-   against 971d072..8891c30 (`git patch-id`), manifest.json with both entries; no ESCAPES row.
+0. The brief hook: READY TO LAND at 8891c30 (V282, #1154) and rebased at 631b1ed (V283, #1161). When it lands: the
+   landed range against f94aeef..631b1ed (`git patch-id`); no ESCAPES row.
 0a. The second close: plan READY at b4fd60b (V281, #1142), the plan at 429a86f (#1152) its "## For the build". Its
    build once, after the brief hook lands: the file per pane and the two-pane test; condition 3 (the close never
    removes the file; a close standing down leaves the newer's file); closing/ made by finish_hook, no fixture making
@@ -43,7 +43,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
    approve it at 62d8d6d (Board #6: refine first). **Waiting on the reviewer:** the route, once asked again.
 4. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its build checked once,
    against the design as amended on all four (#920, a6daff4). The drill's full run waits on the operator's word (#685).
-Done and on main through V282 (the log has each); the names check landed and checked (V278). The tab icon (V17-V23) is done when the reviewer's tab shows it.
+Done and on main through V283 (the log has each); the names check landed and checked (V278). The tab icon (V17-V23) is done when the reviewer's tab shows it.
 
 ## Scratch
 

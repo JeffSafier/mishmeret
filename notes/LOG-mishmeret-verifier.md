@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V283.** 2026-12-16 - #1159, the brief hook rebased onto main f94aeef (land.py refused: no patch-id matched
+  8891c30 after the manifest's resolution): READY TO LAND at 631b1ed (#1161, typed; copies #1162, #1163). Per file
+  14 of 16 the same (patch-id --verbatim); the manifest main's 40 then the piece's entry, in order; main touched none
+  of the piece's code or tests; test_mutation_drill 2 passed. The whole gate left to land.py's.
+
 - **V282.** 2026-12-16 - #1128, the brief hook's round at 8891c30: READY TO LAND (#1154, typed; copies #1155,
   #1156). LOW 1 fixed (the probe red at 8891c30 on the session file's entry; passed at 971d072); NIT 1 fixed. Gate 400
   passed; 18 rows RED (b13, b14, b16 one assertion sooner, the same rule). No product file since 971d072. At the

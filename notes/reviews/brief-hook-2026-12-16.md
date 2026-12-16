@@ -239,6 +239,22 @@ pi test's own `pi_run` (widened, not copied) and pi's own session file (`--sessi
 
 THE VERDICT: READY TO LAND (NOTE 1 stands as a note).
 
+## The rebase at 631b1edd9d8a (#1159): READY TO LAND
+
+land.py's rebase onto main f94aeef stopped on the two conflicts named above; resolved, no commit's patch-id matched
+8891c30 and land.py refused. builder-brief-hook at 631b1ed (`git rev-parse`), f94aeef under it and on main.
+
+- Per file (perfile.sh: `git diff | git patch-id --verbatim`, 09bd4ce..8891c30 against f94aeef..631b1ed): 16 files,
+  14 the same; DIFFERS in the manifest (the resolution) and the builder's state.
+- The manifest as JSON (manifest.py): main's 40 entries, then the branch's one added entry, in order - "rebased ==
+  main + added (in order): True"; nothing of main's dropped.
+- Main's changes since 09bd4ce touch none of the piece's code or test files (both sides changed only the manifest,
+  README.md, docs/REFERENCE.md and the builder's state), so the 18 rows ran on the code as it lands.
+- tests/test_mutation_drill.py on a copy at 631b1ed: "2 passed". One state commit after the round (notes alone).
+- Not run: the whole gate at 631b1ed - land.py's at the landing.
+
+THE VERDICT: READY TO LAND at 631b1ed (#1161, typed; copies #1162, #1163).
+
 ## Scratch
 
 `<scratch>/bb/`: copy2 (8891c30; gate2.out, drill2/, runs2/), copy (971d072), probe (LOW 1's), ch/ (check_hook.py's scratch project and runs), drill/ and runs/.
