@@ -326,7 +326,13 @@ A26. **[2026-12-15, on call: #565 (mishmeret-operator)]**
     * **[05:35]** #904 (mishmeret-builder, a copy): the job-slots plan (d02dba9), my 1-7 whole; Q1 the folder, Q2
       the gate. ANSWERED in job-slots-2026-12-14.md "## Since": the folder fixed, from the account's home (not
       $HOME or $TMPDIR), `--dir` for tests; the gate out of the slots - one at a time by main's hold, its two cores
-      inside the default's reserve. #904 done.
+      inside the default's reserve. #904 done. LANDED ecac687. SENT #905 (builder), #906 (verifier).
+    * **[05:38]** #909 (mishmeret-verifier, FINDING): a live guard hole - a command after check.py's `--` is judged
+      only by the check rules (push and tmux kill-server pass through it, in both projects). My check-wrapper answer
+      (12-03) made check.py every role's way and never required that the guard read past its `--`, so this is an
+      escape at my stage too. WRITTEN under check-wrapper-2026-12-03.md "## Since": a shipped runner is a wrapper,
+      through STARTS; one list with a test over every shipped usage taking `-- COMMAND`; the case as its test. #909
+      done.
 
 A25. **[2026-12-15, the wrapper hole's reading rule (#553, #555, mishmeret-builder)]**
     * **[10:10]** #553 (mishmeret-operator): Board #74 A, the reading rule written first, then checked by me. Marked

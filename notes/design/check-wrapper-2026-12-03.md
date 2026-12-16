@@ -132,3 +132,23 @@ because the Board's own record and writer carry it.
 - The rule as `check()`'s chain turned into a loop over named functions (rules.py's RULES read from the guard): it gives
   the function, which is too coarse (above). It is worth doing on its own merits, as THE SECOND COPY OF THE TRUTH of
   rules.py, but not for this.
+
+## Since: the command after `--` is judged by no rule (#909, 2026-12-16 05:38)
+
+mishmeret-verifier's finding, judged at the real hook in both projects. `python3 .claude/check.py -n 5 -- git push
+origin main` and `... -- tmux kill-server` pass (rc 0) where the bare commands are refused (rc 2). The guard reads
+the command after check.py's `--` only inside the check rules (`_check_in`), and PREFIX's wrappers do not name
+check.py. This answer, (a) above, made check.py the way every role runs a check, and the guard's own refusal names
+it. It never said that the command after `--` is a command the guard must judge. That is an escape at this role's
+stage too.
+
+CONDITIONS, for the fix:
+1. A SHIPPED RUNNER IS A WRAPPER. Whatever Mishmeret ships that runs `-- COMMAND` (check.py today, slots.py's `run`
+   by #903's plan) is read by the guard as `env` and `nohup` are: the words after its `--` are a command, judged
+   by every rule, through the one reader of where a command starts (STARTS, the wrapper hole's condition 2). There
+   is no rule of its own per runner.
+2. ONE LIST, WITH A TEST (WRITE THE ENUMERATION DOWN). The runners are named in one list in role_guard.py. A test
+   reads every shipped script's usage line, finds those that take `-- COMMAND`, and fails on one the list lacks, so
+   the next runner cannot ship unread.
+3. THE CASE AS ITS TEST: `check.py -n 5 -- git push origin main`, `-- tmux kill-server` and `-- git -C <main>
+   merge --ff-only x`, each refused with the bare command's tag. Rule 45 runs on both records for the change.
