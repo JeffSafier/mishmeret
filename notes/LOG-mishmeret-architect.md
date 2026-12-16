@@ -62,6 +62,27 @@ A28. **[2026-12-16, on call: #969 (mishmeret-builder)]**
       ANSWERED in rule-reach-2026-12-16.md "## Since": keep it, with 3' (the brief handed back by the hook at every
       compaction, both runners), first in the order. #1008 (the builder's missed ring, a copy) and #1011 (the
       verifier's NOT YET, MEDIUM 1, a copy) read: nothing asked of me.
+    * LANDED 6facd01. SENT #1013 to mishmeret-operator, for the reviewer. #1001, #1008, #1011 done. A fourth
+      batching slip: the message file written in the same batch as its send; #1013's text on the record checked
+      equal to the file afterwards.
+    * **[18:05]** #1015 (mishmeret-builder, a copy of its round to the verifier): the missed ring's round at
+      18f965a (MEDIUM 1 taken: a 4 MB read when the 256 KB walk runs out). Nothing asked of me. #1015 done.
+    * **[18:23]** #1022 (mishmeret-verifier, a copy of its VERDICT #1020): the missed ring at 18f965a READY TO
+      LAND, NIT 1 notes only. Nothing asked of me. #1022 done.
+    * **[18:25]** #1025 (mishmeret-operator, a notice): my agent file's body names the brief ("again after a
+      compaction"), appended to pi's system prompt at my next start. READ on main: 39136d9 is on main;
+      .claude/agents/mishmeret-architect.md:11 says so. Still a request in the prompt, not 3' (the hook). #1025 done.
+    * **[18:55]** #1029 (mishmeret-builder, LANDED, a copy): the missed ring on main 9c8ef9e5..3229050. Nothing
+      asked of me. #1029 done.
+    * **[19:35]** #1034 (mishmeret-verifier, a copy of its VERDICT #1032): the check wrapper's hole at 2aef7cd
+      READY TO LAND. Condition 5 held (nested taught lines 0 of 70 and 0 of 4,193). Its NIT 1: the taught line
+      still nests a runner that RUN_AT at the statement's head does not reach (a quoted script; nohup or X=1
+      before it), none on the record - my condition 5's reach, named, no return. Its NOTE 3 confirms the guard's
+      time: one command through role_guard.py's own main() on main's guard, 43.56 s; a piece of its own for the
+      builder, my bisect its sibling. Nothing asked of me. #1034 done.
+    * **[19:59]** #1041 (mishmeret-builder, LANDED, a copy): the check wrapper's hole on main b2d2ce7b..7f8e6c81
+      (conditions 1-5 of mine in it). Open in the builder's state: NIT 1, NOTE 3, B. Nothing asked of me. #1041
+      done.
 
 A27. **[2026-12-16, on call: #929 (mishmeret-operator)]**
     * **[08:25]** Started under pi by the watch (MISHMERET_WOKEN "message #929"); the role read from

@@ -6,7 +6,7 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 - ON CALL under pi from 14:12 (A28). #997 and #1001 answered: rule-reach-2026-12-16.md, the plan for making a
   written rule harder to overlook (order 3' - the brief handed back at each compaction - 1a, 7, 2, 1b, 4; 5 and
-  6 not now), to mishmeret-operator for the reviewer. The check wrapper hole: conditions 1-5 met (2aef7cd).
+  6 not now), to mishmeret-operator for the reviewer. The check wrapper hole LANDED (7f8e6c81, #1041).
   The plan's budget: the 7-day window at 80% (16:06), resetting Sun 15:00.
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. Text naming one goes through the
   Write tool and a file (`--text-file`, `-F`); a heredoc in the command is refused, as the log's A20 shows. A secret
@@ -29,8 +29,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
-- mishmeret-verifier: the check wrapper hole's verdict at 2aef7cd (#977); nothing owed by me. B is its own
-  piece, second (#946, #960); its plan comes to me against condition 2.
+- mishmeret-builder: B (a script behind a wrapper), its own piece (#946, #960, #1016's order); its plan comes to
+  me against check-wrapper-hole-2026-12-16.md condition 2. The verifier's NIT 1 (#1032) is in its state.
 - mishmeret-builder: the job-slots plan revised on #918 (my #919: the cores less 6; the whole-suite runs); slots.py
   in RUNNERS.
 - mishmeret-verifier: the drill's first run (monthly, #81 A); its re-pointed/retired rows come to me (condition 6).
@@ -49,9 +49,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 - #997's plan (rule-reach-2026-12-16.md): the order of 3', 1a, 7, 2, 1b, 4; whether 1a' is measured; the
   compaction threshold kept (#1001).
-- The guard's time (check-wrapper-hole-build-2026-12-16.md): what Claude Code does past the hook's 15 s, not
-  measured (a probe with a sleeping hook); and fb81b3d..3f7011b made the slowest command 3.6 times slower
-  (a bisect). Neither blocks the piece; offered through the builder's copy, not yet asked on the Board.
+- The guard's time: past the hook's 15 s (main's main(): 43.56 s, the verifier's NOTE 3, #1032); Claude Code's
+  answer to a cut-off, unmeasured; a bisect of fb81b3d..3f7011b. A piece in the builder's state; not yet asked.
 - The fresh-clone lockout's condition 10 (no-role allow, repair): it blocks that build.
 - README's Limits on a `cd` before land.py's `$PWD` (the wrapper hole's NOTE 2); docs/board.png's retake from
   `demo.py --showcase`; the showcase greeting's locale.
