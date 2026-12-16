@@ -1,4 +1,4 @@
-# second-sessions (#838, #843, #847): the plan READY ONCE REVISED at 769873c; the build READY TO LAND at cc51d74
+# second-sessions (#838-#852): the plan READY ONCE REVISED at 769873c; READY TO LAND at cc51d74 and 9b7f307
 
 mishmeret-verifier, 2026-12-16, written by 02:12 (`date`). notes/PLAN-SECOND-SESSIONS.md on builder-second-sessions,
 head a8a99a9. Girsa runs second sessions of its roles (`--agent <role> --name <role>-<n>`); Mishmeret knows a session
@@ -98,6 +98,13 @@ rings() keeps one ring per session name (`seen.add(name)`). Recording the role i
 the role's own session whenever its second session comes first in the running list; the test lists the role's own
 first (tests/test_board.py:864), so q5 stays GREEN. The code is right; the test sees one order. A case with the
 second session listed first pins it.
+
+## The round (#852) at 9b7f307: READY TO LAND
+
+`git diff --stat cc51d74 9b7f307`: the plan, mutations.json, tests/test_board.py - 6 lines added, no code;
+`git merge-tree --write-tree main 9b7f307`: rc 0. LOW 1 closed: the test runs rings() on the running list reversed.
+The 23 rows on a copy at 9b7f307 (mutate.py, the manifest's selection): BASELINE passed, 23 RED, s23 (q5) among them.
+tests/test_board.py: 48 passed; the suite whole was 392 at cc51d74, and the round adds one assert to one test.
 
 ## Scratch
 

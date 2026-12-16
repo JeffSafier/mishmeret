@@ -4,6 +4,9 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V245.** 2026-12-16 02:48 (the hooks' "Now:") - #852, second sessions' round at 9b7f307 (tests and notes only):
+  READY TO LAND (#853, copies #854, #855). LOW 1 closed; 23 rows RED (s23 my q5); test_board 48 passed.
+
 - **V244.** 2026-12-16 02:45 (the hooks' "Now:") - #847, the second-sessions build at cc51d74: READY TO LAND (#849,
   copies #850, #851). MEDIUM 1's case through `agents.sh --watch`: rung once, its row, words taken by inbox. 22 rows
   RED; suite 392; 0 messages with a `for` on either Board; #590 fixed for all six of Girsa's roles. LOW 1: q5 GREEN.
