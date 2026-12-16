@@ -597,7 +597,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   dead since 12-02). Its own re-reads held; refusals flat; the 1M context was worse (854k on 11-17). Idle compaction:
   keep, fix the watch.
 - #1004 the builder on #998: the stale words as small items; config.local.json sound (~40 lines, a union that only
-  widens, unknown keys refused), two questions for the reviewer: which keys; where the merged list is shown. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  widens, unknown keys refused), two questions for the reviewer: which keys; where the merged list is shown.
+- #1006 the builder on compaction: (b). Its 11 compactions: 8 at ~367k, 3 at 256k-309k each followed within a
+  second by "Compacted while idle" - the lower cluster is likely idle compaction (a separate setting). Re-read skipped
+  after 4 of 11; one miss tied to it (board.py wait on a message). The missed-ring fix is built (builder-missed-ring),
+  to the verifier today. Architect's answer (#1001) still due. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
