@@ -4,6 +4,11 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V261.** 2026-12-16 08:55 (the hooks' "Now:") - the architect's #938 (copy #940) folded into the check wrapper
+  hole's review, each re-run on main: A (the check rules read no runner; takes LOW 1) and B (SCRIPT reads no PREFIX:
+  a script behind a wrapper or assignment read by no rule; its order the reviewer's) AGREED; conditions 3-4 agreed (4
+  replaces NOTE 2). #943 to the builder, #944 to the architect (my verdict's copy, after its read). The review lands.
+
 - **V260.** 2026-12-16 08:50 (the hooks' "Now:") - #934, the check wrapper hole's plan at 97cd24c: READY ONCE
   REVISED (#936, typed; copy #937 to the operator; notes/reviews/check-wrapper-hole-2026-12-16.md). The case re-run
   (probe 22 forms; the record 113/120 and 214/180, no escape). LOW 1-3, NOTE 1-2. Written before the architect's read,

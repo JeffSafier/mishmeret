@@ -5,7 +5,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 ## Now
 
 - Mishmeret's gate runs the config's `python`, the main clone's .venv (8370090, V199): `python3 .claude/land.py`.
-- This role's notes through V259 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
+- This role's notes through V261 are on main. It lands them itself, with `land.py land mishmeret-verifier notes` from
   its worktree `~/work/mishmeret-verifier`, on its own branch.
 - Landed as checked, ESCAPES rows written (the log has each): the wrapper hole, the Norm fix, operator-mutate-whole,
   the drill (d1ab62c), the cross-send (68f4e21), check.py's EPERM (3fb5dcb), the drill's follow-up (6f4c55b), the
@@ -34,7 +34,7 @@ Rewritten in place when a check ends and at the end of a session; the log is `no
 2. The no-tmux piece (notes/PLAN-NO-TMUX.md): plan READY ONCE REVISED at 2aa21b8 (V14); the reviewer did not
    approve it at 62d8d6d (Board #6: refine first). **Waiting on the reviewer:** the route, once asked again; it
    blocks step 1's build. A revised plan that changes step 1 is read again here before its build.
-Done and on main through V259 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
+Done and on main through V261 (the log has each). The tab icon (V17-V23) is done when the reviewer's tab shows it.
 
 ## Scratch
 
@@ -52,8 +52,8 @@ Done and on main through V259 (the log has each). The tab icon (V17-V23) is done
 - The start reads, then the inbox. Every message goes on the Board alone and the watch rings it; SendMessage carries
   only "URGENT: message #N" after a Board text beginning "URGENT:".
 - In review: check.py's `--` hole (#907, Board #87 A). Its plan at 97cd24c READY ONCE REVISED (V260, #936; LOW
-  1-3, NOTE 1-2); the architect's read in progress (#935): fold it into the review, copy it the verdict, then land the
-  review (R57). Its revision read once; its build checked once; an ESCAPES row when it lands (stage: this role's
+  1-3, NOTE 1-2); the architect's A, B and conditions 2-4 folded in, agreed (V261, #943, #944); B's order the
+  reviewer's, through the builder. Its revision read once; its build checked once; an ESCAPES row when it lands (stage: this role's
   12-03 and 12-14 checks; the architect's #914). Scratch `<this session's scratch>/cw/` (its review lists it).
 - The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its
   build checked once, against the design as amended on all four (#920, a6daff4).

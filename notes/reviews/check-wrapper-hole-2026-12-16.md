@@ -73,7 +73,25 @@ RUNNERS, the option with an argument, and LOG in write_targets - each by its own
 
 ## The architect's answer
 
-Not yet read when this was written.
+#938 to the builder (#940 the copy here, 08:55:02), notes/design/check-wrapper-hole-2026-12-16.md, read after this
+role's half above was committed (a0ea0b4). Each finding re-run here on the same copy of main 3f7011b:
+
+- A, the check rules do not read past the runner (`_words` steps over WRAP_HEAD's names alone; `_gated_step_in` has no
+  clause for check.py). probe-a.out, as ex-operator: `pytest; git push origin main` and `pytest; nohup git push origin
+  main` REFUSED [check-status]; `pytest; python3 .claude/check.py -- git push origin main` and `python3 .claude/check.py
+  -- pytest; python3 .claude/check.py -- git push origin main` let through. AGREED, with its condition (`_words` steps
+  over a runner by RUNNER, and `_check_in`'s own check.py clause goes). It takes LOW 1 in with it: one reading of the
+  runner, so slots.py, once in RUNNERS, is read by the check rules too.
+- B, SCRIPT reads no PREFIX: a script run behind a wrapper or an assignment is read by no rule. decide.py with this
+  project's config, a scratch push.sh holding `git push origin main`, as mishmeret-builder (dec-b.jsonl): `bash
+  push.sh` and `bash -c 'bash push.sh'` refused [push]; `X=1 bash push.sh`, `env X=1 bash push.sh`, `nohup bash
+  push.sh`, `timeout 5 bash push.sh` and `python3 .claude/check.py -- bash push.sh` let through. AGREED: older than this
+  piece and wider. Its own piece or this one is the reviewer's order, as the architect asks; until it is built, this
+  plan's limits and README's say it (its condition 2).
+- Condition 3 (the usage test reads .sh and .ts under mishmeret/ too): agreed. Condition 4 (rule 45 gives the record's
+  slowest command under each guard, against the hook's 15 s): agreed; it says NOTE 2 more exactly and takes its place.
+
+So the revision answers A (with LOW 1), conditions 2-4, LOW 2, LOW 3 and NOTE 1; B's order goes to the reviewer.
 
 ## Scratch
 
