@@ -2,19 +2,21 @@
 
 Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
-## Built, on main (main e0dbac9)
+## Built, on main (main 7f8e6c8)
 
 - M01-M75, LANDED (ranges in the log; the showcase 8cd2336, #869 - docs/board.png the reviewer's to retake, #866
   NIT 1 not built; the hold fix 5f8c0e4, #897 - acts in our sessions at the next pin move, #927). Open: V47 NIT 1,
   NOTES 2-3; #25's NOTE 1; time-corners' NOTE 1, item 7; #79; M53's clicks; R50 not run; #530 LOW 1, NOTE 1;
   REFERENCE.md's 157-wide line (#653). The Board read's NOTE 5 (#786): the answer key's inode untested.
+- The missed ring, LANDED 3229050 (#1027). Open: its NOTE 1 (a typed /compact or `!` leaves a meta record read as
+  a turn; main too) - a piece if asked.
+- The check wrapper's hole, LANDED 7f8e6c8 (#1039). Open: #1032 NIT 1 (the taught line nests a runner not at the
+  statement's head: a quoted script, nohup, X=1); NOTE 3 (main's guard past the hook's 15 s on three long commands,
+  #1035: 34.5-51.1 s alone; a piece of its own, beside the architect's bisect).
 
 ## In flight
 
-- The missed ring (#995; #996 next): `builder-missed-ring`, 4bdf0ca + round 18f965a (#1009 MEDIUM 1), sent (#1014).
-  Its NOTE 1 (a typed /compact or `!` leaves a meta record read as a turn; main too): a piece if asked.
-- The check wrapper's hole: `builder-check-wrapper-hole`; built a404efb, 6912d57; round e95f25f (#972 LOW 1, #970
-  cond. 5; 2aef7cd), sent (#976). Its state commits conflict with this one at its rebase: keep this one.
+- The names check before the hold (#965 part 1, #89 A): `builder-names-check`, a plan first.
 - Job slots (#520, #68 A): plan 734ac70 on `builder-job-slots` (rebase first); slots.py into RUNNERS there.
 - Second sessions (#840): a second session's own corner (cond. 4); #953 a wait ending on ROLE-N's message or
   finish; #955 rows naming ROLE-N; #957 a script telling each operator every start and stop; #980 a second
@@ -24,8 +26,7 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## Next, in order (#1016, the reviewer)
 
-0. The missed ring; the check.py hole; the names check before the hold (#965 part 1, #89 A; part 2 dropped, #88
-   A); B, a script behind a wrapper (SCRIPT reads no PREFIX; #938; a test: every BOUNDARY pattern reads PREFIX or
+0. The names check before the hold (#965 part 1, #89 A; part 2 dropped, #88 A); B, a script behind a wrapper (SCRIPT reads no PREFIX; #938; a test: every BOUNDARY pattern reads PREFIX or
    is named); the second-sessions request; the action journal's PLAN (#445, #948). The rule-reach plan waits.
    Job slots' place not asked. Windows (#950) waits for the tester's port (#951); #949 joins it.
    NOT TO BUILD: the verdict's patch-id without context (#824).
