@@ -22,8 +22,9 @@ THE MEASURE, on Girsa's records (Board ~/work/girsa-board/board.jsonl; transcrip
 - Transcripts: each of the 40 newest run `--agent girsa-verifier` has an `agent-name` record by its third line, with
   the session's `--name`: 33 `girsa-verifier`, 7 `girsa-verifier-2/-3/-4`. The name is there to read.
 - #590 today, on a prototype of the rule in 3 below over Girsa's transcripts: main's `latest_sessions` takes
-  girsa-verifier-4's transcript (43cad038) as girsa-verifier's; the rule takes the role's own (6880c112). The other
-  four roles: the same session either way.
+  girsa-verifier-4's transcript (43cad038) as girsa-verifier's; the rule takes the role's own (6880c112). The four
+  others I ran (operator, builder, architect, ui-steward; not every role of Girsa's): the same session either way at
+  02:09 - by the verifier's re-run (#845, NIT 1) girsa-builder now differs too.
 
 ## The shape (the architect's answer #840, notes/design/second-sessions-2026-12-16.md; the frame
 ## notes/design/session-addresses-2026-12-14.md, conditions 1-8 - this piece its first build)
@@ -39,6 +40,16 @@ none (older transcripts), addresses as the role itself. No config list. A Claude
 2. THE RING (B): a live session is rung for the messages for its own address alone - a `ROLE-N` session for those
    `for` it, the role's own for those with none. A message for a session not running is HELD for it, never rung into
    another; `send` says so ("girsa-builder-2 is not running: it reads this at its next start").
+   THE WATCH'S LOOP WITH IT (the verifier's MEDIUM 1, #845; mishmeret/agents.sh:348-357 uses one name for
+   `role_info`, the pane's tag and `board.py ring --role`): `rings()` gives each due session's ADDRESS first - the
+   name `role_info` finds it by and its pane carries (Girsa's second sessions' panes do). `board.py ring --role
+   ADDRESS --session SID` takes an address the reader accepts for that session (its role part the session's role),
+   and writes the row under the BASE role with `session` SID and `address` ADDRESS; `rings()` reads a session's rung
+   wakes by its session id. The words name the base role, `board.py inbox --role ROLE` (the inbox defaults to the
+   caller's address, 6). A second session's start row is under its base role (all 54 of Girsa's six second sessions'
+   are): `rings()` finds it by the session's id, not by the name. agents.sh unchanged.
+   At the build's check (the verifier's): the case through the watch's loop - a second session rung once for its
+   message, its ring row written, not rung again; its words accepted by inbox.
 3. A ROLE'S OWN SESSION (#590): `latest_sessions` takes a transcript as the role's only when the reader gives the
    role itself.
 4. BETWEEN TWO SESSIONS OF A ROLE (#567; C): board.py reads its sender's address and refuses a `for` that is the
