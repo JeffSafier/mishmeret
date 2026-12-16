@@ -601,7 +601,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #1006 the builder on compaction: (b). Its 11 compactions: 8 at ~367k, 3 at 256k-309k each followed within a
   second by "Compacted while idle" - the lower cluster is likely idle compaction (a separate setting). Re-read skipped
   after 4 of 11; one miss tied to it (board.py wait on a message). The missed-ring fix is built (builder-missed-ring),
-  to the verifier today. Architect's answer (#1001) still due. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  to the verifier today. Architect's answer (#1001) still due.
+- #1010 V copy: the missed-ring build 46e6004 NOT YET, MEDIUM 1 alone - turn_ended reads a 256 KB tail; after an
+  idle compaction the re-attached files run past it in 12 of 73 cases, still missed. Fix run: a longer tail (4 MB as
+  the module's other readers; 12 fixed, no mid-turn read ended). NOTE 1: a typed /compact or ! command leaves an
+  isMeta record read as a turn (3 of 76); a piece of its own. One code round back to the verifier. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
