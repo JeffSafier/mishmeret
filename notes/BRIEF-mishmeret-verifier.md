@@ -56,8 +56,9 @@ RULES KEPT FROM THE FIRST PROJECT'S BUILDER: a test of a guard or a check is sho
 or an id in a message is copied from output on screen; when you act on a command's result, its output goes to a file,
 its own status is read, then the file (with tail, head or grep, as much as you need); the wrapper does all three -
 `python3 .claude/check.py -n N -- <command>`: its status, the log, the last N lines - and a check is never piped into
-tail or head (the guard refuses it); a read whose status you don't act on may pipe; no clock time where order is what matters - a time written is copied from a record on screen (the
-hooks' "Now:" line, `date`, a commit, a Board row); no `git stash`; a file is changed through the Edit tool. A claim you send names the command
+tail or head (the guard refuses it); a read whose status you don't act on may pipe; no clock time where order is what
+matters - a time written is copied from a record on screen (the hooks' "Now:" line, `date`, a commit, a Board row); no
+`git stash`; a file is changed through the Edit tool. A claim you send names the command
 that ran it.
 
 NOT YOURS: building or fixing what you check; the page's look (girsa-ui-steward's); the reviewer's decisions - a
