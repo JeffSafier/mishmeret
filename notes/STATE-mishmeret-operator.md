@@ -38,14 +38,13 @@ Rewritten in place when it changes and at the end of a session; the log is `note
 - Branches: not merged builder-audit-fixes (in flight), builder-no-tmux (HELD); the builder's merged ones not
   deleted (theirs). Mine: operator-verdict-words (held); THE SUITE's LANDED b8879f8, removed.
 - Norm not told R7's default would start notes/reviews/ there (V160 NOTE 2).
+- WINDOWS (#950, #951): waits for the tester's report (message sent 12-16 10:22); then the plan's turn, asked.
 - A prune keeps every pin a config names (each clone's and worktree's, #282).
 
 ## Next
 
 1. First: the start reads; `git rev-list --count origin/main..main`; the inbox.
-2. OWN PIN ON c952da3 (#67 A; landed b9dcf53, pinned; hook v2 reinstalled; server pid 21466; roles #491-#493,
-   Girsa #6655). Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one.
-   The verdict words LANDED 9d35233 (pinned). A pane answer: withdraw its Board item at once (#67's slip).
+2. Code landings need the verifier's TYPED READY TO LAND; a tree on an older pin cannot type one. A pane answer: withdraw its Board item at once (#67's slip).
    Before each main-tree commit: board.held() - wait while another role holds (#479).
 3. TODO (#62): a tmux server per project, the builder's plan (#421; with #424, #426 the watch's bare session);
    turn not set. The push-and-pin skill's retired values: the builder's, #432.
@@ -62,6 +61,6 @@ Rewritten in place when it changes and at the end of a session; the log is `note
    THE MONTHLY AUDIT (#79 A): a REQUEST to the architect on the 15th; NEXT 2027-01-15.
 5. THE CPU (the reviewer, #431): I check CPU idle (top's 2nd sample), not the load average (it read 14 at 52% idle);
    idle < 15% twice a minute apart = LOW RESOURCE MODE to the roles and girsa-operator; off at > 30%. OFF since
-   12-16 08:29:56 (33.84%; on 08:19:19-08:29:56, fseventsd; off #932, #933, #7297). Written in ~/work/CLAUDE.md "Machine load" (#65 A, 16:56).
+   12-16 08:29:56 (33.84%; #932, #933, #7297). Written in ~/work/CLAUDE.md "Machine load" (#65 A, 16:56).
 
 The session is ready to clear and exit.
