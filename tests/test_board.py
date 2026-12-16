@@ -2560,3 +2560,75 @@ def test_a_corner_older_than_two_hours_reads_as_old_on_the_page(tmp_path, monkey
     assert look == ["rgb(11, 87, 208)", "none", "example-history", ""], look      # --accent #0b57d0, the light theme
     assert hovered == "underline"
     assert windows == 2 and title.startswith(f"Example history - {done}, session of "), (windows, title)
+
+
+def _brief(n, mark_at=None):
+    """A placeholder brief of `n` lines of 64 characters, the owner's mark before line `mark_at` (1-based)."""
+    import start_reading_report as srr
+    lines = [f"{f'Line {i:05d}: a placeholder rule of the brief, kept short and plain':<63}\n" for i in range(1, n + 1)]
+    if mark_at:
+        lines.insert(mark_at - 1, srr.KEPT + "\n")
+    return "".join(lines)
+
+
+def test_a_compaction_hands_the_role_its_brief_back(tmp_path, monkeypatch):
+    """notes/PLAN-BRIEF-HOOK.md (the reviewer's order, #1059; mishmeret-architect's conditions 1-3, 6-10): at
+    SessionStart with source `compact`, board_hook.py hands a role's own session its brief, found by the config's
+    glob - whole within the runner's cap; over Claude Code's, its owner's marked part, or its first whole lines, under
+    a heading that says which lines and asks for the rest, the whole within the cap; under pi, whole at twice the
+    largest brief on record. Nothing at startup, resume or clear, nor for a subagent or a name no role has; a line
+    when no one brief is found. Placeholder briefs in a placeholder project."""
+    import subprocess
+    monkeypatch.syspath_prepend(PKG)
+    import start_reading_report as srr
+    from conftest import write_project
+    proj = tmp_path / "proj"
+    config = write_project(proj)
+    roles = proj / ".claude" / "roles"
+    roles.mkdir()
+    cap = srr.BRIEF_CAPS["claude"]
+    assert cap == 9_500 and srr.BRIEF_CAPS["pi"] is None
+    (roles / "ex-builder.md").write_text(_brief(40), encoding="utf-8")                 # 2,560: whole
+    (roles / "ex-operator.md").write_text(_brief(400, mark_at=31), encoding="utf-8")   # its mark after line 30
+    (roles / "ex-verifier.md").write_text(_brief(400, mark_at=300), encoding="utf-8")  # a mark too late to fit
+    (roles / "ex-demo-operator.md").write_text(_brief(3), encoding="utf-8")
+    (roles / "ex-verifier-2.md").write_text("not ex-verifier's\n", encoding="utf-8")
+    (roles / "ex-architect.md").write_text(_brief(900), encoding="utf-8")              # 57,600: twice 28,934
+    (roles / "ex-notes-ex-ui-steward.md").write_text(_brief(2), encoding="utf-8")      # a prefix before the role
+    back = lambda role, runner=None: srr.handed_back(role, runner, repo=str(proj))
+    whole = back("ex-builder")
+    assert whole == "Your brief, .claude/roles/ex-builder.md, handed back whole after the compaction:\n\n" + _brief(40)
+    marked = back("ex-operator")
+    assert marked.startswith("Your brief's first part, .claude/roles/ex-operator.md, lines 1-30 of 401, handed back "
+                             "after the compaction; read the rest of it now, from line 31:\n\n"), marked[:200]
+    assert marked.endswith(_brief(30)) and srr.KEPT not in marked
+    first = back("ex-verifier")                         # no fitting mark: its first whole lines, the whole within cap
+    n = int(first.split("lines 1-")[1].split(" ")[0])
+    assert len(first) <= cap < len(first) + 64 and first.endswith(_brief(n)) and "not ex-verifier's" not in first
+    assert "whole" not in first.split("\n")[0] and "of 401" in first
+    assert back("ex-demo-operator").endswith(_brief(3)) and back("ex-ui-steward").endswith(_brief(2))
+    assert back("ex-architect", "pi 1.10.0") == ("Your brief, .claude/roles/ex-architect.md, handed back whole after "
+                                                 "the compaction:\n\n" + _brief(900))
+    assert back("ex-architect").startswith("Your brief's first part")      # Claude Code's cap holds for the same
+    assert back("ex-nobody") == f"No brief handed back after the compaction: {srr.BRIEFS} names no one file for ex-nobody."
+    (roles / "ex-x-ex-builder.md").write_text("a second\n", encoding="utf-8")
+    assert back("ex-builder").startswith("No brief handed back")                         # two: none
+    (roles / "ex-x-ex-builder.md").unlink()
+    # board_hook.py, as Claude Code runs it: only at source compact, a role's own session
+    env = dict(os.environ, MISHMERET_CONFIG=config, MISHMERET_BOARD_DIR=str(tmp_path / "board"))
+
+    def hook(**data):
+        out = subprocess.run([sys.executable, os.path.join(PKG, "board_hook.py")], env=env, cwd=str(proj),
+                             capture_output=True, text=True, input=json.dumps(dict(hook_event_name="SessionStart",
+                                                                                   session_id="s1", **data)))
+        assert out.returncode == 0, out
+        return json.loads(out.stdout)["hookSpecificOutput"]["additionalContext"] if out.stdout else None
+    assert hook(source="compact", agent_type="ex-builder") == whole
+    assert hook(source="compact", agent_type="ex-architect", runner="pi 1.10.0").endswith(_brief(900))
+    for quiet in (dict(source="startup", agent_type="ex-builder"), dict(source="resume", agent_type="ex-builder"),
+                  dict(source="clear", agent_type="ex-builder"), dict(source="compact", agent_type="Explore"),
+                  dict(source="compact", agent_type="ex-builder", agent_id="a1"), dict(source="compact")):
+        assert hook(**quiet) is None, quiet
+    (roles / "ex-builder.md").write_bytes(b"\xff\xfe not text\n")             # a fault is said, never silent
+    assert hook(source="compact", agent_type="ex-builder").startswith(
+        "No brief handed back after the compaction (UnicodeDecodeError: "), "a fault"

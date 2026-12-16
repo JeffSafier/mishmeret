@@ -216,6 +216,55 @@ def test_the_projects_hooks_run_under_pi_and_its_presence_and_requests_are_kept(
     assert not (tmp_path / "unmatched").exists() and not me.exists() and not req.exists()   # removed at its end
 
 
+def test_a_compaction_in_a_pi_run_steers_the_brief_in_whole_before_the_next_call(tmp_path, monkeypatch):
+    """notes/PLAN-BRIEF-HOOK.md item 6 (mishmeret-architect's conditions 2, 4, 5, 10): pi compacts between two tool
+    calls of one run (the fake provider reports the context past pi's threshold), runs the project's SessionStart hooks
+    with source `compact`, and steers what they say into the next request of the same run - whole at about 58,000
+    characters (twice the largest brief on record), its last line in it, as the time line's own message. A start
+    hands nothing back. An idle compaction starts no turn: the brief comes with the next prompt. Real pi, a fake
+    provider, a stand-in hook."""
+    proj = project(tmp_path / "proj")
+    said = tmp_path / "said.py"
+    said.write_text("import json, sys\nev = json.loads(sys.stdin.read())\n"
+                    f"open({str(tmp_path / 'fired.txt')!r}, 'a').write(ev.get('source', '') + '\\n')\n"
+                    "if ev['hook_event_name'] == 'SessionStart' and ev.get('source') == 'compact' "
+                    "and ev.get('runner', '').startswith('pi '):\n"         # as board_hook reads pi's: no cap
+                    "    text = 'BRIEF-FIRST-LINE\\n' + ''.join(f'rule {i:05d} of a placeholder brief, kept plain.\\n'"
+                    " for i in range(1450)) + 'BRIEF-LAST-LINE'\n"
+                    "    print(json.dumps({'hookSpecificOutput': {'hookEventName': 'SessionStart', "
+                    "'additionalContext': text}}))\n", encoding="utf-8")
+    (tmp_path / "proj" / ".claude" / "settings.json").write_text(json.dumps({"hooks": {"SessionStart": [{"hooks": [
+        {"type": "command", "command": f"{sys.executable} {said}"}]}]}}), encoding="utf-8")
+    monkeypatch.setenv("FAKE_PROMPT_TOKENS", "99000")
+    # a run this small has nothing older than pi's 20,000 kept tokens to cut: keepRecentTokens 1, in an agent folder of
+    # the test's own (pi 1.10.0 did not read it from the project's .pi/settings.json here)
+    (tmp_path / "agent").mkdir()
+    (tmp_path / "agent" / "settings.json").write_text(json.dumps({"compaction": {"keepRecentTokens": 1}}),
+                                                      encoding="utf-8")
+    monkeypatch.setenv("PI_CODING_AGENT_DIR", str(tmp_path / "agent"))
+    pi_run(tmp_path, proj, [["bash", {"command": "echo one"}], ["bash", {"command": "echo two"}]])
+    fired = (tmp_path / "fired.txt").read_text().split()
+    assert fired.count("compact") == 1, fired
+    bodies = [json.loads(json.loads(line)["body"]) for line in (tmp_path / "server.log").read_text().splitlines()]
+    calls = [b for b in bodies if "tools" in b]
+    texts = [json.dumps(b["messages"]) for b in calls]
+    assert len(calls) == 3 and "BRIEF-FIRST-LINE" not in texts[0], len(calls)        # the start's: nothing
+    brief = next(m for m in calls[1]["messages"] if "BRIEF-FIRST-LINE" in json.dumps(m))
+    content = brief["content"] if isinstance(brief["content"], str) else "".join(c.get("text", "")
+                                                                                 for c in brief["content"])
+    assert brief["role"] == "user" and len(content) > 57_000 and content.endswith("BRIEF-LAST-LINE"), len(content)
+    assert "echo two" not in texts[1] or texts[1].index("BRIEF-FIRST-LINE") < texts[1].index("echo two")
+    # AN IDLE COMPACTION STARTS NO TURN (condition 4): between two prompts, the brief waits for the second
+    monkeypatch.delenv("FAKE_PROMPT_TOKENS")
+    (tmp_path / "fired.txt").unlink()
+    pi_run(tmp_path, proj, [], os.path.join(HERE, "pi", "compact_at_input.ts"), more=("first",))
+    assert (tmp_path / "fired.txt").read_text().split().count("compact") == 1
+    bodies = [json.loads(json.loads(line)["body"]) for line in (tmp_path / "server.log").read_text().splitlines()]
+    calls = [json.dumps(b["messages"]) for b in bodies if "tools" in b]
+    assert len(calls) == 2 and "BRIEF-FIRST-LINE" not in calls[0], len(calls)      # "first", then "go": no third
+    assert calls[1].index("BRIEF-LAST-LINE") < calls[1].rindex('"go"'), calls[1][-300:]
+
+
 def test_a_prompts_hook_text_reaches_the_pi_model(tmp_path):
     """notes/PLAN-TIME-AND-CORNERS.md, item 2 (mishmeret-verifier's V60 MEDIUM 1): what UserPromptSubmit says - the time
     line, the budget notice - was dropped under pi. Now it is in the first request pi sends, after the prompt, as a

@@ -64,7 +64,7 @@ before the next call of the same run (the architect agrees, #1073; the design's 
 
 ## Files
 
-- mishmeret/start_reading_report.py: `brief_of`, `BRIEF_CAP`, the kept part's marker and reader; the report's line.
+- mishmeret/start_reading_report.py: `brief_of`, `BRIEF_CAPS`, the kept part's marker and reader; the report's line.
 - mishmeret/board_hook.py: the brief at a compaction (items 1-6); its docstring.
 - mishmeret/pi_guard.ts: `session_compact` (item 6); its header comment.
 - tests/test_board.py: at a compaction, a brief under the cap handed back whole under its heading; one over it, its
@@ -73,10 +73,11 @@ before the next call of the same run (the architect agrees, #1073; the design's 
   girsa-verifier not given girsa-verifier-2's; under pi's runner the whole of a 28,934-character brief.
 - tests/test_reports.py (start_reading_report's tests): a brief over the cap with no fitting part is reported; one with
   a marker that fits is not.
-- tests/test_pi_role.py: pi through a compaction inside a run (the fake model's context window set small, so it
-  compacts between two tool calls) sends its next request with the whole 28,934-character brief, its last line in it,
-  after the summary, as a "mishmeret-hook" message; an idle compaction starts no turn, and the brief comes with the
-  next prompt.
+- tests/test_pi_role.py: pi through a compaction inside a run (the fake model reports a context past pi's threshold,
+  so it compacts between two tool calls) sends its next request with the whole brief of about 58,000 characters
+  (#1089), its last line in it, after the summary; an idle compaction starts no turn, and the brief comes with the
+  next prompt. tests/pi/fake_server.py (the usage reported; the summary's answer), tests/pi/compact_at_input.ts (the
+  idle compaction).
 - THE CLAUDE CODE CHECK, at the build (not in the suite: it needs a model): the built hook run under Claude Code
   through a real `/compact` for one brief under the cap and one over it; the transcript's hook_additional_context read
   for the whole brief and for the part and its heading - no "Output too large" in either. A script beside
@@ -92,3 +93,24 @@ before the next call of the same run (the architect agrees, #1073; the design's 
 - LOW 1 (pi's test at no stated size): item 6 and the pi test, the 28,934-character brief whole.
 - NOTE 1 (two counts): the case carries the verifier's, with its method; the architect's named beside it.
 - The architect's conditions 4-5 (#1073): item 6. The operator's line (#1071): item 8.
+- The architect's #1089 (condition 10, after e99f73a): the cap is per runner, in one place - BRIEF_CAPS, keyed
+  by the hook input's runner: Claude Code 9,500, pi none. pi's none is a measure: its test hands back a brief of about
+  58,000 characters (twice the largest on record), not the largest itself; if pi ever cuts, it gets a measured cap
+  the same way. Items 3 and 6 and the pi test read so at the build.
+
+## The build
+
+- THE CLAUDE CODE CHECK, `python3 notes/brief-hook/check_hook.py <scratch>` (Claude Code 2.1.349, haiku; the built
+  board_hook.py as the SessionStart hook, a real `/compact`; the transcript's hook_additional_context read), its
+  output as run:
+  - a 3,840-character brief: 4,047 recorded, "Output too large" not in it, lines 1-60 of 60; heading "Your brief,
+    notes/BRIEF-mishmeret-builder.md, handed back whole after the compaction:"
+  - a 29,440-character brief, no mark: 9,461 recorded, "Output too large" not in it, lines 1-141 of 460; heading
+    "Your brief's first part, notes/BRIEF-mishmeret-operator.md, lines 1-141 of 460, handed back after the
+    compaction; read the rest of it now, from line 142:"
+- PI'S COMPACTION IN A TEST: pi 1.10.0 compacts only when it has something older than `keepRecentTokens` (20,000) to
+  cut; it did not read that setting from the project's `.pi/settings.json` here, so the test sets it to 1 in an agent
+  folder of its own (`PI_CODING_AGENT_DIR`). A typed `/compact` under `pi -p` goes to the model as text, so the idle
+  case compacts from an `input` handler (tests/pi/compact_at_input.ts) and waits for it.
+- THE MUTATIONS, notes/brief-hook/mutations.json: 16 rows (board_hook 5, start_reading_report 7, pi_guard.ts 4),
+  16 RED on a snapshot.

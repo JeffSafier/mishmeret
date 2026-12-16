@@ -8,6 +8,7 @@ go", then "1. 2. 3. 4. 5. go"). Runs on Notification, PostToolUse and UserPrompt
 - PostToolUse and UserPromptSubmit: once per plan window and reset at board.BUDGET_WARN percent, a sentence telling the
   session to keep its work landable and keep working (board.budget_notice).
 - SessionStart and SessionEnd of a role's session: a row of its record (notes/PLAN-RELATIONSHIPS.md, step 1).
+- SessionStart with source `compact`: the role's brief handed back (`compacted`, notes/PLAN-BRIEF-HOOK.md).
 - THE TIME HANDED IN (notes/PLAN-TIME-AND-CORNERS.md, item 2; message #68, Board #32 A): "Now: <date> <HH:MM>", the
   clock read when the hook runs - at each UserPromptSubmit, and at PostToolUse when NOW_EVERY seconds have passed since
   the session's last one (kept in its record; a subagent shares its session's id, so its parent's 10 minutes). A
@@ -46,7 +47,12 @@ def main():
     sid, event = data.get("session_id"), data.get("hook_event_name", "PostToolUse")
     try:
         if event in ("SessionStart", "SessionEnd"):
-            session(data, sid, event)
+            back = compacted(data) if event == "SessionStart" else None
+            try:
+                session(data, sid, event)
+            finally:        # the brief whatever the Board row meets
+                if back:
+                    print(json.dumps({"hookSpecificOutput": {"hookEventName": event, "additionalContext": back}}))
             return
         if event == "Notification":
             if data.get("notification_type") in FOR_THE_REVIEWER:
@@ -64,6 +70,22 @@ def main():
         return
     if said:
         print(json.dumps({"hookSpecificOutput": {"hookEventName": event, "additionalContext": "\n".join(said)}}))
+
+
+def compacted(data):
+    """THE BRIEF HANDED BACK AT A COMPACTION (notes/PLAN-BRIEF-HOOK.md; the reviewer's order, #1059): at SessionStart
+    with source `compact` - Claude Code's, and pi's `session_compact` through pi_guard.ts - a role's own session (its
+    `agent_type` one of the config's roles; a subagent carries an `agent_id`) is handed its brief by
+    start_reading_report.handed_back: whole within the runner's cap, else a part that says so. None otherwise: a start
+    or a clear reads the brief through START READS, a resume keeps its context. A fault is said, never silent."""
+    role = data.get("agent_type")
+    if data.get("source") != "compact" or role not in board.ROLES or data.get("agent_id"):
+        return None
+    try:
+        import start_reading_report
+        return start_reading_report.handed_back(role, data.get("runner"))
+    except Exception as e:      # a hook never blocks; the role is told its brief did not come back
+        return f"No brief handed back after the compaction ({type(e).__name__}: {e}): read your brief again now."
 
 
 def session(data, sid, event):

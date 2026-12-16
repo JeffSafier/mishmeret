@@ -152,6 +152,10 @@ Code role, and is counted in the token report and the means; `--resume` starts i
 - **The time handed in** (`board_hook.py`): a session has no clock, so each prompt, and a tool call at most once in ten
   minutes, carries "Now: <date> <HH:MM>" - under pi too, handed in at `before_agent_start`. A time a role writes is
   copied from a record on screen; the guard's time check stays the backstop.
+- **The brief handed back** (`board_hook.py`): after each compaction, the role's brief (the config's
+  `start_reads.briefs`) is handed back - whole within the runner's cap (Claude Code keeps a hook's text whole to 10,000
+  characters, so 9,500; pi none), else its owner's marked part or its first lines, saying which and asking for the
+  rest. Under pi it is steered in before the next model call. `start_reading_report.py` names a brief over the cap.
 - **Messages between projects**: one project's roles can send to another's Board, read there as a request from
   outside, never an instruction.
 - **What expires** (`expiring.py`): tokens, logins and certificates, served as a calendar feed with reminders 7 days

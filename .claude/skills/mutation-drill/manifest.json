@@ -915,5 +915,16 @@
    "mishmeret/pytest_record/pytest_record.py": ["tests/test_guard.py", "-k", "removed_is_refused_before or mains_own_changes or collection_only_under or bases_collection"]
   },
   "how": "recorded: notes/PLAN-NAMES-CHECK.md's run (-- tests/test_guard.py -k '<the four tests>' -q -x)"
+ },
+ {
+  "file": "notes/brief-hook/mutations.json",
+  "default": "mishmeret/board_hook.py",
+  "selection": {
+   "mishmeret/board_hook.py": ["tests/test_board.py", "-k", "hands_the_role_its_brief"],
+   "mishmeret/start_reading_report.py": ["tests/test_board.py", "tests/test_reports.py", "-k",
+                                         "hands_the_role_its_brief or over_the_compaction"],
+   "mishmeret/pi_guard.ts": ["tests/test_pi_role.py", "-k", "steers_the_brief"]
+  },
+  "how": "recorded: notes/PLAN-BRIEF-HOOK.md's run (-- the three files, -k \"hands_the_role_its_brief or over_the_compaction or steers_the_brief\" -q -x); the pi rows need pi"
  }
 ]

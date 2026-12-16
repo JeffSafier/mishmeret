@@ -3,6 +3,7 @@ tool call of the script in argv[2] (a JSON list of [tool name, arguments]), coun
 already holds, then with a plain "done". Port in argv[1]; every request's tool results are appended to argv[3] as JSON
 lines. No model is called."""
 import json
+import os
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -19,7 +20,12 @@ class Handler(BaseHTTPRequestHandler):
         with open(log, "a", encoding="utf-8") as fh:
             fh.write(json.dumps({"results": [str(m.get("content")) for m in results], "body": json.dumps(body)}) + "\n")
         n = len(results)
-        if n < len(script):
+        # A COMPACTION (notes/PLAN-BRIEF-HOOK.md): FAKE_PROMPT_TOKENS reported with the first tool call fills the
+        # context past pi's threshold, so pi compacts before its next call; its summary request (no tools) gets text
+        used = int(os.environ.get("FAKE_PROMPT_TOKENS") or 1) if n == 0 else 1
+        if "tools" not in body:
+            delta, finish = {"role": "assistant", "content": "a placeholder summary of the run"}, "stop"
+        elif n < len(script):
             name, args = script[n]
             delta = {"role": "assistant", "tool_calls": [{"index": 0, "id": f"call{n}", "type": "function",
                                                            "function": {"name": name, "arguments": json.dumps(args)}}]}
@@ -30,7 +36,7 @@ class Handler(BaseHTTPRequestHandler):
                    "choices": [{"index": 0, "delta": delta, "finish_reason": None}]},
                   {"id": "x", "object": "chat.completion.chunk", "model": "fake-chat",
                    "choices": [{"index": 0, "delta": {}, "finish_reason": finish}],
-                   "usage": {"prompt_tokens": 1, "completion_tokens": 1, "total_tokens": 2}}]
+                   "usage": {"prompt_tokens": used, "completion_tokens": 1, "total_tokens": used + 1}}]
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream")
         self.end_headers()

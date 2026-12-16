@@ -91,6 +91,24 @@ def test_the_start_reading_report_sums_each_roles_start_and_refuses_a_log_on_it(
     assert any(line.startswith("(not counted - the memory index not found at") for line in lines), lines
 
 
+def test_the_start_reading_report_names_a_brief_over_the_compaction_hooks_cap(tmp_path):
+    """notes/PLAN-BRIEF-HOOK.md item 7 (mishmeret-architect's condition 9): a brief over Claude Code's cap with no kept
+    part that fits is reported, so its owner sees the hook hands back only its first lines; one with its owner's mark
+    that fits, and one under the cap, are not. A line of the report, not a fault: --check stays as it was."""
+    sr = start_reading_report
+    roles = tmp_path / ".claude" / "roles"
+    roles.mkdir(parents=True)
+    line = "x" * 63 + "\n"
+    (roles / "ex-alpha.md").write_text(line * 400, encoding="utf-8")
+    (roles / "ex-beta.md").write_text(line * 30 + sr.KEPT + "\n" + line * 370, encoding="utf-8")
+    (roles / "ex-gamma.md").write_text(line * 30, encoding="utf-8")
+    lines, faults = sr.report(str(tmp_path), home=str(tmp_path / "home"))
+    over = [x for x in lines if "over the hook's" in x]
+    assert over == [f"ex-alpha: 25,600 characters, over the hook's 9,500: mark the part handed back after a compaction "
+                    f"({sr.KEPT}), or shorten it"], lines
+    assert not any("over the hook" in f for f in faults), faults
+
+
 def test_the_effort_report_reads_the_configs_roles_and_flags_a_file_that_differs(tmp_path):
     """The reviewer in Girsa, 2026-10-06: "can you add a gate that checks effort and informs me how each agent is set
     and if you recommend a change?". effort_report lists the model and effort of each agent file of a role the config

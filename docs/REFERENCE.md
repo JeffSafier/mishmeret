@@ -404,6 +404,17 @@ Finished sessions list keeps each end without the sentence, marked. Whether a ro
 is read from the start rows. A session that said nothing (the one `/clear` leaves between a finish and its `/exit`) is
 left out.
 
+At a start whose source is `compact` (Claude Code's SessionStart; pi's `session_compact`, which pi_guard.ts runs as
+SessionStart and steers in before the next model call, `triggerTurn` unset), `board_hook.py` hands a role's own session
+its brief: `start_reading_report.brief_of` finds it by the config's `start_reads.briefs` (the one file named the role
+or ending `-<role>`), and `handed_back` gives it whole when it and its heading fit the runner's cap
+(`BRIEF_CAPS`: Claude Code 9,500 characters, measured whole to 10,000 and cut from 10,001 by
+notes/brief-hook/measure_cut.py; pi none), else the lines before its owner's mark
+(`<!-- the part handed back after a compaction ends here -->`) or its first whole lines, under "Your brief's first
+part, <path>, lines 1-N of M ...; read the rest of it now". None at startup, resume or clear, nor for a subagent; a
+line when no one brief is found. `start_reading_report.py`'s report names each brief over Claude Code's cap with no
+mark that fits (notes/PLAN-BRIEF-HOOK.md).
+
 Its costs: two hook runs a session. A project's settings that do not name the two events write no rows, and a
 finished session's summary then stays on its corner for good - a later session writes no start row either - so the pin
 bump that brings this code adds the two events to the project's `.claude/settings.json` in the same commit as the pin.

@@ -23,7 +23,8 @@
 // - THE OTHER HOOKS ARE THE PROJECT'S OWN, from its .claude/settings.json, each command run as written there with
 //   `sh -c`, for the events Mishmeret's hooks use and at pi's moment for each (conditions 2, 7; mishmeret-verifier's
 //   MEDIUM 1, 6): PostToolUse after `tool_result`, UserPromptSubmit at `input`, SessionStart at `session_start` (its
-//   source pi's reason, `new` as Claude Code's `clear`; its runner "pi <version>"), SessionEnd at `session_shutdown`
+//   source pi's reason, `new` as Claude Code's `clear`; its runner "pi <version>") and at `session_compact` (source
+//   `compact`, what it says steered in before the next model call: the brief handed back), SessionEnd at `session_shutdown`
 //   and Stop at `agent_settled` - never at `turn_end` or `agent_end`, which come before more work - each with the last
 //   message `agent_end` carried. Each runs with the role's two variables and CLAUDE_PROJECT_DIR over pi's own
 //   environment (its MISHMERET_WOKEN, its pane's TMUX_PANE). A hook's additionalContext (the Board's budget notice, the time
@@ -214,6 +215,15 @@ export default function (pi: any) {
     present(ctx);
     run("SessionStart", { source: event.reason === "new" ? "clear" : event.reason, runner: `pi ${VERSION}` });
     if (dir() && role()) timer = setInterval(take, TICK);
+  });
+  // THE BRIEF HANDED BACK AT A COMPACTION (notes/PLAN-BRIEF-HOOK.md): pi compacts between two turns of a run, then
+  // polls for steered messages before the next model call (its docs/compaction.md) - so what SessionStart says at
+  // source `compact` is steered in then, the time line's own form (mishmeret-architect's condition 5); `triggerTurn`
+  // left unset (condition 4): an idle session keeps it for its next turn, and no turn starts
+  pi.on("session_compact", () => {
+    const said = run("SessionStart", { source: "compact", runner: `pi ${VERSION}` });
+    if (said.length) pi.sendMessage({ customType: "mishmeret-hook", content: said.join("\n"), display: false },
+                                    { deliverAs: "steer" });
   });
   // A PROMPT'S HOOK TEXT REACHES THE MODEL (notes/PLAN-TIME-AND-CORNERS.md, item 2; mishmeret-verifier's V60 MEDIUM
   // 1): what UserPromptSubmit says (the time line, the budget notice) was dropped here. Kept at `input`, it is handed
