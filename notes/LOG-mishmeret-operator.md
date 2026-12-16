@@ -508,7 +508,12 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   proven (the Board's socket worked under it). And input() EOFError without a terminal. To the builder #949.
 - The reviewer (10:02): "want this to work on wind. willing to test there" - native Windows, a tester there. A
   public fork has a one-commit Windows port (a plat.py; 549 behind main; read by API only). To the builder #950, plan
-  first, with questions (the guard on Windows paths first); its turn asked of the reviewer. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  first, with questions (the guard on Windows paths first); its turn asked of the reviewer.
+- The reviewer (10:04): "wait for" the tester. The fork's base is 549 behind origin main; a test merge (a scratch
+  bare clone, nothing run): 3 conflicts (board.py, keepalive_due.py deleted upstream, test_setup_project.py), and
+  new POSIX-only calls since (board.py's two more flocks, land.py's second, check.py's killpg, link_skills' symlink).
+  A message for the tester on the reviewer's clipboard (move onto main, those spots, how to test, the guard left to
+  us). The builder told it waits. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
