@@ -461,7 +461,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #856 the builder's LANDED: its briefs' line (a second session's message `--to ROLE --for ROLE-N`; its own inbox)
   is mine, with the own pin move (our board.py knows --for only then). The builder next: the showcase (#85 open).
 - #863 V NOT YET on the showcase (MEDIUM 1: --showcase untested); #868 READY TO LAND. On main 8cd2336; pinned
-  8cd2336c...; demo.py alone; Girsa #7131. #84, #85 waits restarted again (no answer). #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  8cd2336c...; demo.py alone; Girsa #7131. #84, #85 waits restarted again (no answer).
+- #869 the builder's LANDED (docs/board.png the reviewer's to retake). #872: #85 moot - the hold fix is next under
+  either option (plan on builder-hold-wait; the verdict part out, the architect's #824). #85 withdrawn, its wait stopped. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
