@@ -684,7 +684,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #1098 V copy: the names check's round 1cf40a3 READY TO LAND (LOW 1 closed: any error a failed collection, said).
   Gate 401; 13 mutations RED. I pin when the builder lands.
 - #1100 V: nothing heavy running; its next (the hook's build gate) waits for girsa-builder's run. The builder asked
-  to start its names check landing (two gates) only after that run ends (#1101). #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  to start its names check landing (two gates) only after that run ends (#1101).
+- #1102 the builder LANDED the names check 5cf40e1..bd5010e (both gates 401); pinned bd5010e3...; Girsa told
+  #7716 (its move stays 7f8e6c8; not pushed). The status-report skill's warning to the builder, after the hook.
+  #1107: the hook's build 971d072 to the verifier (Claude Code check: 3,840 whole; 29,440 as lines 1-141 of 460). #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
