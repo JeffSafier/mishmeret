@@ -709,7 +709,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   plan revised (5226a36, b4fd60b). #1140 V: READY at 5226a36 (NOTE 3: a close removes the file only when it holds
   its own token, else neither closes). The build after the hook lands.
 - #1143 V: READY at the plan's head b4fd60b. #1147 the architect (b296f9b), condition 3: the close never removes
-  its file (read-then-unlink races a newer close); board_hook and the next close are its only removers. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  its file (read-then-unlink races a newer close); board_hook and the next close are its only removers.
+- #1153 condition 3 in the plan (429a86f). #1155 V: the brief hook's round 8891c30 READY TO LAND (gate 400; 18 RED;
+  pi's message form now tested). I pin at its landing; then our own pin move brings it, with the briefs' line.
+- #1157 the builder asked to land while Girsa runs a browser file again (beside its own mutations and a soak).
+  Idle 38.11% (23:36). Yes (#1158); Girsa told #7743 (if it wants quiet, the landing waits). #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
