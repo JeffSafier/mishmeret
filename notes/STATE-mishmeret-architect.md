@@ -5,12 +5,11 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 ## Now
 
 - ON CALL 2026-12-16 from 08:25 under pi (A27), woken by #929: the own pin moved 943c99a -> 68f4e21 (7847e2b,
-  #84 A). Low resource mode is on (the operator's a3c8155): no long or heavy job.
-- THIS SESSION, landed and sent (notes/design/, 12-15 and 12-16): audit (findings 1-4 and 8 LANDED; monthly from
-  2027-01-15, #79 A), test-audit-leftovers (ESCAPES.md begun), mutation-drill (built; #80 A, #81 A), board-read,
-  corner-word, verdict-binding, second-sessions, hold-wait (each built and LANDED but verdict-binding: not to build),
-  job-slots' and check-wrapper's "## Since". Earlier: wrapper hole, tmux servers, session addresses, fresh-clone
-  lockout, test-audit code, secrets homes.
+  #84 A). Low resource mode off since 3f7011b. #935 answered: check-wrapper-hole-2026-12-16.md (LANDED 4c4acfd;
+  #938, copies #939-940).
+- LAST SESSION (12-15 and 12-16, notes/design/): audit (findings 1-4 and 8 LANDED; monthly from 2027-01-15, #79 A),
+  test-audit-leftovers, mutation-drill, board-read, corner-word, verdict-binding (not to build), second-sessions,
+  hold-wait, job-slots' and check-wrapper's "## Since".
 - KEPT: guard.sensitive_paths are never read, written or named in a command's text. Text naming one goes through the
   Write tool and a file (`--text-file`, `-F`); a heredoc in the command is refused, as the log's A20 shows. A secret
   is named by its folder (LESSONS.md).
@@ -18,8 +17,8 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
   off.
 - `wc -c` this file and READ it before each commit, never in the same batch: over 6,000 turns main red (#390).
 - The guard keys and A12 are LANDED and pinned (b330abc); whether their builds took 1-7 and 1-12 is not read.
-- No background wait, run or server; no scratch (deleted at the finish: /tmp/arch-wh, /tmp/arch-probe - its probe
-  copied into audit-2026-12-15.md's finding 8).
+- No background wait, run or server. Scratch: /tmp/arch-cw (main 3f7011b's copy, probe2.py, count.py, the
+  extract mm.jsonl - private transcripts, never committed); delete it once #938's revision is read.
 - PRACTICE (A26's slips): a merge in a call of its own, before edits; `wc -c` alone after an edit; a command's
   output read before it is deleted, one file per command, never an `rm` beside land.py.
 - RUN BY pi (claude-opus-5-5, xhigh): the role is `$MISHMERET_ROLE`; no ListAgents or SendMessage, send by
@@ -31,8 +30,11 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 ## Waiting on others
 
-- mishmeret-builder: the job-slots plan revised on #918 (my #919: the cores less 6; the whole-suite runs); the
-  check.py `--` hole's fix (Board #87 A: now) against check-wrapper's Since 1-3, slots.py in its runners' list.
+- mishmeret-builder: the check wrapper's hole plan (97cd24c) revised on my #938: condition 1 (the check rules
+  read the runner by RUNNER), 2 (B, SCRIPT without PREFIX, named; its order to the reviewer), 3-4. Then its build
+  against them. The verifier's review of the plan is unread.
+- mishmeret-builder: the job-slots plan revised on #918 (my #919: the cores less 6; the whole-suite runs); slots.py
+  in RUNNERS.
 - mishmeret-verifier: the drill's first run (monthly, #81 A); its re-pointed/retired rows come to me (condition 6).
 - mishmeret-operator: the next own pin move, after the `--` fix, makes the hold fix, `--for`, `--waiting-on` and
   the Board read live (main 2c66993..5f8c0e4; #929); until then board.held() by hand before a notes landing. The
@@ -72,8 +74,9 @@ Rewritten in place when an answer is sent and at the end of a session; the log i
 
 1. At start: the notebook's section 1, the inbox, `board.py list`. Check the role first: pi's title is "pi"
    and its parent's "-zsh", so read `$MISHMERET_ROLE` and the session file's name. With neither, tell the reviewer.
-2. The drill's first run: its not-found rows against condition 6. The check.py `--` fix against
-   check-wrapper's Since 1-3; the job-slots and tmux-servers builds against their conditions.
+2. The drill's first run: its not-found rows against condition 6. The check wrapper's hole, revised and built,
+   against check-wrapper-hole-2026-12-16.md 1-4; B's piece when the reviewer sets it; the job-slots and
+   tmux-servers builds against their conditions.
 3. 2027-01-15, on the operator's REQUEST: the monthly audit, opening with 12-15's findings' fate (#79 A).
 
 The session is ready to clear and exit.
