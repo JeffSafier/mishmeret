@@ -491,7 +491,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - LOW RESOURCE MODE ON: 13.79% at 08:19:19, fresh 16.56%; fseventsd 109%, the builder's guard-measure (2 workers),
   my pin landing's gates. #925, #926, #7290. OFF at 08:29:56 (33.84%): #932, #933, #7297; the under-15% watch again.
 - #930 the architect: its brief and agent file said "once the pin move adds your percentile" (added 12-10). Fixed,
-  LANDED notes e26e65f..e381e24; told #931. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  LANDED notes e26e65f..e381e24; told #931.
+- #937 V READY ONCE REVISED on the check.py -- hole's plan (LOW 1-3). #939 the architect: finding A (the check rules
+  stop at the runner, in this piece) and B, a second live hole in every pinning project - a script behind a wrapper
+  or an assignment (X=1, env, nohup, timeout) is never read; 56 of 26,455 commands so. Girsa #7303; Norm (both
+  holes, replacing the first notice) by the clipboard. B is its own piece next; the builder asks its turn. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
