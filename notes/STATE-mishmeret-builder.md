@@ -2,18 +2,19 @@
 
 Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
-## Built, on main (main 5347394)
+## Built, on main (main 8cd2336)
 
-- M01-M73, LANDED (ranges in the log; the corner word 27db81c, its briefs' line the operator's, #827; the frozen
-  copy 994b9b9; second sessions 5347394, its briefs' line and pin the operator's, #856). Open: V47 NIT 1,
+- M01-M74, LANDED (ranges in the log; the corner word 27db81c, its briefs' line the operator's, #827; the frozen
+  copy 994b9b9; second sessions 5347394, #856; the showcase 8cd2336, #869 - docs/board.png the reviewer's to
+  retake, #866 NIT 1 the day's one head shown twice, not built). Open: V47 NIT 1,
   NOTES 2-3; #25's NOTE 1; time-corners' NOTE 1, item 7; #79; M53's clicks; R50 not run; #530 LOW 1, NOTE 1;
   REFERENCE.md's 157-wide line (from d9659a5, #653), rewrap when next touched. The Board read's NOTE 5 (#786):
   the answer key's inode untested.
 
 ## In flight
 
-- The showcase (M74, `builder-demo-showcase` c7d3544): at the verifier (#859). Its test skips without .git and
-  runs in the drill's CLONE; rows run on clones (scratch scc/rows.py). docs/board.png the reviewer's to retake.
+- The hold fix (#480, Board #66 A): `builder-hold-wait` from a4184bd; the plan to write. Board #85 moot (both
+  options now put it next; told the operator).
 - Second sessions' next pieces (the architect's #840): a second session's own corner (condition 4).
 - Left from M67/M68 (landed): lines over 120 (#712 NIT 2, #727 NIT 2, #728 NIT 3).
 - #754: tests/conftest.py:96's `mkdtemp(prefix="mishmeret-project-")` never removed (10,340 left; 1,303
@@ -23,8 +24,7 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## Next, in order (the operator's #674, Board #82 A)
 
-0. The showcase, then #480 (#66 A: a notes landing waits
-   for another role's hold - Board #85 asks whether it goes next, #816), job slots (#520, #68 A).
+0. #480 (#66 A: a notes landing waits for another role's hold), then job slots (#520, #68 A).
    NOT TO BUILD: the verdict's patch-id without context (#824: the context stays in the id).
    Small, turn not set: #521 land.py's refusal lines - and #683: the index, not the files, disagrees a moment
    after a commit; re-read `git status` once a second later before refusing (#725-#726: at `commit` too, after a
