@@ -691,7 +691,11 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #1109 girsa-operator: a second close closed girsa-builder's successor (22:39:59-22:44:13). Read in the code:
   finish_hook starts a --next per closing Stop, no session id; --next checks only the pane's @role; its pause misses
   a Claude Code session working again. In 7f8e6c8 and bd5010e. Girsa answered #7736; the builder #1110 (copies
-  #1111, #1112), after the hook, before the skill re-read. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  #1111, #1112), after the hook, before the skill re-read.
+- #1113 taken. #1118 the plan e4682d7: 2 successors closed on record (girsa-builder 22:39-44, girsa-operator 21:45-51),
+  4 overlapping closes, each begun by a ring in the pause. One <role>.closing file per role; --next stands down when
+  not its own; a turn after the closing sentence removes it. Item 5 (ring in the pause: A as now / B hold) the
+  architect's. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
