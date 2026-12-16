@@ -54,8 +54,9 @@ Done and on main through V256 (the log has each). The tab icon (V17-V23) is done
 - The start reads, then the inbox. Every message goes on the Board alone and the watch rings it; SendMessage carries
   only "URGENT: message #N" after a Board text beginning "URGENT:".
 - Nothing in check. The job-slots plan READY ONCE REVISED at d02dba9 (V256, #916): its revision not re-read; its
-  build checked once (MEDIUM 1's runner list and test with it). Check.py's `--` hole (#907): its fix on Board #87,
-  the reviewer's; an ESCAPES row when it lands (stage: this role's 12-03 and 12-14 checks; the architect's #914).
+  build checked once, against the design as amended on all four (#920, a6daff4). Check.py's `--` hole (#907):
+  its fix on Board #87, the reviewer's; an ESCAPES row when it lands (stage: this role's 12-03 and 12-14 checks;
+  the architect's #914).
   The hold fix's finish.md line is the operator's (#882). The drill's full run waits on the operator's word (#685).
   On the reviewer: the no-tmux route (Next 2), the lessons' suggestions.
 - Before a notes landing: `board.held()` as a gate that exits 1 while another role holds main, never a print (V186,
