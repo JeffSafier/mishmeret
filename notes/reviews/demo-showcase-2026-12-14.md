@@ -1,4 +1,4 @@
-# The demo's showcase: the plan's review
+# The demo's showcase: the plan's review; the build (#859) NOT YET at c7d3544
 
 notes/PLAN-DEMO-SHOWCASE.md at 7577bf3 (builder-demo-showcase, on main ab03ebc), mishmeret-builder's #526. It was
 read once, while rule 45 on the wrapper hole's round ran, and is sent after that round's verdict, as #526 asks.
@@ -107,3 +107,45 @@ not landed: its round is NOT YET (#530).
 
 `<scratchpad>/show/`: sc/ (a clone at 7577bf3), proto2.py (the builder's proto.py with the two changes above),
 stub/claude, proto2.out, api2.json and tmp/ (the throwaway projects).
+
+## The build (#859) at c7d3544: NOT YET
+
+On `git clone -s` copies at c7d3544; `git merge-tree --write-tree main c7d3544`: rc 0.
+
+- THE CASE, RUN: `demo.py --showcase` as the reviewer runs it, from a clone, by the venv's Python, Enter after 90 s
+  (`<scratch>/sc/case.sh`): rc 0, "LANDED", its folder removed. Its page while open (`<scratch>/sc/shot.py`, Playwright,
+  light and dark): builder and verifier Working, operator Idle, architect "Waiting for the Reviewer - #1, #2, #3
+  below"; none startable; an open message on three corners; "Questions for you (3)", one answered; no push question.
+  By Homebrew's python3 (no pytest) with `--no-wait`: rc 0, the landing skipped and said, the day after it as before.
+- The builder's 10 rows, each on a clone with the mutation committed (drill.on_clone, `<scratch>/sc/rows.py`; each
+  row's text first checked to occur once): BASELINE 0, c1-c10 RED.
+- The suite on the clone (`python -m pytest -p no:cacheprovider tests/ -q -rs`, the showcase's test run, not
+  skipped): 393 passed, none skipped.
+
+### MEDIUM 1: the `--showcase` run the reviewer makes is seen by no test
+
+The test builds the showcase from its parts - `build`, `landing`, `day` and a server it starts itself with
+`stand_in` - so main() and board() under `--showcase` run in no test. My probes, on clones, under
+tests/test_visitor.py whole: GREEN all four.
+- p1: board() starts the page's server without the stand-in (`senv = env`);
+- p2: `--showcase` runs no day (main());
+- p3: `--showcase`'s landing verdict the operator's, while land.verifier is the verifier (main());
+- p4: `--showcase` adds no roles (`build(tmp)`).
+The request asked for "a test with `--showcase --no-wait`" (the case above, line 22). The run works today (the case);
+nothing keeps it so. A fix: the test runs the demo as the reviewer does (as test_the_demo_runs_to_its_end_... runs
+`demo.py --no-wait`), and reads the page while board()'s server is up, so p1-p4 fail. A code round comes back once.
+
+### NOTE 1: the builder's plan is never on the page
+
+The page draws plans only where no question is open (board_server.py:332, `!open.length`); with three open, the
+plan step (`day`'s `plan`) is on the record (/api/board's `plans`) and on no screen: no `.plan` element, the effort's
+title not in the page's text. The test's plan assertion (row c7) keeps a step the screenshot never shows. Drop it, or
+say it is the record's only.
+
+### NOTE 2: "not reported" on 8 of the 12 corner lines
+
+Each corner's day's end gives one of `--now` or `--done`, so the screenshot reads "not reported" on most lines. The
+page's look is the reviewer's, with docs/board.png; said here as seen.
+
+`<scratch>/sc/`: frozen/ and case/ (clones at c7d3544), rows.py, probes.json, rows.out, case.sh, shot.py, the
+screenshots, the outputs.
