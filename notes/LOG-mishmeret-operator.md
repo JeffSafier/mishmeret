@@ -589,7 +589,13 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   10-07); setting itself not found locally. Mine: 5 in 2.5 days; after 12-14 17:09Z and 12-16 07:43Z the brief was
   not re-read (the latter till 14:29Z, to edit it); six of today's seven misses in that stretch, at 140k-229k
   context. Asked builder #999, verifier #1000, architect #1001, girsa-operator #7532 (options: undo; a compaction
-  hook that puts the kept rules back; finish after N compactions; a mix). #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  hook that puts the kept rules back; finish after N compactions; a mix).
+- #1002 V: (b). Its 39 compactions: brief re-read at once in 25 of 38 stretches; refusals per 1,000 calls 2.4 when
+  re-read at once, 5.4 later, 8.7 never, 4.5 at a fresh start. The SessionStart hook (source "compact") could hand
+  the brief back; whether its output reaches the context after an auto compaction to be measured once.
+- #1003 girsa-operator: keep, with (b) and a finish rule counted in compactions (its brief's 400k finish rule is
+  dead since 12-02). Its own re-reads held; refusals flat; the 1M context was worse (854k on 11-17). Idle compaction:
+  keep, fix the watch. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
