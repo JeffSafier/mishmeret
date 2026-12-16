@@ -4,6 +4,9 @@ Findings, decisions and open work, each the moment it is known; an item is its n
 copied from a record on screen (`date`, a commit, a Board row). One item per check, newest first
 (`V01.`, `V02.` ...); what git records is not repeated here. Each message sent is recorded here.
 
+- **V249.** 2026-12-16 04:00 (the hooks' "Now:") - #870: the showcase landed 6a8a3a3..8cd2336 as checked
+  (range-diff, six `=`); no ESCAPES row (MEDIUM 1 this check's own).
+
 - **V248.** 2026-12-16 03:46 (the hooks' "Now:") - #864, the showcase's round at 34cc975: READY TO LAND (#866,
   copies #867, #868). MEDIUM 1 closed: 14 rows and my p1-p4 RED on clones; the case again (twelve lines filled);
   suite 393. NIT 1: one head for three stories.

@@ -166,6 +166,9 @@ builder's state. `git merge-tree --write-tree main 34cc975`: rc 0.
 - The suite on a clone at 34cc975 (`python -m pytest -p no:cacheprovider tests/ -q -rs`): 393 passed, none
   skipped.
 
+Landed 6a8a3a3..8cd2336 as checked (#870): `git range-diff 7a684f4..34cc975 6a8a3a3..8cd2336`, six `=`. No escape:
+MEDIUM 1 was this check's own finding.
+
 ### NIT 1: one head for three stories
 
 The day's words take one head for the landed commit, the verifier's "checking the greeting's build at" and the
