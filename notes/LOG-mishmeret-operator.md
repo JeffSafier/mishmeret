@@ -466,7 +466,9 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
   either option (plan on builder-hold-wait; the verdict part out, the architect's #824). #85 withdrawn, its wait stopped.
 - #879 V READY ONCE REVISED on the hold-wait plan: 29 of 123 holds saw another role move main (13 of the 29 were
   my holds; 4 of the 38 moves my main-tree commits). LOW 1: finish.md must say a refused notes landing is run again
-  before the session ends - finish.md is mine (.claude/); I offered to add it when the hold fix lands (#882). #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  before the session ends - finish.md is mine (.claude/); I offered to add it when the hold fix lands (#882).
+- LOW RESOURCE MODE ON: 12.68% at 04:15:58 (second of two under 15%), fresh 9.75%; three Girsa pytest runs (py3.14,
+  ~90% each: builder3's worktree, girsa-copies/v3-leg-873b, a scratch v4g-gate) and fseventsd 116%. #883, #884, #7138. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
