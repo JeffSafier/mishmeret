@@ -29,10 +29,11 @@ Rewritten when a piece lands and at a session's end; the log: `notes/LOG.md`.
 
 ## Next, in order (#1016, the reviewer)
 
-0. The brief hook; then #1110, a second close closed its successor (`builder-second-close`; items 1-5); then
-   #1108: the shipped mishmeret-status-report skill read against board.py (the suite's warning); then B, a script behind a wrapper (SCRIPT reads no
-   PREFIX; #938; a test: every BOUNDARY pattern reads PREFIX or is named); the second-sessions request; the action
-   journal's PLAN (#445, #948). The rule-reach plan waits.
+0. The brief hook; then #1110, the second close (`builder-second-close`, plan b4fd60b at the verifier; build:
+   finish_hook makes closing/ itself, a failed write said, no fixture makes it, #1134); then #1108: the shipped
+   status-report skill read against board.py; then B, a script behind a wrapper (SCRIPT reads no PREFIX; #938; a
+   test: each BOUNDARY pattern reads PREFIX or is named); the second sessions; the action journal's PLAN (#445,
+   #948). The rule-reach plan waits.
    Job slots' place not asked. Windows (#950) waits for the tester's port (#951); #949 joins it.
    NOT TO BUILD: the verdict's patch-id without context (#824).
    Small, turn not set: #947 a second session's board.py finds no transcript (look in the main clone's
