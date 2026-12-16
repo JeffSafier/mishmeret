@@ -695,7 +695,10 @@ copied from a record on screen (`date`, a commit, a Board row). One item per run
 - #1113 taken. #1118 the plan e4682d7: 2 successors closed on record (girsa-builder 22:39-44, girsa-operator 21:45-51),
   4 overlapping closes, each begun by a ring in the pause. One <role>.closing file per role; --next stands down when
   not its own; a turn after the closing sentence removes it. Item 5 (ring in the pause: A as now / B hold) the
-  architect's. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
+  architect's.
+- #1120 V copy: the hook's build 971d072 NOT YET (LOW 1: pi's message form, condition 5, held by no test; NIT 1:
+  placeholder sizes 66-char lines). The case held: Claude Code recorded the hook's text to the character, whole
+  under the cap, first part over it. Gate 400; 16 RED. A round. The briefs' first line owed to me at our pin move. #84, #85 waits restarted (3,300 s each, no answer). #632 V READY on the Norm fix's revised plan (e0bf43b):
   Norm's steps are its "Left, said" (copy the shim, paste the sessions part setup prints, tmux true, setup --sessions
   --write, the agent files' start lines) - for the notice at its landing. Open: --sh with the pin missing untested
   (#628 NOTE 1; the shim's :236), after the Norm fix lands.
